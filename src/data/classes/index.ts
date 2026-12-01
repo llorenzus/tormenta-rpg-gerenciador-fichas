@@ -30,9 +30,28 @@ export const getClassePorId = (id: string): ClasseData | undefined => {
   return classes.find((c) => c.id === id);
 };
 
+const normalizarNomeClasse = (nome: string): string => {
+  return (nome || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .trim()
+    .toLowerCase();
+};
+
 export const getClassePorNome = (nome: string): ClasseData | undefined => {
-  const norm = nome.trim().toLowerCase();
-  return classes.find((c) => c.nome.trim().toLowerCase() === norm);
+  const norm = normalizarNomeClasse(nome);
+  if (!norm) return undefined;
+
+  const exata = classes.find((c) => normalizarNomeClasse(c.nome) === norm);
+  if (exata) return exata;
+
+  // Fallback: remove sufixo numérico de nível caso venha no texto (ex: "Samurai 2")
+  const semNivel = norm.replace(/\s*(?:\(?niv\.?\s*)?\d+\)?$/i, '').trim();
+  if (semNivel && semNivel !== norm) {
+    return classes.find((c) => normalizarNomeClasse(c.nome) === semNivel);
+  }
+
+  return undefined;
 };
 
 export const getClassesPorTipo = (tipo: 'Basica' | 'Prestigio'): ClasseData[] => {

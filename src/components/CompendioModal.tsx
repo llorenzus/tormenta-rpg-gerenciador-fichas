@@ -59,7 +59,7 @@ import {
   PosturaData,
   GolpeMarcialData,
 } from '../data';
-import { FichaPersonagem, gerarId, HabilidadeOuTalento, obterClassesFicha, aplicarClasseNaFicha } from '../models/ficha';
+import { FichaPersonagem, gerarId, HabilidadeOuTalento, obterClassesFicha, aplicarClasseNaFicha, atualizarClassesFicha, sincronizarHabilidadesClassePorNivel } from '../models/ficha';
 import { COLORS } from '../theme/colors';
 import { abrirCompendioEmJanelaSeparada } from '../utils/janelaCompendio';
 
@@ -273,7 +273,16 @@ export const CompendioModal: React.FC<Props> = ({
         const classesRestantes = obterClassesFicha(novaFicha).filter(
           (c) => limpo(c.nome) !== nomeLimpo && c.nome.trim().toLowerCase() !== nomeNorm
         );
-        novaFicha = atualizarClassesFicha(novaFicha, classesRestantes);
+        const habsRestantes = sincronizarHabilidadesClassePorNivel(
+          novaFicha.habilidadesClasse || [],
+          item as ClasseData,
+          0
+        );
+        novaFicha = {
+          ...atualizarClassesFicha(novaFicha, classesRestantes),
+          classe: classesRestantes.length === 0 ? '' : atualizarClassesFicha(novaFicha, classesRestantes).classe,
+          habilidadesClasse: habsRestantes,
+        };
       }
 
       if (onAtualizarFichaAtual) {
