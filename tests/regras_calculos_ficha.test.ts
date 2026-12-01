@@ -16,6 +16,7 @@ import {
   zerarBuffsTemporarios,
   calcularPmInicialTexto,
   aplicarClasseNaFicha,
+  sincronizarHabilidadesClassePorNivel,
   obterBbaTotal,
   obterPvMaxEfetivo,
   obterPmMaxEfetivo,
@@ -26,6 +27,7 @@ import {
   PericiaItem,
 } from '../src/models/ficha';
 import { calcularSugestoesClasses } from '../src/data/consultaUtils';
+import { getClassePorNome } from '../src/data/classes';
 
 const criarFichaBase = (): FichaPersonagem => ({
   id: 'test-1',
@@ -469,5 +471,51 @@ describe('Regras do Tormenta RPG - Cálculos e Modificadores', () => {
     assert.strictEqual(temBuffsAtivos(zerada), false);
     assert.strictEqual(obterPvMaxEfetivo(zerada), 30);
     assert.strictEqual(obterPmMaxEfetivo(zerada), 15);
+  });
+
+  it('deve adicionar habilidades ao subir de nível e remover ao diminuir nível preservando manuais e multiclasse', () => {
+    const samurai = getClassePorNome('Samurai');
+    const barbaroSemAcento = getClassePorNome('Barbaro');
+    assert.ok(samurai, 'Samurai deve existir no compêndio');
+    assert.ok(barbaroSemAcento, 'getClassePorNome deve encontrar Bárbaro mesmo sem acento');
+    assert.strictEqual(barbaroSemAcento.nome, 'Bárbaro');
+    assert.strictEqual(getClassePorNome('Samurai 2')?.nome, 'Samurai');
+
+    // Começa com Samurai nível 1 + 1 habilidade manual + 1 habilidade de outra classe
+    let habs = sincronizarHabilidadesClassePorNivel(
+      [
+        { id: 'manual-1', nome: 'Habilidade Customizada da Mesa', descricao: 'Manual' },
+        { id: 'outra-1', nome: 'Fúria 1/dia [Bárbaro 1]', descricao: 'Outra classe' },
+      ],
+      samurai,
+      1
+    );
+    assert.strictEqual(habs.some((h) => h.nome.includes('[Samurai 1]')), true);
+    assert.strictEqual(habs.some((h) => h.nome.includes('[Samurai 2]')), false);
+
+    // Sobe para Samurai nível 3
+    habs = sincronizarHabilidadesClassePorNivel(habs, samurai, 3);
+    assert.strictEqual(habs.some((h) => h.nome.includes('[Samurai 1]')), true);
+    assert.strictEqual(habs.some((h) => h.nome.includes('[Samurai 2]')), true);
+    assert.strictEqual(habs.some((h) => h.nome.includes('[Samurai 3]')), true);
+
+    // Reduz para Samurai nível 2 -> remove nível 3, mantém níveis 1 e 2
+    habs = sincronizarHabilidadesClassePorNivel(habs, samurai, 2);
+    assert.strictEqual(habs.some((h) => h.nome.includes('[Samurai 1]')), true);
+    assert.strictEqual(habs.some((h) => h.nome.includes('[Samurai 2]')), true);
+    assert.strictEqual(habs.some((h) => h.nome.includes('[Samurai 3]')), false);
+
+    // Reduz para Samurai nível 1 -> remove nível 2, mantém nível 1, manual e Bárbaro
+    habs = sincronizarHabilidadesClassePorNivel(habs, samurai, 1);
+    assert.strictEqual(habs.some((h) => h.nome.includes('[Samurai 1]')), true);
+    assert.strictEqual(habs.some((h) => h.nome.includes('[Samurai 2]')), false);
+    assert.strictEqual(habs.some((h) => h.id === 'manual-1'), true);
+    assert.strictEqual(habs.some((h) => h.id === 'outra-1'), true);
+
+    // Remove a classe (nível 0) -> remove todas do Samurai e preserva manual e Bárbaro
+    habs = sincronizarHabilidadesClassePorNivel(habs, samurai, 0);
+    assert.strictEqual(habs.some((h) => h.nome.includes('[Samurai ')), false);
+    assert.strictEqual(habs.some((h) => h.id === 'manual-1'), true);
+    assert.strictEqual(habs.some((h) => h.id === 'outra-1'), true);
   });
 });

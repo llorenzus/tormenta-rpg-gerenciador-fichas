@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import {
+  LayoutChangeEvent,
   ScrollView,
   StyleSheet,
   Text,
   TouchableOpacity,
+  useWindowDimensions,
   View,
 } from 'react-native';
 import {
@@ -28,15 +30,31 @@ const NIVEIS_MAGIA = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
 export const AbaMagias: React.FC<Props> = ({ ficha, onChange }) => {
   const [compendioVisivel, setCompendioVisivel] = useState(false);
   const [compendioNivelFiltro, setCompendioNivelFiltro] = useState<number | null>(null);
-  const [filtroNivelAba, setFiltroNivelAba] = useState<number | 'todas'>('todas');
+  const [filtroNivelAba, setFiltroNivelAba] = useState<number | 'todas' | 'com_magias'>('todas');
+
+  const { width: windowWidth } = useWindowDimensions();
+  const [larguraContainer, setLarguraContainer] = useState(windowWidth);
+
+  const handleLayout = (e: LayoutChangeEvent) => {
+    const w = e.nativeEvent.layout.width;
+    if (w > 0 && Math.abs(w - larguraContainer) > 4) {
+      setLarguraContainer(w);
+    }
+  };
+
+  const isDesktop2Col = larguraContainer >= 920;
+  const isMobile = larguraContainer < 600;
 
   const contarMagiasPorNivel = (nivel: number) => {
     return ficha.magias.filter((m) => m.nivelCirculo === nivel).length;
   };
 
-  const niveisParaExibir = filtroNivelAba === 'todas'
-    ? NIVEIS_MAGIA
-    : [filtroNivelAba];
+  const niveisParaExibir =
+    filtroNivelAba === 'todas'
+      ? NIVEIS_MAGIA
+      : filtroNivelAba === 'com_magias'
+        ? NIVEIS_MAGIA.filter((n) => contarMagiasPorNivel(n) > 0)
+        : [filtroNivelAba];
 
   const abrirCompendioMagias = (nivel?: number | null) => {
     setCompendioNivelFiltro(nivel !== undefined ? nivel : null);
@@ -100,8 +118,13 @@ export const AbaMagias: React.FC<Props> = ({ ficha, onChange }) => {
   return (
     <ScrollView
       style={styles.container}
-      contentContainerStyle={styles.content}
+      contentContainerStyle={[
+        styles.content,
+        isDesktop2Col && styles.contentWide,
+        isMobile && styles.contentMobile,
+      ]}
       keyboardShouldPersistTaps="handled"
+      onLayout={handleLayout}
     >
       {/* 1. PAINEL DE CONTROLE DE PONTOS DE MAGIA (PM) */}
       <View style={styles.cardPm}>
@@ -195,6 +218,24 @@ export const AbaMagias: React.FC<Props> = ({ ficha, onChange }) => {
               </Text>
             </TouchableOpacity>
 
+            <TouchableOpacity
+              style={[
+                styles.tabNivelBtn,
+                filtroNivelAba === 'com_magias' && styles.tabNivelBtnAtivo,
+              ]}
+              onPress={() => setFiltroNivelAba('com_magias')}
+              activeOpacity={0.7}
+            >
+              <Text
+                style={[
+                  styles.tabNivelBtnText,
+                  filtroNivelAba === 'com_magias' && styles.tabNivelBtnTextAtivo,
+                ]}
+              >
+                ✨ Com Magias
+              </Text>
+            </TouchableOpacity>
+
             {NIVEIS_MAGIA.map((nivel) => {
               const qtd = contarMagiasPorNivel(nivel);
               const ativo = filtroNivelAba === nivel;
@@ -220,7 +261,12 @@ export const AbaMagias: React.FC<Props> = ({ ficha, onChange }) => {
         </View>
 
         <View style={styles.cardBody}>
-          {niveisParaExibir.map((nivel) => {
+          {niveisParaExibir.length === 0 ? (
+            <Text style={styles.emptyText}>
+              Nenhuma magia cadastrada ainda. Toque em "📖 Grimório Geral" ou selecione um nível para adicionar.
+            </Text>
+          ) : (
+            niveisParaExibir.map((nivel) => {
             const magiasNivel = ficha.magias.filter(
               (m) => m.nivelCirculo === nivel
             );
@@ -260,48 +306,57 @@ export const AbaMagias: React.FC<Props> = ({ ficha, onChange }) => {
                     Espaço livre — toque em "📖 Buscar" ou "+ Manual" para adicionar.
                   </Text>
                 ) : (
-                  magiasNivel.map((magia) => (
-                    <View key={magia.id} style={styles.itemSubCard}>
-                      <View style={styles.rowTop}>
-                        <View style={styles.colNomeMagia}>
-                          <CampoComSugestoes
-                            label="Nome da Magia"
-                            value={magia.nome}
-                            onChangeText={(v) =>
-                              atualizarMagia({ ...magia, nome: v })
-                            }
-                            tipo="magia"
-                            nivelMagia={nivel}
-                            placeholder="Ex: Bola de Fogo, Curar Ferimentos..."
-                            onSelecionarSugestao={(m) =>
-                              handlePreencherMagiaExistente(magia, m as MagiaData)
-                            }
-                            onAbrirCompendio={() => abrirCompendioMagias(nivel)}
-                          />
+                  <View style={isDesktop2Col ? styles.magiasGrid2Col : undefined}>
+                    {magiasNivel.map((magia) => (
+                      <View
+                        key={magia.id}
+                        style={[
+                          styles.itemSubCard,
+                          isDesktop2Col && styles.itemSubCard2Col,
+                        ]}
+                      >
+                        <View style={styles.rowTop}>
+                          <View style={styles.colNomeMagia}>
+                            <CampoComSugestoes
+                              label="Nome da Magia"
+                              value={magia.nome}
+                              onChangeText={(v) =>
+                                atualizarMagia({ ...magia, nome: v })
+                              }
+                              tipo="magia"
+                              nivelMagia={nivel}
+                              placeholder="Ex: Bola de Fogo, Curar Ferimentos..."
+                              onSelecionarSugestao={(m) =>
+                                handlePreencherMagiaExistente(magia, m as MagiaData)
+                              }
+                              onAbrirCompendio={() => abrirCompendioMagias(nivel)}
+                            />
+                          </View>
+                          <TouchableOpacity
+                            style={styles.btnRemove}
+                            onPress={() => removerMagia(magia.id)}
+                          >
+                            <Text style={styles.btnRemoveText}>✕</Text>
+                          </TouchableOpacity>
                         </View>
-                        <TouchableOpacity
-                          style={styles.btnRemove}
-                          onPress={() => removerMagia(magia.id)}
-                        >
-                          <Text style={styles.btnRemoveText}>✕</Text>
-                        </TouchableOpacity>
+                        <CampoTexto
+                          label="Efeito / Alcance / Duração / Resistência"
+                          value={magia.descricao}
+                          onChangeText={(v) =>
+                            atualizarMagia({ ...magia, descricao: v })
+                          }
+                          multiline
+                          minHeight={88}
+                          numberOfLines={4}
+                        />
                       </View>
-                      <CampoTexto
-                        label="Efeito / Alcance / Duração / Resistência"
-                        value={magia.descricao}
-                        onChangeText={(v) =>
-                          atualizarMagia({ ...magia, descricao: v })
-                        }
-                        multiline
-                        minHeight={96}
-                        numberOfLines={4}
-                      />
-                    </View>
-                  ))
+                    ))}
+                  </View>
                 )}
               </View>
             );
-          })}
+          })
+          )}
         </View>
       </View>
 
@@ -330,6 +385,25 @@ const styles = StyleSheet.create({
     maxWidth: 960,
     width: '100%',
     alignSelf: 'center',
+  },
+  contentWide: {
+    maxWidth: 1380,
+    paddingHorizontal: 14,
+  },
+  contentMobile: {
+    padding: 8,
+    paddingBottom: 28,
+  },
+  magiasGrid2Col: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+    gap: 10,
+    marginTop: 4,
+  },
+  itemSubCard2Col: {
+    width: '49.2%',
+    marginTop: 0,
   },
   cardPm: {
     backgroundColor: COLORS.surface,

@@ -166,7 +166,15 @@ export default function App() {
         setFichas(lista);
         setFichaAberta((atual) => {
           if (!atual) return atual;
-          return lista.find((f) => f.id === atual.id) || atual;
+          // Evita sobrescrever edições locais recém-feitas que ainda aguardam debounce de gravação
+          if (fichaPendenteSalvarRef.current && fichaPendenteSalvarRef.current.id === atual.id) {
+            return atual;
+          }
+          const remota = lista.find((f) => f.id === atual.id);
+          if (!remota) return atual;
+          const timeAtual = Number(atual.updatedAt || atual.atualizadoEm) || 0;
+          const timeRemota = Number(remota.updatedAt || remota.atualizadoEm) || 0;
+          return timeRemota > timeAtual ? remota : atual;
         });
       });
     };

@@ -1,11 +1,13 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
+  LayoutChangeEvent,
   Modal,
   ScrollView,
   StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
+  useWindowDimensions,
   View,
 } from 'react-native';
 import {
@@ -87,6 +89,21 @@ export const AbaPericias: React.FC<Props> = ({ ficha, onChange }) => {
   const [tipoSelecionado, setTipoSelecionado] =
     useState<TipoPericiaComplementar>('Ofício');
   const [novoComplemento, setNovoComplemento] = useState('');
+  const [buscaPericia, setBuscaPericia] = useState('');
+  const [apenasTreinadas, setApenasTreinadas] = useState(false);
+
+  const { width: windowWidth } = useWindowDimensions();
+  const [larguraContainer, setLarguraContainer] = useState(windowWidth);
+
+  const handleLayout = (e: LayoutChangeEvent) => {
+    const w = e.nativeEvent.layout.width;
+    if (w > 0 && Math.abs(w - larguraContainer) > 4) {
+      setLarguraContainer(w);
+    }
+  };
+
+  const isDesktop2Col = larguraContainer >= 960;
+  const isMobile = larguraContainer < 600;
 
   // Sincroniza perícias básicas novas (como Jogatina e Meditação) caso seja ficha legada
   useEffect(() => {
@@ -185,141 +202,235 @@ export const AbaPericias: React.FC<Props> = ({ ficha, onChange }) => {
     PERICIAS_COMPLEMENTARES.find((c) => c.nomeBase === tipoSelecionado) ||
     PERICIAS_COMPLEMENTARES[2];
 
+  const qtdTreinadas = useMemo(
+    () => ficha.pericias.filter((p) => p.treinada).length,
+    [ficha.pericias]
+  );
+
+  const periciasFiltradas = useMemo(() => {
+    const termo = buscaPericia
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .trim()
+      .toLowerCase();
+
+    return ficha.pericias.filter((p) => {
+      if (apenasTreinadas && !p.treinada) return false;
+      if (!termo) return true;
+      const nomeNorm = p.nome
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase();
+      const atribNorm = p.atributoChave.toLowerCase();
+      return nomeNorm.includes(termo) || atribNorm.includes(termo);
+    });
+  }, [ficha.pericias, buscaPericia, apenasTreinadas]);
+
+  const renderCabecalhoTabela = () => (
+    <View style={styles.tableHeader}>
+      <Text style={[styles.th, styles.colCheck]}>Trein.</Text>
+      <Text style={[styles.th, styles.colNome]}>Perícia (Atrib.)</Text>
+      <Text style={[styles.th, styles.colNum]}>Grad.</Text>
+      <Text style={[styles.th, styles.colNum]}>Mod.</Text>
+      <Text style={[styles.th, styles.colOutros]}>Outros</Text>
+      <Text style={[styles.th, styles.colTotal]}>Total</Text>
+    </View>
+  );
+
+  const renderLinhaPericia = (pericia: PericiaItem) => {
+    const grad = calcularGraduacaoPericia(ficha, pericia);
+    const mod = obterModAtributo(ficha, pericia.atributoChave);
+    const total = calcularTotalPericia(ficha, pericia);
+    const cfgComp = obterConfigComplementar(pericia);
+    const complementoAtual = cfgComp ? extrairComplemento(pericia) : '';
+    const podeRemover =
+      cfgComp !== undefined && contarPorTipo(cfgComp.nomeBase) > 1;
+
+    return (
+      <View
+        key={pericia.id}
+        style={[
+          styles.rowPericia,
+          pericia.treinada && styles.rowPericiaTreinada,
+          isMobile && styles.rowPericiaMobile,
+        ]}
+      >
+        <TouchableOpacity
+          style={styles.colCheck}
+          onPress={() => alternarTreinada(pericia.id)}
+        >
+          <View
+            style={[
+              styles.checkbox,
+              pericia.treinada && styles.checkboxChecked,
+            ]}
+          >
+            {pericia.treinada && <Text style={styles.checkMark}>✓</Text>}
+          </View>
+        </TouchableOpacity>
+
+        <View style={styles.colNome}>
+          <View style={styles.nomeTopRow}>
+            <TouchableOpacity
+              style={styles.nomeTouchArea}
+              onPress={() => alternarTreinada(pericia.id)}
+            >
+              <Text
+                style={[
+                  styles.periciaNome,
+                  pericia.treinada && styles.periciaNomeTreinada,
+                ]}
+                numberOfLines={1}
+              >
+                {cfgComp ? cfgComp.nomeBase : pericia.nome}
+                {pericia.somenteTreinada ? '*' : ''}
+              </Text>
+              <Text style={styles.periciaAtrib}>
+                ({pericia.atributoChave})
+              </Text>
+            </TouchableOpacity>
+
+            {cfgComp && (
+              <View style={styles.acoesComplementoRow}>
+                <TouchableOpacity
+                  style={styles.btnAddInline}
+                  onPress={() => abrirModalParaTipo(cfgComp.nomeBase)}
+                >
+                  <Text style={styles.btnAddInlineText}>+ Nova</Text>
+                </TouchableOpacity>
+                {podeRemover && (
+                  <TouchableOpacity
+                    style={styles.btnRemInline}
+                    onPress={() => removerPericiaComplementar(pericia.id)}
+                  >
+                    <Text style={styles.btnRemInlineText}>✕</Text>
+                  </TouchableOpacity>
+                )}
+              </View>
+            )}
+          </View>
+
+          {cfgComp && (
+            <TextInput
+              style={styles.inputComplemento}
+              value={complementoAtual}
+              onChangeText={(txt) =>
+                alterarComplemento(pericia.id, cfgComp.nomeBase, txt)
+              }
+              placeholder={cfgComp.placeholder}
+              placeholderTextColor="#9D8E80"
+            />
+          )}
+        </View>
+
+        <Text style={[styles.cellText, styles.colNum]}>+{grad}</Text>
+
+        <Text style={[styles.cellText, styles.colNum]}>
+          {formatarModificador(mod)}
+        </Text>
+
+        <View style={styles.colOutros}>
+          <CampoInteiro
+            valor={pericia.outrosBonus}
+            onValorChange={(v) => alterarOutrosBonus(pericia.id, v)}
+            min={-99}
+            max={99}
+            compact
+          />
+        </View>
+
+        <View
+          style={[
+            styles.totalBadge,
+            pericia.treinada && styles.totalBadgeTreinada,
+          ]}
+        >
+          <Text
+            style={[
+              styles.totalText,
+              pericia.treinada && styles.totalTextTreinada,
+            ]}
+          >
+            {formatarModificador(total)}
+          </Text>
+        </View>
+      </View>
+    );
+  };
+
+  const metade = Math.ceil(periciasFiltradas.length / 2);
+  const colunaEsquerda = periciasFiltradas.slice(0, metade);
+  const colunaDireita = periciasFiltradas.slice(metade);
+
   return (
-    <View style={styles.container}>
+    <View style={styles.container} onLayout={handleLayout}>
       <ScrollView
-        contentContainerStyle={styles.content}
+        contentContainerStyle={[
+          styles.content,
+          isDesktop2Col && styles.contentWide,
+          isMobile && styles.contentMobile,
+        ]}
         keyboardShouldPersistTaps="handled"
       >
         <View style={styles.card}>
           <SecaoHeader
             titulo="Perícias"
-            subtitulo="Total = Graduação + Mod. Habilidade + Outros Bônus"
+            subtitulo={`Total = Graduação + Mod. + Outros • ${qtdTreinadas} treinada(s)`}
             acaoTexto="Nova Especialização"
             onAcaoPress={() => abrirModalParaTipo('Ofício')}
           />
 
-          <View style={styles.tableHeader}>
-            <Text style={[styles.th, styles.colCheck]}>Trein.</Text>
-            <Text style={[styles.th, styles.colNome]}>Perícia (Atrib.)</Text>
-            <Text style={[styles.th, styles.colNum]}>Grad.</Text>
-            <Text style={[styles.th, styles.colNum]}>Mod.</Text>
-            <Text style={[styles.th, styles.colOutros]}>Outros</Text>
-            <Text style={[styles.th, styles.colTotal]}>Total</Text>
+          {/* Barra rápida de busca e filtro de treinadas */}
+          <View style={styles.filtroBarra}>
+            <TextInput
+              style={styles.inputBusca}
+              value={buscaPericia}
+              onChangeText={setBuscaPericia}
+              placeholder="🔍 Filtrar perícia ou atributo (ex: Percepção, DES)..."
+              placeholderTextColor="#9D8E80"
+            />
+            <TouchableOpacity
+              style={[
+                styles.btnFiltroTreinadas,
+                apenasTreinadas && styles.btnFiltroTreinadasAtivo,
+              ]}
+              onPress={() => setApenasTreinadas((prev) => !prev)}
+              activeOpacity={0.8}
+            >
+              <Text
+                style={[
+                  styles.btnFiltroTreinadasText,
+                  apenasTreinadas && styles.btnFiltroTreinadasTextAtivo,
+                ]}
+              >
+                {apenasTreinadas ? `✓ Treinadas (${qtdTreinadas})` : `Só Treinadas (${qtdTreinadas})`}
+              </Text>
+            </TouchableOpacity>
           </View>
 
-          {ficha.pericias.map((pericia) => {
-            const grad = calcularGraduacaoPericia(ficha, pericia);
-            const mod = obterModAtributo(ficha, pericia.atributoChave);
-            const total = calcularTotalPericia(ficha, pericia);
-            const cfgComp = obterConfigComplementar(pericia);
-            const complementoAtual = cfgComp ? extrairComplemento(pericia) : '';
-            const podeRemover =
-              cfgComp !== undefined && contarPorTipo(cfgComp.nomeBase) > 1;
-
-            return (
-              <View key={pericia.id} style={styles.rowPericia}>
-                <TouchableOpacity
-                  style={styles.colCheck}
-                  onPress={() => alternarTreinada(pericia.id)}
-                >
-                  <View
-                    style={[
-                      styles.checkbox,
-                      pericia.treinada && styles.checkboxChecked,
-                    ]}
-                  >
-                    {pericia.treinada && <Text style={styles.checkMark}>✓</Text>}
-                  </View>
-                </TouchableOpacity>
-
-                <View style={styles.colNome}>
-                  <View style={styles.nomeTopRow}>
-                    <TouchableOpacity
-                      style={styles.nomeTouchArea}
-                      onPress={() => alternarTreinada(pericia.id)}
-                    >
-                      <Text
-                        style={[
-                          styles.periciaNome,
-                          pericia.treinada && styles.periciaNomeTreinada,
-                        ]}
-                      >
-                        {cfgComp ? cfgComp.nomeBase : pericia.nome}
-                        {pericia.somenteTreinada ? '*' : ''}
-                      </Text>
-                      <Text style={styles.periciaAtrib}>
-                        ({pericia.atributoChave})
-                      </Text>
-                    </TouchableOpacity>
-
-                    {cfgComp && (
-                      <View style={styles.acoesComplementoRow}>
-                        <TouchableOpacity
-                          style={styles.btnAddInline}
-                          onPress={() => abrirModalParaTipo(cfgComp.nomeBase)}
-                        >
-                          <Text style={styles.btnAddInlineText}>+ Nova</Text>
-                        </TouchableOpacity>
-                        {podeRemover && (
-                          <TouchableOpacity
-                            style={styles.btnRemInline}
-                            onPress={() => removerPericiaComplementar(pericia.id)}
-                          >
-                            <Text style={styles.btnRemInlineText}>✕</Text>
-                          </TouchableOpacity>
-                        )}
-                      </View>
-                    )}
-                  </View>
-
-                  {cfgComp && (
-                    <TextInput
-                      style={styles.inputComplemento}
-                      value={complementoAtual}
-                      onChangeText={(txt) =>
-                        alterarComplemento(pericia.id, cfgComp.nomeBase, txt)
-                      }
-                      placeholder={cfgComp.placeholder}
-                      placeholderTextColor="#9D8E80"
-                    />
-                  )}
-                </View>
-
-                <Text style={[styles.cellText, styles.colNum]}>+{grad}</Text>
-
-                <Text style={[styles.cellText, styles.colNum]}>
-                  {formatarModificador(mod)}
-                </Text>
-
-                <View style={styles.colOutros}>
-                  <CampoInteiro
-                    valor={pericia.outrosBonus}
-                    onValorChange={(v) => alterarOutrosBonus(pericia.id, v)}
-                    min={-99}
-                    max={99}
-                    compact
-                  />
-                </View>
-
-                <View
-                  style={[
-                    styles.totalBadge,
-                    pericia.treinada && styles.totalBadgeTreinada,
-                  ]}
-                >
-                  <Text
-                    style={[
-                      styles.totalText,
-                      pericia.treinada && styles.totalTextTreinada,
-                    ]}
-                  >
-                    {formatarModificador(total)}
-                  </Text>
-                </View>
+          {periciasFiltradas.length === 0 ? (
+            <View style={styles.emptyWrap}>
+              <Text style={styles.emptyText}>
+                Nenhuma perícia encontrada para o filtro atual.
+              </Text>
+            </View>
+          ) : isDesktop2Col && periciasFiltradas.length > 4 ? (
+            <View style={styles.duasColunasWrap}>
+              <View style={[styles.colunaPericias, styles.colunaPericiasEsq]}>
+                {renderCabecalhoTabela()}
+                {colunaEsquerda.map(renderLinhaPericia)}
               </View>
-            );
-          })}
+              <View style={styles.colunaPericias}>
+                {renderCabecalhoTabela()}
+                {colunaDireita.map(renderLinhaPericia)}
+              </View>
+            </View>
+          ) : (
+            <View>
+              {renderCabecalhoTabela()}
+              {periciasFiltradas.map(renderLinhaPericia)}
+            </View>
+          )}
         </View>
       </ScrollView>
 
@@ -395,6 +506,77 @@ const styles = StyleSheet.create({
     width: '100%',
     alignSelf: 'center',
   },
+  contentWide: {
+    maxWidth: 1380,
+    paddingHorizontal: 14,
+  },
+  contentMobile: {
+    padding: 8,
+    paddingBottom: 28,
+  },
+  filtroBarra: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    paddingHorizontal: 10,
+    paddingVertical: 8,
+    backgroundColor: COLORS.surface,
+    borderBottomWidth: 1,
+    borderBottomColor: COLORS.border,
+    flexWrap: 'wrap',
+  },
+  inputBusca: {
+    flex: 1,
+    minWidth: 180,
+    height: 36,
+    backgroundColor: COLORS.background,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    borderRadius: 7,
+    paddingHorizontal: 10,
+    fontSize: 12.5,
+    color: COLORS.text,
+  },
+  btnFiltroTreinadas: {
+    paddingHorizontal: 10,
+    paddingVertical: 8,
+    borderRadius: 7,
+    backgroundColor: COLORS.surfaceVariant,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+  },
+  btnFiltroTreinadasAtivo: {
+    backgroundColor: COLORS.primary,
+    borderColor: COLORS.primaryDark,
+  },
+  btnFiltroTreinadasText: {
+    fontSize: 12,
+    fontWeight: 'bold',
+    color: COLORS.text,
+  },
+  btnFiltroTreinadasTextAtivo: {
+    color: COLORS.white,
+  },
+  duasColunasWrap: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+  },
+  colunaPericias: {
+    flex: 1,
+  },
+  colunaPericiasEsq: {
+    borderRightWidth: 1,
+    borderRightColor: COLORS.border,
+  },
+  emptyWrap: {
+    padding: 20,
+    alignItems: 'center',
+  },
+  emptyText: {
+    fontSize: 12.5,
+    color: COLORS.textSecondary,
+    fontStyle: 'italic',
+  },
   card: {
     backgroundColor: COLORS.surface,
     borderRadius: 10,
@@ -406,7 +588,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: 8,
-    paddingVertical: 8,
+    paddingVertical: 7,
     backgroundColor: COLORS.surfaceVariant,
     borderBottomWidth: 1,
     borderBottomColor: COLORS.border,
@@ -421,9 +603,16 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: 8,
-    paddingVertical: 8,
+    paddingVertical: 6,
     borderBottomWidth: 1,
     borderBottomColor: COLORS.surfaceVariant,
+  },
+  rowPericiaTreinada: {
+    backgroundColor: 'rgba(139, 30, 30, 0.035)',
+  },
+  rowPericiaMobile: {
+    paddingHorizontal: 6,
+    paddingVertical: 6,
   },
   colCheck: {
     width: 36,

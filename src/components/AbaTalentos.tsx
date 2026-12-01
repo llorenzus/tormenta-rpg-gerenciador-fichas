@@ -1,9 +1,12 @@
 import React, { useMemo, useState } from 'react';
 import {
+  LayoutChangeEvent,
   ScrollView,
   StyleSheet,
   Text,
+  TextInput,
   TouchableOpacity,
+  useWindowDimensions,
   View,
 } from 'react-native';
 import {
@@ -32,6 +35,19 @@ interface Props {
 export const AbaTalentos: React.FC<Props> = ({ ficha, onChange }) => {
   const [compendioVisivel, setCompendioVisivel] = useState(false);
   const [categoriaFiltro, setCategoriaFiltro] = useState<string>('Todas');
+  const [buscaTalento, setBuscaTalento] = useState('');
+  const { width: windowWidth } = useWindowDimensions();
+  const [larguraContainer, setLarguraContainer] = useState(windowWidth);
+
+  const handleLayout = (e: LayoutChangeEvent) => {
+    const w = e.nativeEvent.layout.width;
+    if (w > 0 && Math.abs(w - larguraContainer) > 4) {
+      setLarguraContainer(w);
+    }
+  };
+
+  const isDesktop2Col = larguraContainer >= 900;
+  const isMobile = larguraContainer < 600;
 
   const obterCategoriaDoTalento = (t: HabilidadeOuTalento): string => {
     const comp = talentos.find(
@@ -54,13 +70,21 @@ export const AbaTalentos: React.FC<Props> = ({ ficha, onChange }) => {
   };
 
   const talentosFiltrados = useMemo(() => {
-    if (categoriaFiltro === 'Todas') return ficha.talentos;
+    const termo = normalizarTexto(buscaTalento);
     const normFiltro = normalizarTexto(categoriaFiltro);
+
     return ficha.talentos.filter((t) => {
-      const cat = normalizarTexto(obterCategoriaDoTalento(t));
-      return cat === normFiltro;
+      if (categoriaFiltro !== 'Todas') {
+        const cat = normalizarTexto(obterCategoriaDoTalento(t));
+        if (cat !== normFiltro) return false;
+      }
+      if (!termo) return true;
+      return (
+        normalizarTexto(t.nome).includes(termo) ||
+        normalizarTexto(t.descricao || '').includes(termo)
+      );
     });
-  }, [ficha.talentos, categoriaFiltro]);
+  }, [ficha.talentos, categoriaFiltro, buscaTalento]);
 
   const abrirCompendioTalentos = () => {
     setCompendioVisivel(true);
@@ -117,8 +141,13 @@ export const AbaTalentos: React.FC<Props> = ({ ficha, onChange }) => {
   return (
     <ScrollView
       style={styles.container}
-      contentContainerStyle={styles.content}
+      contentContainerStyle={[
+        styles.content,
+        isDesktop2Col && styles.contentWide,
+        isMobile && styles.contentMobile,
+      ]}
       keyboardShouldPersistTaps="handled"
+      onLayout={handleLayout}
     >
       {/* CARD PRINCIPAL DE TALENTOS */}
       <View style={styles.card}>
@@ -158,6 +187,17 @@ export const AbaTalentos: React.FC<Props> = ({ ficha, onChange }) => {
 
         {/* BARRA DE FILTROS POR CATEGORIA/TIPO DE TALENTO */}
         <View style={styles.filtrosWrap}>
+          {ficha.talentos.length > 3 && (
+            <View style={styles.buscaWrap}>
+              <TextInput
+                style={styles.inputBusca}
+                value={buscaTalento}
+                onChangeText={setBuscaTalento}
+                placeholder="🔍 Filtrar talento por nome ou efeito..."
+                placeholderTextColor="#9D8E80"
+              />
+            </View>
+          )}
           <ScrollView
             horizontal
             showsHorizontalScrollIndicator={false}
@@ -186,7 +226,12 @@ export const AbaTalentos: React.FC<Props> = ({ ficha, onChange }) => {
           </ScrollView>
         </View>
 
-        <View style={styles.cardBody}>
+        <View
+          style={[
+            styles.cardBody,
+            isDesktop2Col && talentosFiltrados.length > 0 && styles.grid2Col,
+          ]}
+        >
           {ficha.talentos.length === 0 ? (
             <View style={styles.emptyWrap}>
               <Text style={styles.emptyIcon}>⭐</Text>
@@ -198,14 +243,20 @@ export const AbaTalentos: React.FC<Props> = ({ ficha, onChange }) => {
           ) : talentosFiltrados.length === 0 ? (
             <View style={styles.emptyWrap}>
               <Text style={styles.emptyIcon}>🔍</Text>
-              <Text style={styles.emptyTitle}>Nenhum talento do tipo "{categoriaFiltro}"</Text>
+              <Text style={styles.emptyTitle}>Nenhum talento encontrado</Text>
               <Text style={styles.emptyText}>
-                Nenhum dos {ficha.talentos.length} talentos da ficha pertence a esta categoria. Selecione "Todos os Tipos" para visualizar a lista completa.
+                Nenhum dos {ficha.talentos.length} talentos da ficha corresponde aos filtros atuais.
               </Text>
             </View>
           ) : (
             talentosFiltrados.map((item) => (
-              <View key={item.id} style={styles.itemSubCard}>
+              <View
+                key={item.id}
+                style={[
+                  styles.itemSubCard,
+                  isDesktop2Col && styles.itemSubCard2Col,
+                ]}
+              >
                 <View style={styles.rowTop}>
                   <View style={styles.colFlex}>
                     <CampoComSugestoes
@@ -267,6 +318,41 @@ const styles = StyleSheet.create({
   content: {
     padding: 12,
     paddingBottom: 40,
+    maxWidth: 960,
+    width: '100%',
+    alignSelf: 'center',
+  },
+  contentWide: {
+    maxWidth: 1380,
+    paddingHorizontal: 14,
+  },
+  contentMobile: {
+    padding: 8,
+    paddingBottom: 28,
+  },
+  buscaWrap: {
+    paddingHorizontal: 12,
+    paddingBottom: 8,
+  },
+  inputBusca: {
+    height: 36,
+    backgroundColor: COLORS.surface,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    borderRadius: 7,
+    paddingHorizontal: 10,
+    fontSize: 12.5,
+    color: COLORS.text,
+  },
+  grid2Col: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+    gap: 10,
+  },
+  itemSubCard2Col: {
+    width: '49.2%',
+    marginTop: 0,
   },
   card: {
     backgroundColor: COLORS.surface,

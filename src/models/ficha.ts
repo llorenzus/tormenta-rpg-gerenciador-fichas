@@ -623,6 +623,14 @@ export function obterClassesFicha(ficha: FichaPersonagem): ClassePersonagem[] {
       return { id: gerarId(), nome: p, nivel: 1 };
     });
   }
+  const matchUnica = texto.match(/^(.+?)\s*(?:\(?[Nn][íi]v\.?\s*)?(\d+)\)?$/);
+  if (matchUnica) {
+    return [{
+      id: gerarId(),
+      nome: matchUnica[1].trim(),
+      nivel: Math.max(1, parseInt(matchUnica[2], 10) || Number(ficha.nivel) || 1),
+    }];
+  }
   return [{ id: gerarId(), nome: texto, nivel: Math.max(1, Number(ficha.nivel) || 1) }];
 }
 
@@ -685,6 +693,88 @@ export function calcularPmInicialTexto(
   }
 
   return 0;
+}
+
+const normalizarChaveTexto = (texto: string): string => {
+  return (texto || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .trim()
+    .toLowerCase();
+};
+
+/**
+ * Sincroniza as habilidades de uma classe específica para o nível informado:
+ * - Remove habilidades daquela classe de níveis superiores a `novoNivel` (ao reduzir nível ou remover a classe quando novoNivel <= 0).
+ * - Adiciona habilidades daquela classe até `novoNivel` que ainda não existam na ficha.
+ * - Preserva habilidades manuais do jogador e habilidades de outras classes.
+ */
+export function sincronizarHabilidadesClassePorNivel(
+  habilidadesAtuais: HabilidadeOuTalento[],
+  classeInfo: {
+    nome: string;
+    habilidades?: Array<{ nivel?: number; nome: string; descricao: string }>;
+  },
+  novoNivel: number
+): HabilidadeOuTalento[] {
+  const listaAtual = Array.isArray(habilidadesAtuais) ? habilidadesAtuais : [];
+  if (!classeInfo || !classeInfo.nome?.trim()) {
+    return listaAtual;
+  }
+
+  const classeNomeNorm = normalizarChaveTexto(classeInfo.nome);
+
+  // 1. Filtra removendo habilidades desta classe cujo nível seja maior que novoNivel
+  const filtradas = listaAtual.filter((hab) => {
+    const matchTag = hab.nome.match(/\[([^\]]+?)\s+(\d+)\]\s*$/);
+    if (matchTag) {
+      const classeTagNorm = normalizarChaveTexto(matchTag[1]);
+      const nivelTag = parseInt(matchTag[2], 10);
+      if (classeTagNorm === classeNomeNorm && Number.isFinite(nivelTag)) {
+        return novoNivel > 0 && nivelTag <= novoNivel;
+      }
+    }
+    return true;
+  });
+
+  if (novoNivel <= 0 || !Array.isArray(classeInfo.habilidades)) {
+    return filtradas;
+  }
+
+  // 2. Adiciona habilidades faltantes até novoNivel
+  const nomesExistentes = new Set(
+    filtradas.map((h) => normalizarChaveTexto(h.nome))
+  );
+
+  const novasHabs: HabilidadeOuTalento[] = [];
+
+  classeInfo.habilidades.forEach((h) => {
+    const nivelHab = Number(h.nivel) || 1;
+    if (nivelHab <= novoNivel) {
+      const nomeFormatado = `${h.nome} [${classeInfo.nome} ${nivelHab}]`;
+      const nomeFormatadoNorm = normalizarChaveTexto(nomeFormatado);
+      const nomeBaseNorm = normalizarChaveTexto(h.nome);
+
+      const jaExiste =
+        nomesExistentes.has(nomeFormatadoNorm) ||
+        nomesExistentes.has(nomeBaseNorm);
+
+      if (!jaExiste) {
+        novasHabs.push({
+          id: gerarId(),
+          nome: nomeFormatado,
+          descricao: h.descricao,
+        });
+        nomesExistentes.add(nomeFormatadoNorm);
+      }
+    }
+  });
+
+  if (novasHabs.length === 0) {
+    return filtradas;
+  }
+
+  return [...filtradas, ...novasHabs];
 }
 
 export function aplicarClasseNaFicha(

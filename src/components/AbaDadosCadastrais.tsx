@@ -10,6 +10,7 @@ import {
   gerarId,
   HabilidadeOuTalento,
   obterClassesFicha,
+  sincronizarHabilidadesClassePorNivel,
 } from '../models/ficha';
 import { COLORS } from '../theme/colors';
 import { CampoTexto, SecaoHeader } from './CommonInput';
@@ -58,43 +59,15 @@ export const AbaDadosCadastrais: React.FC<Props> = ({ ficha, onChange }) => {
     novoNivel: number
   ): HabilidadeOuTalento[] => {
     const classeInfo = getClassePorNome(nomeClasse);
-    if (!classeInfo || !Array.isArray(classeInfo.habilidades)) {
+    if (!classeInfo) {
       return fichaAtual.habilidadesClasse || [];
     }
 
-    const nomesExistentes = new Set(
-      (fichaAtual.habilidadesClasse || []).map((h) => h.nome.trim().toLowerCase())
+    return sincronizarHabilidadesClassePorNivel(
+      fichaAtual.habilidadesClasse || [],
+      classeInfo,
+      novoNivel
     );
-
-    const novasHabs: HabilidadeOuTalento[] = [];
-
-    classeInfo.habilidades.forEach((h) => {
-      const nivelHab = Number(h.nivel) || 1;
-      if (nivelHab <= novoNivel) {
-        const nomeFormatado = `${h.nome} [${classeInfo.nome} ${nivelHab}]`;
-        const nomeFormatadoLower = nomeFormatado.toLowerCase();
-        const nomeBaseLower = h.nome.trim().toLowerCase();
-
-        const jaExiste =
-          nomesExistentes.has(nomeFormatadoLower) ||
-          nomesExistentes.has(nomeBaseLower);
-
-        if (!jaExiste) {
-          novasHabs.push({
-            id: gerarId(),
-            nome: nomeFormatado,
-            descricao: h.descricao,
-          });
-          nomesExistentes.add(nomeFormatadoLower);
-        }
-      }
-    });
-
-    if (novasHabs.length === 0) {
-      return fichaAtual.habilidadesClasse || [];
-    }
-
-    return [...(fichaAtual.habilidadesClasse || []), ...novasHabs];
   };
 
   const handleAlterarNomeClasse = (index: number, novoNome: string) => {
@@ -122,10 +95,12 @@ export const AbaDadosCadastrais: React.FC<Props> = ({ ficha, onChange }) => {
     const novas = [...classesAtuais];
     const atual = novas[index].nivel || 1;
     const novoNivel = Math.max(1, Math.min(20, atual + delta));
+    if (novoNivel === atual) return;
+
     novas[index] = { ...novas[index], nivel: novoNivel };
     let fichaAtualizada = atualizarClassesFicha(ficha, novas);
 
-    if (delta > 0 && novas[index].nome?.trim()) {
+    if (novas[index].nome?.trim()) {
       const habsAtualizadas = sincronizarHabilidadesDeClasse(
         fichaAtualizada,
         novas[index].nome,
@@ -149,14 +124,35 @@ export const AbaDadosCadastrais: React.FC<Props> = ({ ficha, onChange }) => {
   };
 
   const handleRemoverClasse = (index: number) => {
+    const classeRemovida = classesAtuais[index];
+    let habsAtualizadas = ficha.habilidadesClasse || [];
+
+    if (classeRemovida?.nome?.trim()) {
+      const classeInfo = getClassePorNome(classeRemovida.nome);
+      if (classeInfo) {
+        habsAtualizadas = sincronizarHabilidadesClassePorNivel(
+          habsAtualizadas,
+          classeInfo,
+          0
+        );
+      }
+    }
+
     if (classesAtuais.length <= 1) {
       // Deixa a única classe vazia com nível 1
       const reset: ClassePersonagem[] = [{ id: gerarId(), nome: '', nivel: 1 }];
-      onChange(atualizarClassesFicha(ficha, reset));
+      onChange({
+        ...atualizarClassesFicha(ficha, reset),
+        classe: '',
+        habilidadesClasse: habsAtualizadas,
+      });
       return;
     }
     const novas = classesAtuais.filter((_, i) => i !== index);
-    onChange(atualizarClassesFicha(ficha, novas));
+    onChange({
+      ...atualizarClassesFicha(ficha, novas),
+      habilidadesClasse: habsAtualizadas,
+    });
   };
 
   return (
