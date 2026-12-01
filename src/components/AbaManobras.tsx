@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import {
+  LayoutChangeEvent,
   ScrollView,
   StyleSheet,
   Text,
   TouchableOpacity,
+  useWindowDimensions,
   View,
 } from 'react-native';
 import {
@@ -31,6 +33,18 @@ interface Props {
 
 export const AbaManobras: React.FC<Props> = ({ ficha, onChange }) => {
   const [compendioVisivel, setCompendioVisivel] = useState(false);
+  const { width: windowWidth } = useWindowDimensions();
+  const [larguraContainer, setLarguraContainer] = useState(windowWidth);
+
+  const handleLayout = (e: LayoutChangeEvent) => {
+    const w = e.nativeEvent.layout.width;
+    if (w > 0 && Math.abs(w - larguraContainer) > 4) {
+      setLarguraContainer(w);
+    }
+  };
+
+  const isDesktop2Col = larguraContainer >= 900;
+  const isMobile = larguraContainer < 600;
 
   const manobrasLista = obterManobrasFicha(ficha);
 
@@ -97,8 +111,13 @@ export const AbaManobras: React.FC<Props> = ({ ficha, onChange }) => {
   return (
     <ScrollView
       style={styles.container}
-      contentContainerStyle={styles.content}
+      contentContainerStyle={[
+        styles.content,
+        isDesktop2Col && styles.contentWide,
+        isMobile && styles.contentMobile,
+      ]}
       keyboardShouldPersistTaps="handled"
+      onLayout={handleLayout}
     >
       {/* 1. PAINEL DE CONTROLE DE PONTOS DE ENERGIA (PE) - Amarelo */}
       <View style={styles.cardPe}>
@@ -190,7 +209,12 @@ export const AbaManobras: React.FC<Props> = ({ ficha, onChange }) => {
           </View>
         </View>
 
-        <View style={styles.cardBody}>
+        <View
+          style={[
+            styles.cardBody,
+            isDesktop2Col && manobrasLista.length > 0 && styles.grid2Col,
+          ]}
+        >
           {manobrasLista.length === 0 ? (
             <View style={styles.emptyWrap}>
               <Text style={styles.emptyIcon}>⚔️</Text>
@@ -201,7 +225,13 @@ export const AbaManobras: React.FC<Props> = ({ ficha, onChange }) => {
             </View>
           ) : (
             manobrasLista.map((item) => (
-              <View key={item.id} style={styles.itemSubCard}>
+              <View
+                key={item.id}
+                style={[
+                  styles.itemSubCard,
+                  isDesktop2Col && styles.itemSubCard2Col,
+                ]}
+              >
                 <View style={styles.rowTop}>
                   <View style={styles.colFlex}>
                     <CampoComSugestoes
@@ -263,6 +293,27 @@ const styles = StyleSheet.create({
   content: {
     padding: 12,
     paddingBottom: 40,
+    maxWidth: 960,
+    width: '100%',
+    alignSelf: 'center',
+  },
+  contentWide: {
+    maxWidth: 1380,
+    paddingHorizontal: 14,
+  },
+  contentMobile: {
+    padding: 8,
+    paddingBottom: 28,
+  },
+  grid2Col: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+    gap: 10,
+  },
+  itemSubCard2Col: {
+    width: '49.2%',
+    marginTop: 0,
   },
   cardPe: {
     backgroundColor: COLORS.surface,

@@ -146,6 +146,7 @@ export interface FichaPersonagem {
   peTotal?: number;    // Pontos de Energia Totais (PE)
   peAtual?: number;    // Pontos de Energia Atuais (PE)
   bba: number;
+  bbaOutros?: number;  // Bônus adicionais de BBA (Outros)
   caBonusTamanho: number;
   caOutrosBonus: number;
   fortitudeOutros: number;
@@ -170,6 +171,8 @@ export interface FichaPersonagem {
 
   // Ordem personalizada das abas da ficha
   ordemAbas?: string[];
+  // Abas ocultas da ficha
+  abasOcultas?: string[];
 
   // Buffs e Efeitos Temporários (Atributos, Resistências e PV Temporário)
   buffsTemporarios?: BuffsTemporarios;
@@ -194,6 +197,8 @@ export interface BuffsTemporarios {
   vontade?: number;
   ca?: number;
   pvTemporario?: number;
+  pvMax?: number; // Buff temporário que aumenta a Vida Máxima (PV Máximo)
+  pmMax?: number; // Buff temporário que aumenta a Mana Máxima (PM Máximo)
 }
 
 export function obterBuffsTemporarios(ficha: FichaPersonagem): Required<BuffsTemporarios> {
@@ -210,6 +215,8 @@ export function obterBuffsTemporarios(ficha: FichaPersonagem): Required<BuffsTem
     vontade: Number(b.vontade) || 0,
     ca: Number(b.ca) || 0,
     pvTemporario: Number(b.pvTemporario) || 0,
+    pvMax: Number(b.pvMax) || 0,
+    pmMax: Number(b.pmMax) || 0,
   };
 }
 
@@ -226,7 +233,9 @@ export function temBuffsAtivos(ficha: FichaPersonagem): boolean {
     b.reflexos !== 0 ||
     b.vontade !== 0 ||
     b.ca !== 0 ||
-    b.pvTemporario !== 0
+    b.pvTemporario !== 0 ||
+    b.pvMax !== 0 ||
+    b.pmMax !== 0
   );
 }
 
@@ -244,6 +253,8 @@ export function contarBuffsAtivos(ficha: FichaPersonagem): number {
   if (b.vontade !== 0) count++;
   if (b.ca !== 0) count++;
   if (b.pvTemporario !== 0) count++;
+  if (b.pvMax !== 0) count++;
+  if (b.pmMax !== 0) count++;
   return count;
 }
 
@@ -262,8 +273,20 @@ export function zerarBuffsTemporarios(ficha: FichaPersonagem): FichaPersonagem {
       vontade: 0,
       ca: 0,
       pvTemporario: 0,
+      pvMax: 0,
+      pmMax: 0,
     },
   };
+}
+
+export function obterPvMaxEfetivo(ficha: FichaPersonagem): number {
+  const buffs = obterBuffsTemporarios(ficha);
+  return Math.max(1, (Number(ficha.pvTotal) || 10) + buffs.pvMax);
+}
+
+export function obterPmMaxEfetivo(ficha: FichaPersonagem): number {
+  const buffs = obterBuffsTemporarios(ficha);
+  return Math.max(0, (Number(ficha.pmTotal) || 0) + buffs.pmMax);
 }
 
 export function gerarId(): string {
@@ -405,8 +428,12 @@ export function calcularResistencia(
   return meioNivel + modSab + (Number(ficha.vontadeOutros) || 0) + buffs.vontade;
 }
 
+export function obterBbaTotal(ficha: FichaPersonagem): number {
+  return (Number(ficha.bba) || 0) + (Number(ficha.bbaOutros) || 0);
+}
+
 export function calcularAtaqueArma(ficha: FichaPersonagem, arma: ArmaItem): number {
-  const bba = Number(ficha.bba) || 0;
+  const bba = obterBbaTotal(ficha);
   const modAtributo = arma.usaDestreza
     ? obterModAtributo(ficha, 'DES')
     : obterModAtributo(ficha, 'FOR');
@@ -546,6 +573,7 @@ export function criarNovaFichaPadrao(): FichaPersonagem {
     peTotal: 0,
     peAtual: 0,
     bba: 0,
+    bbaOutros: 0,
     caBonusTamanho: 0,
     caOutrosBonus: 0,
     fortitudeOutros: 0,
@@ -594,6 +622,14 @@ export function obterClassesFicha(ficha: FichaPersonagem): ClassePersonagem[] {
       }
       return { id: gerarId(), nome: p, nivel: 1 };
     });
+  }
+  const matchUnica = texto.match(/^(.+?)\s*(?:\(?[Nn][íi]v\.?\s*)?(\d+)\)?$/);
+  if (matchUnica) {
+    return [{
+      id: gerarId(),
+      nome: matchUnica[1].trim(),
+      nivel: Math.max(1, parseInt(matchUnica[2], 10) || Number(ficha.nivel) || 1),
+    }];
   }
   return [{ id: gerarId(), nome: texto, nivel: Math.max(1, Number(ficha.nivel) || 1) }];
 }
@@ -657,6 +693,88 @@ export function calcularPmInicialTexto(
   }
 
   return 0;
+}
+
+const normalizarChaveTexto = (texto: string): string => {
+  return (texto || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .trim()
+    .toLowerCase();
+};
+
+/**
+ * Sincroniza as habilidades de uma classe específica para o nível informado:
+ * - Remove habilidades daquela classe de níveis superiores a `novoNivel` (ao reduzir nível ou remover a classe quando novoNivel <= 0).
+ * - Adiciona habilidades daquela classe até `novoNivel` que ainda não existam na ficha.
+ * - Preserva habilidades manuais do jogador e habilidades de outras classes.
+ */
+export function sincronizarHabilidadesClassePorNivel(
+  habilidadesAtuais: HabilidadeOuTalento[],
+  classeInfo: {
+    nome: string;
+    habilidades?: Array<{ nivel?: number; nome: string; descricao: string }>;
+  },
+  novoNivel: number
+): HabilidadeOuTalento[] {
+  const listaAtual = Array.isArray(habilidadesAtuais) ? habilidadesAtuais : [];
+  if (!classeInfo || !classeInfo.nome?.trim()) {
+    return listaAtual;
+  }
+
+  const classeNomeNorm = normalizarChaveTexto(classeInfo.nome);
+
+  // 1. Filtra removendo habilidades desta classe cujo nível seja maior que novoNivel
+  const filtradas = listaAtual.filter((hab) => {
+    const matchTag = hab.nome.match(/\[([^\]]+?)\s+(\d+)\]\s*$/);
+    if (matchTag) {
+      const classeTagNorm = normalizarChaveTexto(matchTag[1]);
+      const nivelTag = parseInt(matchTag[2], 10);
+      if (classeTagNorm === classeNomeNorm && Number.isFinite(nivelTag)) {
+        return novoNivel > 0 && nivelTag <= novoNivel;
+      }
+    }
+    return true;
+  });
+
+  if (novoNivel <= 0 || !Array.isArray(classeInfo.habilidades)) {
+    return filtradas;
+  }
+
+  // 2. Adiciona habilidades faltantes até novoNivel
+  const nomesExistentes = new Set(
+    filtradas.map((h) => normalizarChaveTexto(h.nome))
+  );
+
+  const novasHabs: HabilidadeOuTalento[] = [];
+
+  classeInfo.habilidades.forEach((h) => {
+    const nivelHab = Number(h.nivel) || 1;
+    if (nivelHab <= novoNivel) {
+      const nomeFormatado = `${h.nome} [${classeInfo.nome} ${nivelHab}]`;
+      const nomeFormatadoNorm = normalizarChaveTexto(nomeFormatado);
+      const nomeBaseNorm = normalizarChaveTexto(h.nome);
+
+      const jaExiste =
+        nomesExistentes.has(nomeFormatadoNorm) ||
+        nomesExistentes.has(nomeBaseNorm);
+
+      if (!jaExiste) {
+        novasHabs.push({
+          id: gerarId(),
+          nome: nomeFormatado,
+          descricao: h.descricao,
+        });
+        nomesExistentes.add(nomeFormatadoNorm);
+      }
+    }
+  });
+
+  if (novasHabs.length === 0) {
+    return filtradas;
+  }
+
+  return [...filtradas, ...novasHabs];
 }
 
 export function aplicarClasseNaFicha(
@@ -775,6 +893,7 @@ export function normalizarFicha(ficha: FichaPersonagem): FichaPersonagem {
     pmAtual: Number.isFinite(ficha.pmAtual) ? ficha.pmAtual : 0,
     pmBonus: Number.isFinite(ficha.pmBonus) ? Number(ficha.pmBonus) : 0,
     bba: Number.isFinite(ficha.bba) ? ficha.bba : 0,
+    bbaOutros: Number.isFinite(ficha.bbaOutros) ? Number(ficha.bbaOutros) : 0,
     caBonusTamanho: Number.isFinite(ficha.caBonusTamanho) ? ficha.caBonusTamanho : 0,
     caOutrosBonus: Number.isFinite(ficha.caOutrosBonus) ? ficha.caOutrosBonus : 0,
     fortitudeOutros: Number.isFinite(ficha.fortitudeOutros) ? ficha.fortitudeOutros : 0,
@@ -801,6 +920,7 @@ export function normalizarFicha(ficha: FichaPersonagem): FichaPersonagem {
     itensGerais: Array.isArray(ficha.itensGerais) ? ficha.itensGerais : [],
     tibares: ficha.tibares || '',
     ordemAbas: Array.isArray(ficha.ordemAbas) ? ficha.ordemAbas : undefined,
+    abasOcultas: Array.isArray(ficha.abasOcultas) ? (ficha.abasOcultas as string[]) : [],
     buffsTemporarios: ficha.buffsTemporarios || undefined,
     compartilhadaCom: Array.isArray(ficha.compartilhadaCom) ? ficha.compartilhadaCom : undefined,
     sharedWithUids: Array.isArray(ficha.sharedWithUids) ? ficha.sharedWithUids : undefined,

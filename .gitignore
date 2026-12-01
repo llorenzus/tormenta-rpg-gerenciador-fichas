@@ -25,4 +25,7 @@ assets/expo_qr.png
 .env.*.local
 !.env.example
 
+# Anotações locais de sessão (não versionados)
+/issues.txt
+
 

@@ -1,5 +1,14 @@
 import React, { useState } from 'react';
-import { Alert, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import {
+  Alert,
+  LayoutChangeEvent,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  useWindowDimensions,
+  View,
+} from 'react-native';
 import {
   ATRIBUTOS_LISTA,
   calcularCaTotal,
@@ -11,8 +20,11 @@ import {
   obterBonusArmaduraEquipada,
   obterBonusEscudoEquipado,
   obterBuffsTemporarios,
+  obterBbaTotal,
   obterMeioNivel,
   obterModAtributo,
+  obterPvMaxEfetivo,
+  obterPmMaxEfetivo,
   temBuffsAtivos,
 } from '../models/ficha';
 import { calcularSugestoesClasses } from '../data';
@@ -28,12 +40,73 @@ interface Props {
 
 export const AbaAtributos: React.FC<Props> = ({ ficha, onChange }) => {
   const [modalBuffsAberto, setModalBuffsAberto] = useState(false);
+  const { width: windowWidth } = useWindowDimensions();
+  const [larguraContainer, setLarguraContainer] = useState(windowWidth);
+
+  const handleLayout = (e: LayoutChangeEvent) => {
+    const w = e.nativeEvent.layout.width;
+    if (w > 0 && Math.abs(w - larguraContainer) > 4) {
+      setLarguraContainer(w);
+    }
+  };
+
+  // Breakpoints adaptados à largura real do painel (suporta Windows Tela Cheia, Split View e Celular)
+  const isDesktop3Col = larguraContainer >= 1040;
+  const isMedio2Col = larguraContainer >= 660 && larguraContainer < 1040;
+  const isMobile = larguraContainer < 660;
 
   const buffs = obterBuffsTemporarios(ficha);
   const temBuffs = temBuffsAtivos(ficha);
   const qtdBuffs = contarBuffsAtivos(ficha);
 
   const sugestao = React.useMemo(() => calcularSugestoesClasses(ficha), [ficha]);
+
+  const pvBonusNum = Number(ficha.pvBonus) || 0;
+  const pmBonusNum = Number(ficha.pmBonus) || 0;
+  const pvTotalSugerido = sugestao ? Math.max(1, sugestao.pvTotal + pvBonusNum) : null;
+  const pmTotalSugerido = sugestao ? Math.max(0, sugestao.pmTotal + pmBonusNum) : null;
+  const bbaSugerido = sugestao ? sugestao.bba : null;
+
+  const pvPendente = pvTotalSugerido !== null && ficha.pvTotal !== pvTotalSugerido;
+  const pmPendente = pmTotalSugerido !== null && ficha.pmTotal !== pmTotalSugerido;
+  const bbaPendente = bbaSugerido !== null && ficha.bba !== bbaSugerido;
+
+  const itensSugestoesPendentes: string[] = [];
+  if (pvPendente && pvTotalSugerido !== null) itensSugestoesPendentes.push(`PV (${pvTotalSugerido})`);
+  if (pmPendente && pmTotalSugerido !== null) itensSugestoesPendentes.push(`PM (${pmTotalSugerido})`);
+  if (bbaPendente && bbaSugerido !== null) itensSugestoesPendentes.push(`BBA (+${bbaSugerido})`);
+
+  const temSugestoesPendentes = itensSugestoesPendentes.length > 0;
+
+  const handleAplicarTodasSugestoes = () => {
+    if (!sugestao) return;
+    const atualizada: FichaPersonagem = { ...ficha };
+
+    if (pvPendente && pvTotalSugerido !== null) {
+      atualizada.pvTotal = pvTotalSugerido;
+      atualizada.pvAtual =
+        ficha.pvAtual === ficha.pvTotal
+          ? pvTotalSugerido
+          : Math.min(ficha.pvAtual, pvTotalSugerido);
+    }
+
+    if (pmPendente && pmTotalSugerido !== null) {
+      atualizada.pmTotal = pmTotalSugerido;
+      atualizada.pmAtual =
+        ficha.pmAtual === ficha.pmTotal
+          ? pmTotalSugerido
+          : Math.min(ficha.pmAtual, pmTotalSugerido);
+    }
+
+    if (bbaPendente && bbaSugerido !== null) {
+      atualizada.bba = bbaSugerido;
+    }
+
+    onChange(atualizada);
+  };
+
+  const pvMaxEfetivo = obterPvMaxEfetivo(ficha);
+  const pmMaxEfetivo = obterPmMaxEfetivo(ficha);
 
   const meioNivel = obterMeioNivel(ficha.nivel);
   const modDes = obterModAtributo(ficha, 'DES');
@@ -70,6 +143,8 @@ export const AbaAtributos: React.FC<Props> = ({ ficha, onChange }) => {
         vontade: 0,
         ca: 0,
         pvTemporario: 0,
+        pvMax: 0,
+        pmMax: 0,
       },
     });
     Alert.alert(
@@ -111,476 +186,81 @@ export const AbaAtributos: React.FC<Props> = ({ ficha, onChange }) => {
     },
   ];
 
-  return (
-    <ScrollView
-      style={styles.container}
-      contentContainerStyle={styles.content}
-      keyboardShouldPersistTaps="handled"
-    >
-      {/* BANNER DE ACESSO AOS BUFFS TEMPORÁRIOS */}
-      <TouchableOpacity
-        style={[styles.bannerBuffs, temBuffs && styles.bannerBuffsAtivo]}
-        onPress={() => setModalBuffsAberto(true)}
-        activeOpacity={0.8}
-        accessibilityLabel="Gerenciar Buffs e Efeitos Temporários"
-      >
-        <View style={styles.bannerBuffsLeft}>
-          <Text style={styles.bannerBuffsIcon}>⚡</Text>
-          <View style={styles.bannerBuffsTextCol}>
-            <View style={styles.bannerBuffsTitleRow}>
-              <Text style={styles.bannerBuffsTitle}>Buffs & Efeitos Temporários</Text>
-              {temBuffs && (
-                <View style={styles.badgeBuffsContador}>
-                  <Text style={styles.badgeBuffsContadorText}>{qtdBuffs} ATIVO(S)</Text>
-                </View>
-              )}
-            </View>
-            <Text style={styles.bannerBuffsSubtitle}>
-              {temBuffs
-                ? 'Toque para visualizar ou editar bônus temporários'
-                : 'Toque para adicionar bônus temporários de atributos, resistências ou PV'}
-            </Text>
-          </View>
-        </View>
-        <Text style={styles.bannerBuffsActionText}>Configurar ❯</Text>
-      </TouchableOpacity>
-
-      {/* 2. PONTOS DE VIDA, MAGIA, BBA, CA E RESISTÊNCIAS */}
-      <View style={styles.card}>
-        <SecaoHeader
-          titulo="Combate & Resistências"
-          subtitulo="PV, PM, BBA, Classe de Armadura (CA) e Testes de Resistência"
-        />
-        <View style={styles.cardBody}>
-          <TouchableOpacity
-            style={styles.btnResetarAtributos}
-            onPress={handleDescansoPleno}
-            activeOpacity={0.8}
-            accessibilityLabel="Resetar Atributos"
-          >
-            <Text style={styles.btnResetarAtributosIcon}>🔄</Text>
-            <View style={styles.btnResetarAtributosTextCol}>
-              <Text style={styles.btnResetarAtributosText}>Resetar Atributos</Text>
-              <Text style={styles.btnResetarAtributosSub}>
-                Restaura PV, PM, PE, PA e zera buffs temporários
-              </Text>
-            </View>
-          </TouchableOpacity>
-
-          {/* PV - Vermelho */}
-          <View style={[styles.statusSubBox, styles.statusSubBoxPv]}>
-            <View style={styles.statusHeaderRow}>
-              <Text style={[styles.statusGroupTitle, styles.statusTitlePv]}>❤️ PONTOS DE VIDA (PV)</Text>
-              <Text style={[styles.statusValDestaque, { color: '#C62828' }]}>
-                {ficha.pvAtual}
-                {buffs.pvTemporario > 0 ? ` (+${buffs.pvTemporario} temp)` : ''} / {ficha.pvTotal}
-              </Text>
-            </View>
-            <BarraDeProgressoRecurso
-              atual={ficha.pvAtual}
-              max={ficha.pvTotal}
-              cor="#C62828"
-              corFundo="rgba(198,40,40,0.12)"
-              unidade="PV"
-            />
-            {buffs.pvTemporario > 0 && (
-              <View style={styles.pvTempBadge}>
-                <Text style={styles.pvTempBadgeText}>
-                  🛡️ +{buffs.pvTemporario} PV Temporário ativo (absorve dano antes do PV real)
-                </Text>
-              </View>
-            )}
-            <View style={styles.row}>
-              <CampoInteiro
-                label="PV Atuais"
-                valor={ficha.pvAtual}
-                onValorChange={(v) => onChange({ ...ficha, pvAtual: v })}
-                min={-999}
-                max={9999}
-                style={styles.col}
-              />
-              <CampoInteiro
-                label="Bônus"
-                valor={Number(ficha.pvBonus) || 0}
-                onValorChange={(novoBonus) => {
-                  const antigoBonus = Number(ficha.pvBonus) || 0;
-                  const delta = novoBonus - antigoBonus;
-                  const novoTotal = Math.max(1, (ficha.pvTotal || 10) + delta);
-                  const novoAtual =
-                    ficha.pvAtual === ficha.pvTotal
-                      ? novoTotal
-                      : Math.max(0, ficha.pvAtual + delta);
-                  onChange({
-                    ...ficha,
-                    pvBonus: novoBonus,
-                    pvTotal: novoTotal,
-                    pvAtual: novoAtual,
-                  });
-                }}
-                min={-999}
-                max={9999}
-                style={styles.col}
-              />
-              <CampoInteiro
-                label="PV Totais"
-                valor={ficha.pvTotal}
-                onValorChange={(v) => onChange({ ...ficha, pvTotal: v })}
-                min={1}
-                max={9999}
-                style={styles.col}
-              />
-            </View>
-            {sugestao && (() => {
-              const pvBonus = Number(ficha.pvBonus) || 0;
-              const pvTotalSugerido = Math.max(1, sugestao.pvTotal + pvBonus);
-              const explicacaoFormatada =
-                pvBonus !== 0
-                  ? `${sugestao.explicacaoPv} + ${pvBonus > 0 ? `+${pvBonus}` : pvBonus} bônus`
-                  : sugestao.explicacaoPv;
+  // =========================================================================
+  // 1. BLOCO DE ATRIBUTOS BÁSICOS
+  // =========================================================================
+  const cardAtributosBasicos = (
+    <View style={styles.card}>
+      <SecaoHeader
+        titulo="Atributos Básicos"
+        subtitulo="Valores e modificadores"
+      />
+      <View style={[styles.cardBody, isMobile && styles.cardBodyCompact]}>
+        {isMobile ? (
+          <View style={styles.atributosGridMobile}>
+            {ATRIBUTOS_LISTA.map((atrib) => {
+              const valorBase = ficha[atrib.campo];
+              const buff = buffs[atrib.campo];
+              const valorTotal = valorBase + buff;
+              const modTotal = calcularModificador(valorTotal);
+              const temBuff = buff !== 0;
 
               return (
-                <View style={styles.sugestaoRow}>
-                  <Text style={styles.sugestaoTexto} numberOfLines={2}>
-                    💡 Sugerido por classe: <Text style={styles.sugestaoValor}>{pvTotalSugerido} PV</Text>{' '}
-                    ({explicacaoFormatada})
-                  </Text>
-                  {ficha.pvTotal !== pvTotalSugerido && (
-                    <TouchableOpacity
-                      style={styles.btnAplicarSugestao}
-                      onPress={() =>
-                        onChange({
-                          ...ficha,
-                          pvTotal: pvTotalSugerido,
-                          pvAtual:
-                            ficha.pvAtual === ficha.pvTotal
-                              ? pvTotalSugerido
-                              : Math.min(ficha.pvAtual, pvTotalSugerido),
-                        })
-                      }
+                <View key={atrib.sigla} style={styles.atributoMiniCard}>
+                  <View style={styles.atributoMiniTop}>
+                    <View style={styles.atributoMiniTitleCol}>
+                      <Text style={styles.atributoSiglaCompact}>{atrib.sigla}</Text>
+                      <Text style={styles.atributoNomeCompact} numberOfLines={1}>
+                        {atrib.nome}
+                      </Text>
+                    </View>
+                    <View
+                      style={[
+                        styles.modBadgeCompact,
+                        temBuff && styles.modBadgeAtivo,
+                      ]}
                     >
-                      <Text style={styles.btnAplicarSugestaoTexto}>Aplicar</Text>
-                    </TouchableOpacity>
-                  )}
-                </View>
-              );
-            })()}
-          </View>
+                      <Text
+                        style={[
+                          styles.modBadgeLabelCompact,
+                          temBuff && styles.modBadgeLabelTotal,
+                        ]}
+                      >
+                        {temBuff ? `TOT ${valorTotal}` : 'MOD'}
+                      </Text>
+                      <Text
+                        style={[
+                          styles.modBadgeValueCompact,
+                          temBuff && styles.modBadgeValueBuff,
+                        ]}
+                      >
+                        {formatarModificador(modTotal)}
+                      </Text>
+                    </View>
+                  </View>
 
-          {/* PM - Azul */}
-          <View style={[styles.statusSubBox, styles.statusSubBoxPm]}>
-            <View style={styles.statusHeaderRow}>
-              <Text style={[styles.statusGroupTitle, styles.statusTitlePm]}>✨ PONTOS DE MAGIA (PM)</Text>
-              <Text style={[styles.statusValDestaque, { color: '#1565C0' }]}>
-                {ficha.pmAtual} / {ficha.pmTotal}
-              </Text>
-            </View>
-            <BarraDeProgressoRecurso
-              atual={ficha.pmAtual}
-              max={ficha.pmTotal}
-              cor="#1565C0"
-              corFundo="rgba(21,101,192,0.12)"
-              unidade="PM"
-            />
-            <View style={styles.row}>
-              <CampoInteiro
-                label="PM Atuais"
-                valor={ficha.pmAtual}
-                onValorChange={(v) => onChange({ ...ficha, pmAtual: v })}
-                min={0}
-                max={9999}
-                style={styles.col}
-              />
-              <CampoInteiro
-                label="Bônus"
-                valor={Number(ficha.pmBonus) || 0}
-                onValorChange={(novoBonus) => {
-                  const antigoBonus = Number(ficha.pmBonus) || 0;
-                  const delta = novoBonus - antigoBonus;
-                  const novoTotal = Math.max(0, (ficha.pmTotal || 0) + delta);
-                  const novoAtual =
-                    ficha.pmAtual === ficha.pmTotal
-                      ? novoTotal
-                      : Math.max(0, ficha.pmAtual + delta);
-                  onChange({
-                    ...ficha,
-                    pmBonus: novoBonus,
-                    pmTotal: novoTotal,
-                    pmAtual: novoAtual,
-                  });
-                }}
-                min={-999}
-                max={9999}
-                style={styles.col}
-              />
-              <CampoInteiro
-                label="PM Totais"
-                valor={ficha.pmTotal}
-                onValorChange={(v) => onChange({ ...ficha, pmTotal: v })}
-                min={0}
-                max={9999}
-                style={styles.col}
-              />
-            </View>
-            {sugestao && (() => {
-              const pmBonus = Number(ficha.pmBonus) || 0;
-              const pmTotalSugerido = Math.max(0, sugestao.pmTotal + pmBonus);
-              const explicacaoFormatada =
-                pmBonus !== 0
-                  ? `${sugestao.explicacaoPm} + ${pmBonus > 0 ? `+${pmBonus}` : pmBonus} bônus`
-                  : sugestao.explicacaoPm;
-
-              return (
-                <View style={styles.sugestaoRow}>
-                  <Text style={styles.sugestaoTexto} numberOfLines={2}>
-                    💡 Sugerido por classe: <Text style={styles.sugestaoValor}>{pmTotalSugerido} PM</Text>{' '}
-                    ({explicacaoFormatada})
-                  </Text>
-                  {ficha.pmTotal !== pmTotalSugerido && (
-                    <TouchableOpacity
-                      style={styles.btnAplicarSugestao}
-                      onPress={() =>
-                        onChange({
-                          ...ficha,
-                          pmTotal: pmTotalSugerido,
-                          pmAtual:
-                            ficha.pmAtual === ficha.pmTotal
-                              ? pmTotalSugerido
-                              : Math.min(ficha.pmAtual, pmTotalSugerido),
-                        })
+                  <View style={styles.atributoMiniStepperWrap}>
+                    <StepperValor
+                      valor={valorBase}
+                      onValorChange={(novo) =>
+                        onChange({ ...ficha, [atrib.campo]: novo })
                       }
-                    >
-                      <Text style={styles.btnAplicarSugestaoTexto}>Aplicar</Text>
-                    </TouchableOpacity>
-                  )}
-                </View>
-              );
-            })()}
-          </View>
+                      min={1}
+                      max={50}
+                    />
+                  </View>
 
-          {/* PE - Amarelo */}
-          <View style={[styles.statusSubBox, styles.statusSubBoxPe]}>
-            <View style={styles.statusHeaderRow}>
-              <Text style={[styles.statusGroupTitle, styles.statusTitlePe]}>⚡ PONTOS DE ENERGIA (PE)</Text>
-              <Text style={[styles.statusValDestaque, { color: '#E69500' }]}>
-                {ficha.peAtual ?? 0} / {ficha.peTotal ?? 0}
-              </Text>
-            </View>
-            <BarraDeProgressoRecurso
-              atual={ficha.peAtual ?? 0}
-              max={ficha.peTotal ?? 0}
-              cor="#E69500"
-              corFundo="rgba(230,149,0,0.14)"
-              unidade="PE"
-            />
-            <View style={styles.row}>
-              <CampoInteiro
-                label="PE Atuais"
-                valor={ficha.peAtual ?? 0}
-                onValorChange={(v) => onChange({ ...ficha, peAtual: v })}
-                min={0}
-                max={9999}
-                style={styles.col}
-              />
-              <CampoInteiro
-                label="PE Totais"
-                valor={ficha.peTotal ?? 0}
-                onValorChange={(v) => onChange({ ...ficha, peTotal: v })}
-                min={0}
-                max={9999}
-                style={styles.col}
-              />
-            </View>
-          </View>
-
-          {/* PONTOS DE AÇÃO (PA) */}
-          <View style={styles.statusSubBox}>
-            <Text style={styles.statusGroupTitle}>PONTOS DE AÇÃO (PA)</Text>
-            <View style={styles.row}>
-              <CampoInteiro
-                label="Pontos de Ação Disponíveis"
-                valor={ficha.pontosAcao ?? 1}
-                onValorChange={(v) => onChange({ ...ficha, pontosAcao: Math.max(0, v) })}
-                min={0}
-                max={99}
-                style={styles.col}
-              />
-            </View>
-            <Text style={styles.helperText}>
-              Inicia cada sessão com 1 PA. Permite dados extras no d20, bônus na CA, ação extra ou cura rápida.
-            </Text>
-          </View>
-
-          {/* BBA */}
-          <View style={styles.row}>
-            <CampoInteiro
-              label="BBA (Bônus Base de Ataque)"
-              valor={ficha.bba}
-              onValorChange={(v) => onChange({ ...ficha, bba: v })}
-              min={-20}
-              max={99}
-              style={styles.col}
-            />
-          </View>
-          {sugestao && (
-            <View style={styles.sugestaoRow}>
-              <Text style={styles.sugestaoTexto} numberOfLines={2}>
-                💡 Sugerido por classe: <Text style={styles.sugestaoValor}>+{sugestao.bba}</Text> ({sugestao.explicacaoBba})
-              </Text>
-              {ficha.bba !== sugestao.bba && (
-                <TouchableOpacity
-                  style={styles.btnAplicarSugestao}
-                  onPress={() => onChange({ ...ficha, bba: sugestao.bba })}
-                >
-                  <Text style={styles.btnAplicarSugestaoTexto}>Aplicar</Text>
-                </TouchableOpacity>
-              )}
-            </View>
-          )}
-          <Text style={styles.helperText}>
-            Metade do Nível (1/2 nível) = +{meioNivel}
-          </Text>
-
-          <View style={styles.sectionDivider} />
-
-          {/* CLASSE DE ARMADURA (CA) */}
-          <Text style={styles.subSectionHeaderTitle}>CLASSE DE ARMADURA (CA)</Text>
-          <View style={styles.caBanner}>
-            <View style={styles.caBannerLeft}>
-              <Text style={styles.caBannerTitle}>CA TOTAL</Text>
-              <Text style={styles.caFormulaText}>
-                10 + {meioNivel} (1/2 Nív) + {modDes} (DES) + {bonusArmadura} (Arm.) +{' '}
-                {bonusEscudo} (Esc.) + {ficha.caBonusTamanho} (Tam.) + {ficha.caOutrosBonus}{' '}
-                (Outros)
-              </Text>
-            </View>
-            <View style={styles.caTotalBadge}>
-              <Text style={styles.caTotalText}>{caTotal}</Text>
-            </View>
-          </View>
-
-          <View style={styles.caPillsRow}>
-            <View style={styles.caPill}>
-              <Text style={styles.caPillLabel}>Base</Text>
-              <Text style={styles.caPillValue}>10</Text>
-            </View>
-            <View style={styles.caPill}>
-              <Text style={styles.caPillLabel}>1/2 Nív</Text>
-              <Text style={styles.caPillValue}>+{meioNivel}</Text>
-            </View>
-            <View style={styles.caPill}>
-              <Text style={styles.caPillLabel}>Mod DES</Text>
-              <Text style={styles.caPillValue}>{formatarModificador(modDes)}</Text>
-            </View>
-            <View style={styles.caPill}>
-              <Text style={styles.caPillLabel}>Armadura</Text>
-              <Text style={styles.caPillValue}>+{bonusArmadura}</Text>
-            </View>
-            <View style={styles.caPill}>
-              <Text style={styles.caPillLabel}>Escudo</Text>
-              <Text style={styles.caPillValue}>+{bonusEscudo}</Text>
-            </View>
-            {buffs.ca !== 0 && (
-              <View style={[styles.caPill, styles.caPillBuff]}>
-                <Text style={[styles.caPillLabel, { color: '#2E6B3E' }]}>Buff CA</Text>
-                <Text style={[styles.caPillValue, { color: '#2E6B3E', fontWeight: 'bold' }]}>
-                  {formatarModificador(buffs.ca)}
-                </Text>
-              </View>
-            )}
-          </View>
-
-          <View style={styles.row}>
-            <CampoInteiro
-              label="Bônus de Tamanho (CA)"
-              valor={ficha.caBonusTamanho}
-              onValorChange={(v) => onChange({ ...ficha, caBonusTamanho: v })}
-              min={-20}
-              max={20}
-              style={styles.col}
-            />
-            <CampoInteiro
-              label="Outros Bônus (CA)"
-              valor={ficha.caOutrosBonus}
-              onValorChange={(v) => onChange({ ...ficha, caOutrosBonus: v })}
-              min={-50}
-              max={99}
-              style={styles.col}
-            />
-          </View>
-
-          <View style={styles.sectionDivider} />
-
-          {/* RESISTÊNCIAS */}
-          <Text style={styles.subSectionHeaderTitle}>
-            RESISTÊNCIAS (1/2 NÍVEL + MOD. HABILIDADE + OUTROS)
-          </Text>
-
-          <View style={styles.resTable}>
-            <View style={styles.resHeaderRow}>
-              <Text style={[styles.resTh, styles.resColNome]}>Resistência</Text>
-              <Text style={[styles.resTh, styles.resColNum]}>1/2 Nív</Text>
-              <Text style={[styles.resTh, styles.resColNum]}>Mod.</Text>
-              <Text style={[styles.resTh, styles.resColOutros]}>Outros</Text>
-              <Text style={[styles.resTh, styles.resColTotal]}>Total</Text>
-            </View>
-
-            {resistencias.map((res, idx) => (
-              <View
-                key={res.chave}
-                style={[
-                  styles.resRow,
-                  idx < resistencias.length - 1 && styles.atributoDivider,
-                ]}
-              >
-                <View style={styles.resColNome}>
-                  <Text style={styles.resNomeText}>{res.nome}</Text>
-                  <Text style={styles.resAtribText}>{res.atrib}</Text>
-                </View>
-
-                <Text style={[styles.resCellText, styles.resColNum]}>
-                  +{meioNivel}
-                </Text>
-
-                <Text style={[styles.resCellText, styles.resColNum]}>
-                  {formatarModificador(res.mod)}
-                </Text>
-
-                <View style={styles.resColOutros}>
-                  <CampoInteiro
-                    valor={res.outros}
-                    onValorChange={(novo) =>
-                      onChange({ ...ficha, [res.chave]: novo })
-                    }
-                    min={-99}
-                    max={99}
-                    compact
-                  />
-                  {res.buff !== 0 && (
-                    <Text style={styles.resBuffNota}>
-                      {formatarModificador(res.buff)} temp
+                  {temBuff && (
+                    <Text style={styles.atributoBaseNotaCenter}>
+                      Base: {valorBase} ({formatarModificador(buff)})
                     </Text>
                   )}
                 </View>
-
-                <View style={[styles.resTotalBadge, res.buff !== 0 && styles.resTotalBadgeBuff]}>
-                  <Text style={styles.resTotalText}>
-                    {formatarModificador(res.total)}
-                  </Text>
-                </View>
-              </View>
-            ))}
+              );
+            })}
           </View>
-        </View>
-      </View>
-
-      {/* 1. ATRIBUTOS BÁSICOS E MODIFICADORES */}
-      <View style={styles.card}>
-        <SecaoHeader
-          titulo="Atributos Básicos"
-          subtitulo="Valores de atributos e seus respectivos modificadores"
-        />
-        <View style={styles.cardBody}>
-          {ATRIBUTOS_LISTA.map((atrib, idx) => {
+        ) : (
+          ATRIBUTOS_LISTA.map((atrib, idx) => {
             const valorBase = ficha[atrib.campo];
             const buff = buffs[atrib.campo];
             const valorTotal = valorBase + buff;
@@ -597,7 +277,9 @@ export const AbaAtributos: React.FC<Props> = ({ ficha, onChange }) => {
               >
                 <View style={styles.atributoLabelCol}>
                   <Text style={styles.atributoSigla}>{atrib.sigla}</Text>
-                  <Text style={styles.atributoNome}>{atrib.nome}</Text>
+                  <Text style={styles.atributoNome} numberOfLines={1}>
+                    {atrib.nome}
+                  </Text>
                   {temBuff && (
                     <Text style={styles.atributoBaseNota}>Base: {valorBase}</Text>
                   )}
@@ -605,7 +287,9 @@ export const AbaAtributos: React.FC<Props> = ({ ficha, onChange }) => {
 
                 <StepperValor
                   valor={valorBase}
-                  onValorChange={(novo) => onChange({ ...ficha, [atrib.campo]: novo })}
+                  onValorChange={(novo) =>
+                    onChange({ ...ficha, [atrib.campo]: novo })
+                  }
                   min={1}
                   max={50}
                 />
@@ -613,23 +297,666 @@ export const AbaAtributos: React.FC<Props> = ({ ficha, onChange }) => {
                 <View style={[styles.modBadge, temBuff && styles.modBadgeAtivo]}>
                   {temBuff ? (
                     <>
-                      <Text style={styles.modBadgeLabelTotal}>
-                        TOTAL {valorTotal} ({formatarModificador(buff)})
+                      <Text style={styles.modBadgeLabelTotal} numberOfLines={1}>
+                        {valorTotal} ({formatarModificador(buff)})
                       </Text>
-                      <Text style={styles.modBadgeValue}>{formatarModificador(modTotal)}</Text>
+                      <Text style={[styles.modBadgeValue, styles.modBadgeValueBuff]}>
+                        {formatarModificador(modTotal)}
+                      </Text>
                     </>
                   ) : (
                     <>
                       <Text style={styles.modBadgeLabel}>MOD</Text>
-                      <Text style={styles.modBadgeValue}>{formatarModificador(modTotal)}</Text>
+                      <Text style={styles.modBadgeValue}>
+                        {formatarModificador(modTotal)}
+                      </Text>
                     </>
                   )}
                 </View>
               </View>
             );
-          })}
+          })
+        )}
+      </View>
+    </View>
+  );
+
+  // =========================================================================
+  // 2. BLOCO DE PONTOS DE AÇÃO (PA)
+  // =========================================================================
+  const cardPontosAcao = (
+    <View style={styles.card}>
+      <SecaoHeader
+        titulo="Pontos de Ação (PA)"
+        subtitulo="Dados extras, CA ou ação adicional"
+      />
+      <View style={styles.cardBodyCompact}>
+        <CampoInteiro
+          label="PA Disponíveis"
+          valor={ficha.pontosAcao ?? 1}
+          onValorChange={(v) => onChange({ ...ficha, pontosAcao: Math.max(0, v) })}
+          min={0}
+          max={99}
+          comStepper
+        />
+        <Text style={styles.helperTextCompact}>
+          Inicia cada sessão com 1 PA. Permite dados extras no d20, bônus na CA, ação extra ou cura rápida.
+        </Text>
+      </View>
+    </View>
+  );
+
+  // =========================================================================
+  // 3. BLOCO DE VIDA (PV), MANA (PM) E ENERGIA (PE)
+  // =========================================================================
+  const cardRecursos = (
+    <View style={styles.card}>
+      <SecaoHeader
+        titulo="Vida, Mana & Energia"
+        subtitulo="PV, PM e PE do personagem"
+      />
+      <View style={styles.cardBodyCompact}>
+        {/* PV - Vermelho */}
+        <View style={[styles.statusSubBox, styles.statusSubBoxPv]}>
+          <View style={styles.statusHeaderRow}>
+            <Text style={[styles.statusGroupTitle, styles.statusTitlePv]}>
+              ❤️ PONTOS DE VIDA (PV)
+            </Text>
+            <Text style={[styles.statusValDestaque, { color: '#C62828' }]}>
+              {ficha.pvAtual}
+              {buffs.pvTemporario > 0 ? ` (+${buffs.pvTemporario})` : ''} / {pvMaxEfetivo}
+              {buffs.pvMax !== 0 ? ` (${formatarModificador(buffs.pvMax)})` : ''}
+            </Text>
+          </View>
+          <BarraDeProgressoRecurso
+            atual={ficha.pvAtual}
+            max={pvMaxEfetivo}
+            cor="#C62828"
+            corFundo="rgba(198,40,40,0.12)"
+            unidade="PV"
+          />
+          {buffs.pvMax !== 0 && (
+            <View style={styles.pvMaxBuffBadge}>
+              <Text style={styles.pvMaxBuffBadgeText}>
+                ✨ {formatarModificador(buffs.pvMax)} PV Máx. temp. (Base: {ficha.pvTotal} → Máx: {pvMaxEfetivo})
+              </Text>
+            </View>
+          )}
+          {buffs.pvTemporario > 0 && (
+            <View style={styles.pvTempBadge}>
+              <Text style={styles.pvTempBadgeText}>
+                🛡️ +{buffs.pvTemporario} PV Temporário ativo (absorve dano antes do PV real)
+              </Text>
+            </View>
+          )}
+          <View style={styles.rowCompact}>
+            <CampoInteiro
+              label="PV Atuais"
+              valor={ficha.pvAtual}
+              onValorChange={(v) => onChange({ ...ficha, pvAtual: v })}
+              min={-999}
+              max={9999}
+              comStepper
+              style={styles.colDestaque}
+            />
+            <CampoInteiro
+              label="Bônus"
+              valor={Number(ficha.pvBonus) || 0}
+              onValorChange={(novoBonus) => {
+                const antigoBonus = Number(ficha.pvBonus) || 0;
+                const delta = novoBonus - antigoBonus;
+                const novoTotal = Math.max(1, (ficha.pvTotal || 10) + delta);
+                const novoAtual =
+                  ficha.pvAtual === ficha.pvTotal
+                    ? novoTotal
+                    : Math.max(0, ficha.pvAtual + delta);
+                onChange({
+                  ...ficha,
+                  pvBonus: novoBonus,
+                  pvTotal: novoTotal,
+                  pvAtual: novoAtual,
+                });
+              }}
+              min={-999}
+              max={9999}
+              style={styles.colSmall}
+            />
+            <CampoInteiro
+              label="PV Totais"
+              valor={ficha.pvTotal}
+              onValorChange={(v) => onChange({ ...ficha, pvTotal: v })}
+              min={1}
+              max={9999}
+              comStepper
+              style={styles.colDestaque}
+            />
+          </View>
+          {sugestao && pvTotalSugerido !== null && (
+            <View style={styles.sugestaoRow}>
+              <Text style={styles.sugestaoTexto} numberOfLines={2}>
+                💡 Sugerido: <Text style={styles.sugestaoValor}>{pvTotalSugerido} PV</Text>{' '}
+                ({pvBonusNum !== 0
+                  ? `${sugestao.explicacaoPv} + ${pvBonusNum > 0 ? `+${pvBonusNum}` : pvBonusNum} bônus`
+                  : sugestao.explicacaoPv})
+              </Text>
+              {pvPendente && (
+                <TouchableOpacity
+                  style={styles.btnAplicarSugestao}
+                  onPress={() =>
+                    onChange({
+                      ...ficha,
+                      pvTotal: pvTotalSugerido,
+                      pvAtual:
+                        ficha.pvAtual === ficha.pvTotal
+                          ? pvTotalSugerido
+                          : Math.min(ficha.pvAtual, pvTotalSugerido),
+                    })
+                  }
+                >
+                  <Text style={styles.btnAplicarSugestaoTexto}>Aplicar</Text>
+                </TouchableOpacity>
+              )}
+            </View>
+          )}
+        </View>
+
+        {/* PM - Azul */}
+        <View style={[styles.statusSubBox, styles.statusSubBoxPm]}>
+          <View style={styles.statusHeaderRow}>
+            <Text style={[styles.statusGroupTitle, styles.statusTitlePm]}>
+              ✨ PONTOS DE MAGIA (PM)
+            </Text>
+            <Text style={[styles.statusValDestaque, { color: '#1565C0' }]}>
+              {ficha.pmAtual} / {pmMaxEfetivo}
+              {buffs.pmMax !== 0 ? ` (${formatarModificador(buffs.pmMax)})` : ''}
+            </Text>
+          </View>
+          <BarraDeProgressoRecurso
+            atual={ficha.pmAtual}
+            max={pmMaxEfetivo}
+            cor="#1565C0"
+            corFundo="rgba(21,101,192,0.12)"
+            unidade="PM"
+          />
+          {buffs.pmMax !== 0 && (
+            <View style={styles.pmMaxBuffBadge}>
+              <Text style={styles.pmMaxBuffBadgeText}>
+                ✨ {formatarModificador(buffs.pmMax)} PM Máx. temp. (Base: {ficha.pmTotal} → Máx: {pmMaxEfetivo})
+              </Text>
+            </View>
+          )}
+          <View style={styles.rowCompact}>
+            <CampoInteiro
+              label="PM Atuais"
+              valor={ficha.pmAtual}
+              onValorChange={(v) => onChange({ ...ficha, pmAtual: v })}
+              min={0}
+              max={9999}
+              comStepper
+              style={styles.colDestaque}
+            />
+            <CampoInteiro
+              label="Bônus"
+              valor={Number(ficha.pmBonus) || 0}
+              onValorChange={(novoBonus) => {
+                const antigoBonus = Number(ficha.pmBonus) || 0;
+                const delta = novoBonus - antigoBonus;
+                const novoTotal = Math.max(0, (ficha.pmTotal || 0) + delta);
+                const novoAtual =
+                  ficha.pmAtual === ficha.pmTotal
+                    ? novoTotal
+                    : Math.max(0, ficha.pmAtual + delta);
+                onChange({
+                  ...ficha,
+                  pmBonus: novoBonus,
+                  pmTotal: novoTotal,
+                  pmAtual: novoAtual,
+                });
+              }}
+              min={-999}
+              max={9999}
+              style={styles.colSmall}
+            />
+            <CampoInteiro
+              label="PM Totais"
+              valor={ficha.pmTotal}
+              onValorChange={(v) => onChange({ ...ficha, pmTotal: v })}
+              min={0}
+              max={9999}
+              comStepper
+              style={styles.colDestaque}
+            />
+          </View>
+          {sugestao && pmTotalSugerido !== null && (
+            <View style={styles.sugestaoRow}>
+              <Text style={styles.sugestaoTexto} numberOfLines={2}>
+                💡 Sugerido: <Text style={styles.sugestaoValor}>{pmTotalSugerido} PM</Text>{' '}
+                ({pmBonusNum !== 0
+                  ? `${sugestao.explicacaoPm} + ${pmBonusNum > 0 ? `+${pmBonusNum}` : pmBonusNum} bônus`
+                  : sugestao.explicacaoPm})
+              </Text>
+              {pmPendente && (
+                <TouchableOpacity
+                  style={styles.btnAplicarSugestao}
+                  onPress={() =>
+                    onChange({
+                      ...ficha,
+                      pmTotal: pmTotalSugerido,
+                      pmAtual:
+                        ficha.pmAtual === ficha.pmTotal
+                          ? pmTotalSugerido
+                          : Math.min(ficha.pmAtual, pmTotalSugerido),
+                    })
+                  }
+                >
+                  <Text style={styles.btnAplicarSugestaoTexto}>Aplicar</Text>
+                </TouchableOpacity>
+              )}
+            </View>
+          )}
+        </View>
+
+        {/* PE - Amarelo */}
+        <View style={[styles.statusSubBox, styles.statusSubBoxPe, { marginBottom: 0 }]}>
+          <View style={styles.statusHeaderRow}>
+            <Text style={[styles.statusGroupTitle, styles.statusTitlePe]}>
+              ⚡ PONTOS DE ENERGIA (PE)
+            </Text>
+            <Text style={[styles.statusValDestaque, { color: '#E69500' }]}>
+              {ficha.peAtual ?? 0} / {ficha.peTotal ?? 0}
+            </Text>
+          </View>
+          <BarraDeProgressoRecurso
+            atual={ficha.peAtual ?? 0}
+            max={ficha.peTotal ?? 0}
+            cor="#E69500"
+            corFundo="rgba(230,149,0,0.14)"
+            unidade="PE"
+          />
+          <View style={styles.rowCompact}>
+            <CampoInteiro
+              label="PE Atuais"
+              valor={ficha.peAtual ?? 0}
+              onValorChange={(v) => onChange({ ...ficha, peAtual: v })}
+              min={0}
+              max={9999}
+              comStepper
+              style={styles.col}
+            />
+            <CampoInteiro
+              label="PE Totais"
+              valor={ficha.peTotal ?? 0}
+              onValorChange={(v) => onChange({ ...ficha, peTotal: v })}
+              min={0}
+              max={9999}
+              comStepper
+              style={styles.col}
+            />
+          </View>
         </View>
       </View>
+    </View>
+  );
+
+  // =========================================================================
+  // 4. BLOCO DE CLASSE DE ARMADURA (CA) — PRIMEIRO ITEM DA 3ª COLUNA
+  // =========================================================================
+  const cardCa = (
+    <View style={styles.card}>
+      <SecaoHeader
+        titulo="Classe de Armadura (CA)"
+        subtitulo="Defesa total e componentes"
+      />
+      <View style={styles.cardBodyCompact}>
+        <View style={styles.caBanner}>
+          <View style={styles.caBannerLeft}>
+            <Text style={styles.caBannerTitle}>🛡️ CA TOTAL</Text>
+            <Text style={styles.caFormulaText}>
+              10 + {meioNivel} (1/2 Nív) + {modDes} (DES) + {bonusArmadura} (Arm.) +{' '}
+              {bonusEscudo} (Esc.) + {ficha.caBonusTamanho} (Tam.) + {ficha.caOutrosBonus}{' '}
+              (Outros)
+            </Text>
+          </View>
+          <View style={styles.caTotalBadge}>
+            <Text style={styles.caTotalText}>{caTotal}</Text>
+          </View>
+        </View>
+
+        <View style={styles.caPillsRow}>
+          <View style={styles.caPill}>
+            <Text style={styles.caPillLabel}>Base</Text>
+            <Text style={styles.caPillValue}>10</Text>
+          </View>
+          <View style={styles.caPill}>
+            <Text style={styles.caPillLabel}>1/2 Nív</Text>
+            <Text style={styles.caPillValue}>+{meioNivel}</Text>
+          </View>
+          <View style={styles.caPill}>
+            <Text style={styles.caPillLabel}>DES</Text>
+            <Text style={styles.caPillValue}>{formatarModificador(modDes)}</Text>
+          </View>
+          <View style={styles.caPill}>
+            <Text style={styles.caPillLabel}>Arm.</Text>
+            <Text style={styles.caPillValue}>+{bonusArmadura}</Text>
+          </View>
+          <View style={styles.caPill}>
+            <Text style={styles.caPillLabel}>Esc.</Text>
+            <Text style={styles.caPillValue}>+{bonusEscudo}</Text>
+          </View>
+          {buffs.ca !== 0 && (
+            <View style={[styles.caPill, styles.caPillBuff]}>
+              <Text style={[styles.caPillLabel, { color: '#2E6B3E' }]}>Buff</Text>
+              <Text style={[styles.caPillValue, { color: '#2E6B3E', fontWeight: 'bold' }]}>
+                {formatarModificador(buffs.ca)}
+              </Text>
+            </View>
+          )}
+        </View>
+
+        <View style={styles.rowCompact}>
+          <CampoInteiro
+            label="Tamanho (CA)"
+            valor={ficha.caBonusTamanho}
+            onValorChange={(v) => onChange({ ...ficha, caBonusTamanho: v })}
+            min={-20}
+            max={20}
+            style={styles.col}
+          />
+          <CampoInteiro
+            label="Outros (CA)"
+            valor={ficha.caOutrosBonus}
+            onValorChange={(v) => onChange({ ...ficha, caOutrosBonus: v })}
+            min={-50}
+            max={99}
+            style={styles.col}
+          />
+        </View>
+      </View>
+    </View>
+  );
+
+  // =========================================================================
+  // 4. BLOCO DE RESISTÊNCIAS
+  // =========================================================================
+  const cardResistencias = (
+    <View style={styles.card}>
+      <SecaoHeader
+        titulo="Resistências"
+        subtitulo="1/2 Nível + Mod. + Outros"
+      />
+      <View style={styles.cardBodyCompact}>
+        <View style={styles.resTable}>
+          <View style={styles.resHeaderRow}>
+            <Text style={[styles.resTh, styles.resColNome]}>Resistência</Text>
+            <Text style={[styles.resTh, styles.resColNum]}>1/2</Text>
+            <Text style={[styles.resTh, styles.resColNum]}>Mod</Text>
+            <Text style={[styles.resTh, styles.resColOutros]}>Outros</Text>
+            <Text style={[styles.resTh, styles.resColTotal]}>Total</Text>
+          </View>
+
+          {resistencias.map((res, idx) => (
+            <View
+              key={res.chave}
+              style={[
+                styles.resRow,
+                idx < resistencias.length - 1 && styles.atributoDivider,
+              ]}
+            >
+              <View style={styles.resColNome}>
+                <Text style={styles.resNomeText} numberOfLines={1}>
+                  {res.nome}
+                </Text>
+                <Text style={styles.resAtribText}>{res.atrib}</Text>
+              </View>
+
+              <Text style={[styles.resCellText, styles.resColNum]}>
+                +{meioNivel}
+              </Text>
+
+              <Text style={[styles.resCellText, styles.resColNum]}>
+                {formatarModificador(res.mod)}
+              </Text>
+
+              <View style={styles.resColOutros}>
+                <CampoInteiro
+                  valor={res.outros}
+                  onValorChange={(novo) =>
+                    onChange({ ...ficha, [res.chave]: novo })
+                  }
+                  min={-99}
+                  max={99}
+                  compact
+                />
+                {res.buff !== 0 && (
+                  <Text style={styles.resBuffNota}>
+                    {formatarModificador(res.buff)} temp
+                  </Text>
+                )}
+              </View>
+
+              <View
+                style={[
+                  styles.resTotalBadge,
+                  res.buff !== 0 && styles.resTotalBadgeBuff,
+                ]}
+              >
+                <Text
+                  style={[
+                    styles.resTotalText,
+                    res.buff !== 0 && styles.resTotalTextBuff,
+                  ]}
+                >
+                  {formatarModificador(res.total)}
+                </Text>
+              </View>
+            </View>
+          ))}
+        </View>
+      </View>
+    </View>
+  );
+
+  // =========================================================================
+  // 5. BLOCO DE BBA (BÔNUS BASE DE ATAQUE)
+  // =========================================================================
+  const cardBba = (
+    <View style={styles.card}>
+      <SecaoHeader
+        titulo="Bônus Base de Ataque"
+        subtitulo={`1/2 Nível = +${meioNivel}`}
+      />
+      <View style={styles.cardBodyCompact}>
+        <View style={styles.rowCompact}>
+          <CampoInteiro
+            label="BBA Base"
+            valor={ficha.bba}
+            onValorChange={(v) => onChange({ ...ficha, bba: v })}
+            min={-20}
+            max={99}
+            style={styles.col}
+          />
+          <CampoInteiro
+            label="Outros"
+            valor={Number(ficha.bbaOutros) || 0}
+            onValorChange={(v) => onChange({ ...ficha, bbaOutros: v })}
+            min={-99}
+            max={99}
+            style={styles.col}
+          />
+          <View style={styles.bbaTotalCol}>
+            <Text style={styles.bbaTotalLabel}>TOTAL</Text>
+            <View style={styles.bbaTotalBadge}>
+              <Text style={styles.bbaTotalText}>
+                {formatarModificador(obterBbaTotal(ficha))}
+              </Text>
+            </View>
+          </View>
+        </View>
+
+        {sugestao && (
+          <View style={styles.sugestaoRow}>
+            <Text style={styles.sugestaoTexto} numberOfLines={2}>
+              💡 Sugerido: <Text style={styles.sugestaoValor}>+{sugestao.bba}</Text>{' '}
+              ({sugestao.explicacaoBba})
+            </Text>
+            {ficha.bba !== sugestao.bba && (
+              <TouchableOpacity
+                style={styles.btnAplicarSugestao}
+                onPress={() => onChange({ ...ficha, bba: sugestao.bba })}
+              >
+                <Text style={styles.btnAplicarSugestaoTexto}>Aplicar</Text>
+              </TouchableOpacity>
+            )}
+          </View>
+        )}
+      </View>
+    </View>
+  );
+
+  return (
+    <ScrollView
+      style={styles.container}
+      contentContainerStyle={[
+        styles.content,
+        isDesktop3Col && styles.contentDesktopWide,
+        isMobile && styles.contentMobile,
+      ]}
+      keyboardShouldPersistTaps="handled"
+      onLayout={handleLayout}
+    >
+      {/* BARRA SUPERIOR COMPACTA: BUFFS TEMPORÁRIOS + RESETAR ATRIBUTOS */}
+      <View style={[styles.topActionsRow, isMobile && styles.topActionsRowMobile]}>
+        <TouchableOpacity
+          style={[
+            styles.bannerBuffs,
+            temBuffs && styles.bannerBuffsAtivo,
+            styles.topActionBuffs,
+          ]}
+          onPress={() => setModalBuffsAberto(true)}
+          activeOpacity={0.8}
+          accessibilityLabel="Gerenciar Buffs e Efeitos Temporários"
+        >
+          <View style={styles.bannerBuffsLeft}>
+            <Text style={styles.bannerBuffsIcon}>⚡</Text>
+            <View style={styles.bannerBuffsTextCol}>
+              <View style={styles.bannerBuffsTitleRow}>
+                <Text style={styles.bannerBuffsTitle} numberOfLines={1}>
+                  {isMobile ? 'Buffs Temp.' : 'Buffs & Efeitos Temporários'}
+                </Text>
+                {temBuffs && (
+                  <View style={styles.badgeBuffsContador}>
+                    <Text style={styles.badgeBuffsContadorText}>
+                      {qtdBuffs} ATIVO(S)
+                    </Text>
+                  </View>
+                )}
+              </View>
+              {!isMobile && (
+                <Text style={styles.bannerBuffsSubtitle} numberOfLines={1}>
+                  {temBuffs
+                    ? 'Toque para visualizar ou editar bônus temporários'
+                    : 'Adicione bônus temporários de atributos, resistências, CA, PV ou PM'}
+                </Text>
+              )}
+            </View>
+          </View>
+          <Text style={styles.bannerBuffsActionText}>
+            {isMobile ? '❯' : 'Configurar ❯'}
+          </Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          style={[styles.btnResetarAtributos, isMobile && styles.btnResetarMobile]}
+          onPress={handleDescansoPleno}
+          activeOpacity={0.8}
+          accessibilityLabel="Resetar Atributos"
+        >
+          <Text style={styles.btnResetarAtributosIcon}>🔄</Text>
+          <View style={styles.btnResetarAtributosTextCol}>
+            <Text style={styles.btnResetarAtributosText} numberOfLines={1}>
+              {isMobile ? 'Resetar' : 'Resetar Atributos'}
+            </Text>
+            {!isMobile && (
+              <Text style={styles.btnResetarAtributosSub} numberOfLines={1}>
+                Restaura PV, PM, PE, PA e zera buffs
+              </Text>
+            )}
+          </View>
+        </TouchableOpacity>
+      </View>
+
+      {/* BANNER GLOBAL DE SUGESTÕES PENDENTES (APLICA PV, PM E BBA DE UMA VEZ) */}
+      {temSugestoesPendentes && (
+        <View style={styles.bannerAplicarTodas}>
+          <View style={styles.bannerAplicarTodasInfo}>
+            <Text style={styles.bannerAplicarTodasTitle}>
+              💡 Sugestões de classe pendentes
+            </Text>
+            <Text style={styles.bannerAplicarTodasDesc}>
+              {itensSugestoesPendentes.join(' • ')}
+            </Text>
+          </View>
+          <TouchableOpacity
+            style={styles.btnAplicarTodas}
+            onPress={handleAplicarTodasSugestoes}
+            activeOpacity={0.8}
+            accessibilityLabel="Aplicar todas as sugestões pendentes de PV, PM e BBA"
+          >
+            <Text style={styles.btnAplicarTodasText}>✓ Aplicar Tudo</Text>
+          </TouchableOpacity>
+        </View>
+      )}
+
+      {/* LAYOUT PRINCIPAL RESPONSIVO */}
+      {isDesktop3Col ? (
+        /* WINDOWS DESKTOP (3 COLUNAS): Atributos | PV, PM & PE | CA, Resistências & BBA */
+        <View style={styles.desktop3ColRow}>
+          <View style={styles.colAtributosDesktop}>
+            {cardAtributosBasicos}
+            {cardPontosAcao}
+          </View>
+          <View style={styles.colRecursosDesktop}>
+            {cardRecursos}
+          </View>
+          <View style={styles.colResistenciasDesktop}>
+            {cardCa}
+            {cardResistencias}
+            {cardBba}
+          </View>
+        </View>
+      ) : isMedio2Col ? (
+        /* WINDOWS SPLIT VIEW / TABLET (2 COLUNAS) */
+        <View>
+          <View style={styles.medio2ColRow}>
+            <View style={styles.colAtributosMedio}>
+              {cardAtributosBasicos}
+              {cardPontosAcao}
+            </View>
+            <View style={styles.colRecursosMedio}>
+              {cardRecursos}
+            </View>
+          </View>
+          <View style={styles.medio2ColRow}>
+            <View style={styles.colResistenciasMedio}>
+              {cardCa}
+              {cardResistencias}
+            </View>
+            <View style={styles.colBbaMedio}>
+              {cardBba}
+            </View>
+          </View>
+        </View>
+      ) : (
+        /* CELULAR / MOBILE (COMPACTO VERTICAL: Atributos 2x3 -> PV/PM/PE -> CA -> Resistências -> BBA & PA) */
+        <View>
+          {cardAtributosBasicos}
+          {cardRecursos}
+          {cardCa}
+          {cardResistencias}
+          {cardBba}
+          {cardPontosAcao}
+        </View>
+      )}
 
       <ModalBuffsTemporarios
         visivel={modalBuffsAberto}
@@ -648,42 +975,142 @@ const styles = StyleSheet.create({
   },
   content: {
     padding: 12,
-    paddingBottom: 36,
-    maxWidth: 960,
+    paddingBottom: 32,
+    maxWidth: 1080,
     width: '100%',
     alignSelf: 'center',
+  },
+  contentDesktopWide: {
+    maxWidth: 1400,
+    paddingHorizontal: 14,
+  },
+  contentMobile: {
+    padding: 8,
+    paddingBottom: 28,
+  },
+  topActionsRow: {
+    flexDirection: 'row',
+    alignItems: 'stretch',
+    gap: 10,
+    marginBottom: 12,
+  },
+  topActionsRowMobile: {
+    gap: 8,
+    marginBottom: 10,
+  },
+  topActionBuffs: {
+    flex: 1.5,
+    marginBottom: 0,
+  },
+  bannerAplicarTodas: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    backgroundColor: 'rgba(139, 30, 30, 0.07)',
+    borderWidth: 1,
+    borderColor: COLORS.primary,
+    borderRadius: 10,
+    paddingVertical: 8,
+    paddingHorizontal: 12,
+    marginBottom: 12,
+    gap: 10,
+  },
+  bannerAplicarTodasInfo: {
+    flex: 1,
+  },
+  bannerAplicarTodasTitle: {
+    fontSize: 12.5,
+    fontWeight: 'bold',
+    color: COLORS.primaryDark,
+  },
+  bannerAplicarTodasDesc: {
+    fontSize: 11,
+    color: COLORS.textSecondary,
+    marginTop: 1,
+  },
+  btnAplicarTodas: {
+    backgroundColor: COLORS.primary,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    borderRadius: 7,
+  },
+  btnAplicarTodasText: {
+    color: COLORS.white,
+    fontSize: 12,
+    fontWeight: 'bold',
+  },
+  desktop3ColRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 12,
+  },
+  colAtributosDesktop: {
+    flex: 0.96,
+    minWidth: 280,
+  },
+  colRecursosDesktop: {
+    flex: 1.38,
+    minWidth: 360,
+  },
+  colResistenciasDesktop: {
+    flex: 1.02,
+    minWidth: 280,
+  },
+  medio2ColRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 12,
+  },
+  colAtributosMedio: {
+    flex: 0.95,
+    minWidth: 260,
+  },
+  colRecursosMedio: {
+    flex: 1.3,
+    minWidth: 320,
+  },
+  colResistenciasMedio: {
+    flex: 1.15,
+  },
+  colBbaMedio: {
+    flex: 0.85,
   },
   card: {
     backgroundColor: COLORS.surface,
     borderRadius: 10,
-    marginBottom: 16,
+    marginBottom: 12,
     borderWidth: 1,
     borderColor: COLORS.border,
     overflow: 'hidden',
   },
   cardBody: {
-    padding: 12,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
   },
-  row: {
+  cardBodyCompact: {
+    padding: 10,
+  },
+  rowCompact: {
     flexDirection: 'row',
     alignItems: 'flex-end',
-    gap: 10,
+    gap: 8,
     marginTop: 6,
   },
   col: {
     flex: 1,
   },
-  colWide: {
-    flex: 1.6,
-  },
   colSmall: {
-    flex: 0.8,
+    flex: 0.72,
   },
+  colDestaque: {
+    flex: 1.28,
+  },
+  // Atributos Desktop (Lista enxuta)
   atributoRow: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingVertical: 10,
+    paddingVertical: 7,
   },
   atributoDivider: {
     borderBottomWidth: 1,
@@ -691,40 +1118,109 @@ const styles = StyleSheet.create({
   },
   atributoLabelCol: {
     flex: 1,
+    paddingRight: 6,
   },
   atributoSigla: {
-    fontSize: 18,
+    fontSize: 16,
     fontWeight: 'bold',
     color: COLORS.primary,
   },
   atributoNome: {
-    fontSize: 12,
+    fontSize: 11,
     color: COLORS.textSecondary,
   },
   modBadge: {
-    width: 62,
+    width: 58,
     backgroundColor: COLORS.primary,
     borderRadius: 8,
-    paddingVertical: 6,
+    paddingVertical: 5,
     alignItems: 'center',
     justifyContent: 'center',
-    marginLeft: 10,
+    marginLeft: 6,
   },
   modBadgeLabel: {
-    fontSize: 9,
+    fontSize: 8.5,
     fontWeight: 'bold',
-    color: 'rgba(255,255,255,0.8)',
+    color: 'rgba(255,255,255,0.82)',
   },
   modBadgeValue: {
-    fontSize: 16,
+    fontSize: 15,
     fontWeight: 'bold',
     color: COLORS.white,
   },
+  modBadgeValueBuff: {
+    color: '#1E4F2B',
+  },
+  // Atributos Mobile (Grade compacta 2x3)
+  atributosGridMobile: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+    gap: 8,
+  },
+  atributoMiniCard: {
+    width: '48.5%',
+    backgroundColor: COLORS.surfaceVariant,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    paddingHorizontal: 8,
+    paddingVertical: 8,
+  },
+  atributoMiniTop: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 6,
+  },
+  atributoMiniTitleCol: {
+    flex: 1,
+    paddingRight: 4,
+  },
+  atributoSiglaCompact: {
+    fontSize: 15,
+    fontWeight: 'bold',
+    color: COLORS.primary,
+  },
+  atributoNomeCompact: {
+    fontSize: 10.5,
+    color: COLORS.textSecondary,
+  },
+  modBadgeCompact: {
+    minWidth: 46,
+    backgroundColor: COLORS.primary,
+    borderRadius: 6,
+    paddingHorizontal: 6,
+    paddingVertical: 3,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  modBadgeLabelCompact: {
+    fontSize: 8,
+    fontWeight: 'bold',
+    color: 'rgba(255,255,255,0.85)',
+  },
+  modBadgeValueCompact: {
+    fontSize: 14,
+    fontWeight: 'bold',
+    color: COLORS.white,
+  },
+  atributoMiniStepperWrap: {
+    alignItems: 'center',
+  },
+  atributoBaseNotaCenter: {
+    fontSize: 9.5,
+    color: '#2E6B3E',
+    fontWeight: '600',
+    textAlign: 'center',
+    marginTop: 4,
+  },
+  // Sub-boxes PV, PM, PE, CA
   statusSubBox: {
     backgroundColor: COLORS.surfaceVariant,
     borderRadius: 8,
-    padding: 10,
-    marginBottom: 10,
+    padding: 9,
+    marginBottom: 9,
     borderWidth: 1,
     borderColor: COLORS.border,
   },
@@ -747,10 +1243,10 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginBottom: 4,
+    marginBottom: 3,
   },
   statusGroupTitle: {
-    fontSize: 12,
+    fontSize: 11.5,
     fontWeight: 'bold',
     color: COLORS.primary,
   },
@@ -764,122 +1260,128 @@ const styles = StyleSheet.create({
     color: '#D87A00',
   },
   statusValDestaque: {
-    fontSize: 13,
+    fontSize: 12.5,
     fontWeight: 'bold',
   },
+  caSubBox: {
+    backgroundColor: COLORS.surfaceVariant,
+    borderRadius: 8,
+    padding: 9,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+  },
   btnResetarAtributos: {
+    flex: 0.9,
     backgroundColor: '#FDFBF7',
     borderWidth: 1.5,
     borderColor: COLORS.gold,
-    borderRadius: 8,
-    paddingVertical: 10,
-    paddingHorizontal: 14,
-    marginBottom: 12,
+    borderRadius: 10,
+    paddingVertical: 8,
+    paddingHorizontal: 12,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 10,
+    gap: 8,
     elevation: 2,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 1.5 },
-    shadowOpacity: 0.12,
+    shadowOpacity: 0.1,
     shadowRadius: 3,
   },
+  btnResetarMobile: {
+    flex: 0.72,
+    paddingHorizontal: 10,
+  },
   btnResetarAtributosIcon: {
-    fontSize: 20,
+    fontSize: 17,
   },
   btnResetarAtributosTextCol: {
-    alignItems: 'center',
+    flexShrink: 1,
   },
   btnResetarAtributosText: {
     color: COLORS.primaryDark,
-    fontSize: 14,
+    fontSize: 12.5,
     fontWeight: 'bold',
-    letterSpacing: 0.5,
+    letterSpacing: 0.3,
     textTransform: 'uppercase',
   },
   btnResetarAtributosSub: {
     color: COLORS.textSecondary,
-    fontSize: 11,
+    fontSize: 10.5,
     marginTop: 1,
   },
   caPillBuff: {
     backgroundColor: 'rgba(46, 107, 62, 0.12)',
     borderColor: '#2E6B3E',
+    borderWidth: 1,
   },
-  helperText: {
-    fontSize: 12,
+  helperTextCompact: {
+    fontSize: 11,
     color: COLORS.textSecondary,
     marginTop: 6,
-    marginBottom: 4,
-  },
-  sectionDivider: {
-    height: 1,
-    backgroundColor: COLORS.border,
-    marginVertical: 14,
-  },
-  subSectionHeaderTitle: {
-    fontSize: 13,
-    fontWeight: 'bold',
-    color: COLORS.primary,
-    marginBottom: 8,
+    lineHeight: 15,
   },
   caBanner: {
-    backgroundColor: COLORS.surfaceVariant,
-    borderRadius: 10,
-    padding: 12,
+    backgroundColor: COLORS.surface,
+    borderRadius: 8,
+    padding: 9,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginBottom: 10,
+    marginBottom: 8,
+    borderWidth: 1,
+    borderColor: COLORS.border,
   },
   caBannerLeft: {
     flex: 1,
-    paddingRight: 10,
+    paddingRight: 8,
   },
   caBannerTitle: {
-    fontSize: 15,
+    fontSize: 12.5,
     fontWeight: 'bold',
     color: COLORS.primary,
   },
   caFormulaText: {
-    fontSize: 11,
+    fontSize: 10.5,
     color: COLORS.textSecondary,
     marginTop: 2,
   },
   caTotalBadge: {
     backgroundColor: COLORS.primary,
-    borderRadius: 10,
-    paddingHorizontal: 16,
-    paddingVertical: 8,
+    borderRadius: 8,
+    paddingHorizontal: 14,
+    paddingVertical: 6,
   },
   caTotalText: {
     color: COLORS.white,
-    fontSize: 24,
+    fontSize: 22,
     fontWeight: 'bold',
   },
   caPillsRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginBottom: 8,
+    marginBottom: 6,
     gap: 4,
   },
   caPill: {
     flex: 1,
-    backgroundColor: COLORS.surfaceVariant,
+    backgroundColor: COLORS.surface,
     borderRadius: 6,
-    paddingVertical: 6,
+    paddingVertical: 5,
     alignItems: 'center',
+    borderWidth: 1,
+    borderColor: COLORS.border,
   },
   caPillLabel: {
-    fontSize: 10,
+    fontSize: 9.5,
     color: COLORS.textSecondary,
   },
   caPillValue: {
-    fontSize: 13,
+    fontSize: 12,
     fontWeight: 'bold',
     color: COLORS.primary,
   },
+  // Tabela de Resistências
   resTable: {
     borderWidth: 1,
     borderColor: COLORS.border,
@@ -890,13 +1392,13 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: COLORS.surfaceVariant,
-    paddingHorizontal: 8,
-    paddingVertical: 8,
+    paddingHorizontal: 6,
+    paddingVertical: 7,
     borderBottomWidth: 1,
     borderBottomColor: COLORS.border,
   },
   resTh: {
-    fontSize: 11,
+    fontSize: 10.5,
     fontWeight: 'bold',
     color: COLORS.textSecondary,
     textAlign: 'center',
@@ -904,41 +1406,42 @@ const styles = StyleSheet.create({
   resRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 8,
-    paddingVertical: 8,
+    paddingHorizontal: 6,
+    paddingVertical: 7,
   },
   resColNome: {
     flex: 1,
     textAlign: 'left',
+    paddingRight: 2,
   },
   resColNum: {
-    width: 44,
+    width: 34,
     textAlign: 'center',
   },
   resColOutros: {
-    width: 64,
-    paddingHorizontal: 4,
+    width: 60,
+    paddingHorizontal: 2,
   },
   resColTotal: {
-    width: 52,
+    width: 48,
     textAlign: 'center',
   },
   resNomeText: {
-    fontSize: 14,
+    fontSize: 13,
     fontWeight: 'bold',
     color: COLORS.text,
   },
   resAtribText: {
-    fontSize: 11,
+    fontSize: 10.5,
     color: COLORS.textSecondary,
   },
   resCellText: {
-    fontSize: 13,
+    fontSize: 12.5,
     color: COLORS.textSecondary,
     fontWeight: '600',
   },
   resTotalBadge: {
-    width: 48,
+    width: 44,
     marginLeft: 4,
     paddingVertical: 6,
     borderRadius: 6,
@@ -947,10 +1450,14 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   resTotalText: {
-    fontSize: 14,
+    fontSize: 13.5,
     fontWeight: 'bold',
     color: COLORS.white,
   },
+  resTotalTextBuff: {
+    color: '#1E4F2B',
+  },
+  // Banner de Buffs
   bannerBuffs: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -959,9 +1466,8 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     borderWidth: 1,
     borderColor: COLORS.border,
-    paddingVertical: 10,
-    paddingHorizontal: 14,
-    marginBottom: 14,
+    paddingVertical: 8,
+    paddingHorizontal: 12,
     elevation: 2,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 1 },
@@ -976,11 +1482,11 @@ const styles = StyleSheet.create({
   bannerBuffsLeft: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10,
+    gap: 8,
     flex: 1,
   },
   bannerBuffsIcon: {
-    fontSize: 22,
+    fontSize: 18,
   },
   bannerBuffsTextCol: {
     flex: 1,
@@ -988,66 +1494,95 @@ const styles = StyleSheet.create({
   bannerBuffsTitleRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
+    gap: 6,
+    flexWrap: 'wrap',
   },
   bannerBuffsTitle: {
-    fontSize: 14,
+    fontSize: 13,
     fontWeight: 'bold',
     color: COLORS.primaryDark,
   },
   bannerBuffsSubtitle: {
-    fontSize: 11,
+    fontSize: 10.5,
     color: COLORS.textSecondary,
     marginTop: 1,
   },
   badgeBuffsContador: {
     backgroundColor: COLORS.gold,
     paddingHorizontal: 6,
-    paddingVertical: 2,
+    paddingVertical: 1.5,
     borderRadius: 10,
   },
   badgeBuffsContadorText: {
-    fontSize: 9.5,
+    fontSize: 9,
     fontWeight: 'bold',
     color: COLORS.primaryDark,
   },
   bannerBuffsActionText: {
-    fontSize: 12,
+    fontSize: 11.5,
     fontWeight: 'bold',
     color: COLORS.primary,
-    marginLeft: 8,
+    marginLeft: 6,
   },
   atributoBaseNota: {
-    fontSize: 10,
+    fontSize: 9.5,
     color: COLORS.textSecondary,
     marginTop: 1,
   },
   modBadgeAtivo: {
-    backgroundColor: 'rgba(46, 107, 62, 0.12)',
-    borderColor: 'rgba(46, 107, 62, 0.4)',
+    backgroundColor: 'rgba(46, 107, 62, 0.14)',
+    borderColor: 'rgba(46, 107, 62, 0.45)',
     borderWidth: 1,
   },
   modBadgeLabelTotal: {
-    fontSize: 8.5,
+    fontSize: 8,
     fontWeight: 'bold',
     color: '#2E6B3E',
   },
-  pvTempBadge: {
-    marginTop: 8,
+  pvMaxBuffBadge: {
+    marginTop: 5,
     backgroundColor: 'rgba(198, 40, 40, 0.08)',
     borderWidth: 1,
     borderColor: 'rgba(198, 40, 40, 0.25)',
-    padding: 6,
+    padding: 5,
+    borderRadius: 6,
+  },
+  pvMaxBuffBadgeText: {
+    fontSize: 10.5,
+    fontWeight: '600',
+    color: '#C62828',
+    textAlign: 'center',
+  },
+  pmMaxBuffBadge: {
+    marginTop: 5,
+    backgroundColor: 'rgba(21, 101, 192, 0.08)',
+    borderWidth: 1,
+    borderColor: 'rgba(21, 101, 192, 0.25)',
+    padding: 5,
+    borderRadius: 6,
+  },
+  pmMaxBuffBadgeText: {
+    fontSize: 10.5,
+    fontWeight: '600',
+    color: '#1565C0',
+    textAlign: 'center',
+  },
+  pvTempBadge: {
+    marginTop: 6,
+    backgroundColor: 'rgba(198, 40, 40, 0.08)',
+    borderWidth: 1,
+    borderColor: 'rgba(198, 40, 40, 0.25)',
+    padding: 5,
     borderRadius: 6,
   },
   pvTempBadgeText: {
-    fontSize: 11,
+    fontSize: 10.5,
     fontWeight: '600',
     color: '#C62828',
     textAlign: 'center',
   },
   resBuffNota: {
-    fontSize: 9.5,
+    fontSize: 9,
     fontWeight: 'bold',
     color: '#2E6B3E',
     marginTop: 2,
@@ -1055,14 +1590,14 @@ const styles = StyleSheet.create({
   },
   resTotalBadgeBuff: {
     backgroundColor: 'rgba(46, 107, 62, 0.2)',
-    borderColor: 'rgba(46, 107, 62, 0.4)',
+    borderColor: 'rgba(46, 107, 62, 0.45)',
     borderWidth: 1,
   },
   sugestaoRow: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    backgroundColor: 'rgba(255, 255, 255, 0.05)',
+    backgroundColor: 'rgba(0, 0, 0, 0.03)',
     paddingHorizontal: 8,
     paddingVertical: 5,
     borderRadius: 6,
@@ -1071,7 +1606,7 @@ const styles = StyleSheet.create({
   },
   sugestaoTexto: {
     flex: 1,
-    fontSize: 11,
+    fontSize: 10.5,
     color: COLORS.textSecondary,
   },
   sugestaoValor: {
@@ -1086,8 +1621,34 @@ const styles = StyleSheet.create({
   },
   btnAplicarSugestaoTexto: {
     color: '#FFF',
-    fontSize: 11,
+    fontSize: 10.5,
     fontWeight: 'bold',
   },
+  bbaTotalCol: {
+    alignItems: 'center',
+    justifyContent: 'flex-end',
+    paddingBottom: 4,
+  },
+  bbaTotalLabel: {
+    fontSize: 10.5,
+    fontWeight: 'bold',
+    color: COLORS.primaryDark,
+    marginBottom: 4,
+  },
+  bbaTotalBadge: {
+    backgroundColor: COLORS.surfaceVariant,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    borderRadius: 8,
+    height: 42,
+    paddingHorizontal: 12,
+    minWidth: 54,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  bbaTotalText: {
+    fontSize: 15,
+    fontWeight: 'bold',
+    color: COLORS.primaryDark,
+  },
 });
-

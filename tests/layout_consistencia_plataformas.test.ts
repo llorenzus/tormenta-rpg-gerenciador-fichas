@@ -162,5 +162,56 @@ describe('Consistência de Layout, Temas e Plataformas (Android / Windows)', () 
       abaEquipamentosSrc.includes("alignItems: 'flex-end'"),
       'Linhas de equipamentos devem alinhar os campos pela base'
     );
+
+    const abaAtributosSrc = fs.readFileSync(
+      path.resolve(__dirname, '../src/components/AbaAtributos.tsx'),
+      'utf8'
+    );
+    assert.ok(
+      abaAtributosSrc.includes('desktop3ColRow'),
+      'AbaAtributos deve possuir layout responsivo em 3 colunas no Windows Desktop'
+    );
+    assert.ok(
+      abaAtributosSrc.includes('atributosGridMobile'),
+      'AbaAtributos deve possuir grade compacta de atributos no celular'
+    );
+    const idxAtributos = abaAtributosSrc.indexOf('{cardAtributosBasicos}');
+    const idxRecursos = abaAtributosSrc.indexOf('{cardRecursos}');
+    const idxCa = abaAtributosSrc.indexOf('{cardCa}');
+    const idxResistencias = abaAtributosSrc.indexOf('{cardResistencias}');
+    assert.ok(
+      idxAtributos > 0 && idxAtributos < idxRecursos && idxRecursos < idxCa && idxCa < idxResistencias,
+      'AbaAtributos deve exibir Atributos, depois PV/PM/PE, depois CA como primeiro item da 3ª coluna e Resistências'
+    );
+    assert.ok(
+      abaAtributosSrc.includes('handleAplicarTodasSugestoes'),
+      'AbaAtributos deve possuir ação para aplicar todas as sugestões pendentes (PV, PM e BBA) de uma vez'
+    );
+
+    // Validação das otimizações responsivas nas demais abas (onLayout + breakpoints Desktop/Mobile)
+    const abasResponsivas = [
+      { arquivo: 'AbaPericias.tsx', marcador: 'duasColunasWrap' },
+      { arquivo: 'AbaHabilidadesRaca.tsx', marcador: 'itemSubCard2Col' },
+      { arquivo: 'AbaHabilidadesClasse.tsx', marcador: 'itemSubCard2Col' },
+      { arquivo: 'AbaManobras.tsx', marcador: 'itemSubCard2Col' },
+      { arquivo: 'AbaTalentos.tsx', marcador: 'itemSubCard2Col' },
+      { arquivo: 'AbaMagias.tsx', marcador: 'magiasGrid2Col' },
+      { arquivo: 'AbaEquipamentos.tsx', marcador: 'desktop2ColRow' },
+    ];
+
+    for (const aba of abasResponsivas) {
+      const src = fs.readFileSync(
+        path.resolve(__dirname, `../src/components/${aba.arquivo}`),
+        'utf8'
+      );
+      assert.ok(
+        src.includes('onLayout={handleLayout}'),
+        `${aba.arquivo} deve medir a largura real do painel via onLayout (suporte a Split View e Mobile)`
+      );
+      assert.ok(
+        src.includes(aba.marcador),
+        `${aba.arquivo} deve conter o layout responsivo ${aba.marcador}`
+      );
+    }
   });
 });

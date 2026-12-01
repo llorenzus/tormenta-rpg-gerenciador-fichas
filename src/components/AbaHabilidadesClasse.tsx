@@ -1,9 +1,12 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
+  LayoutChangeEvent,
   ScrollView,
   StyleSheet,
   Text,
+  TextInput,
   TouchableOpacity,
+  useWindowDimensions,
   View,
 } from 'react-native';
 import {
@@ -31,6 +34,39 @@ interface Props {
 export const AbaHabilidadesClasse: React.FC<Props> = ({ ficha, onChange }) => {
   // Controle do Compêndio Modal
   const [compendioVisivel, setCompendioVisivel] = useState(false);
+  const [buscaHab, setBuscaHab] = useState('');
+  const { width: windowWidth } = useWindowDimensions();
+  const [larguraContainer, setLarguraContainer] = useState(windowWidth);
+
+  const handleLayout = (e: LayoutChangeEvent) => {
+    const w = e.nativeEvent.layout.width;
+    if (w > 0 && Math.abs(w - larguraContainer) > 4) {
+      setLarguraContainer(w);
+    }
+  };
+
+  const isDesktop2Col = larguraContainer >= 880;
+  const isMobile = larguraContainer < 600;
+
+  const habilidadesFiltradas = useMemo(() => {
+    const termo = buscaHab
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .trim()
+      .toLowerCase();
+    if (!termo) return ficha.habilidadesClasse;
+    return ficha.habilidadesClasse.filter((h) => {
+      const nomeNorm = h.nome
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase();
+      const descNorm = (h.descricao || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase();
+      return nomeNorm.includes(termo) || descNorm.includes(termo);
+    });
+  }, [ficha.habilidadesClasse, buscaHab]);
 
   const abrirCompendioClasses = () => {
     setCompendioVisivel(true);
@@ -72,8 +108,13 @@ export const AbaHabilidadesClasse: React.FC<Props> = ({ ficha, onChange }) => {
   return (
     <ScrollView
       style={styles.container}
-      contentContainerStyle={styles.content}
+      contentContainerStyle={[
+        styles.content,
+        isDesktop2Col && styles.contentWide,
+        isMobile && styles.contentMobile,
+      ]}
       keyboardShouldPersistTaps="handled"
+      onLayout={handleLayout}
     >
       {/* BARRA DE RECURSOS: PONTOS DE ENERGIA (PE) E PONTOS DE AÇÃO (PA) */}
       <View style={styles.cardRecursos}>
@@ -129,7 +170,9 @@ export const AbaHabilidadesClasse: React.FC<Props> = ({ ficha, onChange }) => {
       <View style={styles.card}>
         <View style={styles.cardHeaderWithAction}>
           <View style={styles.cardHeaderTitleCol}>
-            <Text style={styles.cardHeaderTitle}>Habilidades de Classe</Text>
+            <Text style={styles.cardHeaderTitle}>
+              Habilidades de Classe ({ficha.habilidadesClasse.length})
+            </Text>
             <Text style={styles.cardHeaderSubtitle}>
               {ficha.classe ? `${ficha.classe} • ` : ''}Poderes e características concedidos pela sua classe
             </Text>
@@ -150,16 +193,45 @@ export const AbaHabilidadesClasse: React.FC<Props> = ({ ficha, onChange }) => {
           </View>
         </View>
 
-        <View style={styles.cardBody}>
+        {ficha.habilidadesClasse.length > 3 && (
+          <View style={styles.buscaWrap}>
+            <TextInput
+              style={styles.inputBusca}
+              value={buscaHab}
+              onChangeText={setBuscaHab}
+              placeholder="🔍 Filtrar habilidade de classe por nome ou efeito..."
+              placeholderTextColor="#9D8E80"
+            />
+          </View>
+        )}
+
+        <View
+          style={[
+            styles.cardBody,
+            isDesktop2Col && habilidadesFiltradas.length > 0 && styles.grid2Col,
+          ]}
+        >
           {ficha.habilidadesClasse.length === 0 ? (
             <View style={styles.emptyWrap}>
               <Text style={styles.emptyText}>
                 Nenhuma habilidade de classe cadastrada. Toque em "📖 Compêndio de Classes" para buscar e aplicar ou "+ Manual" para criar.
               </Text>
             </View>
+          ) : habilidadesFiltradas.length === 0 ? (
+            <View style={styles.emptyWrap}>
+              <Text style={styles.emptyText}>
+                Nenhuma habilidade encontrada para "{buscaHab}".
+              </Text>
+            </View>
           ) : (
-            ficha.habilidadesClasse.map((item) => (
-              <View key={item.id} style={styles.itemSubCard}>
+            habilidadesFiltradas.map((item) => (
+              <View
+                key={item.id}
+                style={[
+                  styles.itemSubCard,
+                  isDesktop2Col && styles.itemSubCard2Col,
+                ]}
+              >
                 <View style={styles.rowTop}>
                   <CampoTexto
                     label="Nome da Habilidade de Classe"
@@ -183,8 +255,8 @@ export const AbaHabilidadesClasse: React.FC<Props> = ({ ficha, onChange }) => {
                     atualizarHabilidade({ ...item, descricao: v })
                   }
                   multiline
-                  minHeight={90}
-                  numberOfLines={4}
+                  minHeight={82}
+                  numberOfLines={3}
                 />
               </View>
             ))
@@ -216,6 +288,41 @@ const styles = StyleSheet.create({
     maxWidth: 960,
     width: '100%',
     alignSelf: 'center',
+  },
+  contentWide: {
+    maxWidth: 1380,
+    paddingHorizontal: 14,
+  },
+  contentMobile: {
+    padding: 8,
+    paddingBottom: 28,
+  },
+  buscaWrap: {
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    backgroundColor: COLORS.surface,
+    borderBottomWidth: 1,
+    borderBottomColor: COLORS.border,
+  },
+  inputBusca: {
+    height: 36,
+    backgroundColor: COLORS.background,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    borderRadius: 7,
+    paddingHorizontal: 10,
+    fontSize: 12.5,
+    color: COLORS.text,
+  },
+  grid2Col: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+    gap: 10,
+  },
+  itemSubCard2Col: {
+    width: '49.2%',
+    marginTop: 0,
   },
   card: {
     backgroundColor: COLORS.surface,
