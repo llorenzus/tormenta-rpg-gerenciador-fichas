@@ -134,15 +134,10 @@
     "pmPorNivel": 0,
     "bba": "1 por nível (total)",
     "preRequisitos": "Tendência não Leal.",
-    "proficiencias": "Porrete, adaga, lança, funda, machadinha e ataque desarmado. Não recebe Usar Armaduras (leves e médias), Usar Armas (simples e marciais) e Usar Escudos. Talentos adicionais: Treino em Perícia (Sobrevivência) e Vitalidade.",
+    "proficiencias": "Porrete, adaga, lança, funda, machadinha e ataque desarmado. Não recebe Usar Armaduras (leves e médias), Usar Armas (simples e marciais) e Usar Escudos. Talentos adicionais: Treino em Perícia (Sobrevivência), Vitalidade e Fortitude Maior.",
     "descricao": "Os bárbaros do Machado de Pedra são os mais primitivos de Arton. Em geral pertencem a comunidades que nunca tiveram contato com forasteiros — não dominam qualquer idioma, não sabem forjar metal, não plantam ou criam animais. Incapazes de usar armas modernas, confiam na pura força bruta e em implementos de pedra e osso.",
     "livroFonte": "Manual do Combate",
     "habilidades": [
-      {
-        "nivel": 1,
-        "nome": "Analfabetismo",
-        "descricao": "Membros desta classe não sabem ler e escrever. No entanto, podem aprender caso adquiram um nível em qualquer outra classe."
-      },
       {
         "nivel": 1,
         "nome": "Fúria Primitiva (1/combate)",
@@ -297,7 +292,7 @@
       {
         "nivel": 1,
         "nome": "Irmãos Totêmicos",
-        "descricao": "Criaturas relacionadas ao seu totem reconhecem-no como um irmão e têm atitude sempre amistosa ao encontrá-lo (a menos que sejam atacadas primeiro ou sob controle mental):\n• Mamute: elefantes e paquidermes.\n• Macaco: todos os tipos de símios.\n• Cabrito Montês: todos os quadrúpedes com cascos (animais comuns).\n• Aranha: aranhas de todos os tipos, inclusive monstruosas.\n• Tartaruga: criaturas anfíbias (sapos, crocodilos) ou aquáticas que respiram ar (golfinhos, baleias).\n• Grifo: todos os pássaros físicos nativos de Arton."
+        "descricao": "Criaturas relacionadas ao seu totem (incluindo versões gigantes ou atrozes) reconhecem-no como um irmão e têm atitude sempre amistosa ao encontrá-lo (a menos que sejam atacadas primeiro ou sob controle mental):\n• Mamute: elefantes e paquidermes.\n• Macaco: todos os tipos de símios.\n• Cabrito Montês: todos os quadrúpedes com cascos, desde que sejam animais comuns (não monstros, espíritos, etc.).\n• Aranha: aranhas de todos os tipos, inclusive monstruosas ou sobrenaturais.\n• Tartaruga: todas as criaturas que vivem entre a terra e a água (sapos, crocodilos) ou criaturas aquáticas capazes de respirar ar (golfinhos, baleias, etc.).\n• Grifo: todos os pássaros, desde que sejam criaturas físicas nativas de Arton (não se aplica a espíritos, etc.)."
       },
       {
         "nivel": 1,
@@ -513,7 +508,7 @@
       {
         "nivel": 10,
         "nome": "Arremesso Exímio Aprimorado",
-        "descricao": "No 10° nível, o incremento de distância de armas arremessadas é triplicado (quadruplicado com Tiro Certeiro). Gastando ação de movimento na mesma rodada para preparar o arremesso, triplica seu modificador de Força para calcular o dano."
+        "descricao": "No 10° nível, o incremento de distância de armas arremessadas é triplicado (quadruplicado com Tiro Longo). Gastando ação de movimento na mesma rodada para preparar o arremesso, triplica seu modificador de Força para calcular o dano."
       },
       {
         "nivel": 10,
@@ -1694,16 +1689,6 @@
     "habilidades": [
       {
         "nivel": 1,
-        "nome": "Acrobacia sem Sentido",
-        "descricao": "Você recebe um bônus de +4 nos testes de Acrobacia e Atletismo para dar uma cambalhota, levantar-se rapidamente, escalar e saltar."
-      },
-      {
-        "nivel": 1,
-        "nome": "Caçador de Clichês",
-        "descricao": "Você recebe um bônus de +2 em CA e testes de resistência sempre que luta contra inimigos que usam armas raciais (arcos para elfos, machados para anões, etc.) ou equipamento e armas típicos a critério do mestre."
-      },
-      {
-        "nivel": 1,
         "nome": "Do Bom e do Melhor",
         "descricao": "Você começa o jogo com uma arma OU uma armadura obra-prima à sua escolha. Contudo, você NUNCA é considerado treinado com nenhuma arma ou armadura que não seja obra-prima (-4 no ataque para armas não obra-prima; armadura não obra-prima aplica penalidade de armadura em ataques e testes de Força e Destreza)."
       },
@@ -1720,7 +1705,12 @@
       {
         "nivel": 6,
         "nome": "Granadeiro Superior",
-        "descricao": "A partir do 6° nível, sempre que usar uma arma afetada pelo talento Granadeiro (fogo alquímico, granadas, frascos de ácido, etc.), pode escolher um dos benefícios: +4 no ataque, +4 no dano, +2 na margem de ameaça ou +1 no multiplicador de crítico."
+        "descricao": "A partir do 6° nível, sempre que usar uma arma afetada pelo talento Granadeiro (fogo alquímico, granadas, frascos de ácido, etc.), pode escolher dois dos benefícios a seguir: +4 na jogada de ataque, +4 na jogada de dano, +2 na margem de ameaça ou +1 no multiplicador de acerto crítico."
+      },
+      {
+        "nivel": 8,
+        "nome": "Acrobacia sem Sentido",
+        "descricao": "A partir do 8° nível, você recebe um bônus de +4 nos testes de Acrobacia e Atletismo para dar uma cambalhota, levantar-se rapidamente, escalar e saltar."
       },
       {
         "nivel": 8,
@@ -1731,6 +1721,11 @@
         "nivel": 10,
         "nome": "Acessórios Inovadores (5 itens)",
         "descricao": "A partir do 10° nível, você pode usar um item mágico adicional (para um total de 5 itens). No 20° nível, pode usar ainda mais um item (total de 6 itens)."
+      },
+      {
+        "nivel": 12,
+        "nome": "Caçador de Clichês",
+        "descricao": "A partir do 12° nível, você recebe um bônus de +2 em acerto, CA e testes de resistência sempre que luta contra inimigos que usam armas raciais (arcos e certas espadas para elfos, machados e martelos para anões, etc.) ou equipamento e armas típicos, a critério do mestre."
       },
       {
         "nivel": 13,
@@ -2155,7 +2150,7 @@
     "pvPorNivel": 4,
     "pmPorNivel": 0,
     "bba": "1 por nível (total)",
-    "preRequisitos": "Treinado em Conhecimento (história) ou Conhecimento (filosofia) e em Diplomacia, Sabedoria 13.",
+    "preRequisitos": "Tendência Leal, treinado em Conhecimento (história) ou Conhecimento (filosofia) e em Diplomacia, Sabedoria 13.",
     "proficiencias": "Usar Armas (simples), Fortitude Maior, Reflexos Rápidos, Vontade de Ferro, Ataque Desarmado Aprimorado. Não recebe Usar Arma Exótica.",
     "descricao": "O monge espiritual busca a harmonia interior e evita todas as formas de confronto. Domina a canalização da energia vital (chi) para curar feridos e disparar esferas de pura essência.",
     "livroFonte": "Manual do Combate",
@@ -2371,7 +2366,7 @@
     "pvPorNivel": 4,
     "pmPorNivel": 0,
     "bba": "1 por nível (total)",
-    "preRequisitos": "Força 13.",
+    "preRequisitos": "Tendência Leal, Força 13.",
     "proficiencias": "Usar Armas (simples), Fortitude Maior, Reflexos Rápidos, Vontade de Ferro, Ataque Desarmado Aprimorado, Agarrar Aprimorado. Não recebe Usar Arma Exótica.",
     "descricao": "Especialista na luta agarrada e imobilizações anatômicas precisas, transformando a força do adversário em alavancas e estrangulamentos decisivos.",
     "livroFonte": "Manual do Combate",
@@ -2395,11 +2390,6 @@
         "nivel": 2,
         "nome": "Mão Grande (-4)",
         "descricao": "A partir do 2° nível, sempre que acertar um ataque desarmado, pode causar metade do dano para iniciar uma manobra agarrar como ação livre (penalidade de -4 no teste; reduz para -2 no 6° e é anulada no 10° nível)."
-      },
-      {
-        "nivel": 3,
-        "nome": "Movimento Rápido (+3m)",
-        "descricao": "Seu deslocamento aumenta em +3m (aumenta em +3m a cada três níveis: 6°, 9°, 12°, 15° e 18°)."
       },
       {
         "nivel": 4,
@@ -2427,11 +2417,6 @@
         "descricao": "Penalidade de agarrar com Mão Grande reduz para -2."
       },
       {
-        "nivel": 6,
-        "nome": "Movimento Rápido (+6m)",
-        "descricao": "Deslocamento aumenta para +6m."
-      },
-      {
         "nivel": 7,
         "nome": "Chave (Contra-Ataque de Agarrar)",
         "descricao": "Pode usar mão grande sempre que um oponente errar um ataque corpo-a-corpo contra você. No 13° nível adiciona o mod. Força do oponente no seu teste de agarrar. No 19° nível pode usar contra qualquer ataque corpo-a-corpo mesmo se acertar (se seu agarrar for maior que o ataque dele, o golpe erra e você o agarra)."
@@ -2457,14 +2442,9 @@
         "descricao": "Metade do dano mesmo se falhar em Reflexos."
       },
       {
-        "nivel": 9,
-        "nome": "Movimento Rápido (+9m)",
-        "descricao": "Deslocamento aumenta para +9m."
-      },
-      {
         "nivel": 10,
-        "nome": "Ataque Chi (Tendência)",
-        "descricao": "Ataques desarmados contam como armas da sua tendência."
+        "nome": "Ataque Chi (Ordem)",
+        "descricao": "Ataques desarmados contam como armas leais para vencer redução de dano."
       },
       {
         "nivel": 10,
@@ -2480,11 +2460,6 @@
         "nivel": 12,
         "nome": "Dano Desarmado (2d6)",
         "descricao": "Dano desarmado aumenta para 2d6."
-      },
-      {
-        "nivel": 12,
-        "nome": "Movimento Rápido (+12m)",
-        "descricao": "Deslocamento aumenta para +12m."
       },
       {
         "nivel": 12,
@@ -2507,11 +2482,6 @@
         "descricao": "Bônus na CA aumenta para +3."
       },
       {
-        "nivel": 15,
-        "nome": "Movimento Rápido (+15m)",
-        "descricao": "Deslocamento aumenta para +15m."
-      },
-      {
         "nivel": 16,
         "nome": "Alvo Confuso (50%)",
         "descricao": "Chance de redirecionar ataques para oponente agarrado aumenta para 50%."
@@ -2532,14 +2502,14 @@
         "descricao": "Pro Chão! pode ser usado sem qualquer penalidade."
       },
       {
-        "nivel": 18,
-        "nome": "Finalizar Aprimorado",
-        "descricao": "Precisa apenas ter derrubado OU agarrado o oponente na rodada anterior para tentar finalizá-lo."
+        "nivel": 17,
+        "nome": "Corpo Atemporal",
+        "descricao": "Sem penalidades de envelhecimento e imune a envelhecimento mágico."
       },
       {
         "nivel": 18,
-        "nome": "Movimento Rápido (+18m)",
-        "descricao": "Deslocamento aumenta para +18m."
+        "nome": "Finalizar Aprimorado",
+        "descricao": "Precisa apenas ter derrubado OU agarrado o oponente na rodada anterior para tentar finalizá-lo."
       },
       {
         "nivel": 19,
@@ -2681,6 +2651,11 @@
         "nivel": 11,
         "nome": "Espezinhar",
         "descricao": "No 11° nível, escolha uma condição desvantajosa (bêbado, vendado, de costas, etc. que imponha -4 no ataque). Lutando nela, as penalidades são anuladas e ganha 2 pontos de ação extras até o fim do combate. No 20° nível dobra margem de ameaça e +1 multiplicador de crítico."
+      },
+      {
+        "nivel": 12,
+        "nome": "Movimento Rápido (+12m)",
+        "descricao": "Deslocamento aumenta para +12m."
       },
       {
         "nivel": 13,
@@ -3709,18 +3684,18 @@
       },
       {
         "nivel": 16,
-        "nome": "Espadas Ancestrais (+9)",
-        "descricao": "Bônus mágico de sua arma ancestral aumenta para +9."
-      },
-      {
-        "nivel": 16,
         "nome": "Golpe de Três Mãos (+6)",
         "descricao": "O bônus no dano com armas de duas mãos aumenta para +6."
       },
       {
+        "nivel": 17,
+        "nome": "Espadas Ancestrais (+9)",
+        "descricao": "Bônus mágico de sua arma ancestral aumenta para +9."
+      },
+      {
         "nivel": 18,
         "nome": "Faça o seu Pior",
-        "descricao": "A partir do 18° nível, com ação completa faça testes de Força e Constituição: recebe RD igual ao teste de Con contra o próximo golpe em até 3 rodadas e faz um ataque imediato ao ser atingido com bônus no dano igual ao teste de Força."
+        "descricao": "A partir do 18° nível, com ação completa faça testes de Força e Constituição: recebe RD igual ao teste de Con contra o próximo ataque corpo-a-corpo que sofrer em até 3 rodadas e pode fazer um ataque imediato após ser atingido com bônus no dano igual ao teste de Força."
       },
       {
         "nivel": 19,
@@ -3764,6 +3739,11 @@
         "descricao": "Antes de atirar, pode usar uma ação de movimento para se concentrar e alcançar o foco através de manobras (acumulam entre si, mas não consigo mesmas):\n• Saque Lento: +4 no próximo ataque (+Sabedoria a partir do 11° nível).\n• Puxada Lenta: +4 no próximo dano (+Sabedoria a partir do 11° nível).\n• Mira Lenta: +2 na margem de ameaça (+4 a partir do 19° nível)."
       },
       {
+        "nivel": 2,
+        "nome": "Grito de Kiai",
+        "descricao": "No 2º nível, você aprende a emitir um poderoso grito marcial que torna seus golpes devastadores. Como uma ação livre, você recebe +2 nas jogadas de ataque e dano durante uma rodada. Pode ser usada um número de vezes por dia igual a 1 + modificador de Sabedoria."
+      },
+      {
         "nivel": 3,
         "nome": "Espadas Ancestrais (+2)",
         "descricao": "Bônus mágico aumenta para +2."
@@ -3799,6 +3779,11 @@
         "descricao": "Seu bônus em testes de Cavalgar aumenta para +8."
       },
       {
+        "nivel": 10,
+        "nome": "Grito de Kiai Aprimorado",
+        "descricao": "No 10º nível, o bônus fornecido pelo Grito de Kiai nas jogadas de ataque e dano aumenta para +4."
+      },
+      {
         "nivel": 11,
         "nome": "Espadas Ancestrais (+6)",
         "descricao": "Bônus mágico aumenta para +6."
@@ -3827,6 +3812,11 @@
         "nivel": 17,
         "nome": "Espadas Ancestrais (+9)",
         "descricao": "Bônus mágico aumenta para +9."
+      },
+      {
+        "nivel": 18,
+        "nome": "Grito de Kiai Maior",
+        "descricao": "No 18º nível, o bônus fornecido pelo Grito de Kiai nas jogadas de ataque e dano aumenta para +6."
       },
       {
         "nivel": 19,
@@ -3870,6 +3860,11 @@
         "descricao": "No 2° nível, recebe um bônus de +4 em testes de Atletismo para nadar."
       },
       {
+        "nivel": 2,
+        "nome": "Grito de Kiai",
+        "descricao": "No 2º nível, você aprende a emitir um poderoso grito marcial que torna seus golpes devastadores. Como uma ação livre, você recebe +2 nas jogadas de ataque e dano durante uma rodada. Pode ser usada um número de vezes por dia igual a 1 + modificador de Sabedoria."
+      },
+      {
         "nivel": 3,
         "nome": "Bloqueio Ambidestro",
         "descricao": "No 3° nível, você recebe o talento Bloqueio Ambidestro."
@@ -3910,6 +3905,11 @@
         "descricao": "Bônus mágico aumenta para +5."
       },
       {
+        "nivel": 10,
+        "nome": "Grito de Kiai Aprimorado",
+        "descricao": "No 10º nível, o bônus fornecido pelo Grito de Kiai nas jogadas de ataque e dano aumenta para +4."
+      },
+      {
         "nivel": 11,
         "nome": "Apenas Respingos no Lago",
         "descricao": "A partir do 11° nível, usando duas armas, 1 vez por rodada pode aparar um ataque físico à distância fazendo uma jogada de ataque contra o ataque do projétil: vitória apara e evita o ataque."
@@ -3948,6 +3948,11 @@
         "nivel": 17,
         "nome": "Espadas Ancestrais (+9)",
         "descricao": "Bônus mágico aumenta para +9."
+      },
+      {
+        "nivel": 18,
+        "nome": "Grito de Kiai Maior",
+        "descricao": "No 18º nível, o bônus fornecido pelo Grito de Kiai nas jogadas de ataque e dano aumenta para +6."
       },
       {
         "nivel": 19,
@@ -4279,12 +4284,12 @@
       {
         "nivel": 1,
         "nome": "Mistérios Arcanos",
-        "descricao": "Você recebe um talento de magia. No 5º nível, e a cada cinco níveis seguintes (10º e 15º), recebe outro talento de magia."
+        "descricao": "Você recebe um talento de magia. No 5º nível, e a cada cinco níveis seguintes (10º, 15º e 20º), recebe outro talento de magia."
       },
       {
         "nivel": 1,
         "nome": "Vínculo Arcano",
-        "descricao": "Escolha entre ter um elo com um item ou com um animal. Uma vez feita, esta escolha não pode ser mudada.\n• Item de Poder: Se escolher um item, você recebe um objeto à sua escolha (varinha, cajado, livro, chapéu, amuleto ou arma). Pode ser usado para lançar, uma vez por dia, qualquer magia que você conheça sem gastar PM (incluindo custos extras de talentos metamágicos). Para lançar qualquer magia sem estar usando ou segurando o item, precisa fazer um teste de Identificar Magia (CD 15 + nível da magia); se falhar, a magia não funciona, mas gasta os PM mesmo assim. O item de poder tem redução de dano 10 e PV iguais a metade dos PV máximos do mago. Se o item é destruído, você fica atordoado por 1d4 rodadas. Construir um novo item consome uma semana de trabalho e 100 TO.\n• Familiar: Se escolher um animal, recebe um familiar mágico com o qual pode se comunicar telepaticamente a até 1km (obedece suas ordens). Se o familiar morre, você fica atordoado por 1d4 rodadas; pode invocar um novo familiar com ritual de um dia inteiro e 100 TO em ingredientes. Estatísticas: animal 1, N, Mínimo; desl. 9m; PV (metade dos PV do mago); CA 14; mordida +4 (1); Fort +2, Ref +4, Von +1; For 4, Des 15, Con 10, Int 4, Sab 12, Car 6; Percepção +5; Acuidade com Arma. Cada animal concede uma habilidade especial: Cobra (Treino ou Foco em Enganação), Coruja (voo 12m e visão na penumbra), Corvo (voo 12m e Vontade de Ferro), Falcão (voo 12m e Treino ou Foco em Percepção), Gato (Treino ou Foco em Furtividade), Morcego (voo 12m e visão no escuro 18m), Rato (Fortitude Maior) ou Sapo (Vitalidade)."
+        "descricao": "Escolha entre ter um elo com um item ou com um animal. Uma vez feita, esta escolha não pode ser mudada.\n• Item de Poder: Se escolher um item, você recebe um objeto à sua escolha (varinha, cajado, livro, chapéu, amuleto ou arma). Pode ser usado para lançar, uma vez por dia, qualquer magia que você conheça sem gastar PM (incluindo custos extras de talentos metamágicos). Para lançar qualquer magia sem estar usando ou segurando o item, precisa fazer um teste de Identificar Magia (CD 15 + nível da magia); se falhar, a magia não funciona, mas gasta os PM mesmo assim. O item de poder tem dureza 10 e PV iguais a metade dos PV máximos do mago. Caso seja danificado, é restaurado na próxima preparação de magias. Se o item é destruído, você fica atordoado por 1d4 rodadas. Construir um novo item consome uma semana de trabalho e 100 TO.\n• Familiar: Se escolher um animal, recebe um familiar mágico com o qual pode se comunicar telepaticamente a até 1km (obedece suas ordens). Se o familiar morre, você fica atordoado por 1d4 rodadas; pode invocar um novo familiar com ritual de um dia inteiro e 100 TO em ingredientes. Estatísticas: animal 1, N, Mínimo; desl. 9m; PV (metade dos PV do mago); CA 14; mordida +4 (1); Fort +2, Ref +4, Von +1; For 4, Des 15, Con 10, Int 4, Sab 12, Car 6; Percepção +5; Acuidade com Arma. Cada animal concede uma habilidade especial: Cobra (Treino ou Foco em Enganação), Coruja (voo 12m e visão na penumbra), Corvo (voo 12m e Vontade de Ferro), Falcão (voo 12m e Treino ou Foco em Percepção), Gato (Treino ou Foco em Furtividade), Morcego (voo 12m e visão no escuro 18m), Rato (Fortitude Maior) ou Sapo (Vitalidade)."
       },
       {
         "nivel": 1,
@@ -4308,8 +4313,8 @@
       },
       {
         "nivel": 20,
-        "nome": "Linhagem Sobrenatural",
-        "descricao": "No 20º nível, o mago recebe a habilidade de 20º nível da Linhagem Sobrenatural do Feiticeiro (conforme a tabela oficial do Módulo Básico)."
+        "nome": "Mistérios Arcanos",
+        "descricao": "Você recebe um talento de magia adicional."
       }
     ],
     "pmInicial": "1 + mod. Inteligência"
@@ -4323,49 +4328,49 @@
     "pmPorNivel": 3,
     "bba": "1/2 por nível (baixo)",
     "preRequisitos": "Tendência não Bondosa.",
-    "proficiencias": "Armas simples. Nenhuma armadura ou escudo.",
-    "descricao": "Estudioso dos segredos da vida e da morte. Ao contrário dos outros especialistas, possui um Gadanho Negro como item de poder exclusivo e opções mortais de mistérios arcanos.",
+    "proficiencias": "Usar Armas (simples), Vontade de Ferro.",
+    "descricao": "Estudioso dos segredos da vida e da morte. Especializado em necromancia e energia negativa, pode optar pelo Gadanho Negro como item de poder e por servos mortos-vivos através de seus mistérios arcanos.",
     "livroFonte": "Manual do Arcano",
     "habilidades": [
       {
         "nivel": 1,
         "nome": "Magias Arcanas (Grimório)",
-        "descricao": "Você pode lançar magias arcanas através de preparação diária em seu grimório.\n• Habilidade-Chave: Inteligência (determina a CD dos testes de resistência contra suas magias: CD 10 + 1/2 nível + mod. Int).\n• Pontos de Magia Iniciais: Você começa com 1 + modificador de Inteligência PM no 1º nível, e recebe 3 PM por nível seguinte.\n• Magias Conhecidas: No 1º nível você conhece 5 truques (nível 0) e 3 + mod. Inteligência magias de 1º nível. A cada novo nível alcançado, aprende duas novas magias de qualquer nível que possa lançar.\n• Níveis de Magia: No 1º nível lança magias de nível 0 e 1º nível. A cada dois níveis seguintes, você pode lançar magias um nível acima: no 3º nível lança magias de 2º nível, no 5º nível lança magias de 3º nível e assim por diante até o 17º nível, quando pode lançar magias de 9º nível.\n• Preparação Diária: Requer 1 hora diária de estudo do grimório para alocar seus PM nas magias preparadas para o dia."
+        "descricao": "Você pode lançar magias arcanas através de preparação diária em seu grimório.\n• Habilidade-Chave: Inteligência (CD 10 + nível da magia + mod. Int).\n• Pontos de Magia: 1 + modificador de Inteligência PM no 1º nível, e +3 PM por nível seguinte.\n• Magias Conhecidas (1º nível): 5 truques (nível 0) e 3 + mod. Inteligência magias de 1º nível, sendo pelo menos 3 de necromancia e nenhuma de encantamento.\n• Magias por Nível: A cada novo nível alcançado, aprende 1 magia de necromancia + 1 magia de qualquer escola, exceto encantamento.\n• Níveis de Magia: Lança nível 0 e 1º nível no 1º nível; +1 nível de magia a cada dois níveis (3º: 2º nível, ..., 17º: 9º nível).\n• Preparação Diária: Requer 1 hora diária de estudo para gastar seus PM nas magias preparadas para o dia."
       },
       {
         "nivel": 1,
         "nome": "Especialização: Necromancia (Escola Proibida: Encantamento)",
-        "descricao": "Você concentra seus estudos arcanos na escola Necromancia. Por outro lado, nunca pode aprender magias da escola Encantamento, nem mesmo através de talentos ou multiclasse."
+        "descricao": "Você concentra seus estudos arcanos na escola Necromancia. Sua escola proibida é Encantamento — você não pode aprender nem lançar magias de encantamento."
       },
       {
         "nivel": 1,
-        "nome": "Vínculo Arcano Especial",
-        "descricao": "Escolha entre ter um elo com um Item de Poder ou com um Familiar (esta escolha não pode ser alterada).\n• Item de Poder: Você recebe um objeto à sua escolha (varinha, cajado, livro, chapéu, amuleto ou arma). Pode ser usado 1 vez por dia para lançar qualquer magia que você conheça sem gastar PM (incluindo custos de talentos metamágicos). Para lançar qualquer magia sem estar empunhando ou vestindo o item, você deve passar em um teste de Identificar Magia (CD 15 + nível da magia) ou a magia falha (gastando os PM mesmo assim). O item tem dureza 10 e PV iguais a metade dos seus PV máximos. Se o item for destruído, você fica atordoado por 1d4 rodadas; construir um substituto consome uma semana de trabalho e 100 TO.\n• Familiar: Você recebe um animal mágico com o qual se comunica telepaticamente a até 1km e que possui PV iguais a metade dos seus máximos. Se o familiar morrer, você fica atordoado por 1d4 rodadas; invocar outro exige um ritual de 1 dia inteiro e 100 TO. Cada tipo de animal concede um benefício específico permanente ao mago: Cobra (+Treino ou Foco em Enganação), Coruja (voo 12m e visão na penumbra), Corvo (voo 12m e talento Vontade de Ferro), Falcão (voo 12m e +Treino ou Foco em Percepção), Gato (+Treino ou Foco em Furtividade), Morcego (voo 12m e visão no escuro 18m), Rato (talento Fortitude Maior) ou Sapo (talento Vitalidade)."
+        "nome": "Vínculo Arcano",
+        "descricao": "Escolha entre ter um elo com um Item de Poder ou com um Familiar (esta escolha não pode ser mudada). Você pode escolher tanto opções da lista padrão de Mago quanto as opções exclusivas de Necromante:\n• Item de Poder: Pode escolher um objeto da lista de Mago (varinha, cajado, livro, chapéu, amuleto ou arma) ou substituí-lo pelo Gadanho Negro (através do Mistério Arcano Gadanho Negro). Um Item de Poder comum pode ser usado 1 vez por dia para lançar qualquer magia que você conheça sem gastar PM (incluindo custos extras de talentos metamágicos). Para lançar qualquer magia sem estar usando ou segurando o item, precisa passar em Identificar Magia (CD 15 + nível da magia) ou a magia falha (gastando os PM). Tem dureza 10 e PV iguais à metade dos seus PV máximos; se danificado, restaura na próxima preparação; se destruído, fica atordoado por 1d4 rodadas (reconstruir custa 1 semana e 100 TO).\n• Familiar: Pode escolher um familiar da lista padrão de Mago ou optar por um Lacaio Funesto ou Montaria Esquelética (através de seus Mistérios Arcanos). Familiar padrão: animal mágico com comunicação telepática a até 1km e PV iguais à metade dos seus máximos (se morrer, fica atordoado por 1d4 rodadas; invocar novo custa 1 dia e 100 TO). Estatísticas padrão: animal 1, N, Mínimo; desl. 9m; CA 14; mordida +4 (1); Fort +2, Ref +4, Von +1; For 4, Des 15, Con 10, Int 4, Sab 12, Car 6; Percepção +5; Acuidade com Arma. Opções de Mago: Cobra (Treino ou Foco em Enganação), Coruja (voo 12m e visão na penumbra), Corvo (voo 12m e Vontade de Ferro), Falcão (voo 12m e Treino ou Foco em Percepção), Gato (Treino ou Foco em Furtividade), Morcego (voo 12m e visão no escuro 18m), Rato (Fortitude Maior) ou Sapo (Vitalidade)."
       },
       {
         "nivel": 1,
-        "nome": "Mistério Arcano (1º nível)",
-        "descricao": "Pode escolher um talento de magia/metamágico OU uma das habilidades exclusivas de sua especialização:\n• Gadanho Negro: Foice negra mágica que causa 2d4 (19-20/x4), bônus mágico +1 (+1 a cada 5 níveis) e cura metade do dano em PV.\n• Armadura de Ossos: Gasta 1 PM para criar armadura de ossos (+4 CA, +1 CA extra por PM adicional até +1/3 do nível de necromante).\n• Carisma Mortal: Permite usar Diplomacia/Enganação com mortos-vivos sem penalidade na primeira rodada (Pré-req: 10º nível, Língua dos Mortos).\n• Carrasco dos Mortos: Recebe Inimigo Predileto (mortos-vivos) de ranger (+2 nas jogadas de dano e testes).\n• Ceifador de Almas: Abate com gadanho negro recupera PV total do dano e lança Drenar Força Vital sem custo de PM (Pré-req: 10º nível, Gadanho Negro).\n• Horda Cinzenta: Controla o dobro da quantidade normal de níveis de mortos-vivos.\n• Lacaio Funesto: Cria ou adquire um servo esquelético inteligente permanente.\n• Lich: Transcende a mortalidade através de um filactério e torna-se um lich morto-vivo (Pré-req: 15º nível).\n• Língua dos Mortos: Pode se comunicar com qualquer criatura morta-viva.\n• Mais Forte que a Morte: Testes de Fortitude para resistir à morte recebem bônus de +4.\n• Montaria Esquelética: Invoca um corcel esquelético dócil para transporte rápido.\n• Morte Insistente: Magias de necromancia ignoram imunidade a dano negativo de criaturas vivas.\n• Necropotência: Magias de necromancia têm sua CD aumentada em +2.\n• Proteção Positiva: Reduz a metade todo dano sofrido por energia positiva.\n• Seguidores Funestos: Mortos-vivos sob seu comando recebem +2 em ataques e resistências."
+        "nome": "Mistérios Arcanos",
+        "descricao": "No 1º nível, e a cada cinco níveis seguintes (5º, 10º, 15º e 20º), você recebe um talento de magia OU pode escolher uma das habilidades exclusivas de Necromante abaixo (desde que cumpra seus pré-requisitos):\n• Armadura de Ossos: Gasta ação padrão e PM para invocar uma proteção mágica temporária feita de ossos unidos por energia negativa, aumentando sua CA sem contar como uma magia tradicional.\n• Carisma Mortal (Pré-req: 10º nível de necromante, Língua dos Mortos): Permite usar perícias de interação social (Diplomacia ou Enganação) com mortos-vivos na primeira rodada de combate, tratando-os como seres vivos.\n• Carrasco dos Mortos (Pré-req: 10º nível de necromante, Língua dos Mortos): Recebe a habilidade Inimigo Predileto (mortos-vivos), como um ranger (ou aumenta o bônus se já possuir).\n• Ceifador de Almas (Pré-req: 10º nível de necromante, Gadanho Negro): Sempre que deixa um oponente inconsciente com o Gadanho Negro, recupera PV iguais ao dano total causado e lança Drenar Força Vital sem custo de PM.\n• Gadanho Negro: Substitui seu Item de Poder por uma foice mágica de duas mãos (2d4 corte, 19-20/x4) que recebe bônus mágicos progressivos conforme seu nível de necromante.\n• Horda Cinzenta (Pré-req: 5º nível de necromante): Dobra a capacidade de controle de mortos-vivos, permitindo comandar um total de níveis de mortos-vivos igual ao quádruplo do seu nível.\n• Lacaio Funesto: Substitui o familiar comum por um esqueleto ajudante com PV iguais aos seus e bônus baseados no seu nível de necromante.\n• Lich: Permite realizar o Ritual do Lich para transcender a mortalidade e tornar-se um morto-vivo lich.\n• Língua dos Mortos: Permite se comunicar livremente com quaisquer mortos-vivos (mesmo sem valor de Inteligência) e usar perícias baseadas em Carisma neles.\n• Mais Forte que a Morte (Pré-req: 10º nível de necromante): Recebe bônus em testes de resistência contra atordoamento, doenças, venenos, paralisia, fadiga e sono, além de 25% de chance de ignorar acertos críticos ou ataques furtivos.\n• Montaria Esquelética: Substitui o familiar comum por um cavalo esquelético que funciona como montaria a seu serviço.\n• Morte Insistente (Pré-req: 5º nível de necromante): Ignora todos os efeitos da magia Proteção contra a Morte usada por seus oponentes.\n• Necropotência (Pré-req: 5º nível de necromante): Adiciona seu modificador de Inteligência ao dano de todas as suas magias da escola Necromancia (apenas magias que causam dano).\n• Proteção Positiva: Você não sofre nenhum efeito das magias Drenar Energia e Drenar Temporário, e nunca recebe níveis negativos por energia negativa.\n• Seguidores Funestos (Pré-req: Liderança [seguidores]): Todos os seus seguidores obtidos por Liderança passam a ser mortos-vivos, mantendo a mesma quantidade total de níveis com o modelo esqueleto ou zumbi (à sua escolha)."
       },
       {
         "nivel": 5,
-        "nome": "Mistério Arcano (5º nível)",
-        "descricao": "Pode escolher um talento de magia/metamágico OU uma das habilidades exclusivas de sua especialização:\n• Gadanho Negro: Foice negra mágica que causa 2d4 (19-20/x4), bônus mágico +1 (+1 a cada 5 níveis) e cura metade do dano em PV.\n• Armadura de Ossos: Gasta 1 PM para criar armadura de ossos (+4 CA, +1 CA extra por PM adicional até +1/3 do nível de necromante).\n• Carisma Mortal: Permite usar Diplomacia/Enganação com mortos-vivos sem penalidade na primeira rodada (Pré-req: 10º nível, Língua dos Mortos).\n• Carrasco dos Mortos: Recebe Inimigo Predileto (mortos-vivos) de ranger (+2 nas jogadas de dano e testes).\n• Ceifador de Almas: Abate com gadanho negro recupera PV total do dano e lança Drenar Força Vital sem custo de PM (Pré-req: 10º nível, Gadanho Negro).\n• Horda Cinzenta: Controla o dobro da quantidade normal de níveis de mortos-vivos.\n• Lacaio Funesto: Cria ou adquire um servo esquelético inteligente permanente.\n• Lich: Transcende a mortalidade através de um filactério e torna-se um lich morto-vivo (Pré-req: 15º nível).\n• Língua dos Mortos: Pode se comunicar com qualquer criatura morta-viva.\n• Mais Forte que a Morte: Testes de Fortitude para resistir à morte recebem bônus de +4.\n• Montaria Esquelética: Invoca um corcel esquelético dócil para transporte rápido.\n• Morte Insistente: Magias de necromancia ignoram imunidade a dano negativo de criaturas vivas.\n• Necropotência: Magias de necromancia têm sua CD aumentada em +2.\n• Proteção Positiva: Reduz a metade todo dano sofrido por energia positiva.\n• Seguidores Funestos: Mortos-vivos sob seu comando recebem +2 em ataques e resistências."
+        "nome": "Mistérios Arcanos",
+        "descricao": "Você recebe um talento de magia adicional ou um Mistério Arcano de Necromante (desde que cumpra os pré-requisitos)."
       },
       {
         "nivel": 10,
-        "nome": "Mistério Arcano (10º nível)",
-        "descricao": "Pode escolher um talento de magia/metamágico OU uma das habilidades exclusivas de sua especialização:\n• Gadanho Negro: Foice negra mágica que causa 2d4 (19-20/x4), bônus mágico +1 (+1 a cada 5 níveis) e cura metade do dano em PV.\n• Armadura de Ossos: Gasta 1 PM para criar armadura de ossos (+4 CA, +1 CA extra por PM adicional até +1/3 do nível de necromante).\n• Carisma Mortal: Permite usar Diplomacia/Enganação com mortos-vivos sem penalidade na primeira rodada (Pré-req: 10º nível, Língua dos Mortos).\n• Carrasco dos Mortos: Recebe Inimigo Predileto (mortos-vivos) de ranger (+2 nas jogadas de dano e testes).\n• Ceifador de Almas: Abate com gadanho negro recupera PV total do dano e lança Drenar Força Vital sem custo de PM (Pré-req: 10º nível, Gadanho Negro).\n• Horda Cinzenta: Controla o dobro da quantidade normal de níveis de mortos-vivos.\n• Lacaio Funesto: Cria ou adquire um servo esquelético inteligente permanente.\n• Lich: Transcende a mortalidade através de um filactério e torna-se um lich morto-vivo (Pré-req: 15º nível).\n• Língua dos Mortos: Pode se comunicar com qualquer criatura morta-viva.\n• Mais Forte que a Morte: Testes de Fortitude para resistir à morte recebem bônus de +4.\n• Montaria Esquelética: Invoca um corcel esquelético dócil para transporte rápido.\n• Morte Insistente: Magias de necromancia ignoram imunidade a dano negativo de criaturas vivas.\n• Necropotência: Magias de necromancia têm sua CD aumentada em +2.\n• Proteção Positiva: Reduz a metade todo dano sofrido por energia positiva.\n• Seguidores Funestos: Mortos-vivos sob seu comando recebem +2 em ataques e resistências."
+        "nome": "Mistérios Arcanos",
+        "descricao": "Você recebe um talento de magia adicional ou um Mistério Arcano de Necromante (desde que cumpra os pré-requisitos)."
       },
       {
         "nivel": 15,
-        "nome": "Mistério Arcano (15º nível)",
-        "descricao": "Pode escolher um talento de magia/metamágico OU uma das habilidades exclusivas de sua especialização:\n• Gadanho Negro: Foice negra mágica que causa 2d4 (19-20/x4), bônus mágico +1 (+1 a cada 5 níveis) e cura metade do dano em PV.\n• Armadura de Ossos: Gasta 1 PM para criar armadura de ossos (+4 CA, +1 CA extra por PM adicional até +1/3 do nível de necromante).\n• Carisma Mortal: Permite usar Diplomacia/Enganação com mortos-vivos sem penalidade na primeira rodada (Pré-req: 10º nível, Língua dos Mortos).\n• Carrasco dos Mortos: Recebe Inimigo Predileto (mortos-vivos) de ranger (+2 nas jogadas de dano e testes).\n• Ceifador de Almas: Abate com gadanho negro recupera PV total do dano e lança Drenar Força Vital sem custo de PM (Pré-req: 10º nível, Gadanho Negro).\n• Horda Cinzenta: Controla o dobro da quantidade normal de níveis de mortos-vivos.\n• Lacaio Funesto: Cria ou adquire um servo esquelético inteligente permanente.\n• Lich: Transcende a mortalidade através de um filactério e torna-se um lich morto-vivo (Pré-req: 15º nível).\n• Língua dos Mortos: Pode se comunicar com qualquer criatura morta-viva.\n• Mais Forte que a Morte: Testes de Fortitude para resistir à morte recebem bônus de +4.\n• Montaria Esquelética: Invoca um corcel esquelético dócil para transporte rápido.\n• Morte Insistente: Magias de necromancia ignoram imunidade a dano negativo de criaturas vivas.\n• Necropotência: Magias de necromancia têm sua CD aumentada em +2.\n• Proteção Positiva: Reduz a metade todo dano sofrido por energia positiva.\n• Seguidores Funestos: Mortos-vivos sob seu comando recebem +2 em ataques e resistências."
+        "nome": "Mistérios Arcanos",
+        "descricao": "Você recebe um talento de magia adicional ou um Mistério Arcano de Necromante (desde que cumpra os pré-requisitos)."
       },
       {
         "nivel": 20,
-        "nome": "Mistério Arcano (20º nível)",
-        "descricao": "Pode escolher um talento de magia/metamágico OU uma das habilidades exclusivas de sua especialização:\n• Gadanho Negro: Foice negra mágica que causa 2d4 (19-20/x4), bônus mágico +1 (+1 a cada 5 níveis) e cura metade do dano em PV.\n• Armadura de Ossos: Gasta 1 PM para criar armadura de ossos (+4 CA, +1 CA extra por PM adicional até +1/3 do nível de necromante).\n• Carisma Mortal: Permite usar Diplomacia/Enganação com mortos-vivos sem penalidade na primeira rodada (Pré-req: 10º nível, Língua dos Mortos).\n• Carrasco dos Mortos: Recebe Inimigo Predileto (mortos-vivos) de ranger (+2 nas jogadas de dano e testes).\n• Ceifador de Almas: Abate com gadanho negro recupera PV total do dano e lança Drenar Força Vital sem custo de PM (Pré-req: 10º nível, Gadanho Negro).\n• Horda Cinzenta: Controla o dobro da quantidade normal de níveis de mortos-vivos.\n• Lacaio Funesto: Cria ou adquire um servo esquelético inteligente permanente.\n• Lich: Transcende a mortalidade através de um filactério e torna-se um lich morto-vivo (Pré-req: 15º nível).\n• Língua dos Mortos: Pode se comunicar com qualquer criatura morta-viva.\n• Mais Forte que a Morte: Testes de Fortitude para resistir à morte recebem bônus de +4.\n• Montaria Esquelética: Invoca um corcel esquelético dócil para transporte rápido.\n• Morte Insistente: Magias de necromancia ignoram imunidade a dano negativo de criaturas vivas.\n• Necropotência: Magias de necromancia têm sua CD aumentada em +2.\n• Proteção Positiva: Reduz a metade todo dano sofrido por energia positiva.\n• Seguidores Funestos: Mortos-vivos sob seu comando recebem +2 em ataques e resistências."
+        "nome": "Mistérios Arcanos",
+        "descricao": "Você recebe um talento de magia adicional ou um Mistério Arcano de Necromante (desde que cumpra os pré-requisitos)."
       }
     ],
     "pmInicial": "1 + mod. Inteligência",
@@ -4380,49 +4385,49 @@
     "pmPorNivel": 3,
     "bba": "1/2 por nível (baixo)",
     "preRequisitos": "Tendência não Leal.",
-    "proficiencias": "Armas simples. Nenhuma armadura ou escudo.",
+    "proficiencias": "Usar Armas (simples), Vontade de Ferro.",
     "descricao": "Artista dos reflexos, quimeras e distorções da percepção, criando ilusões indistinguíveis da realidade.",
     "livroFonte": "Manual do Arcano",
     "habilidades": [
       {
         "nivel": 1,
         "nome": "Magias Arcanas (Grimório)",
-        "descricao": "Você pode lançar magias arcanas através de preparação diária em seu grimório.\n• Habilidade-Chave: Inteligência (determina a CD dos testes de resistência contra suas magias: CD 10 + 1/2 nível + mod. Int).\n• Pontos de Magia Iniciais: Você começa com 1 + modificador de Inteligência PM no 1º nível, e recebe 3 PM por nível seguinte.\n• Magias Conhecidas: No 1º nível você conhece 5 truques (nível 0) e 3 + mod. Inteligência magias de 1º nível. A cada novo nível alcançado, aprende duas novas magias de qualquer nível que possa lançar.\n• Níveis de Magia: No 1º nível lança magias de nível 0 e 1º nível. A cada dois níveis seguintes, você pode lançar magias um nível acima: no 3º nível lança magias de 2º nível, no 5º nível lança magias de 3º nível e assim por diante até o 17º nível, quando pode lançar magias de 9º nível.\n• Preparação Diária: Requer 1 hora diária de estudo do grimório para alocar seus PM nas magias preparadas para o dia."
+        "descricao": "Você pode lançar magias arcanas através de preparação diária em seu grimório.\n• Habilidade-Chave: Inteligência (CD 10 + nível da magia + mod. Int).\n• Pontos de Magia: 1 + modificador de Inteligência PM no 1º nível, e +3 PM por nível seguinte.\n• Magias Conhecidas (1º nível): 5 truques (nível 0) e 3 + mod. Inteligência magias de 1º nível, sendo pelo menos 3 de ilusão e nenhuma de invocação.\n• Magias por Nível: A cada novo nível alcançado, aprende 1 magia de ilusão + 1 magia de qualquer escola, exceto invocação.\n• Níveis de Magia: Lança nível 0 e 1º nível no 1º nível; +1 nível de magia a cada dois níveis (3º: 2º nível, ..., 17º: 9º nível).\n• Preparação Diária: Requer 1 hora diária de estudo para gastar seus PM nas magias preparadas para o dia."
       },
       {
         "nivel": 1,
         "nome": "Especialização: Ilusão (Escola Proibida: Invocação)",
-        "descricao": "Você concentra seus estudos arcanos na escola Ilusão. Por outro lado, nunca pode aprender magias da escola Invocação, nem mesmo através de talentos ou multiclasse."
+        "descricao": "Você concentra seus estudos arcanos na escola Ilusão. Sua escola proibida é Invocação — você não pode aprender nem lançar magias de invocação."
       },
       {
         "nivel": 1,
-        "nome": "Vínculo Arcano Especial",
-        "descricao": "Escolha entre ter um elo com um Item de Poder ou com um Familiar (esta escolha não pode ser alterada).\n• Item de Poder: Você recebe um objeto à sua escolha (varinha, cajado, livro, chapéu, amuleto ou arma). Pode ser usado 1 vez por dia para lançar qualquer magia que você conheça sem gastar PM (incluindo custos de talentos metamágicos). Para lançar qualquer magia sem estar empunhando ou vestindo o item, você deve passar em um teste de Identificar Magia (CD 15 + nível da magia) ou a magia falha (gastando os PM mesmo assim). O item tem dureza 10 e PV iguais a metade dos seus PV máximos. Se o item for destruído, você fica atordoado por 1d4 rodadas; construir um substituto consome uma semana de trabalho e 100 TO.\n• Familiar: Você recebe um animal mágico com o qual se comunica telepaticamente a até 1km e que possui PV iguais a metade dos seus máximos. Se o familiar morrer, você fica atordoado por 1d4 rodadas; invocar outro exige um ritual de 1 dia inteiro e 100 TO. Cada tipo de animal concede um benefício específico permanente ao mago: Cobra (+Treino ou Foco em Enganação), Coruja (voo 12m e visão na penumbra), Corvo (voo 12m e talento Vontade de Ferro), Falcão (voo 12m e +Treino ou Foco em Percepção), Gato (+Treino ou Foco em Furtividade), Morcego (voo 12m e visão no escuro 18m), Rato (talento Fortitude Maior) ou Sapo (talento Vitalidade)."
+        "nome": "Vínculo Arcano",
+        "descricao": "Escolha entre ter um elo com um Item de Poder ou com um Familiar (esta escolha não pode ser mudada). Você pode escolher tanto opções da lista padrão de Mago quanto as exclusivas de Ilusionista:\n• Item de Poder: Objeto à sua escolha da lista padrão de Mago (varinha, cajado, livro, chapéu, amuleto ou arma). Pode ser usado 1 vez por dia para lançar qualquer magia que você conheça sem gastar PM (incluindo custos extras de talentos metamágicos). Para lançar qualquer magia sem estar usando ou segurando o item, precisa passar em Identificar Magia (CD 15 + nível da magia) ou a magia falha (gastando os PM). Tem dureza 10 e PV iguais à metade dos seus PV máximos; se danificado, restaura na próxima preparação; se destruído, fica atordoado por 1d4 rodadas (reconstruir custa 1 semana e 100 TO).\n• Familiar: Animal mágico com comunicação telepática a até 1km e PV iguais à metade dos seus máximos (se morrer, fica atordoado por 1d4 rodadas; invocar novo custa 1 dia e 100 TO). Estatísticas padrão: animal 1, N, Mínimo; desl. 9m; CA 14; mordida +4 (1); Fort +2, Ref +4, Von +1; For 4, Des 15, Con 10, Int 4, Sab 12, Car 6; Percepção +5; Acuidade com Arma.\n  - Opções de Ilusionista: Camaleão (+10 em testes de Enganação para disfarces), Lebre (a lebre possui o talento Aparência Inofensiva, e você recebe +2 em Reflexos), Mariposa (voo 12m e +2 em testes de Vontade contra medo) ou Raposa (+5 em testes de Intuição).\n  - Opções de Mago: Cobra (Treino ou Foco em Enganação), Coruja (voo 12m e visão na penumbra), Corvo (voo 12m e Vontade de Ferro), Falcão (voo 12m e Treino ou Foco em Percepção), Gato (Treino ou Foco em Furtividade), Morcego (voo 12m e visão no escuro 18m), Rato (Fortitude Maior) ou Sapo (Vitalidade)."
       },
       {
         "nivel": 1,
-        "nome": "Mistério Arcano (1º nível)",
-        "descricao": "Pode escolher um talento de magia/metamágico OU uma das habilidades exclusivas de sua especialização:\n• Ilusões Econômicas: Magias de ilusão custam -1 PM (mínimo 1 PM).\n• Detectar Amadorismo: Vê através de qualquer ilusão conjurada por conjurador de nível inferior.\n• Ilusões de Grandeza: Suas ilusões podem abranger áreas monumentais sem custo extra de PM.\n• Ilusões Poderosas: Aumenta a CD para desacreditar de suas ilusões em +2.\n• Invisibilidade Suprema: Invisibilidade não é dissipada ao atacar ou conjurar magias ofensivas.\n• Modelador de Sombras: Converte porcentagem de suas ilusões em dano físico real de sombra.\n• Não Fui Eu: Pode trocar de lugar com uma réplica ilusória ao ser alvejado por ataque.\n• Resíduo Ilusório: Deixa um clone falso que distrai oponentes ao se movimentar."
+        "nome": "Mistérios Arcanos",
+        "descricao": "No 1º nível, e a cada cinco níveis seguintes (5º, 10º, 15º e 20º), você recebe um talento de magia OU pode escolher uma das habilidades exclusivas de Ilusionista abaixo (desde que cumpra seus pré-requisitos):\n• Detectar Amadorismo (Pré-req: 5º nível de ilusionista): Recebe +4 em testes de Vontade contra ilusões e +4 em Intuição para perceber ilusões. Também pode fazer um teste de Percepção (CD 20) para detectar a posição aproximada de uma criatura invisível.\n• Ilusões de Grandeza (Pré-req: 5º nível de ilusionista): Sempre conta como personagem de 20º nível quando afetado por uma magia cujo efeito dependa do nível do alvo.\n• Ilusões Duradouras: Todas as suas magias de ilusão têm duração dobrada, como no talento Magia Estendida, sem custo extra em PM.\n• Ilusões Econômicas: Todas as suas magias de ilusão custam 1 PM a menos para serem lançadas (mínimo 1 PM), como no talento Dominar Magia.\n• Ilusões Monumentais (Pré-req: 5º nível de ilusionista): Ao lançar Imagem Silenciosa e suas versões aprimoradas, cria ilusão com área de até 8 cubos de 1,5m (em vez de 4 cubos).\n• Ilusões Poderosas: A CD dos testes de resistência contra suas magias de ilusão aumenta em +2, como no talento Foco em Magia.\n• Invisibilidade Suprema (Pré-req: 10º nível de ilusionista): Quando lança Invisibilidade, Invisibilidade Maior ou Invisibilidade em Massa, seus alvos não podem ser vistos por criaturas capazes de enxergar seres invisíveis (exceto ilusionistas de nível igual ou maior que o seu).\n• Modelador de Sombras (Pré-req: 10º nível de ilusionista): Recebe +4 em Furtividade em áreas de escuridão ou penumbra. Além disso, pode emular qualquer magia arcana de até 3º nível com Conjuração de Sombras, e até 7º nível com Conjuração de Sombras Maior.\n• Não Fui Eu (Pré-req: 5º nível de ilusionista, treinado em Enganação): Recebe o talento Magia Camuflada e, ao combinar Magia sem Gestos e Magia Silenciosa, ninguém percebe que você lançou a magia (exigindo teste de Intuição para notar).\n• Resíduo Ilusório: Sempre que lança uma magia da escola de ilusão, recebe automaticamente os benefícios da magia Nublar por um número de rodadas igual ao nível da magia lançada."
       },
       {
         "nivel": 5,
-        "nome": "Mistério Arcano (5º nível)",
-        "descricao": "Pode escolher um talento de magia/metamágico OU uma das habilidades exclusivas de sua especialização:\n• Ilusões Econômicas: Magias de ilusão custam -1 PM (mínimo 1 PM).\n• Detectar Amadorismo: Vê através de qualquer ilusão conjurada por conjurador de nível inferior.\n• Ilusões de Grandeza: Suas ilusões podem abranger áreas monumentais sem custo extra de PM.\n• Ilusões Poderosas: Aumenta a CD para desacreditar de suas ilusões em +2.\n• Invisibilidade Suprema: Invisibilidade não é dissipada ao atacar ou conjurar magias ofensivas.\n• Modelador de Sombras: Converte porcentagem de suas ilusões em dano físico real de sombra.\n• Não Fui Eu: Pode trocar de lugar com uma réplica ilusória ao ser alvejado por ataque.\n• Resíduo Ilusório: Deixa um clone falso que distrai oponentes ao se movimentar."
+        "nome": "Mistérios Arcanos",
+        "descricao": "Você recebe um talento de magia adicional ou um Mistério Arcano de Ilusionista (desde que cumpra os pré-requisitos)."
       },
       {
         "nivel": 10,
-        "nome": "Mistério Arcano (10º nível)",
-        "descricao": "Pode escolher um talento de magia/metamágico OU uma das habilidades exclusivas de sua especialização:\n• Ilusões Econômicas: Magias de ilusão custam -1 PM (mínimo 1 PM).\n• Detectar Amadorismo: Vê através de qualquer ilusão conjurada por conjurador de nível inferior.\n• Ilusões de Grandeza: Suas ilusões podem abranger áreas monumentais sem custo extra de PM.\n• Ilusões Poderosas: Aumenta a CD para desacreditar de suas ilusões em +2.\n• Invisibilidade Suprema: Invisibilidade não é dissipada ao atacar ou conjurar magias ofensivas.\n• Modelador de Sombras: Converte porcentagem de suas ilusões em dano físico real de sombra.\n• Não Fui Eu: Pode trocar de lugar com uma réplica ilusória ao ser alvejado por ataque.\n• Resíduo Ilusório: Deixa um clone falso que distrai oponentes ao se movimentar."
+        "nome": "Mistérios Arcanos",
+        "descricao": "Você recebe um talento de magia adicional ou um Mistério Arcano de Ilusionista (desde que cumpra os pré-requisitos)."
       },
       {
         "nivel": 15,
-        "nome": "Mistério Arcano (15º nível)",
-        "descricao": "Pode escolher um talento de magia/metamágico OU uma das habilidades exclusivas de sua especialização:\n• Ilusões Econômicas: Magias de ilusão custam -1 PM (mínimo 1 PM).\n• Detectar Amadorismo: Vê através de qualquer ilusão conjurada por conjurador de nível inferior.\n• Ilusões de Grandeza: Suas ilusões podem abranger áreas monumentais sem custo extra de PM.\n• Ilusões Poderosas: Aumenta a CD para desacreditar de suas ilusões em +2.\n• Invisibilidade Suprema: Invisibilidade não é dissipada ao atacar ou conjurar magias ofensivas.\n• Modelador de Sombras: Converte porcentagem de suas ilusões em dano físico real de sombra.\n• Não Fui Eu: Pode trocar de lugar com uma réplica ilusória ao ser alvejado por ataque.\n• Resíduo Ilusório: Deixa um clone falso que distrai oponentes ao se movimentar."
+        "nome": "Mistérios Arcanos",
+        "descricao": "Você recebe um talento de magia adicional ou um Mistério Arcano de Ilusionista (desde que cumpra os pré-requisitos)."
       },
       {
         "nivel": 20,
-        "nome": "Mistério Arcano (20º nível)",
-        "descricao": "Pode escolher um talento de magia/metamágico OU uma das habilidades exclusivas de sua especialização:\n• Ilusões Econômicas: Magias de ilusão custam -1 PM (mínimo 1 PM).\n• Detectar Amadorismo: Vê através de qualquer ilusão conjurada por conjurador de nível inferior.\n• Ilusões de Grandeza: Suas ilusões podem abranger áreas monumentais sem custo extra de PM.\n• Ilusões Poderosas: Aumenta a CD para desacreditar de suas ilusões em +2.\n• Invisibilidade Suprema: Invisibilidade não é dissipada ao atacar ou conjurar magias ofensivas.\n• Modelador de Sombras: Converte porcentagem de suas ilusões em dano físico real de sombra.\n• Não Fui Eu: Pode trocar de lugar com uma réplica ilusória ao ser alvejado por ataque.\n• Resíduo Ilusório: Deixa um clone falso que distrai oponentes ao se movimentar."
+        "nome": "Mistérios Arcanos",
+        "descricao": "Você recebe um talento de magia adicional ou um Mistério Arcano de Ilusionista (desde que cumpra os pré-requisitos)."
       }
     ],
     "pmInicial": "1 + mod. Inteligência",
@@ -4437,49 +4442,49 @@
     "pmPorNivel": 3,
     "bba": "1/2 por nível (baixo)",
     "preRequisitos": "Destreza 13.",
-    "proficiencias": "Armas simples. Nenhuma armadura ou escudo.",
-    "descricao": "Manipulador do contínuo do espaço-tempo em Arton, capaz de acelerar eventos, retardar inimigos e viajar entre momentos.",
+    "proficiencias": "Usar Armas (simples), Vontade de Ferro.",
+    "descricao": "Manipulador do contínuo do espaço-tempo em Arton, capaz de acelerar eventos, retardar inimigos e escapar de perigos através das dobras temporais.",
     "livroFonte": "Manual do Arcano",
     "habilidades": [
       {
         "nivel": 1,
         "nome": "Magias Arcanas (Grimório)",
-        "descricao": "Você pode lançar magias arcanas através de preparação diária em seu grimório.\n• Habilidade-Chave: Inteligência (determina a CD dos testes de resistência contra suas magias: CD 10 + 1/2 nível + mod. Int).\n• Pontos de Magia Iniciais: Você começa com 1 + modificador de Inteligência PM no 1º nível, e recebe 3 PM por nível seguinte.\n• Magias Conhecidas: No 1º nível você conhece 5 truques (nível 0) e 3 + mod. Inteligência magias de 1º nível. A cada novo nível alcançado, aprende duas novas magias de qualquer nível que possa lançar.\n• Níveis de Magia: No 1º nível lança magias de nível 0 e 1º nível. A cada dois níveis seguintes, você pode lançar magias um nível acima: no 3º nível lança magias de 2º nível, no 5º nível lança magias de 3º nível e assim por diante até o 17º nível, quando pode lançar magias de 9º nível.\n• Preparação Diária: Requer 1 hora diária de estudo do grimório para alocar seus PM nas magias preparadas para o dia."
+        "descricao": "Você pode lançar magias arcanas através de preparação diária em seu grimório.\n• Habilidade-Chave: Inteligência (CD 10 + nível da magia + mod. Int).\n• Pontos de Magia: 1 + modificador de Inteligência PM no 1º nível, e +3 PM por nível seguinte.\n• Magias Conhecidas (1º nível): 5 truques (nível 0) e 2 + mod. Inteligência magias de 1º nível, sem restrição de escola.\n• Magias por Nível: A cada novo nível alcançado, aprende 2 novas magias de qualquer nível que possa lançar, sem restrição de escola.\n• Níveis de Magia: Lança nível 0 e 1º nível no 1º nível; +1 nível de magia a cada dois níveis (3º: 2º nível, ..., 17º: 9º nível).\n• Preparação Diária: Requer 1 hora diária de estudo para gastar seus PM nas magias preparadas para o dia."
       },
       {
         "nivel": 1,
-        "nome": "Especialização: Cronomancia (Tempo) (Escola Proibida: Nenhuma)",
-        "descricao": "Você concentra seus estudos arcanos na escola Cronomancia (Tempo). Por outro lado, nunca pode aprender magias da escola Nenhuma, nem mesmo através de talentos ou multiclasse."
+        "nome": "Especialização: Cronomancia (Sem Escola Proibida)",
+        "descricao": "Você estuda a manipulação do tempo e do espaço. O Cronomante não possui escola proibida, mas inicia com 2 + mod. Inteligência magias de 1º nível (em vez de 3 + mod. Inteligência)."
       },
       {
         "nivel": 1,
-        "nome": "Vínculo Arcano Especial",
-        "descricao": "Escolha entre ter um elo com um Item de Poder ou com um Familiar (esta escolha não pode ser alterada).\n• Item de Poder: Você recebe um objeto à sua escolha (varinha, cajado, livro, chapéu, amuleto ou arma). Pode ser usado 1 vez por dia para lançar qualquer magia que você conheça sem gastar PM (incluindo custos de talentos metamágicos). Para lançar qualquer magia sem estar empunhando ou vestindo o item, você deve passar em um teste de Identificar Magia (CD 15 + nível da magia) ou a magia falha (gastando os PM mesmo assim). O item tem dureza 10 e PV iguais a metade dos seus PV máximos. Se o item for destruído, você fica atordoado por 1d4 rodadas; construir um substituto consome uma semana de trabalho e 100 TO.\n• Familiar: Você recebe um animal mágico com o qual se comunica telepaticamente a até 1km e que possui PV iguais a metade dos seus máximos. Se o familiar morrer, você fica atordoado por 1d4 rodadas; invocar outro exige um ritual de 1 dia inteiro e 100 TO. Cada tipo de animal concede um benefício específico permanente ao mago: Cobra (+Treino ou Foco em Enganação), Coruja (voo 12m e visão na penumbra), Corvo (voo 12m e talento Vontade de Ferro), Falcão (voo 12m e +Treino ou Foco em Percepção), Gato (+Treino ou Foco em Furtividade), Morcego (voo 12m e visão no escuro 18m), Rato (talento Fortitude Maior) ou Sapo (talento Vitalidade)."
+        "nome": "Vínculo Arcano",
+        "descricao": "Escolha entre ter um elo com um Item de Poder ou com um Familiar (esta escolha não pode ser mudada). Você pode escolher tanto opções da lista padrão de Mago quanto as exclusivas de Cronomante:\n• Item de Poder: Pode escolher um objeto da lista de Mago (varinha, cajado, livro, chapéu, amuleto ou arma) ou exclusivo de Cronomante (ampulheta, báculo, relógio de bolso [item raro, requer aprovação do Mestre] ou sandália). Pode ser usado 1 vez por dia para lançar qualquer magia que você conheça sem gastar PM (incluindo custos extras de talentos metamágicos). Para lançar qualquer magia sem estar usando ou segurando o item, precisa passar em Identificar Magia (CD 15 + nível da magia) ou a magia falha (gastando os PM). Tem dureza 10 e PV iguais à metade dos seus PV máximos; se danificado, restaura na próxima preparação; se destruído, fica atordoado por 1d4 rodadas (reconstruir custa 1 semana e 100 TO).\n• Familiar: Animal mágico da lista padrão de Mago com comunicação telepática a até 1km e PV iguais à metade dos seus máximos (se morrer, fica atordoado por 1d4 rodadas; invocar novo custa 1 dia e 100 TO). Estatísticas padrão: animal 1, N, Mínimo; desl. 9m; CA 14; mordida +4 (1); Fort +2, Ref +4, Von +1; For 4, Des 15, Con 10, Int 4, Sab 12, Car 6; Percepção +5; Acuidade com Arma. Opções de Mago: Cobra (Treino ou Foco em Enganação), Coruja (voo 12m e visão na penumbra), Corvo (voo 12m e Vontade de Ferro), Falcão (voo 12m e Treino ou Foco em Percepção), Gato (Treino ou Foco em Furtividade), Morcego (voo 12m e visão no escuro 18m), Rato (Fortitude Maior) ou Sapo (Vitalidade)."
       },
       {
         "nivel": 1,
-        "nome": "Mistério Arcano (1º nível)",
-        "descricao": "Pode escolher um talento de magia/metamágico OU uma das habilidades exclusivas de sua especialização:\n• Celeridade Arcana: Pode realizar uma ação de movimento adicional por rodada gastando 1 PM.\n• Elixir da Juventude: Prepara uma beberagem alquímica que rejuvenesce o consumidor (Pré-req: 10º nível, Ofício Alquimia).\n• Exílio Cósmico: Retira-se voluntariamente do espaço-tempo por anos sem sofrer envelhecimento.\n• Lentidão Maior: Magia lentidão impõe penalidade dobrada e afeta o dobro de alvos.\n• Magias Duradouras: Dobra a duração de magias temporais sem custo adicional de PM.\n• Mestre do Tempo: Uma vez por dia pode re-rolar uma rodada completa de combate.\n• Piscadela: Teletransporta-se até 9m como reação a um ataque recebido.\n• Teletransporte Defensivo: Quando atacado, teleporta 3m evitando o ataque completamente.\n• Velocidade Maior: Aliados sob velocidade recebem duas ações padrão em vez de uma."
+        "nome": "Mistérios Arcanos",
+        "descricao": "No 1º nível, e a cada cinco níveis seguintes (5º, 10º, 15º e 20º), você recebe um talento de magia OU pode escolher uma das habilidades exclusivas de Cronomante abaixo (desde que cumpra seus pré-requisitos):\n• Celeridade Arcana (Pré-req: 10º nível de cronomante): Reduz o custo adicional de PM do talento metamágico Acelerar Magia de +4 PM para +2 PM.\n• Elixir da Juventude (Pré-req: 10º nível de cronomante, treinado em Ofício [alquimia]): Permite preparar um elixir capaz de rejuvenescer quem o ingere.\n• Exílio Cósmico (Pré-req: 15º nível de cronomante): Como reação de emergência, retira-se do espaço-tempo por dez anos para escapar de um evento ou dano letal, retornando depois em perfeito estado de saúde (porém dez anos mais velho).\n• Lentidão Maior (Pré-req: 5º nível de cronomante): Aumenta em +4 a CD do teste de resistência da magia Lentidão lançada por você.\n• Magias Duradouras: Dobra a duração normal de magias de alcance pessoal ou de toque lançadas em si mesmo.\n• Mestre do Tempo (Pré-req: 15º nível de cronomante): Como reação, pode anular instantaneamente (sem custo de PM ou testes) uma magia Parar o Tempo lançada a até 15m.\n• Piscadela: Uma vez por dia, como uma ação de movimento, pode usar teletransporte por uma distância igual ao seu deslocamento.\n• Teletransporte Defensivo: Pode gastar 1 PM e usar uma reação para escapar de um ataque corpo a corpo ou à distância, fazendo um teste de Iniciativa oposto contra a jogada de ataque.\n• Velocidade Maior (Pré-req: 10º nível de cronomante): Ao lançar Velocidade, pode replicar seu efeito instantaneamente sobre vários aliados a até 15m, pagando o custo em PM novamente para cada aliado adicional."
       },
       {
         "nivel": 5,
-        "nome": "Mistério Arcano (5º nível)",
-        "descricao": "Pode escolher um talento de magia/metamágico OU uma das habilidades exclusivas de sua especialização:\n• Celeridade Arcana: Pode realizar uma ação de movimento adicional por rodada gastando 1 PM.\n• Elixir da Juventude: Prepara uma beberagem alquímica que rejuvenesce o consumidor (Pré-req: 10º nível, Ofício Alquimia).\n• Exílio Cósmico: Retira-se voluntariamente do espaço-tempo por anos sem sofrer envelhecimento.\n• Lentidão Maior: Magia lentidão impõe penalidade dobrada e afeta o dobro de alvos.\n• Magias Duradouras: Dobra a duração de magias temporais sem custo adicional de PM.\n• Mestre do Tempo: Uma vez por dia pode re-rolar uma rodada completa de combate.\n• Piscadela: Teletransporta-se até 9m como reação a um ataque recebido.\n• Teletransporte Defensivo: Quando atacado, teleporta 3m evitando o ataque completamente.\n• Velocidade Maior: Aliados sob velocidade recebem duas ações padrão em vez de uma."
+        "nome": "Mistérios Arcanos",
+        "descricao": "Você recebe um talento de magia adicional ou um Mistério Arcano de Cronomante (desde que cumpra os pré-requisitos)."
       },
       {
         "nivel": 10,
-        "nome": "Mistério Arcano (10º nível)",
-        "descricao": "Pode escolher um talento de magia/metamágico OU uma das habilidades exclusivas de sua especialização:\n• Celeridade Arcana: Pode realizar uma ação de movimento adicional por rodada gastando 1 PM.\n• Elixir da Juventude: Prepara uma beberagem alquímica que rejuvenesce o consumidor (Pré-req: 10º nível, Ofício Alquimia).\n• Exílio Cósmico: Retira-se voluntariamente do espaço-tempo por anos sem sofrer envelhecimento.\n• Lentidão Maior: Magia lentidão impõe penalidade dobrada e afeta o dobro de alvos.\n• Magias Duradouras: Dobra a duração de magias temporais sem custo adicional de PM.\n• Mestre do Tempo: Uma vez por dia pode re-rolar uma rodada completa de combate.\n• Piscadela: Teletransporta-se até 9m como reação a um ataque recebido.\n• Teletransporte Defensivo: Quando atacado, teleporta 3m evitando o ataque completamente.\n• Velocidade Maior: Aliados sob velocidade recebem duas ações padrão em vez de uma."
+        "nome": "Mistérios Arcanos",
+        "descricao": "Você recebe um talento de magia adicional ou um Mistério Arcano de Cronomante (desde que cumpra os pré-requisitos)."
       },
       {
         "nivel": 15,
-        "nome": "Mistério Arcano (15º nível)",
-        "descricao": "Pode escolher um talento de magia/metamágico OU uma das habilidades exclusivas de sua especialização:\n• Celeridade Arcana: Pode realizar uma ação de movimento adicional por rodada gastando 1 PM.\n• Elixir da Juventude: Prepara uma beberagem alquímica que rejuvenesce o consumidor (Pré-req: 10º nível, Ofício Alquimia).\n• Exílio Cósmico: Retira-se voluntariamente do espaço-tempo por anos sem sofrer envelhecimento.\n• Lentidão Maior: Magia lentidão impõe penalidade dobrada e afeta o dobro de alvos.\n• Magias Duradouras: Dobra a duração de magias temporais sem custo adicional de PM.\n• Mestre do Tempo: Uma vez por dia pode re-rolar uma rodada completa de combate.\n• Piscadela: Teletransporta-se até 9m como reação a um ataque recebido.\n• Teletransporte Defensivo: Quando atacado, teleporta 3m evitando o ataque completamente.\n• Velocidade Maior: Aliados sob velocidade recebem duas ações padrão em vez de uma."
+        "nome": "Mistérios Arcanos",
+        "descricao": "Você recebe um talento de magia adicional ou um Mistério Arcano de Cronomante (desde que cumpra os pré-requisitos)."
       },
       {
         "nivel": 20,
-        "nome": "Mistério Arcano (20º nível)",
-        "descricao": "Pode escolher um talento de magia/metamágico OU uma das habilidades exclusivas de sua especialização:\n• Celeridade Arcana: Pode realizar uma ação de movimento adicional por rodada gastando 1 PM.\n• Elixir da Juventude: Prepara uma beberagem alquímica que rejuvenesce o consumidor (Pré-req: 10º nível, Ofício Alquimia).\n• Exílio Cósmico: Retira-se voluntariamente do espaço-tempo por anos sem sofrer envelhecimento.\n• Lentidão Maior: Magia lentidão impõe penalidade dobrada e afeta o dobro de alvos.\n• Magias Duradouras: Dobra a duração de magias temporais sem custo adicional de PM.\n• Mestre do Tempo: Uma vez por dia pode re-rolar uma rodada completa de combate.\n• Piscadela: Teletransporta-se até 9m como reação a um ataque recebido.\n• Teletransporte Defensivo: Quando atacado, teleporta 3m evitando o ataque completamente.\n• Velocidade Maior: Aliados sob velocidade recebem duas ações padrão em vez de uma."
+        "nome": "Mistérios Arcanos",
+        "descricao": "Você recebe um talento de magia adicional ou um Mistério Arcano de Cronomante (desde que cumpra os pré-requisitos)."
       }
     ],
     "pmInicial": "1 + mod. Inteligência",
@@ -5845,49 +5850,49 @@
     "pmPorNivel": 3,
     "bba": "1/2 por nível (baixo)",
     "preRequisitos": "Tendência Leal.",
-    "proficiencias": "Armas simples. Nenhuma armadura ou escudo.",
+    "proficiencias": "Usar Armas (simples), Vontade de Ferro.",
     "descricao": "Mestre da proteção e defesas arcanas, capaz de anular magias inimigas, criar barreiras impenetráveis e repelir males extraplanares.",
     "livroFonte": "Manual do Arcano",
     "habilidades": [
       {
         "nivel": 1,
         "nome": "Magias Arcanas (Grimório)",
-        "descricao": "Você pode lançar magias arcanas através de preparação diária em seu grimório.\n• Habilidade-Chave: Inteligência (determina a CD dos testes de resistência contra suas magias: CD 10 + 1/2 nível + mod. Int).\n• Pontos de Magia Iniciais: Você começa com 1 + modificador de Inteligência PM no 1º nível, e recebe 3 PM por nível seguinte.\n• Magias Conhecidas: No 1º nível você conhece 5 truques (nível 0) e 3 + mod. Inteligência magias de 1º nível. A cada novo nível alcançado, aprende duas novas magias de qualquer nível que possa lançar.\n• Níveis de Magia: No 1º nível lança magias de nível 0 e 1º nível. A cada dois níveis seguintes, você pode lançar magias um nível acima: no 3º nível lança magias de 2º nível, no 5º nível lança magias de 3º nível e assim por diante até o 17º nível, quando pode lançar magias de 9º nível.\n• Preparação Diária: Requer 1 hora diária de estudo do grimório para alocar seus PM nas magias preparadas para o dia."
+        "descricao": "Você pode lançar magias arcanas através de preparação diária em seu grimório.\n• Habilidade-Chave: Inteligência (CD 10 + nível da magia + mod. Int).\n• Pontos de Magia: 1 + modificador de Inteligência PM no 1º nível, e +3 PM por nível seguinte.\n• Magias Conhecidas (1º nível): 5 truques (nível 0) e 3 + mod. Inteligência magias de 1º nível, sendo pelo menos 3 de abjuração e nenhuma de transmutação.\n• Magias por Nível: A cada novo nível alcançado, aprende 1 magia de abjuração + 1 magia de qualquer escola, exceto transmutação.\n• Níveis de Magia: Lança nível 0 e 1º nível no 1º nível; +1 nível de magia a cada dois níveis (3º: 2º nível, ..., 17º: 9º nível).\n• Preparação Diária: Requer 1 hora diária de estudo para gastar seus PM nas magias preparadas para o dia."
       },
       {
         "nivel": 1,
         "nome": "Especialização: Abjuração (Escola Proibida: Transmutação)",
-        "descricao": "Você concentra seus estudos arcanos na escola Abjuração. Por outro lado, nunca pode aprender magias da escola Transmutação, nem mesmo através de talentos ou multiclasse."
+        "descricao": "Você concentra seus estudos arcanos na escola Abjuração. Sua escola proibida é Transmutação — você não pode aprender nem lançar magias de transmutação."
       },
       {
         "nivel": 1,
-        "nome": "Vínculo Arcano Especial",
-        "descricao": "Escolha entre ter um elo com um Item de Poder ou com um Familiar (esta escolha não pode ser alterada).\n• Item de Poder: Você recebe um objeto à sua escolha (varinha, cajado, livro, chapéu, amuleto ou arma). Pode ser usado 1 vez por dia para lançar qualquer magia que você conheça sem gastar PM (incluindo custos de talentos metamágicos). Para lançar qualquer magia sem estar empunhando ou vestindo o item, você deve passar em um teste de Identificar Magia (CD 15 + nível da magia) ou a magia falha (gastando os PM mesmo assim). O item tem dureza 10 e PV iguais a metade dos seus PV máximos. Se o item for destruído, você fica atordoado por 1d4 rodadas; construir um substituto consome uma semana de trabalho e 100 TO.\n• Familiar: Você recebe um animal mágico com o qual se comunica telepaticamente a até 1km e que possui PV iguais a metade dos seus máximos. Se o familiar morrer, você fica atordoado por 1d4 rodadas; invocar outro exige um ritual de 1 dia inteiro e 100 TO. Cada tipo de animal concede um benefício específico permanente ao mago: Cobra (+Treino ou Foco em Enganação), Coruja (voo 12m e visão na penumbra), Corvo (voo 12m e talento Vontade de Ferro), Falcão (voo 12m e +Treino ou Foco em Percepção), Gato (+Treino ou Foco em Furtividade), Morcego (voo 12m e visão no escuro 18m), Rato (talento Fortitude Maior) ou Sapo (talento Vitalidade)."
+        "nome": "Vínculo Arcano",
+        "descricao": "Escolha entre ter um elo com um Item de Poder ou com um Familiar (esta escolha não pode ser mudada). Você pode escolher tanto opções da lista padrão de Mago quanto as exclusivas de Abjurador:\n• Item de Poder: Pode escolher um objeto da lista de Mago (varinha, cajado, livro, chapéu, amuleto ou arma) ou exclusivo de Abjurador (amuleto, bracelete, cinto, escudo ou espelho). Pode ser usado 1 vez por dia para lançar qualquer magia que você conheça sem gastar PM (incluindo custos extras de talentos metamágicos). Para lançar qualquer magia sem estar usando ou segurando o item, precisa passar em Identificar Magia (CD 15 + nível da magia) ou a magia falha (gastando os PM). Tem dureza 10 e PV iguais à metade dos seus PV máximos; se danificado, restaura na próxima preparação; se destruído, fica atordoado por 1d4 rodadas (reconstruir custa 1 semana e 100 TO).\n• Familiar: Animal mágico com comunicação telepática a até 1km e PV iguais à metade dos seus máximos (se morrer, fica atordoado por 1d4 rodadas; invocar novo custa 1 dia e 100 TO). Estatísticas padrão: animal 1, N, Mínimo; desl. 9m; CA 14; mordida +4 (1); Fort +2, Ref +4, Von +1; For 4, Des 15, Con 10, Int 4, Sab 12, Car 6; Percepção +5; Acuidade com Arma.\n  - Opções de Abjurador: Escaravelho (+1 na CA), Porco-espinho (talento Reflexos de Combate, mesmo sem cumprir o pré-requisito), Tartaruga (pode segurar o fôlego por até 30 minutos) ou Tatu (talento Usar Armaduras Leves).\n  - Opções de Mago: Cobra (Treino ou Foco em Enganação), Coruja (voo 12m e visão na penumbra), Corvo (voo 12m e Vontade de Ferro), Falcão (voo 12m e Treino ou Foco em Percepção), Gato (Treino ou Foco em Furtividade), Morcego (voo 12m e visão no escuro 18m), Rato (Fortitude Maior) ou Sapo (Vitalidade)."
       },
       {
         "nivel": 1,
-        "nome": "Mistério Arcano (1º nível)",
-        "descricao": "Pode escolher um talento de magia/metamágico OU uma das habilidades exclusivas de sua especialização:\n• Abjurações Econômicas: Magias de abjuração custam -1 PM (mínimo 1 PM).\n• Armadura Protetora: Magia armadura arcana concede bônus de CA adicional de +2.\n• Barreira Mística: Pode criar uma cúpula de força protetora ao redor dos aliados.\n• Campo de Força Pessoal: Adquire resistência a dano contínua enquanto tiver PM disponível.\n• Contramágica Aprimorada: Pode anular magias inimigas como uma reação gastando PMs equivalentes.\n• Proteção contra Lefeu: Proteção contra o mal em área de Tormenta dura 1 dia e não pode ser dissipada (Pré-req: 10º nível).\n• Proteção contra Magias: Recebe +2 em todos os testes de resistência contra magias e nenhum efeito se passar (Pré-req: 15º nível)."
+        "nome": "Mistérios Arcanos",
+        "descricao": "No 1º nível, e a cada cinco níveis seguintes (5º, 10º, 15º e 20º), você recebe um talento de magia OU pode escolher uma das habilidades exclusivas de Abjurador abaixo (desde que cumpra seus pré-requisitos):\n• Abjurações Duradouras: Todas as suas magias de abjuração têm duração dobrada como no talento Magia Estendida, sem custo extra em PM.\n• Abjurações Econômicas: Todas as suas magias de abjuração custam 1 PM a menos para serem lançadas (mínimo 1 PM), como no talento Dominar Magia.\n• Abjurações Poderosas: A CD dos testes de resistência contra suas magias de abjuração aumenta em +2, como no talento Foco em Magia (não acumula com o talento).\n• Consagração na Batalha: Sempre que você ou algum alvo de uma magia sua não for atingido por um ataque ou for bem-sucedido em um teste de resistência devido ao bônus concedido pela sua magia, você recupera 1 PV e 1 PM.\n• Contramágica Tenaz (Pré-req: 5º nível de abjurador): Uma vez por rodada, pode fazer uma contramágica para tentar anular uma magia, mesmo sem ter usado uma ação de preparar em seu turno.\n• Defesas Arcanas: Quando lança Armadura Arcana ou Escudo Arcano (inclusive versões avançadas), você e todos os seus aliados a até 15m recebem +1 em CA.\n• Engenheiro de Muralhas: Quando usa Acelerar Magia para lançar magias do tipo \"muralha\", o custo de cada magia aumenta em apenas +1 PM (em vez de +4 PM).\n• Mago Protetor (Pré-req: 5º nível de abjurador): Ao lançar magias defensivas (como Proteção contra Energia/Flechas/o Mal, Resistência a Energia/Magia ou Suportar Elementos), pode replicar o efeito instantaneamente sobre aliados a até 15m, pagando o custo em PM novamente para cada aliado adicional.\n• Proteção contra Aberrantes (Pré-req: 10º nível de abjurador): Quando lança Proteção contra o Mal em uma área de Tormenta/Realidade Aberrante, a magia dura 1 dia (em vez de 1 minuto) e não pode ser dissipada.\n• Proteção contra Armas (Pré-req: 10º nível de abjurador): Recebe redução de dano 1 (apenas para ataques físicos) para cada 2 níveis de abjurador.\n• Proteção contra Magias (Pré-req: 15º nível de abjurador): Recebe +1 em testes de resistência contra magias; quando for bem-sucedido em um teste de resistência contra uma magia, não sofre qualquer efeito parcial."
       },
       {
         "nivel": 5,
-        "nome": "Mistério Arcano (5º nível)",
-        "descricao": "Pode escolher um talento de magia/metamágico OU uma das habilidades exclusivas de sua especialização:\n• Abjurações Econômicas: Magias de abjuração custam -1 PM (mínimo 1 PM).\n• Armadura Protetora: Magia armadura arcana concede bônus de CA adicional de +2.\n• Barreira Mística: Pode criar uma cúpula de força protetora ao redor dos aliados.\n• Campo de Força Pessoal: Adquire resistência a dano contínua enquanto tiver PM disponível.\n• Contramágica Aprimorada: Pode anular magias inimigas como uma reação gastando PMs equivalentes.\n• Proteção contra Lefeu: Proteção contra o mal em área de Tormenta dura 1 dia e não pode ser dissipada (Pré-req: 10º nível).\n• Proteção contra Magias: Recebe +2 em todos os testes de resistência contra magias e nenhum efeito se passar (Pré-req: 15º nível)."
+        "nome": "Mistérios Arcanos",
+        "descricao": "Você recebe um talento de magia adicional ou um Mistério Arcano de Abjurador (desde que cumpra os pré-requisitos)."
       },
       {
         "nivel": 10,
-        "nome": "Mistério Arcano (10º nível)",
-        "descricao": "Pode escolher um talento de magia/metamágico OU uma das habilidades exclusivas de sua especialização:\n• Abjurações Econômicas: Magias de abjuração custam -1 PM (mínimo 1 PM).\n• Armadura Protetora: Magia armadura arcana concede bônus de CA adicional de +2.\n• Barreira Mística: Pode criar uma cúpula de força protetora ao redor dos aliados.\n• Campo de Força Pessoal: Adquire resistência a dano contínua enquanto tiver PM disponível.\n• Contramágica Aprimorada: Pode anular magias inimigas como uma reação gastando PMs equivalentes.\n• Proteção contra Lefeu: Proteção contra o mal em área de Tormenta dura 1 dia e não pode ser dissipada (Pré-req: 10º nível).\n• Proteção contra Magias: Recebe +2 em todos os testes de resistência contra magias e nenhum efeito se passar (Pré-req: 15º nível)."
+        "nome": "Mistérios Arcanos",
+        "descricao": "Você recebe um talento de magia adicional ou um Mistério Arcano de Abjurador (desde que cumpra os pré-requisitos)."
       },
       {
         "nivel": 15,
-        "nome": "Mistério Arcano (15º nível)",
-        "descricao": "Pode escolher um talento de magia/metamágico OU uma das habilidades exclusivas de sua especialização:\n• Abjurações Econômicas: Magias de abjuração custam -1 PM (mínimo 1 PM).\n• Armadura Protetora: Magia armadura arcana concede bônus de CA adicional de +2.\n• Barreira Mística: Pode criar uma cúpula de força protetora ao redor dos aliados.\n• Campo de Força Pessoal: Adquire resistência a dano contínua enquanto tiver PM disponível.\n• Contramágica Aprimorada: Pode anular magias inimigas como uma reação gastando PMs equivalentes.\n• Proteção contra Lefeu: Proteção contra o mal em área de Tormenta dura 1 dia e não pode ser dissipada (Pré-req: 10º nível).\n• Proteção contra Magias: Recebe +2 em todos os testes de resistência contra magias e nenhum efeito se passar (Pré-req: 15º nível)."
+        "nome": "Mistérios Arcanos",
+        "descricao": "Você recebe um talento de magia adicional ou um Mistério Arcano de Abjurador (desde que cumpra os pré-requisitos)."
       },
       {
         "nivel": 20,
-        "nome": "Mistério Arcano (20º nível)",
-        "descricao": "Pode escolher um talento de magia/metamágico OU uma das habilidades exclusivas de sua especialização:\n• Abjurações Econômicas: Magias de abjuração custam -1 PM (mínimo 1 PM).\n• Armadura Protetora: Magia armadura arcana concede bônus de CA adicional de +2.\n• Barreira Mística: Pode criar uma cúpula de força protetora ao redor dos aliados.\n• Campo de Força Pessoal: Adquire resistência a dano contínua enquanto tiver PM disponível.\n• Contramágica Aprimorada: Pode anular magias inimigas como uma reação gastando PMs equivalentes.\n• Proteção contra Lefeu: Proteção contra o mal em área de Tormenta dura 1 dia e não pode ser dissipada (Pré-req: 10º nível).\n• Proteção contra Magias: Recebe +2 em todos os testes de resistência contra magias e nenhum efeito se passar (Pré-req: 15º nível)."
+        "nome": "Mistérios Arcanos",
+        "descricao": "Você recebe um talento de magia adicional ou um Mistério Arcano de Abjurador (desde que cumpra os pré-requisitos)."
       }
     ],
     "pmInicial": "1 + mod. Inteligência",
@@ -5902,49 +5907,49 @@
     "pmPorNivel": 3,
     "bba": "1/2 por nível (baixo)",
     "preRequisitos": "Sabedoria 13.",
-    "proficiencias": "Armas simples. Nenhuma armadura ou escudo.",
+    "proficiencias": "Usar Armas (simples), Vontade de Ferro.",
     "descricao": "Mago focado em desvendar mistérios, ler mentes, observar através do tempo-espaço e prever os movimentos do destino.",
     "livroFonte": "Manual do Arcano",
     "habilidades": [
       {
         "nivel": 1,
         "nome": "Magias Arcanas (Grimório)",
-        "descricao": "Você pode lançar magias arcanas através de preparação diária em seu grimório.\n• Habilidade-Chave: Inteligência (determina a CD dos testes de resistência contra suas magias: CD 10 + 1/2 nível + mod. Int).\n• Pontos de Magia Iniciais: Você começa com 1 + modificador de Inteligência PM no 1º nível, e recebe 3 PM por nível seguinte.\n• Magias Conhecidas: No 1º nível você conhece 5 truques (nível 0) e 3 + mod. Inteligência magias de 1º nível. A cada novo nível alcançado, aprende duas novas magias de qualquer nível que possa lançar.\n• Níveis de Magia: No 1º nível lança magias de nível 0 e 1º nível. A cada dois níveis seguintes, você pode lançar magias um nível acima: no 3º nível lança magias de 2º nível, no 5º nível lança magias de 3º nível e assim por diante até o 17º nível, quando pode lançar magias de 9º nível.\n• Preparação Diária: Requer 1 hora diária de estudo do grimório para alocar seus PM nas magias preparadas para o dia."
+        "descricao": "Você pode lançar magias arcanas através de preparação diária em seu grimório.\n• Habilidade-Chave: Inteligência (CD 10 + nível da magia + mod. Int).\n• Pontos de Magia: 1 + modificador de Inteligência PM no 1º nível, e +3 PM por nível seguinte.\n• Magias Conhecidas (1º nível): 5 truques (nível 0) e 3 + mod. Inteligência magias de 1º nível, sendo pelo menos 3 de adivinhação e nenhuma de evocação (com os descritores ácido, eletricidade, fogo, frio e sônico).\n• Magias por Nível: A cada novo nível alcançado, aprende 1 magia de adivinhação + 1 magia de qualquer escola, exceto evocação (com os descritores ácido, eletricidade, fogo, frio ou sônico).\n• Níveis de Magia: Lança nível 0 e 1º nível no 1º nível; +1 nível de magia a cada dois níveis (3º: 2º nível, ..., 17º: 9º nível).\n• Preparação Diária: Requer 1 hora diária de estudo para gastar seus PM nas magias preparadas para o dia."
       },
       {
         "nivel": 1,
         "nome": "Especialização: Adivinhação (Escola Proibida: Evocação)",
-        "descricao": "Você concentra seus estudos arcanos na escola Adivinhação. Por outro lado, nunca pode aprender magias da escola Evocação, nem mesmo através de talentos ou multiclasse."
+        "descricao": "Você concentra seus estudos arcanos na escola Adivinhação. Sua escola proibida é Evocação (magias com os descritores ácido, eletricidade, fogo, frio e sônico) — você não pode aprender nem lançar essas magias."
       },
       {
         "nivel": 1,
-        "nome": "Vínculo Arcano Especial",
-        "descricao": "Escolha entre ter um elo com um Item de Poder ou com um Familiar (esta escolha não pode ser alterada).\n• Item de Poder: Você recebe um objeto à sua escolha (varinha, cajado, livro, chapéu, amuleto ou arma). Pode ser usado 1 vez por dia para lançar qualquer magia que você conheça sem gastar PM (incluindo custos de talentos metamágicos). Para lançar qualquer magia sem estar empunhando ou vestindo o item, você deve passar em um teste de Identificar Magia (CD 15 + nível da magia) ou a magia falha (gastando os PM mesmo assim). O item tem dureza 10 e PV iguais a metade dos seus PV máximos. Se o item for destruído, você fica atordoado por 1d4 rodadas; construir um substituto consome uma semana de trabalho e 100 TO.\n• Familiar: Você recebe um animal mágico com o qual se comunica telepaticamente a até 1km e que possui PV iguais a metade dos seus máximos. Se o familiar morrer, você fica atordoado por 1d4 rodadas; invocar outro exige um ritual de 1 dia inteiro e 100 TO. Cada tipo de animal concede um benefício específico permanente ao mago: Cobra (+Treino ou Foco em Enganação), Coruja (voo 12m e visão na penumbra), Corvo (voo 12m e talento Vontade de Ferro), Falcão (voo 12m e +Treino ou Foco em Percepção), Gato (+Treino ou Foco em Furtividade), Morcego (voo 12m e visão no escuro 18m), Rato (talento Fortitude Maior) ou Sapo (talento Vitalidade)."
+        "nome": "Vínculo Arcano",
+        "descricao": "Escolha entre ter um elo com um Item de Poder ou com um Familiar (esta escolha não pode ser mudada). Você pode escolher tanto opções da lista padrão de Mago quanto as exclusivas de Adivinho:\n• Item de Poder: Pode escolher um objeto da lista de Mago (varinha, cajado, livro, chapéu, amuleto ou arma) ou exclusivo de Adivinho (anel [de preferência espalhafatoso], baralho de adivinhação, bola de cristal ou chapéu [em geral um turbante]). Pode ser usado 1 vez por dia para lançar qualquer magia que você conheça sem gastar PM (incluindo custos extras de talentos metamágicos). Para lançar qualquer magia sem estar usando ou segurando o item, precisa passar em Identificar Magia (CD 15 + nível da magia) ou a magia falha (gastando os PM). Tem dureza 10 e PV iguais à metade dos seus PV máximos; se danificado, restaura na próxima preparação; se destruído, fica atordoado por 1d4 rodadas (reconstruir custa 1 semana e 100 TO).\n• Familiar: Animal mágico com comunicação telepática a até 1km e PV iguais à metade dos seus máximos (se morrer, fica atordoado por 1d4 rodadas; invocar novo custa 1 dia e 100 TO). Estatísticas padrão: animal 1, N, Mínimo; desl. 9m; CA 14; mordida +4 (1); Fort +2, Ref +4, Von +1; For 4, Des 15, Con 10, Int 4, Sab 12, Car 6; Percepção +5; Acuidade com Arma.\n  - Opções de Adivinho: Águia (+3 em Percepção), Marmota (visão no escuro) ou Papagaio (voo 12m, pode falar e imitar sons de outros animais).\n  - Opções de Mago: Cobra (Treino ou Foco em Enganação), Coruja (voo 12m e visão na penumbra), Corvo (voo 12m e Vontade de Ferro), Falcão (voo 12m e Treino ou Foco em Percepção), Gato (Treino ou Foco em Furtividade), Morcego (voo 12m e visão no escuro 18m), Rato (Fortitude Maior) ou Sapo (Vitalidade)."
       },
       {
         "nivel": 1,
-        "nome": "Mistério Arcano (1º nível)",
-        "descricao": "Pode escolher um talento de magia/metamágico OU uma das habilidades exclusivas de sua especialização:\n• Adivinhações Econômicas: Todas as suas magias de adivinhação custam -1 PM (mínimo 1 PM).\n• Bisbilhoteiro Mental: Usa detectar pensamentos em conjunto com vidência sem ação adicional e +2 na CD (Pré-req: 5º nível).\n• Ler a Sorte: Concede bônus de sorte de +2 para um aliado em sua próxima rolagem.\n• Mestre da Concentração: Pode rolar novamente qualquer teste de concentração com sucesso garantido.\n• Mestre Vidente: Alcance e duração de magias de vidência são duplicados.\n• Olhos Atrás da Cabeça: Não pode ser surpreendido nem ficar desprevenido contra ataques normais.\n• Precognição em Combate: Adiciona modificador de Inteligência na Classe de Armadura.\n• Profeta: Pode conjurar magias de adivinhação como se possuísse o talento Acelerar Magia.\n• Sentidos Aguçados: Ganha bônus de +4 em testes de Percepção e Iniciativa."
+        "nome": "Mistérios Arcanos",
+        "descricao": "No 1º nível, e a cada cinco níveis seguintes (5º, 10º, 15º e 20º), você recebe um talento de magia OU pode escolher uma das habilidades exclusivas de Adivinho abaixo (desde que cumpra seus pré-requisitos):\n• Adivinhações Econômicas: Todas as suas magias de adivinhação custam 1 PM a menos para serem lançadas (mínimo 1 PM), como no talento Dominar Magia.\n• Bisbilhoteiro Mental (Pré-req: 5º nível de adivinho): Pode usar Detectar Pensamentos em conjunto com Vidência ou Vidência Maior sem ação adicional (pagando os PM adicionais). A CD dos testes de resistência contra suas magias de leitura mental aumenta em +2.\n• É uma Armadilha!: Recebe a habilidade de classe Encontrar Armadilhas (como ladino), usando Identificar Magia (em vez de Percepção) para encontrá-las.\n• Ler a Sorte: Passando 1 minuto lendo a sorte de um alvo visível (1 vez por semana), rola 1d4-2 e aplica o resultado como bônus ou penalidade em testes de perícia e resistência do alvo por 7 dias.\n• Mestre da Concentração (Pré-req: 10º nível de adivinho): Magias de adivinhação com duração de concentração podem ser mantidas com uma ação de movimento (em vez de padrão) e você não precisa fazer teste de Vontade se sofrer dano enquanto se concentra nelas.\n• Mestre Vidente (Pré-req: 5º nível de adivinho): O tempo de execução de Vidência e Vidência Maior passa a ser 1 minuto (em vez de 1 hora) e a CD para resistir a elas aumenta em +4.\n• Olhos atrás da Cabeça (Pré-req: 10º nível de adivinho): Você nunca é surpreendido em combate, nem fica desprevenido antes de começar a agir.\n• Precognição (Pré-req: 5º nível de adivinho): Adiciona seu modificador de Sabedoria como bônus em testes de resistência.\n• Precognição em Combate (Pré-req: 10º nível de adivinho): Adiciona seu modificador de Sabedoria como bônus na Classe de Armadura (CA).\n• Profeta: Ao dormir, pode ter um sonho profético vago avisando sobre eventos importantes (1 vez por mês, sujeito às ações do personagem).\n• Senhor das Lendas (Pré-req: 10º nível de adivinho): O tempo de execução de Lendas e Histórias passa a ser metade do normal, e você não precisa pagar pontos de experiência ao lançar Visão.\n• Sentidos Aguçados: Recebe +2 em testes de Iniciativa, Intuição e Percepção.\n• Sinestesia (Pré-req: Sentidos Aguçados, 5º nível de adivinho): Ao lançar Clarividência ou Clariaudiência, recebe os efeitos de ambas simultaneamente sem gastar ações ou PM adicionais."
       },
       {
         "nivel": 5,
-        "nome": "Mistério Arcano (5º nível)",
-        "descricao": "Pode escolher um talento de magia/metamágico OU uma das habilidades exclusivas de sua especialização:\n• Adivinhações Econômicas: Todas as suas magias de adivinhação custam -1 PM (mínimo 1 PM).\n• Bisbilhoteiro Mental: Usa detectar pensamentos em conjunto com vidência sem ação adicional e +2 na CD (Pré-req: 5º nível).\n• Ler a Sorte: Concede bônus de sorte de +2 para um aliado em sua próxima rolagem.\n• Mestre da Concentração: Pode rolar novamente qualquer teste de concentração com sucesso garantido.\n• Mestre Vidente: Alcance e duração de magias de vidência são duplicados.\n• Olhos Atrás da Cabeça: Não pode ser surpreendido nem ficar desprevenido contra ataques normais.\n• Precognição em Combate: Adiciona modificador de Inteligência na Classe de Armadura.\n• Profeta: Pode conjurar magias de adivinhação como se possuísse o talento Acelerar Magia.\n• Sentidos Aguçados: Ganha bônus de +4 em testes de Percepção e Iniciativa."
+        "nome": "Mistérios Arcanos",
+        "descricao": "Você recebe um talento de magia adicional ou um Mistério Arcano de Adivinho (desde que cumpra os pré-requisitos)."
       },
       {
         "nivel": 10,
-        "nome": "Mistério Arcano (10º nível)",
-        "descricao": "Pode escolher um talento de magia/metamágico OU uma das habilidades exclusivas de sua especialização:\n• Adivinhações Econômicas: Todas as suas magias de adivinhação custam -1 PM (mínimo 1 PM).\n• Bisbilhoteiro Mental: Usa detectar pensamentos em conjunto com vidência sem ação adicional e +2 na CD (Pré-req: 5º nível).\n• Ler a Sorte: Concede bônus de sorte de +2 para um aliado em sua próxima rolagem.\n• Mestre da Concentração: Pode rolar novamente qualquer teste de concentração com sucesso garantido.\n• Mestre Vidente: Alcance e duração de magias de vidência são duplicados.\n• Olhos Atrás da Cabeça: Não pode ser surpreendido nem ficar desprevenido contra ataques normais.\n• Precognição em Combate: Adiciona modificador de Inteligência na Classe de Armadura.\n• Profeta: Pode conjurar magias de adivinhação como se possuísse o talento Acelerar Magia.\n• Sentidos Aguçados: Ganha bônus de +4 em testes de Percepção e Iniciativa."
+        "nome": "Mistérios Arcanos",
+        "descricao": "Você recebe um talento de magia adicional ou um Mistério Arcano de Adivinho (desde que cumpra os pré-requisitos)."
       },
       {
         "nivel": 15,
-        "nome": "Mistério Arcano (15º nível)",
-        "descricao": "Pode escolher um talento de magia/metamágico OU uma das habilidades exclusivas de sua especialização:\n• Adivinhações Econômicas: Todas as suas magias de adivinhação custam -1 PM (mínimo 1 PM).\n• Bisbilhoteiro Mental: Usa detectar pensamentos em conjunto com vidência sem ação adicional e +2 na CD (Pré-req: 5º nível).\n• Ler a Sorte: Concede bônus de sorte de +2 para um aliado em sua próxima rolagem.\n• Mestre da Concentração: Pode rolar novamente qualquer teste de concentração com sucesso garantido.\n• Mestre Vidente: Alcance e duração de magias de vidência são duplicados.\n• Olhos Atrás da Cabeça: Não pode ser surpreendido nem ficar desprevenido contra ataques normais.\n• Precognição em Combate: Adiciona modificador de Inteligência na Classe de Armadura.\n• Profeta: Pode conjurar magias de adivinhação como se possuísse o talento Acelerar Magia.\n• Sentidos Aguçados: Ganha bônus de +4 em testes de Percepção e Iniciativa."
+        "nome": "Mistérios Arcanos",
+        "descricao": "Você recebe um talento de magia adicional ou um Mistério Arcano de Adivinho (desde que cumpra os pré-requisitos)."
       },
       {
         "nivel": 20,
-        "nome": "Mistério Arcano (20º nível)",
-        "descricao": "Pode escolher um talento de magia/metamágico OU uma das habilidades exclusivas de sua especialização:\n• Adivinhações Econômicas: Todas as suas magias de adivinhação custam -1 PM (mínimo 1 PM).\n• Bisbilhoteiro Mental: Usa detectar pensamentos em conjunto com vidência sem ação adicional e +2 na CD (Pré-req: 5º nível).\n• Ler a Sorte: Concede bônus de sorte de +2 para um aliado em sua próxima rolagem.\n• Mestre da Concentração: Pode rolar novamente qualquer teste de concentração com sucesso garantido.\n• Mestre Vidente: Alcance e duração de magias de vidência são duplicados.\n• Olhos Atrás da Cabeça: Não pode ser surpreendido nem ficar desprevenido contra ataques normais.\n• Precognição em Combate: Adiciona modificador de Inteligência na Classe de Armadura.\n• Profeta: Pode conjurar magias de adivinhação como se possuísse o talento Acelerar Magia.\n• Sentidos Aguçados: Ganha bônus de +4 em testes de Percepção e Iniciativa."
+        "nome": "Mistérios Arcanos",
+        "descricao": "Você recebe um talento de magia adicional ou um Mistério Arcano de Adivinho (desde que cumpra os pré-requisitos)."
       }
     ],
     "pmInicial": "1 + mod. Inteligência",
@@ -5958,50 +5963,50 @@
     "pvPorNivel": 2,
     "pmPorNivel": 3,
     "bba": "1/2 por nível (baixo)",
-    "preRequisitos": "Tendência não Leal.",
-    "proficiencias": "Armas simples. Nenhuma armadura ou escudo.",
-    "descricao": "Especialista em magia primitiva, poções raras e maldições nefastas. Não possui escola proibida, mas foca em infortúnios e poções.",
+    "preRequisitos": "Tendência não Bondosa, treinado em Ofício (alquimia).",
+    "proficiencias": "Usar Armas (simples), Vontade de Ferro.",
+    "descricao": "Especialista em magia primitiva, poções raras e maldições nefastas. Não possui escola proibida, focando em alquimia e maldições que debilitam seus inimigos.",
     "livroFonte": "Manual do Arcano",
     "habilidades": [
       {
         "nivel": 1,
         "nome": "Magias Arcanas (Grimório)",
-        "descricao": "Você pode lançar magias arcanas através de preparação diária em seu grimório.\n• Habilidade-Chave: Inteligência (determina a CD dos testes de resistência contra suas magias: CD 10 + 1/2 nível + mod. Int).\n• Pontos de Magia Iniciais: Você começa com 1 + modificador de Inteligência PM no 1º nível, e recebe 3 PM por nível seguinte.\n• Magias Conhecidas: No 1º nível você conhece 5 truques (nível 0) e 3 + mod. Inteligência magias de 1º nível. A cada novo nível alcançado, aprende duas novas magias de qualquer nível que possa lançar.\n• Níveis de Magia: No 1º nível lança magias de nível 0 e 1º nível. A cada dois níveis seguintes, você pode lançar magias um nível acima: no 3º nível lança magias de 2º nível, no 5º nível lança magias de 3º nível e assim por diante até o 17º nível, quando pode lançar magias de 9º nível.\n• Preparação Diária: Requer 1 hora diária de estudo do grimório para alocar seus PM nas magias preparadas para o dia."
+        "descricao": "Você pode lançar magias arcanas através de preparação diária em seu grimório.\n• Habilidade-Chave: Inteligência (CD 10 + nível da magia + mod. Int).\n• Pontos de Magia: 1 + modificador de Inteligência PM no 1º nível, e +3 PM por nível seguinte.\n• Magias Conhecidas (1º nível): 5 truques (nível 0) e 2 + mod. Inteligência magias de 1º nível, sem restrição de escola.\n• Magias por Nível: A cada novo nível alcançado, aprende 2 novas magias de qualquer nível que possa lançar, sem restrição de escola.\n• Níveis de Magia: Lança nível 0 e 1º nível no 1º nível; +1 nível de magia a cada dois níveis (3º: 2º nível, ..., 17º: 9º nível).\n• Preparação Diária: Requer 1 hora diária de estudo para gastar seus PM nas magias preparadas para o dia."
       },
       {
         "nivel": 1,
-        "nome": "Especialização: Maldições & Bruxaria (Escola Proibida: Nenhuma)",
-        "descricao": "Você concentra seus estudos arcanos na escola Maldições & Bruxaria. Por outro lado, nunca pode aprender magias da escola Nenhuma, nem mesmo através de talentos ou multiclasse."
+        "nome": "Especialização: Bruxaria (Sem Escola Proibida)",
+        "descricao": "Você foca seus estudos em alquimia e maldições. O Bruxo não possui escola proibida."
       },
       {
         "nivel": 1,
-        "nome": "Vínculo Arcano Especial",
-        "descricao": "Escolha entre ter um elo com um Item de Poder ou com um Familiar (esta escolha não pode ser alterada).\n• Item de Poder: Você recebe um objeto à sua escolha (varinha, cajado, livro, chapéu, amuleto ou arma). Pode ser usado 1 vez por dia para lançar qualquer magia que você conheça sem gastar PM (incluindo custos de talentos metamágicos). Para lançar qualquer magia sem estar empunhando ou vestindo o item, você deve passar em um teste de Identificar Magia (CD 15 + nível da magia) ou a magia falha (gastando os PM mesmo assim). O item tem dureza 10 e PV iguais a metade dos seus PV máximos. Se o item for destruído, você fica atordoado por 1d4 rodadas; construir um substituto consome uma semana de trabalho e 100 TO.\n• Familiar: Você recebe um animal mágico com o qual se comunica telepaticamente a até 1km e que possui PV iguais a metade dos seus máximos. Se o familiar morrer, você fica atordoado por 1d4 rodadas; invocar outro exige um ritual de 1 dia inteiro e 100 TO. Cada tipo de animal concede um benefício específico permanente ao mago: Cobra (+Treino ou Foco em Enganação), Coruja (voo 12m e visão na penumbra), Corvo (voo 12m e talento Vontade de Ferro), Falcão (voo 12m e +Treino ou Foco em Percepção), Gato (+Treino ou Foco em Furtividade), Morcego (voo 12m e visão no escuro 18m), Rato (talento Fortitude Maior) ou Sapo (talento Vitalidade)."
+        "nome": "Vínculo Arcano",
+        "descricao": "Escolha entre ter um elo com um Item de Poder ou com um Familiar (esta escolha não pode ser mudada). Você pode escolher tanto opções da lista padrão de Mago quanto as exclusivas de Bruxo:\n• Item de Poder: Pode escolher um objeto da lista de Mago (varinha, cajado, livro, chapéu, amuleto ou arma) ou exclusivo de Bruxo (animal empalhado, boneco de palha, chapéu [de preferência negro e pontudo], cajado, pé de galinha, pilão ou vassoura). Pode ser usado 1 vez por dia para lançar qualquer magia que você conheça sem gastar PM (incluindo custos extras de talentos metamágicos). Para lançar qualquer magia sem estar usando ou segurando o item, precisa passar em Identificar Magia (CD 15 + nível da magia) ou a magia falha (gastando os PM). Tem dureza 10 e PV iguais à metade dos seus PV máximos; se danificado, restaura na próxima preparação; se destruído, fica atordoado por 1d4 rodadas (reconstruir custa 1 semana e 100 TO).\n• Familiar: Animal mágico com comunicação telepática a até 1km e PV iguais à metade dos seus máximos (se morrer, fica atordoado por 1d4 rodadas; invocar novo custa 1 dia e 100 TO). Estatísticas padrão: animal 1, N, Mínimo; desl. 9m; CA 14; mordida +4 (1); Fort +2, Ref +4, Von +1; For 4, Des 15, Con 10, Int 4, Sab 12, Car 6; Percepção +5; Acuidade com Arma.\n  - Opções de Bruxo: Aranha (deslocamento de escalada igual à metade do normal) ou Mico (Treino em Acrobacia).\n  - Opções de Mago: Cobra (Treino ou Foco em Enganação), Coruja (voo 12m e visão na penumbra), Corvo (voo 12m e Vontade de Ferro), Falcão (voo 12m e Treino ou Foco em Percepção), Gato (Treino ou Foco em Furtividade), Morcego (voo 12m e visão no escuro 18m), Rato (Fortitude Maior) ou Sapo (Vitalidade)."
       },
       {
         "nivel": 1,
-        "nome": "Mistério Arcano (1º nível)",
-        "descricao": "Pode escolher um talento de magia/metamágico OU uma das habilidades exclusivas de sua especialização:\n• Caldeirão do Bruxo: Prepara poções na metade do tempo e por metade do custo em TO.\n• Maldição da Visão Turva: Alvo a até 9m tem visão prejudicada (20% chance de erro) por 1 minuto (Pré-req: 5º nível).\n• Maldição do Corpo Aberto: Teste oposto de Identificar Magia vs Vontade deixa o alvo vulnerável a dano dobrado (Pré-req: 5º nível).\n• Maldição do Corpo Fechado: Ganha resistência a dano e bônus contra venenos.\n• Maldição da Magia Minguada: Inimigo amaldiçoado gasta +1 PM em cada magia conjurada.\n• Maldição da Miséria: Inimigo amaldiçoado perde bônus de equipamentos mágicos temporariamente.\n• Maldição do Parasita: Drena vida de um alvo amaldiçoado toda rodada para curar o bruxo.\n• Maldição do Traidor: O alvo não consegue distinguir aliados e ataca quem estiver mais perto.\n• Rogar Maldição Suprema: Rogar maldição não pode ser dissipada sem desejo ou milagre."
+        "nome": "Mistérios Arcanos",
+        "descricao": "No 1º nível, e a cada cinco níveis seguintes (5º, 10º, 15º e 20º), você recebe um talento de magia OU pode escolher uma das habilidades exclusivas de Bruxo abaixo (desde que cumpra seus pré-requisitos). Maldições exigem ação completa e teste de Identificar Magia oposto pela Vontade de um alvo a até 9m:\n• Caldeirão do Bruxo: Recebe +4 em testes de Ofício (alquimia) ao usar um caldeirão, e pode pagar o dobro do custo para criar o dobro da quantidade de itens alquímicos no tempo normal.\n• Maldição da Magia Minguada (Pré-req: 5º nível de bruxo): Diminui categorias de dados de efeitos aleatórios das magias lançadas pelo alvo amaldiçoado.\n• Maldição da Miséria: Atrapalha as finanças e a capacidade de acumular riquezas do alvo amaldiçoado.\n• Maldição da Visão Turva: Prejudica a visão do alvo, dando camuflagem (20% chance de erro) a oponentes a até 6m e tornando alvos mais distantes borrões inalvejáveis.\n• Maldição do Corpo Aberto: Impõe penalidade na CA e nos testes de resistência do alvo amaldiçoado.\n• Maldição do Corpo Fechado: Impede o alvo amaldiçoado de recuperar PV através de magias e poções.\n• Maldição do Parasita: Qualquer cura mágica direcionada ao alvo amaldiçoado é redirecionada e cura o próprio bruxo (permanente até a primeira cura).\n• Maldição do Traidor: Ao acertar um ataque, o alvo amaldiçoado acerta e causa dano a um de seus próprios aliados aleatoriamente."
       },
       {
         "nivel": 5,
-        "nome": "Mistério Arcano (5º nível)",
-        "descricao": "Pode escolher um talento de magia/metamágico OU uma das habilidades exclusivas de sua especialização:\n• Caldeirão do Bruxo: Prepara poções na metade do tempo e por metade do custo em TO.\n• Maldição da Visão Turva: Alvo a até 9m tem visão prejudicada (20% chance de erro) por 1 minuto (Pré-req: 5º nível).\n• Maldição do Corpo Aberto: Teste oposto de Identificar Magia vs Vontade deixa o alvo vulnerável a dano dobrado (Pré-req: 5º nível).\n• Maldição do Corpo Fechado: Ganha resistência a dano e bônus contra venenos.\n• Maldição da Magia Minguada: Inimigo amaldiçoado gasta +1 PM em cada magia conjurada.\n• Maldição da Miséria: Inimigo amaldiçoado perde bônus de equipamentos mágicos temporariamente.\n• Maldição do Parasita: Drena vida de um alvo amaldiçoado toda rodada para curar o bruxo.\n• Maldição do Traidor: O alvo não consegue distinguir aliados e ataca quem estiver mais perto.\n• Rogar Maldição Suprema: Rogar maldição não pode ser dissipada sem desejo ou milagre."
+        "nome": "Mistérios Arcanos",
+        "descricao": "Você recebe um talento de magia adicional ou um Mistério Arcano de Bruxo (desde que cumpra os pré-requisitos)."
       },
       {
         "nivel": 10,
-        "nome": "Mistério Arcano (10º nível)",
-        "descricao": "Pode escolher um talento de magia/metamágico OU uma das habilidades exclusivas de sua especialização:\n• Caldeirão do Bruxo: Prepara poções na metade do tempo e por metade do custo em TO.\n• Maldição da Visão Turva: Alvo a até 9m tem visão prejudicada (20% chance de erro) por 1 minuto (Pré-req: 5º nível).\n• Maldição do Corpo Aberto: Teste oposto de Identificar Magia vs Vontade deixa o alvo vulnerável a dano dobrado (Pré-req: 5º nível).\n• Maldição do Corpo Fechado: Ganha resistência a dano e bônus contra venenos.\n• Maldição da Magia Minguada: Inimigo amaldiçoado gasta +1 PM em cada magia conjurada.\n• Maldição da Miséria: Inimigo amaldiçoado perde bônus de equipamentos mágicos temporariamente.\n• Maldição do Parasita: Drena vida de um alvo amaldiçoado toda rodada para curar o bruxo.\n• Maldição do Traidor: O alvo não consegue distinguir aliados e ataca quem estiver mais perto.\n• Rogar Maldição Suprema: Rogar maldição não pode ser dissipada sem desejo ou milagre."
+        "nome": "Mistérios Arcanos",
+        "descricao": "Você recebe um talento de magia adicional ou um Mistério Arcano de Bruxo (desde que cumpra os pré-requisitos)."
       },
       {
         "nivel": 15,
-        "nome": "Mistério Arcano (15º nível)",
-        "descricao": "Pode escolher um talento de magia/metamágico OU uma das habilidades exclusivas de sua especialização:\n• Caldeirão do Bruxo: Prepara poções na metade do tempo e por metade do custo em TO.\n• Maldição da Visão Turva: Alvo a até 9m tem visão prejudicada (20% chance de erro) por 1 minuto (Pré-req: 5º nível).\n• Maldição do Corpo Aberto: Teste oposto de Identificar Magia vs Vontade deixa o alvo vulnerável a dano dobrado (Pré-req: 5º nível).\n• Maldição do Corpo Fechado: Ganha resistência a dano e bônus contra venenos.\n• Maldição da Magia Minguada: Inimigo amaldiçoado gasta +1 PM em cada magia conjurada.\n• Maldição da Miséria: Inimigo amaldiçoado perde bônus de equipamentos mágicos temporariamente.\n• Maldição do Parasita: Drena vida de um alvo amaldiçoado toda rodada para curar o bruxo.\n• Maldição do Traidor: O alvo não consegue distinguir aliados e ataca quem estiver mais perto.\n• Rogar Maldição Suprema: Rogar maldição não pode ser dissipada sem desejo ou milagre."
+        "nome": "Mistérios Arcanos",
+        "descricao": "Você recebe um talento de magia adicional ou um Mistério Arcano de Bruxo (desde que cumpra os pré-requisitos)."
       },
       {
         "nivel": 20,
-        "nome": "Mistério Arcano (20º nível)",
-        "descricao": "Pode escolher um talento de magia/metamágico OU uma das habilidades exclusivas de sua especialização:\n• Caldeirão do Bruxo: Prepara poções na metade do tempo e por metade do custo em TO.\n• Maldição da Visão Turva: Alvo a até 9m tem visão prejudicada (20% chance de erro) por 1 minuto (Pré-req: 5º nível).\n• Maldição do Corpo Aberto: Teste oposto de Identificar Magia vs Vontade deixa o alvo vulnerável a dano dobrado (Pré-req: 5º nível).\n• Maldição do Corpo Fechado: Ganha resistência a dano e bônus contra venenos.\n• Maldição da Magia Minguada: Inimigo amaldiçoado gasta +1 PM em cada magia conjurada.\n• Maldição da Miséria: Inimigo amaldiçoado perde bônus de equipamentos mágicos temporariamente.\n• Maldição do Parasita: Drena vida de um alvo amaldiçoado toda rodada para curar o bruxo.\n• Maldição do Traidor: O alvo não consegue distinguir aliados e ataca quem estiver mais perto.\n• Rogar Maldição Suprema: Rogar maldição não pode ser dissipada sem desejo ou milagre."
+        "nome": "Mistérios Arcanos",
+        "descricao": "Você recebe um talento de magia adicional ou um Mistério Arcano de Bruxo (desde que cumpra os pré-requisitos)."
       }
     ],
     "pmInicial": "1 + mod. Inteligência",
@@ -6016,49 +6021,49 @@
     "pmPorNivel": 3,
     "bba": "1/2 por nível (baixo)",
     "preRequisitos": "Carisma 13.",
-    "proficiencias": "Armas simples. Nenhuma armadura ou escudo.",
+    "proficiencias": "Usar Armas (simples), Vontade de Ferro.",
     "descricao": "Mestre da influência mental, carisma avassalador, fascinação e controle das emoções de criaturas vivas.",
     "livroFonte": "Manual do Arcano",
     "habilidades": [
       {
         "nivel": 1,
         "nome": "Magias Arcanas (Grimório)",
-        "descricao": "Você pode lançar magias arcanas através de preparação diária em seu grimório.\n• Habilidade-Chave: Inteligência (determina a CD dos testes de resistência contra suas magias: CD 10 + 1/2 nível + mod. Int).\n• Pontos de Magia Iniciais: Você começa com 1 + modificador de Inteligência PM no 1º nível, e recebe 3 PM por nível seguinte.\n• Magias Conhecidas: No 1º nível você conhece 5 truques (nível 0) e 3 + mod. Inteligência magias de 1º nível. A cada novo nível alcançado, aprende duas novas magias de qualquer nível que possa lançar.\n• Níveis de Magia: No 1º nível lança magias de nível 0 e 1º nível. A cada dois níveis seguintes, você pode lançar magias um nível acima: no 3º nível lança magias de 2º nível, no 5º nível lança magias de 3º nível e assim por diante até o 17º nível, quando pode lançar magias de 9º nível.\n• Preparação Diária: Requer 1 hora diária de estudo do grimório para alocar seus PM nas magias preparadas para o dia."
+        "descricao": "Você pode lançar magias arcanas através de preparação diária em seu grimório.\n• Habilidade-Chave: Inteligência (CD 10 + nível da magia + mod. Int).\n• Pontos de Magia: 1 + modificador de Inteligência PM no 1º nível, e +3 PM por nível seguinte.\n• Magias Conhecidas (1º nível): 5 truques (nível 0) e 3 + mod. Inteligência magias de 1º nível, sendo pelo menos 3 de encantamento e nenhuma de necromancia.\n• Magias por Nível: A cada novo nível alcançado, aprende 1 magia de encantamento + 1 magia de qualquer escola, exceto necromancia.\n• Níveis de Magia: Lança nível 0 e 1º nível no 1º nível; +1 nível de magia a cada dois níveis (3º: 2º nível, ..., 17º: 9º nível).\n• Preparação Diária: Requer 1 hora diária de estudo para gastar seus PM nas magias preparadas para o dia."
       },
       {
         "nivel": 1,
         "nome": "Especialização: Encantamento (Escola Proibida: Necromancia)",
-        "descricao": "Você concentra seus estudos arcanos na escola Encantamento. Por outro lado, nunca pode aprender magias da escola Necromancia, nem mesmo através de talentos ou multiclasse."
+        "descricao": "Você concentra seus estudos arcanos na escola Encantamento. Sua escola proibida é Necromancia — você não pode aprender nem lançar magias de necromancia."
       },
       {
         "nivel": 1,
-        "nome": "Vínculo Arcano Especial",
-        "descricao": "Escolha entre ter um elo com um Item de Poder ou com um Familiar (esta escolha não pode ser alterada).\n• Item de Poder: Você recebe um objeto à sua escolha (varinha, cajado, livro, chapéu, amuleto ou arma). Pode ser usado 1 vez por dia para lançar qualquer magia que você conheça sem gastar PM (incluindo custos de talentos metamágicos). Para lançar qualquer magia sem estar empunhando ou vestindo o item, você deve passar em um teste de Identificar Magia (CD 15 + nível da magia) ou a magia falha (gastando os PM mesmo assim). O item tem dureza 10 e PV iguais a metade dos seus PV máximos. Se o item for destruído, você fica atordoado por 1d4 rodadas; construir um substituto consome uma semana de trabalho e 100 TO.\n• Familiar: Você recebe um animal mágico com o qual se comunica telepaticamente a até 1km e que possui PV iguais a metade dos seus máximos. Se o familiar morrer, você fica atordoado por 1d4 rodadas; invocar outro exige um ritual de 1 dia inteiro e 100 TO. Cada tipo de animal concede um benefício específico permanente ao mago: Cobra (+Treino ou Foco em Enganação), Coruja (voo 12m e visão na penumbra), Corvo (voo 12m e talento Vontade de Ferro), Falcão (voo 12m e +Treino ou Foco em Percepção), Gato (+Treino ou Foco em Furtividade), Morcego (voo 12m e visão no escuro 18m), Rato (talento Fortitude Maior) ou Sapo (talento Vitalidade)."
+        "nome": "Vínculo Arcano",
+        "descricao": "Escolha entre ter um elo com um Item de Poder ou com um Familiar (esta escolha não pode ser mudada). Você pode escolher tanto opções da lista padrão de Mago quanto as exclusivas de Encantador:\n• Item de Poder: Pode escolher um objeto da lista de Mago (varinha, cajado, livro, chapéu, amuleto ou arma) ou exclusivo de Encantador (anel, cetro, capa, colar de pedras preciosas, manto ou tiara). Pode ser usado 1 vez por dia para lançar qualquer magia que você conheça sem gastar PM (incluindo custos extras de talentos metamágicos). Para lançar qualquer magia sem estar usando ou segurando o item, precisa passar em Identificar Magia (CD 15 + nível da magia) ou a magia falha (gastando os PM). Tem dureza 10 e PV iguais à metade dos seus PV máximos; se danificado, restaura na próxima preparação; se destruído, fica atordoado por 1d4 rodadas (reconstruir custa 1 semana e 100 TO).\n• Familiar: Animal mágico da lista padrão de Mago com comunicação telepática a até 1km e PV iguais à metade dos seus máximos (se morrer, fica atordoado por 1d4 rodadas; invocar novo custa 1 dia e 100 TO). Estatísticas padrão: animal 1, N, Mínimo; desl. 9m; CA 14; mordida +4 (1); Fort +2, Ref +4, Von +1; For 4, Des 15, Con 10, Int 4, Sab 12, Car 6; Percepção +5; Acuidade com Arma. Opções de Mago: Cobra (Treino ou Foco em Enganação), Coruja (voo 12m e visão na penumbra), Corvo (voo 12m e Vontade de Ferro), Falcão (voo 12m e Treino ou Foco em Percepção), Gato (Treino ou Foco em Furtividade), Morcego (voo 12m e visão no escuro 18m), Rato (Fortitude Maior) ou Sapo (Vitalidade)."
       },
       {
         "nivel": 1,
-        "nome": "Mistério Arcano (1º nível)",
-        "descricao": "Pode escolher um talento de magia/metamágico OU uma das habilidades exclusivas de sua especialização:\n• Encantamentos Econômicos: Magias de encantamento custam -1 PM (mínimo 1 PM).\n• Amigo de Todos: Reações de NPCs começam um passo mais amigáveis em relação a você.\n• Encantador de Cães: Magias mentais funcionam normalmente em animais e monstros sem mente.\n• Encantador de Golens: Permite afetar construtos com magias de encantamento gastando +2 PM.\n• Encantamentos Poderosos: Aumenta a CD de suas magias de encantamento em +2.\n• Manipulador Ultrajante: Vítimas de encantamento não percebem que foram enfeitiçadas após o término.\n• Multidão do Encantador: Pode afetar alvos extras sem custo adicional de PM.\n• Vontade Suprema: Ganha bônus de +4 em testes de Vontade contra efeitos mentais."
+        "nome": "Mistérios Arcanos",
+        "descricao": "No 1º nível, e a cada cinco níveis seguintes (5º, 10º, 15º e 20º), você recebe um talento de magia OU pode escolher uma das habilidades exclusivas de Encantador abaixo (desde que cumpra seus pré-requisitos):\n• Amigo de Todos: Recebe bônus de +3 em todos os testes de perícias baseadas em Carisma.\n• \"Amigo\" dos Elfos: Elfos não recebem o bônus racial de +4 em testes de resistência contra seus encantamentos e não são imunes à magia Sono lançada por você.\n• Encantador de Cães: A CD dos testes de resistência contra suas magias de encantamento aumenta em +5 para criaturas com Inteligência 1 ou 2. Além disso, suas magias de encantamento passam a afetar animais (mesmo quando normalmente restritas a outros tipos).\n• Encantador de Golens (Pré-req: 10º nível de encantador, Encantador de Cães): Suas magias de encantamento afetam criaturas sem valor de Inteligência (amebas gigantes, pudins negros e a maioria dos construtos, exceto mortos-vivos). Se a magia exigir Vontade e o alvo não possuir esse valor, usa-se a Fortitude.\n• Encantador de Multidões: Ao lançar uma magia de encantamento que afeta um número de alvos, pode gastar o dobro de PM para duplicar o número de alvos afetados.\n• Encantamentos Duradouros: Todas as suas magias de encantamento têm duração dobrada, como no talento Magia Estendida, sem custo extra em PM.\n• Encantamentos Econômicos: Todas as suas magias de encantamento custam 1 PM a menos para serem lançadas (mínimo 1 PM), como no talento Dominar Magia.\n• Encantamentos Poderosos: A CD dos testes de resistência contra suas magias de encantamento aumenta em +2, como no talento Foco em Magia.\n• Manipulador Ultrajante (Pré-req: 5º nível de encantador): Criaturas afetadas por suas magias de encantamento não recebem bônus em testes de Vontade quando atacadas, ameaçadas ou forçadas a agir contra sua natureza.\n• Multidão do Encantador (Pré-req: 10º nível de encantador, Liderança [seguidores]): A quantidade de seguidores obtida por Liderança passa a ser igual a (mod. Carisma + 4) x seu nível de personagem.\n• Parceiro Competente (Pré-req: 10º nível de encantador, Liderança [parceiro]): Seu parceiro obtido por Liderança tem apenas um nível a menos que você (em vez de nível -2).\n• Vontade Suprema (Pré-req: 5º nível de encantador): Uma vez por dia, pode gastar 1 PM para transformar uma falha em um teste de Vontade recém-realizado em um sucesso."
       },
       {
         "nivel": 5,
-        "nome": "Mistério Arcano (5º nível)",
-        "descricao": "Pode escolher um talento de magia/metamágico OU uma das habilidades exclusivas de sua especialização:\n• Encantamentos Econômicos: Magias de encantamento custam -1 PM (mínimo 1 PM).\n• Amigo de Todos: Reações de NPCs começam um passo mais amigáveis em relação a você.\n• Encantador de Cães: Magias mentais funcionam normalmente em animais e monstros sem mente.\n• Encantador de Golens: Permite afetar construtos com magias de encantamento gastando +2 PM.\n• Encantamentos Poderosos: Aumenta a CD de suas magias de encantamento em +2.\n• Manipulador Ultrajante: Vítimas de encantamento não percebem que foram enfeitiçadas após o término.\n• Multidão do Encantador: Pode afetar alvos extras sem custo adicional de PM.\n• Vontade Suprema: Ganha bônus de +4 em testes de Vontade contra efeitos mentais."
+        "nome": "Mistérios Arcanos",
+        "descricao": "Você recebe um talento de magia adicional ou um Mistério Arcano de Encantador (desde que cumpra os pré-requisitos)."
       },
       {
         "nivel": 10,
-        "nome": "Mistério Arcano (10º nível)",
-        "descricao": "Pode escolher um talento de magia/metamágico OU uma das habilidades exclusivas de sua especialização:\n• Encantamentos Econômicos: Magias de encantamento custam -1 PM (mínimo 1 PM).\n• Amigo de Todos: Reações de NPCs começam um passo mais amigáveis em relação a você.\n• Encantador de Cães: Magias mentais funcionam normalmente em animais e monstros sem mente.\n• Encantador de Golens: Permite afetar construtos com magias de encantamento gastando +2 PM.\n• Encantamentos Poderosos: Aumenta a CD de suas magias de encantamento em +2.\n• Manipulador Ultrajante: Vítimas de encantamento não percebem que foram enfeitiçadas após o término.\n• Multidão do Encantador: Pode afetar alvos extras sem custo adicional de PM.\n• Vontade Suprema: Ganha bônus de +4 em testes de Vontade contra efeitos mentais."
+        "nome": "Mistérios Arcanos",
+        "descricao": "Você recebe um talento de magia adicional ou um Mistério Arcano de Encantador (desde que cumpra os pré-requisitos)."
       },
       {
         "nivel": 15,
-        "nome": "Mistério Arcano (15º nível)",
-        "descricao": "Pode escolher um talento de magia/metamágico OU uma das habilidades exclusivas de sua especialização:\n• Encantamentos Econômicos: Magias de encantamento custam -1 PM (mínimo 1 PM).\n• Amigo de Todos: Reações de NPCs começam um passo mais amigáveis em relação a você.\n• Encantador de Cães: Magias mentais funcionam normalmente em animais e monstros sem mente.\n• Encantador de Golens: Permite afetar construtos com magias de encantamento gastando +2 PM.\n• Encantamentos Poderosos: Aumenta a CD de suas magias de encantamento em +2.\n• Manipulador Ultrajante: Vítimas de encantamento não percebem que foram enfeitiçadas após o término.\n• Multidão do Encantador: Pode afetar alvos extras sem custo adicional de PM.\n• Vontade Suprema: Ganha bônus de +4 em testes de Vontade contra efeitos mentais."
+        "nome": "Mistérios Arcanos",
+        "descricao": "Você recebe um talento de magia adicional ou um Mistério Arcano de Encantador (desde que cumpra os pré-requisitos)."
       },
       {
         "nivel": 20,
-        "nome": "Mistério Arcano (20º nível)",
-        "descricao": "Pode escolher um talento de magia/metamágico OU uma das habilidades exclusivas de sua especialização:\n• Encantamentos Econômicos: Magias de encantamento custam -1 PM (mínimo 1 PM).\n• Amigo de Todos: Reações de NPCs começam um passo mais amigáveis em relação a você.\n• Encantador de Cães: Magias mentais funcionam normalmente em animais e monstros sem mente.\n• Encantador de Golens: Permite afetar construtos com magias de encantamento gastando +2 PM.\n• Encantamentos Poderosos: Aumenta a CD de suas magias de encantamento em +2.\n• Manipulador Ultrajante: Vítimas de encantamento não percebem que foram enfeitiçadas após o término.\n• Multidão do Encantador: Pode afetar alvos extras sem custo adicional de PM.\n• Vontade Suprema: Ganha bônus de +4 em testes de Vontade contra efeitos mentais."
+        "nome": "Mistérios Arcanos",
+        "descricao": "Você recebe um talento de magia adicional ou um Mistério Arcano de Encantador (desde que cumpra os pré-requisitos)."
       }
     ],
     "pmInicial": "1 + mod. Inteligência",
@@ -6073,49 +6078,49 @@
     "pmPorNivel": 3,
     "bba": "1/2 por nível (baixo)",
     "preRequisitos": "Constituição 13.",
-    "proficiencias": "Armas simples. Nenhuma armadura ou escudo.",
+    "proficiencias": "Usar Armas (simples), Vontade de Ferro.",
     "descricao": "Mago focado no poder destrutivo puro, energia elemental brutal, fogo, relâmpagos e explosões arrasadoras.",
     "livroFonte": "Manual do Arcano",
     "habilidades": [
       {
         "nivel": 1,
         "nome": "Magias Arcanas (Grimório)",
-        "descricao": "Você pode lançar magias arcanas através de preparação diária em seu grimório.\n• Habilidade-Chave: Inteligência (determina a CD dos testes de resistência contra suas magias: CD 10 + 1/2 nível + mod. Int).\n• Pontos de Magia Iniciais: Você começa com 1 + modificador de Inteligência PM no 1º nível, e recebe 3 PM por nível seguinte.\n• Magias Conhecidas: No 1º nível você conhece 5 truques (nível 0) e 3 + mod. Inteligência magias de 1º nível. A cada novo nível alcançado, aprende duas novas magias de qualquer nível que possa lançar.\n• Níveis de Magia: No 1º nível lança magias de nível 0 e 1º nível. A cada dois níveis seguintes, você pode lançar magias um nível acima: no 3º nível lança magias de 2º nível, no 5º nível lança magias de 3º nível e assim por diante até o 17º nível, quando pode lançar magias de 9º nível.\n• Preparação Diária: Requer 1 hora diária de estudo do grimório para alocar seus PM nas magias preparadas para o dia."
+        "descricao": "Você pode lançar magias arcanas através de preparação diária em seu grimório.\n• Habilidade-Chave: Inteligência (CD 10 + nível da magia + mod. Int).\n• Pontos de Magia: 1 + modificador de Inteligência PM no 1º nível, e +3 PM por nível seguinte.\n• Magias Conhecidas (1º nível): 5 truques (nível 0) e 3 + mod. Inteligência magias de 1º nível, sendo pelo menos 3 com os descritores ácido, eletricidade, fogo ou frio e nenhuma de adivinhação.\n• Magias por Nível: A cada novo nível alcançado, aprende 1 magia com os descritores ácido, eletricidade, fogo ou frio + 1 magia de qualquer escola, exceto adivinhação.\n• Níveis de Magia: Lança nível 0 e 1º nível no 1º nível; +1 nível de magia a cada dois níveis (3º: 2º nível, ..., 17º: 9º nível).\n• Preparação Diária: Requer 1 hora diária de estudo para gastar seus PM nas magias preparadas para o dia."
       },
       {
         "nivel": 1,
         "nome": "Especialização: Evocação (Escola Proibida: Adivinhação)",
-        "descricao": "Você concentra seus estudos arcanos na escola Evocação. Por outro lado, nunca pode aprender magias da escola Adivinhação, nem mesmo através de talentos ou multiclasse."
+        "descricao": "Você concentra seus estudos arcanos em magias com os descritores ácido, eletricidade, fogo e frio. Sua escola proibida é Adivinhação — você não pode aprender nem lançar magias de adivinhação."
       },
       {
         "nivel": 1,
-        "nome": "Vínculo Arcano Especial",
-        "descricao": "Escolha entre ter um elo com um Item de Poder ou com um Familiar (esta escolha não pode ser alterada).\n• Item de Poder: Você recebe um objeto à sua escolha (varinha, cajado, livro, chapéu, amuleto ou arma). Pode ser usado 1 vez por dia para lançar qualquer magia que você conheça sem gastar PM (incluindo custos de talentos metamágicos). Para lançar qualquer magia sem estar empunhando ou vestindo o item, você deve passar em um teste de Identificar Magia (CD 15 + nível da magia) ou a magia falha (gastando os PM mesmo assim). O item tem dureza 10 e PV iguais a metade dos seus PV máximos. Se o item for destruído, você fica atordoado por 1d4 rodadas; construir um substituto consome uma semana de trabalho e 100 TO.\n• Familiar: Você recebe um animal mágico com o qual se comunica telepaticamente a até 1km e que possui PV iguais a metade dos seus máximos. Se o familiar morrer, você fica atordoado por 1d4 rodadas; invocar outro exige um ritual de 1 dia inteiro e 100 TO. Cada tipo de animal concede um benefício específico permanente ao mago: Cobra (+Treino ou Foco em Enganação), Coruja (voo 12m e visão na penumbra), Corvo (voo 12m e talento Vontade de Ferro), Falcão (voo 12m e +Treino ou Foco em Percepção), Gato (+Treino ou Foco em Furtividade), Morcego (voo 12m e visão no escuro 18m), Rato (talento Fortitude Maior) ou Sapo (talento Vitalidade)."
+        "nome": "Vínculo Arcano",
+        "descricao": "Escolha entre ter um elo com um Item de Poder ou com um Familiar (esta escolha não pode ser mudada). Você pode escolher tanto opções da lista padrão de Mago quanto as exclusivas de Evocador:\n• Item de Poder: Pode escolher um objeto da lista de Mago (varinha, cajado, livro, chapéu, amuleto ou arma) ou exclusivo de Evocador (arma de combate corpo a corpo, cajado ou varinha). Pode ser usado 1 vez por dia para lançar qualquer magia que você conheça sem gastar PM (incluindo custos extras de talentos metamágicos). Para lançar qualquer magia sem estar usando ou segurando o item, precisa passar em Identificar Magia (CD 15 + nível da magia) ou a magia falha (gastando os PM). Tem dureza 10 e PV iguais à metade dos seus PV máximos; se danificado, restaura na próxima preparação; se destruído, fica atordoado por 1d4 rodadas (reconstruir custa 1 semana e 100 TO).\n• Familiar: Animal mágico com comunicação telepática a até 1km e PV iguais à metade dos seus máximos (se morrer, fica atordoado por 1d4 rodadas; invocar novo custa 1 dia e 100 TO). Estatísticas padrão: animal 1, N, Mínimo; desl. 9m; CA 14; mordida +4 (1); Fort +2, Ref +4, Von +1; For 4, Des 15, Con 10, Int 4, Sab 12, Car 6; Percepção +5; Acuidade com Arma.\n  - Opções de Evocador: Carcaju (+1 em ataques corpo a corpo), Cão (faro) ou Mangusto (Treino em Iniciativa).\n  - Opções de Mago: Cobra (Treino ou Foco em Enganação), Coruja (voo 12m e visão na penumbra), Corvo (voo 12m e Vontade de Ferro), Falcão (voo 12m e Treino ou Foco em Percepção), Gato (Treino ou Foco em Furtividade), Morcego (voo 12m e visão no escuro 18m), Rato (Fortitude Maior) ou Sapo (Vitalidade)."
       },
       {
         "nivel": 1,
-        "nome": "Mistério Arcano (1º nível)",
-        "descricao": "Pode escolher um talento de magia/metamágico OU uma das habilidades exclusivas de sua especialização:\n• Evocações Econômicas: Magias de evocação custam -1 PM (mínimo 1 PM).\n• Acumular Energia: Gasta ação completa para carregar magia de dano, aumentando em +1 o dano por dado.\n• Dicotomia Elemental: Pode dividir o dano da magia entre dois elementos diferentes.\n• Evocações Poderosas: Aumenta a CD de todas as suas magias de evocação em +2.\n• Força Bruta: Quando rola dano de evocação, dados com resultado 1 podem ser re-rolados.\n• Magia Incendiária: Alvos que sofrem dano de fogo continuam queimando nas rodadas seguintes.\n• Magia Inescapável: Magias de área impõem metade do dano mesmo em alvos com Evasão.\n• Magia Inevitável: Ignora até 10 pontos de resistência elemental do alvo."
+        "nome": "Mistérios Arcanos",
+        "descricao": "No 1º nível, e a cada cinco níveis seguintes (5º, 10º, 15º e 20º), você recebe um talento de magia OU pode escolher uma das habilidades exclusivas de Evocador abaixo (desde que cumpra seus pré-requisitos):\n• Acumular Energia (Pré-req: 5º nível de evocador): Usa ação de movimento e 2 PM para que uma magia de dano rolado lançada até a próxima rodada aumente o tipo de dado de dano (1d4->1d6, 1d6->1d8, etc.). Acumula com Maximizar Magia ou Potencializar Magia.\n• Dicotomia Elemental (Pré-req: 10º nível de evocador): Ao lançar magias com descritores ácido, eletricidade, fogo ou frio, recebe resistência 10 ao elemento correspondente por um número de rodadas igual ao nível da magia.\n• Evocações Duradouras: Magias com os descritores ácido, eletricidade, fogo ou frio têm duração dobrada, como no talento Magia Estendida, sem custo extra em PM.\n• Evocações Econômicas: Magias com os descritores ácido, eletricidade, fogo ou frio custam 1 PM a menos para serem lançadas (mínimo 1 PM), como no talento Dominar Magia.\n• Evocações Poderosas: A CD dos testes de resistência contra suas magias com os descritores ácido, eletricidade, fogo ou frio aumenta em +2, como no talento Foco em Magia.\n• Força Bruta (Pré-req: 10º nível de evocador): Suas magias ignoram 10 pontos de resistência a energia.\n• Magia Incendiária (Pré-req: 5º nível de evocador): Pode pagar +3 PM ao lançar uma magia que causa dano com o descritor fogo; os alvos sofrem o dano normal quando afetados e mais metade do dano sofrido na rodada seguinte.\n• Magia Inescapável (Pré-req: 10º nível de evocador): Pode pagar +1 PM ao lançar uma magia que permita teste de Reflexos; Evasão, Evasão Aprimorada e efeitos similares não funcionam contra a magia.\n• Magia Inevitável (Pré-req: 20º nível de evocador, Força Bruta, Magia Inescapável): Pode pagar +5 PM ao lançar uma magia que causa dano; o dano não pode ser reduzido de maneira alguma por resistências, imunidades ou quaisquer outras habilidades."
       },
       {
         "nivel": 5,
-        "nome": "Mistério Arcano (5º nível)",
-        "descricao": "Pode escolher um talento de magia/metamágico OU uma das habilidades exclusivas de sua especialização:\n• Evocações Econômicas: Magias de evocação custam -1 PM (mínimo 1 PM).\n• Acumular Energia: Gasta ação completa para carregar magia de dano, aumentando em +1 o dano por dado.\n• Dicotomia Elemental: Pode dividir o dano da magia entre dois elementos diferentes.\n• Evocações Poderosas: Aumenta a CD de todas as suas magias de evocação em +2.\n• Força Bruta: Quando rola dano de evocação, dados com resultado 1 podem ser re-rolados.\n• Magia Incendiária: Alvos que sofrem dano de fogo continuam queimando nas rodadas seguintes.\n• Magia Inescapável: Magias de área impõem metade do dano mesmo em alvos com Evasão.\n• Magia Inevitável: Ignora até 10 pontos de resistência elemental do alvo."
+        "nome": "Mistérios Arcanos",
+        "descricao": "Você recebe um talento de magia adicional ou um Mistério Arcano de Evocador (desde que cumpra os pré-requisitos)."
       },
       {
         "nivel": 10,
-        "nome": "Mistério Arcano (10º nível)",
-        "descricao": "Pode escolher um talento de magia/metamágico OU uma das habilidades exclusivas de sua especialização:\n• Evocações Econômicas: Magias de evocação custam -1 PM (mínimo 1 PM).\n• Acumular Energia: Gasta ação completa para carregar magia de dano, aumentando em +1 o dano por dado.\n• Dicotomia Elemental: Pode dividir o dano da magia entre dois elementos diferentes.\n• Evocações Poderosas: Aumenta a CD de todas as suas magias de evocação em +2.\n• Força Bruta: Quando rola dano de evocação, dados com resultado 1 podem ser re-rolados.\n• Magia Incendiária: Alvos que sofrem dano de fogo continuam queimando nas rodadas seguintes.\n• Magia Inescapável: Magias de área impõem metade do dano mesmo em alvos com Evasão.\n• Magia Inevitável: Ignora até 10 pontos de resistência elemental do alvo."
+        "nome": "Mistérios Arcanos",
+        "descricao": "Você recebe um talento de magia adicional ou um Mistério Arcano de Evocador (desde que cumpra os pré-requisitos)."
       },
       {
         "nivel": 15,
-        "nome": "Mistério Arcano (15º nível)",
-        "descricao": "Pode escolher um talento de magia/metamágico OU uma das habilidades exclusivas de sua especialização:\n• Evocações Econômicas: Magias de evocação custam -1 PM (mínimo 1 PM).\n• Acumular Energia: Gasta ação completa para carregar magia de dano, aumentando em +1 o dano por dado.\n• Dicotomia Elemental: Pode dividir o dano da magia entre dois elementos diferentes.\n• Evocações Poderosas: Aumenta a CD de todas as suas magias de evocação em +2.\n• Força Bruta: Quando rola dano de evocação, dados com resultado 1 podem ser re-rolados.\n• Magia Incendiária: Alvos que sofrem dano de fogo continuam queimando nas rodadas seguintes.\n• Magia Inescapável: Magias de área impõem metade do dano mesmo em alvos com Evasão.\n• Magia Inevitável: Ignora até 10 pontos de resistência elemental do alvo."
+        "nome": "Mistérios Arcanos",
+        "descricao": "Você recebe um talento de magia adicional ou um Mistério Arcano de Evocador (desde que cumpra os pré-requisitos)."
       },
       {
         "nivel": 20,
-        "nome": "Mistério Arcano (20º nível)",
-        "descricao": "Pode escolher um talento de magia/metamágico OU uma das habilidades exclusivas de sua especialização:\n• Evocações Econômicas: Magias de evocação custam -1 PM (mínimo 1 PM).\n• Acumular Energia: Gasta ação completa para carregar magia de dano, aumentando em +1 o dano por dado.\n• Dicotomia Elemental: Pode dividir o dano da magia entre dois elementos diferentes.\n• Evocações Poderosas: Aumenta a CD de todas as suas magias de evocação em +2.\n• Força Bruta: Quando rola dano de evocação, dados com resultado 1 podem ser re-rolados.\n• Magia Incendiária: Alvos que sofrem dano de fogo continuam queimando nas rodadas seguintes.\n• Magia Inescapável: Magias de área impõem metade do dano mesmo em alvos com Evasão.\n• Magia Inevitável: Ignora até 10 pontos de resistência elemental do alvo."
+        "nome": "Mistérios Arcanos",
+        "descricao": "Você recebe um talento de magia adicional ou um Mistério Arcano de Evocador (desde que cumpra os pré-requisitos)."
       }
     ],
     "pmInicial": "1 + mod. Inteligência",
@@ -6130,49 +6135,49 @@
     "pmPorNivel": 3,
     "bba": "1/2 por nível (baixo)",
     "preRequisitos": "Força 13, Constituição 13.",
-    "proficiencias": "Armas simples. Nenhuma armadura ou escudo.",
-    "descricao": "Mago em comunhão com a matéria bruta de Arton, montanhas e solo, acompanhado por um servo elemental adaptável.",
+    "proficiencias": "Usar Armas (simples), Vontade de Ferro.",
+    "descricao": "Mago em comunhão com as forças primordiais e os ambientes de Arton, acompanhado por um servo elemental adaptável que canaliza suas magias conforme o terreno.",
     "livroFonte": "Manual do Arcano",
     "habilidades": [
       {
         "nivel": 1,
         "nome": "Magias Arcanas (Grimório)",
-        "descricao": "Você pode lançar magias arcanas através de preparação diária em seu grimório.\n• Habilidade-Chave: Inteligência (determina a CD dos testes de resistência contra suas magias: CD 10 + 1/2 nível + mod. Int).\n• Pontos de Magia Iniciais: Você começa com 1 + modificador de Inteligência PM no 1º nível, e recebe 3 PM por nível seguinte.\n• Magias Conhecidas: No 1º nível você conhece 5 truques (nível 0) e 3 + mod. Inteligência magias de 1º nível. A cada novo nível alcançado, aprende duas novas magias de qualquer nível que possa lançar.\n• Níveis de Magia: No 1º nível lança magias de nível 0 e 1º nível. A cada dois níveis seguintes, você pode lançar magias um nível acima: no 3º nível lança magias de 2º nível, no 5º nível lança magias de 3º nível e assim por diante até o 17º nível, quando pode lançar magias de 9º nível.\n• Preparação Diária: Requer 1 hora diária de estudo do grimório para alocar seus PM nas magias preparadas para o dia."
+        "descricao": "Você pode lançar magias arcanas através de preparação diária em seu grimório.\n• Habilidade-Chave: Inteligência (CD 10 + nível da magia + mod. Int).\n• Pontos de Magia: 1 + modificador de Inteligência PM no 1º nível, e +3 PM por nível seguinte.\n• Magias Conhecidas (1º nível): 5 truques (nível 0) e 2 + mod. Inteligência magias de 1º nível, sem restrição de escola.\n• Magias por Nível: A cada novo nível alcançado, aprende 2 novas magias de qualquer nível que possa lançar, sem restrição de escola.\n• Níveis de Magia: Lança nível 0 e 1º nível no 1º nível; +1 nível de magia a cada dois níveis (3º: 2º nível, ..., 17º: 9º nível).\n• Preparação Diária: Requer 1 hora diária de estudo para gastar seus PM nas magias preparadas para o dia."
       },
       {
         "nivel": 1,
-        "nome": "Especialização: Geomancia (Terra/Elemental) (Escola Proibida: Nenhuma)",
-        "descricao": "Você concentra seus estudos arcanos na escola Geomancia (Terra/Elemental). Por outro lado, nunca pode aprender magias da escola Nenhuma, nem mesmo através de talentos ou multiclasse."
+        "nome": "Especialização: Geomancia (Sem Escola Proibida)",
+        "descricao": "Você sintoniza sua magia com os ambientes naturais de Arton. O Geomante não possui escola proibida, mas inicia com 2 + mod. Inteligência magias de 1º nível (em vez de 3 + mod. Inteligência)."
       },
       {
         "nivel": 1,
-        "nome": "Vínculo Arcano Especial",
-        "descricao": "Escolha entre ter um elo com um Item de Poder ou com um Familiar (esta escolha não pode ser alterada).\n• Item de Poder: Você recebe um objeto à sua escolha (varinha, cajado, livro, chapéu, amuleto ou arma). Pode ser usado 1 vez por dia para lançar qualquer magia que você conheça sem gastar PM (incluindo custos de talentos metamágicos). Para lançar qualquer magia sem estar empunhando ou vestindo o item, você deve passar em um teste de Identificar Magia (CD 15 + nível da magia) ou a magia falha (gastando os PM mesmo assim). O item tem dureza 10 e PV iguais a metade dos seus PV máximos. Se o item for destruído, você fica atordoado por 1d4 rodadas; construir um substituto consome uma semana de trabalho e 100 TO.\n• Familiar: Você recebe um animal mágico com o qual se comunica telepaticamente a até 1km e que possui PV iguais a metade dos seus máximos. Se o familiar morrer, você fica atordoado por 1d4 rodadas; invocar outro exige um ritual de 1 dia inteiro e 100 TO. Cada tipo de animal concede um benefício específico permanente ao mago: Cobra (+Treino ou Foco em Enganação), Coruja (voo 12m e visão na penumbra), Corvo (voo 12m e talento Vontade de Ferro), Falcão (voo 12m e +Treino ou Foco em Percepção), Gato (+Treino ou Foco em Furtividade), Morcego (voo 12m e visão no escuro 18m), Rato (talento Fortitude Maior) ou Sapo (talento Vitalidade)."
+        "nome": "Vínculo Arcano",
+        "descricao": "Escolha entre ter um elo com um Item de Poder ou com um Familiar (esta escolha não pode ser mudada).\n• Item de Poder: Objeto à sua escolha da lista padrão de Mago (varinha, cajado, livro, chapéu, amuleto ou arma). Pode ser usado 1 vez por dia para lançar qualquer magia que você conheça sem gastar PM (incluindo custos extras de talentos metamágicos). Para lançar qualquer magia sem estar usando ou segurando o item, precisa passar em Identificar Magia (CD 15 + nível da magia) ou a magia falha (gastando os PM). Tem dureza 10 e PV iguais à metade dos seus PV máximos; se danificado, restaura na próxima preparação; se destruído, fica atordoado por 1d4 rodadas (reconstruir custa 1 semana e 100 TO).\n• Familiar (Apenas Servo Elemental): Ao contrário dos outros especialistas, um geomante NÃO pode escolher um familiar da lista normal do mago — apenas um Servo Elemental (adquirido através do Mistério Arcano Servo Elemental)."
       },
       {
         "nivel": 1,
-        "nome": "Mistério Arcano (1º nível)",
-        "descricao": "Pode escolher um talento de magia/metamágico OU uma das habilidades exclusivas de sua especialização:\n• Ataque Elemental: O servo elemental desfere golpes causando dano elemental adicional.\n• Camaleão Ambiental: O servo elemental adapta-se ao terreno concedendo camuflagem ao geomante.\n• Comunhão Arcana: Pode lançar magias de toque através de seu servo elemental.\n• Servo Atirador: O servo elemental realiza ataques de projétil elemental à distância.\n• Servo Durão: Aumenta PV e resistências do servo elemental consideravelmente.\n• Servo Lutador: O servo elemental ganha tamanho Médio e bônus em manobras de combate.\n• Uno com Arton: Ganha sentido sísmico 18m e deslocamento de escavação."
+        "nome": "Mistérios Arcanos",
+        "descricao": "No 1º nível, e a cada cinco níveis seguintes (5º, 10º, 15º e 20º), você recebe um talento de magia OU pode escolher uma das habilidades exclusivas de Geomante abaixo (desde que cumpra seus pré-requisitos):\n• Ataque Elemental: Como ação padrão, faz um ataque à distância com um raio elemental (alcance 30m, crítico 20/x2) que causa 1d6 de dano para cada 2 níveis de geomante. O tipo de dano varia com o ambiente (veja Tabela de Descritores Ambientais).\n• Ataque Elemental Reverso (Pré-req: Ataque Elemental): Ao usar Ataque Elemental, pode escolher qualquer um dos dois tipos de dano do ambiente (normal ou reverso).\n• Camaleão Ambiental (Pré-req: 10º nível de geomante): Ao entrar em um ambiente novo, recebe resistência a energia 10 conforme a região. Ao lançar uma magia com o descritor do ambiente onde está, recebe os benefícios do talento Maximizar Magia.\n• Comunhão Arcana: Aprende Caminhar na Água, Caminhar no Vento e Comunhão com a Natureza como magias arcanas.\n• Servo Atirador (Pré-req: Servo Elemental): Recebe +4 nas jogadas de ataque à distância ao lançar magias a partir do seu servo elemental.\n• Servo Durão (Pré-req: Servo Elemental): Seu servo elemental recebe +2 na CA e nos testes de resistência.\n• Servo Elemental: Principal habilidade do geomante (sem ela não dispõe de familiar). Invocar o servo exige 1 minuto de esforço ininterrupto em área preparada por 1 hora com símbolos arcanos, brotando de uma concentração elemental. Usa as estatísticas de Invocar Monstro do mais alto nível que o geomante possa lançar (sem precisar conhecer a magia), mas é um espírito em vez de construto e não possui PV — metade de todo dano sofrido pelo servo é sofrida pelo geomante como dano não-letal. Assume aparência e descritor de ataque do ambiente. Você pode lançar suas magias a partir do servo (inclusive alcance pessoal). Se afastar-se mais de 30m, ele se une novamente à terra e precisa ser invocado outra vez.\n• Servo Lutador (Pré-req: Servo Elemental): Ao lançar uma magia de toque a partir do servo elemental, pode combiná-la com um ataque de pancada do servo (causando dano normal de pancada + efeitos da magia), com +4 na jogada de ataque do servo.\n• Uno com Arton (Pré-req: 20º nível de geomante): Você morre e se reconstrói como um elemental, ficando permanentemente sob efeito da habilidade elemental de Forma Selvagem Maior (o tipo muda conforme o ambiente).\n\nTabela de Descritores Ambientais (Ambiente | Descritor [Reverso] | Aparência do Servo):\n• Deserto: Fogo (Frio)\n• Floresta: Corte (Sônico) | Terra com Raízes\n• Montanha: Frio (Fogo) | Pedras Empilhadas\n• Pântano: Ácido (Esmagamento) | Lama\n• Planície: Sônico (Corte) | Ar\n• Tundra: Frio (Fogo) | Gelo\n• Aquático: Eletricidade (Corte) | Água\n• Subterrâneo: Esmagamento (Ácido) | Bloco Maciço de Rocha"
       },
       {
         "nivel": 5,
-        "nome": "Mistério Arcano (5º nível)",
-        "descricao": "Pode escolher um talento de magia/metamágico OU uma das habilidades exclusivas de sua especialização:\n• Ataque Elemental: O servo elemental desfere golpes causando dano elemental adicional.\n• Camaleão Ambiental: O servo elemental adapta-se ao terreno concedendo camuflagem ao geomante.\n• Comunhão Arcana: Pode lançar magias de toque através de seu servo elemental.\n• Servo Atirador: O servo elemental realiza ataques de projétil elemental à distância.\n• Servo Durão: Aumenta PV e resistências do servo elemental consideravelmente.\n• Servo Lutador: O servo elemental ganha tamanho Médio e bônus em manobras de combate.\n• Uno com Arton: Ganha sentido sísmico 18m e deslocamento de escavação."
+        "nome": "Mistérios Arcanos",
+        "descricao": "Você recebe um talento de magia adicional ou um Mistério Arcano de Geomante (desde que cumpra os pré-requisitos)."
       },
       {
         "nivel": 10,
-        "nome": "Mistério Arcano (10º nível)",
-        "descricao": "Pode escolher um talento de magia/metamágico OU uma das habilidades exclusivas de sua especialização:\n• Ataque Elemental: O servo elemental desfere golpes causando dano elemental adicional.\n• Camaleão Ambiental: O servo elemental adapta-se ao terreno concedendo camuflagem ao geomante.\n• Comunhão Arcana: Pode lançar magias de toque através de seu servo elemental.\n• Servo Atirador: O servo elemental realiza ataques de projétil elemental à distância.\n• Servo Durão: Aumenta PV e resistências do servo elemental consideravelmente.\n• Servo Lutador: O servo elemental ganha tamanho Médio e bônus em manobras de combate.\n• Uno com Arton: Ganha sentido sísmico 18m e deslocamento de escavação."
+        "nome": "Mistérios Arcanos",
+        "descricao": "Você recebe um talento de magia adicional ou um Mistério Arcano de Geomante (desde que cumpra os pré-requisitos)."
       },
       {
         "nivel": 15,
-        "nome": "Mistério Arcano (15º nível)",
-        "descricao": "Pode escolher um talento de magia/metamágico OU uma das habilidades exclusivas de sua especialização:\n• Ataque Elemental: O servo elemental desfere golpes causando dano elemental adicional.\n• Camaleão Ambiental: O servo elemental adapta-se ao terreno concedendo camuflagem ao geomante.\n• Comunhão Arcana: Pode lançar magias de toque através de seu servo elemental.\n• Servo Atirador: O servo elemental realiza ataques de projétil elemental à distância.\n• Servo Durão: Aumenta PV e resistências do servo elemental consideravelmente.\n• Servo Lutador: O servo elemental ganha tamanho Médio e bônus em manobras de combate.\n• Uno com Arton: Ganha sentido sísmico 18m e deslocamento de escavação."
+        "nome": "Mistérios Arcanos",
+        "descricao": "Você recebe um talento de magia adicional ou um Mistério Arcano de Geomante (desde que cumpra os pré-requisitos)."
       },
       {
         "nivel": 20,
-        "nome": "Mistério Arcano (20º nível)",
-        "descricao": "Pode escolher um talento de magia/metamágico OU uma das habilidades exclusivas de sua especialização:\n• Ataque Elemental: O servo elemental desfere golpes causando dano elemental adicional.\n• Camaleão Ambiental: O servo elemental adapta-se ao terreno concedendo camuflagem ao geomante.\n• Comunhão Arcana: Pode lançar magias de toque através de seu servo elemental.\n• Servo Atirador: O servo elemental realiza ataques de projétil elemental à distância.\n• Servo Durão: Aumenta PV e resistências do servo elemental consideravelmente.\n• Servo Lutador: O servo elemental ganha tamanho Médio e bônus em manobras de combate.\n• Uno com Arton: Ganha sentido sísmico 18m e deslocamento de escavação."
+        "nome": "Mistérios Arcanos",
+        "descricao": "Você recebe um talento de magia adicional ou um Mistério Arcano de Geomante (desde que cumpra os pré-requisitos)."
       }
     ],
     "pmInicial": "1 + mod. Inteligência",
@@ -6187,49 +6192,49 @@
     "pmPorNivel": 3,
     "bba": "1/2 por nível (baixo)",
     "preRequisitos": "Talento Potencializar Invocação.",
-    "proficiencias": "Armas simples. Nenhuma armadura ou escudo.",
+    "proficiencias": "Usar Armas (simples), Vontade de Ferro.",
     "descricao": "Especialista em abrir portais interdimensionais para trazer criaturas astrais e manipular o teletransporte com mestria tática.",
     "livroFonte": "Manual do Arcano",
     "habilidades": [
       {
         "nivel": 1,
         "nome": "Magias Arcanas (Grimório)",
-        "descricao": "Você pode lançar magias arcanas através de preparação diária em seu grimório.\n• Habilidade-Chave: Inteligência (determina a CD dos testes de resistência contra suas magias: CD 10 + 1/2 nível + mod. Int).\n• Pontos de Magia Iniciais: Você começa com 1 + modificador de Inteligência PM no 1º nível, e recebe 3 PM por nível seguinte.\n• Magias Conhecidas: No 1º nível você conhece 5 truques (nível 0) e 3 + mod. Inteligência magias de 1º nível. A cada novo nível alcançado, aprende duas novas magias de qualquer nível que possa lançar.\n• Níveis de Magia: No 1º nível lança magias de nível 0 e 1º nível. A cada dois níveis seguintes, você pode lançar magias um nível acima: no 3º nível lança magias de 2º nível, no 5º nível lança magias de 3º nível e assim por diante até o 17º nível, quando pode lançar magias de 9º nível.\n• Preparação Diária: Requer 1 hora diária de estudo do grimório para alocar seus PM nas magias preparadas para o dia."
+        "descricao": "Você pode lançar magias arcanas através de preparação diária em seu grimório.\n• Habilidade-Chave: Inteligência (CD 10 + nível da magia + mod. Int).\n• Pontos de Magia: 1 + modificador de Inteligência PM no 1º nível, e +3 PM por nível seguinte.\n• Magias Conhecidas (1º nível): 5 truques (nível 0) e 3 + mod. Inteligência magias de 1º nível, sendo pelo menos 3 de invocação e nenhuma de ilusão.\n• Magias por Nível: A cada novo nível alcançado, aprende 1 magia de invocação + 1 magia de qualquer escola, exceto ilusão.\n• Níveis de Magia: Lança nível 0 e 1º nível no 1º nível; +1 nível de magia a cada dois níveis (3º: 2º nível, ..., 17º: 9º nível).\n• Preparação Diária: Requer 1 hora diária de estudo para gastar seus PM nas magias preparadas para o dia."
       },
       {
         "nivel": 1,
         "nome": "Especialização: Invocação (Escola Proibida: Ilusão)",
-        "descricao": "Você concentra seus estudos arcanos na escola Invocação. Por outro lado, nunca pode aprender magias da escola Ilusão, nem mesmo através de talentos ou multiclasse."
+        "descricao": "Você concentra seus estudos arcanos na escola Invocação. Sua escola proibida é Ilusão — você não pode aprender nem lançar magias de ilusão."
       },
       {
         "nivel": 1,
-        "nome": "Vínculo Arcano Especial",
-        "descricao": "Escolha entre ter um elo com um Item de Poder ou com um Familiar (esta escolha não pode ser alterada).\n• Item de Poder: Você recebe um objeto à sua escolha (varinha, cajado, livro, chapéu, amuleto ou arma). Pode ser usado 1 vez por dia para lançar qualquer magia que você conheça sem gastar PM (incluindo custos de talentos metamágicos). Para lançar qualquer magia sem estar empunhando ou vestindo o item, você deve passar em um teste de Identificar Magia (CD 15 + nível da magia) ou a magia falha (gastando os PM mesmo assim). O item tem dureza 10 e PV iguais a metade dos seus PV máximos. Se o item for destruído, você fica atordoado por 1d4 rodadas; construir um substituto consome uma semana de trabalho e 100 TO.\n• Familiar: Você recebe um animal mágico com o qual se comunica telepaticamente a até 1km e que possui PV iguais a metade dos seus máximos. Se o familiar morrer, você fica atordoado por 1d4 rodadas; invocar outro exige um ritual de 1 dia inteiro e 100 TO. Cada tipo de animal concede um benefício específico permanente ao mago: Cobra (+Treino ou Foco em Enganação), Coruja (voo 12m e visão na penumbra), Corvo (voo 12m e talento Vontade de Ferro), Falcão (voo 12m e +Treino ou Foco em Percepção), Gato (+Treino ou Foco em Furtividade), Morcego (voo 12m e visão no escuro 18m), Rato (talento Fortitude Maior) ou Sapo (talento Vitalidade)."
+        "nome": "Vínculo Arcano",
+        "descricao": "Escolha entre ter um elo com um Item de Poder ou com um Familiar (esta escolha não pode ser mudada). Você pode escolher tanto opções da lista padrão de Mago quanto as exclusivas de Invocador:\n• Item de Poder: Pode escolher um objeto da lista de Mago (varinha, cajado, livro, chapéu, amuleto ou arma) ou exclusivo de Invocador (cajado, giz [para desenhar círculos de invocação] ou uma bolota metálica de onde as criaturas parecem sair). Pode ser usado 1 vez por dia para lançar qualquer magia que você conheça sem gastar PM (incluindo custos extras de talentos metamágicos). Para lançar qualquer magia sem estar usando ou segurando o item, precisa passar em Identificar Magia (CD 15 + nível da magia) ou a magia falha (gastando os PM). Tem dureza 10 e PV iguais à metade dos seus PV máximos; se danificado, restaura na próxima preparação; se destruído, fica atordoado por 1d4 rodadas (reconstruir custa 1 semana e 100 TO).\n• Familiar: Animal mágico da lista padrão de Mago com comunicação telepática a até 1km e PV iguais à metade dos seus máximos (se morrer, fica atordoado por 1d4 rodadas; invocar novo custa 1 dia e 100 TO). Estatísticas padrão: animal 1, N, Mínimo; desl. 9m; CA 14; mordida +4 (1); Fort +2, Ref +4, Von +1; For 4, Des 15, Con 10, Int 4, Sab 12, Car 6; Percepção +5; Acuidade com Arma. Opções de Mago: Cobra (Treino ou Foco em Enganação), Coruja (voo 12m e visão na penumbra), Corvo (voo 12m e Vontade de Ferro), Falcão (voo 12m e Treino ou Foco em Percepção), Gato (Treino ou Foco em Furtividade), Morcego (voo 12m e visão no escuro 18m), Rato (Fortitude Maior) ou Sapo (Vitalidade)."
       },
       {
         "nivel": 1,
-        "nome": "Mistério Arcano (1º nível)",
-        "descricao": "Pode escolher um talento de magia/metamágico OU uma das habilidades exclusivas de sua especialização:\n• Invocações Econômicas: Magias de invocação custam -1 PM (mínimo 1 PM).\n• Esconjurar: Pode banir criaturas invocadas inimigas com facilidade incomparável.\n• Estudos Extracurriculares: Adiciona opções exóticas e poderosas à lista de Invocar Monstro.\n• Invocação Apressada: Conjura magias de invocar monstro como ação padrão em vez de rodada completa.\n• Invocações Poderosas: Criaturas invocadas ganham +2 em Força e Constituição e +1 PV por dado.\n• Invocações Teimosas: Criaturas invocadas permanecem por 1 rodada a mais por nível.\n• Mestre do Teletransporte: Pode se teleportar como ação de movimento e levar aliados adjacentes."
+        "nome": "Mistérios Arcanos",
+        "descricao": "No 1º nível, e a cada cinco níveis seguintes (5º, 10º, 15º e 20º), você recebe um talento de magia OU pode escolher uma das habilidades exclusivas de Invocador abaixo (desde que cumpra seus pré-requisitos):\n• Esconjurar (Pré-req: 5º nível de invocador): Como ação de movimento, faz teste de nível de conjurador (1d20 + nível de invocador) oposto ao do oponente contra uma criatura invocada a até 30m (custa 1 PM por nível da magia que a invocou). Se vencer, a criatura retorna ao seu plano de origem.\n• Estudos Extracurriculares: Aprende Aliado Extraplanar Menor, Aliado Extraplanar e Aliado Extraplanar Maior, que passam a ser consideradas magias arcanas para você.\n• Invocação Apressada (Pré-req: 10º nível de invocador): Lança qualquer magia de invocar (Invocar Enxames, Invocar Monstro I, etc.) como ação padrão em vez de ação completa; as criaturas invocadas têm direito apenas a uma ação padrão na rodada em que surgem.\n• Invocações Duradouras: Todas as suas magias de invocação têm duração dobrada, como no talento Magia Estendida, sem custo extra em PM.\n• Invocações Econômicas: Todas as suas magias de invocação custam 1 PM a menos para serem lançadas (mínimo 1 PM), como no talento Dominar Magia.\n• Invocações Espontâneas: Não precisa preparar magias Invocar Monstro com antecedência, pagando apenas o custo em PM ao lançá-las.\n• Invocações Poderosas: A CD dos testes de resistência contra suas magias de invocação aumenta em +2, como no talento Foco em Magia.\n• Invocações Teimosas: Criaturas invocadas por você tornam-se imunes a magias de abjuração (como Banimento e Dissipar Magia).\n• Mestre do Teletransporte (Pré-req: 10º nível de invocador): Recebe +10 em testes de Identificar Magia ao escolher o destino das magias Teletransporte e Teletransporte Maior."
       },
       {
         "nivel": 5,
-        "nome": "Mistério Arcano (5º nível)",
-        "descricao": "Pode escolher um talento de magia/metamágico OU uma das habilidades exclusivas de sua especialização:\n• Invocações Econômicas: Magias de invocação custam -1 PM (mínimo 1 PM).\n• Esconjurar: Pode banir criaturas invocadas inimigas com facilidade incomparável.\n• Estudos Extracurriculares: Adiciona opções exóticas e poderosas à lista de Invocar Monstro.\n• Invocação Apressada: Conjura magias de invocar monstro como ação padrão em vez de rodada completa.\n• Invocações Poderosas: Criaturas invocadas ganham +2 em Força e Constituição e +1 PV por dado.\n• Invocações Teimosas: Criaturas invocadas permanecem por 1 rodada a mais por nível.\n• Mestre do Teletransporte: Pode se teleportar como ação de movimento e levar aliados adjacentes."
+        "nome": "Mistérios Arcanos",
+        "descricao": "Você recebe um talento de magia adicional ou um Mistério Arcano de Invocador (desde que cumpra os pré-requisitos)."
       },
       {
         "nivel": 10,
-        "nome": "Mistério Arcano (10º nível)",
-        "descricao": "Pode escolher um talento de magia/metamágico OU uma das habilidades exclusivas de sua especialização:\n• Invocações Econômicas: Magias de invocação custam -1 PM (mínimo 1 PM).\n• Esconjurar: Pode banir criaturas invocadas inimigas com facilidade incomparável.\n• Estudos Extracurriculares: Adiciona opções exóticas e poderosas à lista de Invocar Monstro.\n• Invocação Apressada: Conjura magias de invocar monstro como ação padrão em vez de rodada completa.\n• Invocações Poderosas: Criaturas invocadas ganham +2 em Força e Constituição e +1 PV por dado.\n• Invocações Teimosas: Criaturas invocadas permanecem por 1 rodada a mais por nível.\n• Mestre do Teletransporte: Pode se teleportar como ação de movimento e levar aliados adjacentes."
+        "nome": "Mistérios Arcanos",
+        "descricao": "Você recebe um talento de magia adicional ou um Mistério Arcano de Invocador (desde que cumpra os pré-requisitos)."
       },
       {
         "nivel": 15,
-        "nome": "Mistério Arcano (15º nível)",
-        "descricao": "Pode escolher um talento de magia/metamágico OU uma das habilidades exclusivas de sua especialização:\n• Invocações Econômicas: Magias de invocação custam -1 PM (mínimo 1 PM).\n• Esconjurar: Pode banir criaturas invocadas inimigas com facilidade incomparável.\n• Estudos Extracurriculares: Adiciona opções exóticas e poderosas à lista de Invocar Monstro.\n• Invocação Apressada: Conjura magias de invocar monstro como ação padrão em vez de rodada completa.\n• Invocações Poderosas: Criaturas invocadas ganham +2 em Força e Constituição e +1 PV por dado.\n• Invocações Teimosas: Criaturas invocadas permanecem por 1 rodada a mais por nível.\n• Mestre do Teletransporte: Pode se teleportar como ação de movimento e levar aliados adjacentes."
+        "nome": "Mistérios Arcanos",
+        "descricao": "Você recebe um talento de magia adicional ou um Mistério Arcano de Invocador (desde que cumpra os pré-requisitos)."
       },
       {
         "nivel": 20,
-        "nome": "Mistério Arcano (20º nível)",
-        "descricao": "Pode escolher um talento de magia/metamágico OU uma das habilidades exclusivas de sua especialização:\n• Invocações Econômicas: Magias de invocação custam -1 PM (mínimo 1 PM).\n• Esconjurar: Pode banir criaturas invocadas inimigas com facilidade incomparável.\n• Estudos Extracurriculares: Adiciona opções exóticas e poderosas à lista de Invocar Monstro.\n• Invocação Apressada: Conjura magias de invocar monstro como ação padrão em vez de rodada completa.\n• Invocações Poderosas: Criaturas invocadas ganham +2 em Força e Constituição e +1 PV por dado.\n• Invocações Teimosas: Criaturas invocadas permanecem por 1 rodada a mais por nível.\n• Mestre do Teletransporte: Pode se teleportar como ação de movimento e levar aliados adjacentes."
+        "nome": "Mistérios Arcanos",
+        "descricao": "Você recebe um talento de magia adicional ou um Mistério Arcano de Invocador (desde que cumpra os pré-requisitos)."
       }
     ],
     "pmInicial": "1 + mod. Inteligência",
@@ -6244,49 +6249,101 @@
     "pmPorNivel": 3,
     "bba": "1/2 por nível (baixo)",
     "preRequisitos": "Treinado em Ofício (alquimia).",
-    "proficiencias": "Armas simples. Nenhuma armadura ou escudo.",
-    "descricao": "Pesquisador da matéria e das mutações, capaz de remodelar a forma física de aliados, inimigos e objetos mundanos.",
+    "proficiencias": "Usar Armas (simples), Vontade de Ferro. Talento adicional: Poder Mágico.",
+    "descricao": "Pesquisador da matéria e das mutações, capaz de remodelar a forma física de aliados, inimigos e objetos mundanos. Por se especializar na escola com maior número de magias, abre mão do Vínculo Arcano.",
     "livroFonte": "Manual do Arcano",
     "habilidades": [
       {
         "nivel": 1,
         "nome": "Magias Arcanas (Grimório)",
-        "descricao": "Você pode lançar magias arcanas através de preparação diária em seu grimório.\n• Habilidade-Chave: Inteligência (determina a CD dos testes de resistência contra suas magias: CD 10 + 1/2 nível + mod. Int).\n• Pontos de Magia Iniciais: Você começa com 1 + modificador de Inteligência PM no 1º nível, e recebe 3 PM por nível seguinte.\n• Magias Conhecidas: No 1º nível você conhece 5 truques (nível 0) e 3 + mod. Inteligência magias de 1º nível. A cada novo nível alcançado, aprende duas novas magias de qualquer nível que possa lançar.\n• Níveis de Magia: No 1º nível lança magias de nível 0 e 1º nível. A cada dois níveis seguintes, você pode lançar magias um nível acima: no 3º nível lança magias de 2º nível, no 5º nível lança magias de 3º nível e assim por diante até o 17º nível, quando pode lançar magias de 9º nível.\n• Preparação Diária: Requer 1 hora diária de estudo do grimório para alocar seus PM nas magias preparadas para o dia."
+        "descricao": "Você pode lançar magias arcanas através de preparação diária em seu grimório.\n• Habilidade-Chave: Inteligência (CD 10 + nível da magia + mod. Int).\n• Pontos de Magia: 1 + modificador de Inteligência PM no 1º nível, e +3 PM por nível seguinte.\n• Magias Conhecidas (1º nível): 5 truques (nível 0) e 3 + mod. Inteligência magias de 1º nível, sendo pelo menos 3 de transmutação e nenhuma de abjuração.\n• Magias por Nível: A cada novo nível alcançado, aprende 1 magia de transmutação + 1 magia de qualquer escola, exceto abjuração.\n• Níveis de Magia: Lança nível 0 e 1º nível no 1º nível; +1 nível de magia a cada dois níveis (3º: 2º nível, ..., 17º: 9º nível).\n• Preparação Diária: Requer 1 hora diária de estudo para gastar seus PM nas magias preparadas para o dia."
       },
       {
         "nivel": 1,
         "nome": "Especialização: Transmutação (Escola Proibida: Abjuração)",
-        "descricao": "Você concentra seus estudos arcanos na escola Transmutação. Por outro lado, nunca pode aprender magias da escola Abjuração, nem mesmo através de talentos ou multiclasse."
+        "descricao": "Você concentra seus estudos arcanos na escola Transmutação. Sua escola proibida é Abjuração — você não pode aprender nem lançar magias de abjuração. Além disso, o Transmutador é o único especialista que NÃO recebe Vínculo Arcano (não pode ter Familiar nem Item de Poder), recebendo Poder Mágico como talento adicional no 1º nível."
       },
       {
         "nivel": 1,
-        "nome": "Vínculo Arcano Especial",
-        "descricao": "Escolha entre ter um elo com um Item de Poder ou com um Familiar (esta escolha não pode ser alterada).\n• Item de Poder: Você recebe um objeto à sua escolha (varinha, cajado, livro, chapéu, amuleto ou arma). Pode ser usado 1 vez por dia para lançar qualquer magia que você conheça sem gastar PM (incluindo custos de talentos metamágicos). Para lançar qualquer magia sem estar empunhando ou vestindo o item, você deve passar em um teste de Identificar Magia (CD 15 + nível da magia) ou a magia falha (gastando os PM mesmo assim). O item tem dureza 10 e PV iguais a metade dos seus PV máximos. Se o item for destruído, você fica atordoado por 1d4 rodadas; construir um substituto consome uma semana de trabalho e 100 TO.\n• Familiar: Você recebe um animal mágico com o qual se comunica telepaticamente a até 1km e que possui PV iguais a metade dos seus máximos. Se o familiar morrer, você fica atordoado por 1d4 rodadas; invocar outro exige um ritual de 1 dia inteiro e 100 TO. Cada tipo de animal concede um benefício específico permanente ao mago: Cobra (+Treino ou Foco em Enganação), Coruja (voo 12m e visão na penumbra), Corvo (voo 12m e talento Vontade de Ferro), Falcão (voo 12m e +Treino ou Foco em Percepção), Gato (+Treino ou Foco em Furtividade), Morcego (voo 12m e visão no escuro 18m), Rato (talento Fortitude Maior) ou Sapo (talento Vitalidade)."
-      },
-      {
-        "nivel": 1,
-        "nome": "Mistério Arcano (1º nível)",
-        "descricao": "Pode escolher um talento de magia/metamágico OU uma das habilidades exclusivas de sua especialização:\n• Transmutações Econômicas: Magias de transmutação custam -1 PM (mínimo 1 PM).\n• Aprimorar a Vida: Magias de aumento de atributo (como Força do Touro) concedem +6 em vez de +4.\n• Criar Pedra Filosofal: Cria a lendária pedra filosofal capaz de transmutar metais em ouro.\n• Fortitude Suprema: 1x/dia gasta 1 PM para transformar falha em Fortitude em sucesso.\n• Mago Construtor: Adiciona moldar madeira e pedra à lista sem custo extra de aprendizado.\n• Memória Mutável: Pode alterar uma magia preparada durante o dia com 10 minutos de estudo.\n• Transmutações Poderosas: Aumenta a CD de magias de polimorfia e transmutação em +2.\n• Uno com o Universo: Ganha imunidade a paralisia, sono mágico e metamorfose involuntária."
+        "nome": "Mistérios Arcanos",
+        "descricao": "No 1º nível, e a cada cinco níveis seguintes (5º, 10º, 15º e 20º), você recebe um talento de magia OU pode escolher uma das habilidades exclusivas de Transmutador abaixo (desde que cumpra seus pré-requisitos):\n• Aprimorar a Vida: Magias de bônus em atributos (como Força do Touro ou Agilidade do Gato) concedem bônus de +6 em vez de +4.\n• Criar Pedra Filosofal: Permite criar a lendária pedra filosofal, capaz de transmutar metais (como transformar chumbo em ouro).\n• Fortitude Suprema: Uma vez por dia, pode gastar 1 PM para transformar uma falha recém-realizada em um teste de Fortitude em um sucesso.\n• Mago Construtor: Adiciona Moldar Madeira à lista de magias conhecidas e quadruplica a eficiência de matéria-prima em magias de construção/rocha/madeira.\n• Memória Mutável: Uma vez por dia, como ação livre, pode trocar uma magia preparada por outra magia conhecida de mesmo nível.\n• Transmutações Duradouras: Todas as suas magias de transmutação têm duração dobrada, como no talento Magia Estendida, sem custo extra em PM.\n• Transmutações Econômicas: Todas as suas magias de transmutação custam 1 PM a menos para serem lançadas (mínimo 1 PM), como no talento Dominar Magia.\n• Transmutações Poderosas: A CD dos testes de resistência contra suas magias de transmutação aumenta em +2, como no talento Foco em Magia.\n• Uno com o Universo (Pré-req: 20º nível de transmutador): Você fica permanentemente sob o efeito da magia Alterar Forma, que não pode ser dissipada."
       },
       {
         "nivel": 5,
-        "nome": "Mistério Arcano (5º nível)",
-        "descricao": "Pode escolher um talento de magia/metamágico OU uma das habilidades exclusivas de sua especialização:\n• Transmutações Econômicas: Magias de transmutação custam -1 PM (mínimo 1 PM).\n• Aprimorar a Vida: Magias de aumento de atributo (como Força do Touro) concedem +6 em vez de +4.\n• Criar Pedra Filosofal: Cria a lendária pedra filosofal capaz de transmutar metais em ouro.\n• Fortitude Suprema: 1x/dia gasta 1 PM para transformar falha em Fortitude em sucesso.\n• Mago Construtor: Adiciona moldar madeira e pedra à lista sem custo extra de aprendizado.\n• Memória Mutável: Pode alterar uma magia preparada durante o dia com 10 minutos de estudo.\n• Transmutações Poderosas: Aumenta a CD de magias de polimorfia e transmutação em +2.\n• Uno com o Universo: Ganha imunidade a paralisia, sono mágico e metamorfose involuntária."
+        "nome": "Mistérios Arcanos",
+        "descricao": "Você recebe um talento de magia adicional ou um Mistério Arcano de Transmutador (desde que cumpra os pré-requisitos)."
       },
       {
         "nivel": 10,
-        "nome": "Mistério Arcano (10º nível)",
-        "descricao": "Pode escolher um talento de magia/metamágico OU uma das habilidades exclusivas de sua especialização:\n• Transmutações Econômicas: Magias de transmutação custam -1 PM (mínimo 1 PM).\n• Aprimorar a Vida: Magias de aumento de atributo (como Força do Touro) concedem +6 em vez de +4.\n• Criar Pedra Filosofal: Cria a lendária pedra filosofal capaz de transmutar metais em ouro.\n• Fortitude Suprema: 1x/dia gasta 1 PM para transformar falha em Fortitude em sucesso.\n• Mago Construtor: Adiciona moldar madeira e pedra à lista sem custo extra de aprendizado.\n• Memória Mutável: Pode alterar uma magia preparada durante o dia com 10 minutos de estudo.\n• Transmutações Poderosas: Aumenta a CD de magias de polimorfia e transmutação em +2.\n• Uno com o Universo: Ganha imunidade a paralisia, sono mágico e metamorfose involuntária."
+        "nome": "Mistérios Arcanos",
+        "descricao": "Você recebe um talento de magia adicional ou um Mistério Arcano de Transmutador (desde que cumpra os pré-requisitos)."
       },
       {
         "nivel": 15,
-        "nome": "Mistério Arcano (15º nível)",
-        "descricao": "Pode escolher um talento de magia/metamágico OU uma das habilidades exclusivas de sua especialização:\n• Transmutações Econômicas: Magias de transmutação custam -1 PM (mínimo 1 PM).\n• Aprimorar a Vida: Magias de aumento de atributo (como Força do Touro) concedem +6 em vez de +4.\n• Criar Pedra Filosofal: Cria a lendária pedra filosofal capaz de transmutar metais em ouro.\n• Fortitude Suprema: 1x/dia gasta 1 PM para transformar falha em Fortitude em sucesso.\n• Mago Construtor: Adiciona moldar madeira e pedra à lista sem custo extra de aprendizado.\n• Memória Mutável: Pode alterar uma magia preparada durante o dia com 10 minutos de estudo.\n• Transmutações Poderosas: Aumenta a CD de magias de polimorfia e transmutação em +2.\n• Uno com o Universo: Ganha imunidade a paralisia, sono mágico e metamorfose involuntária."
+        "nome": "Mistérios Arcanos",
+        "descricao": "Você recebe um talento de magia adicional ou um Mistério Arcano de Transmutador (desde que cumpra os pré-requisitos)."
       },
       {
         "nivel": 20,
-        "nome": "Mistério Arcano (20º nível)",
-        "descricao": "Pode escolher um talento de magia/metamágico OU uma das habilidades exclusivas de sua especialização:\n• Transmutações Econômicas: Magias de transmutação custam -1 PM (mínimo 1 PM).\n• Aprimorar a Vida: Magias de aumento de atributo (como Força do Touro) concedem +6 em vez de +4.\n• Criar Pedra Filosofal: Cria a lendária pedra filosofal capaz de transmutar metais em ouro.\n• Fortitude Suprema: 1x/dia gasta 1 PM para transformar falha em Fortitude em sucesso.\n• Mago Construtor: Adiciona moldar madeira e pedra à lista sem custo extra de aprendizado.\n• Memória Mutável: Pode alterar uma magia preparada durante o dia com 10 minutos de estudo.\n• Transmutações Poderosas: Aumenta a CD de magias de polimorfia e transmutação em +2.\n• Uno com o Universo: Ganha imunidade a paralisia, sono mágico e metamorfose involuntária."
+        "nome": "Mistérios Arcanos",
+        "descricao": "Você recebe um talento de magia adicional ou um Mistério Arcano de Transmutador (desde que cumpra os pré-requisitos)."
+      }
+    ],
+    "pmInicial": "1 + mod. Inteligência",
+    "baseClass": "mago"
+  },
+  {
+    "id": "mago_numeromante",
+    "nome": "Mago: Numeromante (Especialista)",
+    "tipo": "Basica",
+    "pvInicial": 8,
+    "pvPorNivel": 2,
+    "pmPorNivel": 3,
+    "bba": "1/2 por nível (baixo)",
+    "preRequisitos": "Nenhum.",
+    "proficiencias": "Usar Armas (simples), Vontade de Ferro.",
+    "descricao": "Estudioso da matemática arcana e das probabilidades cósmicas, capaz de recalcular, dividir, multiplicar e distorcer os efeitos numéricos de suas magias.",
+    "livroFonte": "Manual do Arcano",
+    "habilidades": [
+      {
+        "nivel": 1,
+        "nome": "Magias Arcanas (Grimório)",
+        "descricao": "Você pode lançar magias arcanas através de preparação diária em seu grimório.\n• Habilidade-Chave: Inteligência (CD 10 + nível da magia + mod. Int).\n• Pontos de Magia: 1 + modificador de Inteligência PM no 1º nível, e +3 PM por nível seguinte.\n• Magias Conhecidas (1º nível): 5 truques (nível 0) e 2 + mod. Inteligência magias de 1º nível, sem restrição de escola.\n• Magias por Nível: A cada novo nível alcançado, aprende 2 novas magias de qualquer nível que possa lançar, sem restrição de escola.\n• Níveis de Magia: Lança nível 0 e 1º nível no 1º nível; +1 nível de magia a cada dois níveis (3º: 2º nível, ..., 17º: 9º nível).\n• Preparação Diária: Requer 1 hora diária de estudo para gastar seus PM nas magias preparadas para o dia."
+      },
+      {
+        "nivel": 1,
+        "nome": "Especialização: Numeromancia (Sem Escola Proibida)",
+        "descricao": "Você domina os cálculos e probabilidades arcanas. O Numeromante não possui escola proibida, mas inicia com 2 + mod. Inteligência magias de 1º nível (em vez de 3 + mod. Inteligência)."
+      },
+      {
+        "nivel": 1,
+        "nome": "Vínculo Arcano",
+        "descricao": "Escolha entre ter um elo com um Item de Poder ou com um Familiar (esta escolha não pode ser mudada). Você pode escolher tanto opções da lista padrão de Mago quanto as exclusivas de Numeromante:\n• Item de Poder: Pode escolher um objeto da lista de Mago (varinha, cajado, livro, chapéu, amuleto ou arma) ou exclusivo de Numeromante (ábaco, compasso, dado [normalmente um d4], esquadro ou régua). Também pode substituir a habilidade de Item de Poder por Ábaco Místico ou Dado Numeromântico através de Mistérios Arcanos. Um Item de Poder comum pode ser usado 1 vez por dia para lançar qualquer magia que você conheça sem gastar PM (incluindo custos extras de talentos metamágicos). Para lançar qualquer magia sem estar usando ou segurando o item, precisa passar em Identificar Magia (CD 15 + nível da magia) ou a magia falha (gastando os PM). Tem dureza 10 e PV iguais à metade dos seus PV máximos; se danificado, restaura na próxima preparação; se destruído, fica atordoado por 1d4 rodadas (reconstruir custa 1 semana e 100 TO).\n• Familiar: Animal mágico da lista padrão de Mago com comunicação telepática a até 1km e PV iguais à metade dos seus máximos (se morrer, fica atordoado por 1d4 rodadas; invocar novo custa 1 dia e 100 TO). Estatísticas padrão: animal 1, N, Mínimo; desl. 9m; CA 14; mordida +4 (1); Fort +2, Ref +4, Von +1; For 4, Des 15, Con 10, Int 4, Sab 12, Car 6; Percepção +5; Acuidade com Arma. Opções de Mago: Cobra (Treino ou Foco em Enganação), Coruja (voo 12m e visão na penumbra), Corvo (voo 12m e Vontade de Ferro), Falcão (voo 12m e Treino ou Foco em Percepção), Gato (Treino ou Foco em Furtividade), Morcego (voo 12m e visão no escuro 18m), Rato (Fortitude Maior) ou Sapo (Vitalidade)."
+      },
+      {
+        "nivel": 1,
+        "nome": "Mistérios Arcanos",
+        "descricao": "No 1º nível, e a cada cinco níveis seguintes (5º, 10º, 15º e 20º), você recebe um talento de magia OU pode escolher uma das habilidades exclusivas de Numeromante abaixo (desde que cumpra seus pré-requisitos). Nota: habilidades que aumentam o tempo de execução em um passo (padrão -> completa; completa -> 2 rodadas; outros -> dobra o tempo) não podem ser usadas junto com Acelerar Magia ou efeitos similares.\n• Ábaco Místico: Substitui Item de Poder (além de Mistérios Arcanos). Ao preparar magias, pode aumentar o tempo de execução em um passo para reduzir o custo de cada talento metamágico aplicado em -1 PM (mínimo +1 PM por talento; talentos de +0 PM não são afetados).\n• Aplicar Constante M (Pré-req: Ábaco Místico): Ao lançar uma magia, pode aumentar seu tempo de execução em um passo; ao rolar dados de efeito, recupera 1 PM por dado rolado no valor médio (ex: 3 em 1d6). Esses PM devem ser gastos imediatamente como ação livre para recuperar magias preparadas pela manhã e já lançadas.\n• Dado Numeromântico: Substitui Item de Poder (além de Mistérios Arcanos). Possui um dado especial (1d4) que, 1 vez por dia ao lançar uma magia, pode ser rolado para somar o resultado na CD e no dano da magia. Aumenta um passo a cada 5 níveis: d6 (5º), d8 (10º), d12 (15º) e d20 (20º).\n• Dentro da Curva (Pré-req: 15º nível de numeromante, Dado Numeromântico): Ao rolar dados de efeitos de uma magia, qualquer dado abaixo do valor médio (ex: menor que 3 em 1d6) é elevado para a média.\n• Equações Taumatológicas (Pré-req: 15º nível de numeromante, Ábaco Místico): 1 vez por dia, aumenta o tempo de execução de uma magia em um passo; sempre que um dado de efeito atingir o resultado máximo, role novamente e some ao total (repetindo enquanto sair máximo).\n• Fora da Curva (Pré-req: 20º nível de numeromante, Dado Numeromântico): Ao rolar dados de efeito de uma magia, pode rolar apenas 1 dado e multiplicar o resultado pela quantidade de dados (pode ser combinado com Dentro da Curva).\n• Geminar Magia (Pré-req: 10º nível de numeromante): Talento metamágico exclusivo (+3 PM). A magia afeta o alvo ou área duas vezes (com um teste de resistência para cada efeito; áreas são sobrepostas).\n• Magicometria: Ao lançar uma magia, pode aumentar seu tempo de execução em um passo para dividir seus efeitos em múltiplos pedaços proporcionais (alcance, área, duração e bônus por nível divididos na mesma proporção; máximo de divisões igual ao mod. Inteligência, decimais arredondados para baixo).\n• Multiplicar Metamagia (Pré-req: Aumentar Magia ou Ampliar Magia): Ao preparar magias com Ampliar Magia ou Aumentar Magia, paga +1 PM para triplicar a área/alcance ou +3 PM para quadruplicar.\n• O Dado Quinou (Pré-req: 5º nível de numeromante, Dado Numeromântico): 1 vez por dia, pode conjurar qualquer magia que conheça mesmo sem tê-la preparado, podendo adicionar os efeitos de qualquer talento metamágico que possua sem custo extra.\n• Resometria (Pré-req: 10º nível de numeromante): Não precisa pagar componentes materiais de Viagem Planar (tempo de execução muda para 1 hora; com os componentes, usa tempo normal). Em ambos os casos, a precisão aumenta para 1d10 km do destino."
+      },
+      {
+        "nivel": 5,
+        "nome": "Mistérios Arcanos",
+        "descricao": "Você recebe um talento de magia adicional ou um Mistério Arcano de Numeromante (desde que cumpra os pré-requisitos)."
+      },
+      {
+        "nivel": 10,
+        "nome": "Mistérios Arcanos",
+        "descricao": "Você recebe um talento de magia adicional ou um Mistério Arcano de Numeromante (desde que cumpra os pré-requisitos)."
+      },
+      {
+        "nivel": 15,
+        "nome": "Mistérios Arcanos",
+        "descricao": "Você recebe um talento de magia adicional ou um Mistério Arcano de Numeromante (desde que cumpra os pré-requisitos)."
+      },
+      {
+        "nivel": 20,
+        "nome": "Mistérios Arcanos",
+        "descricao": "Você recebe um talento de magia adicional ou um Mistério Arcano de Numeromante (desde que cumpra os pré-requisitos)."
       }
     ],
     "pmInicial": "1 + mod. Inteligência",
