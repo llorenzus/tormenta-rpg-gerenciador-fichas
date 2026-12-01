@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import {
+  LayoutChangeEvent,
   ScrollView,
   StyleSheet,
   Text,
   TouchableOpacity,
+  useWindowDimensions,
   View,
 } from 'react-native';
 import {
@@ -22,6 +24,7 @@ import {
   gerarId,
   HabilidadeMagicaArma,
   ItemGeral,
+  obterBbaTotal,
   obterBonusArmaduraEquipada,
   obterBonusEscudoEquipado,
   obterHabilidadesMagicasArma,
@@ -40,6 +43,18 @@ interface Props {
 export const AbaEquipamentos: React.FC<Props> = ({ ficha, onChange }) => {
   const [compendioAberto, setCompendioAberto] = useState(false);
   const [modalPoderesArmaId, setModalPoderesArmaId] = useState<string | null>(null);
+  const { width: windowWidth } = useWindowDimensions();
+  const [larguraContainer, setLarguraContainer] = useState(windowWidth);
+
+  const handleLayout = (e: LayoutChangeEvent) => {
+    const w = e.nativeEvent.layout.width;
+    if (w > 0 && Math.abs(w - larguraContainer) > 4) {
+      setLarguraContainer(w);
+    }
+  };
+
+  const isDesktop2Col = larguraContainer >= 1020;
+  const isMobile = larguraContainer < 600;
 
   const armaSelecionada = ficha.armas.find((a) => a.id === modalPoderesArmaId);
 
@@ -179,8 +194,13 @@ export const AbaEquipamentos: React.FC<Props> = ({ ficha, onChange }) => {
   return (
     <ScrollView
       style={styles.container}
-      contentContainerStyle={styles.content}
+      contentContainerStyle={[
+        styles.content,
+        isDesktop2Col && styles.contentWide,
+        isMobile && styles.contentMobile,
+      ]}
       keyboardShouldPersistTaps="handled"
+      onLayout={handleLayout}
     >
       {/* Banner de Atalho para o Compêndio de Equipamentos */}
       <View style={styles.compendioBanner}>
@@ -199,6 +219,8 @@ export const AbaEquipamentos: React.FC<Props> = ({ ficha, onChange }) => {
         </TouchableOpacity>
       </View>
 
+      <View style={isDesktop2Col ? styles.desktop2ColRow : undefined}>
+        <View style={isDesktop2Col ? styles.colArmasDesktop : undefined}>
       {/* 1. ARMAS */}
       <View style={styles.card}>
         <SecaoHeader
@@ -214,7 +236,7 @@ export const AbaEquipamentos: React.FC<Props> = ({ ficha, onChange }) => {
             </Text>
           ) : (
             ficha.armas.map((arma) => {
-              const bba = Number(ficha.bba) || 0;
+              const bba = obterBbaTotal(ficha);
               const modFor = obterModAtributo(ficha, 'FOR');
               const modDes = obterModAtributo(ficha, 'DES');
               const modAtrib = arma.usaDestreza ? modDes : modFor;
@@ -508,7 +530,9 @@ export const AbaEquipamentos: React.FC<Props> = ({ ficha, onChange }) => {
           )}
         </View>
       </View>
+        </View>
 
+        <View style={isDesktop2Col ? styles.colDefesaMochilaDesktop : undefined}>
       {/* 2. ARMADURAS E ESCUDOS EQUIPADOS (CÁLCULO DA CA) */}
       <View style={styles.card}>
         <SecaoHeader
@@ -683,6 +707,8 @@ export const AbaEquipamentos: React.FC<Props> = ({ ficha, onChange }) => {
           ))}
         </View>
       </View>
+        </View>
+      </View>
 
       {/* Modal do Compêndio */}
       <CompendioModal
@@ -716,6 +742,27 @@ const styles = StyleSheet.create({
     maxWidth: 960,
     width: '100%',
     alignSelf: 'center',
+  },
+  contentWide: {
+    maxWidth: 1400,
+    paddingHorizontal: 14,
+  },
+  contentMobile: {
+    padding: 8,
+    paddingBottom: 28,
+  },
+  desktop2ColRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 14,
+  },
+  colArmasDesktop: {
+    flex: 1.25,
+    minWidth: 460,
+  },
+  colDefesaMochilaDesktop: {
+    flex: 0.95,
+    minWidth: 360,
   },
   compendioBanner: {
     backgroundColor: COLORS.surface,

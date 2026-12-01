@@ -10,6 +10,7 @@ import {
   gerarId,
   HabilidadeOuTalento,
   obterClassesFicha,
+  sincronizarHabilidadesClassePorNivel,
 } from '../models/ficha';
 import { COLORS } from '../theme/colors';
 import { CampoTexto, SecaoHeader } from './CommonInput';
@@ -52,18 +53,66 @@ export const AbaDadosCadastrais: React.FC<Props> = ({ ficha, onChange }) => {
   };
 
 
+  const sincronizarHabilidadesDeClasse = (
+    fichaAtual: FichaPersonagem,
+    nomeClasse: string,
+    novoNivel: number
+  ): HabilidadeOuTalento[] => {
+    const classeInfo = getClassePorNome(nomeClasse);
+    if (!classeInfo) {
+      return fichaAtual.habilidadesClasse || [];
+    }
+
+    return sincronizarHabilidadesClassePorNivel(
+      fichaAtual.habilidadesClasse || [],
+      classeInfo,
+      novoNivel
+    );
+  };
+
   const handleAlterarNomeClasse = (index: number, novoNome: string) => {
     const novas = [...classesAtuais];
     novas[index] = { ...novas[index], nome: novoNome };
-    onChange(atualizarClassesFicha(ficha, novas));
+    let fichaAtualizada = atualizarClassesFicha(ficha, novas);
+
+    const classeInfo = getClassePorNome(novoNome);
+    if (classeInfo) {
+      const habsAtualizadas = sincronizarHabilidadesDeClasse(
+        fichaAtualizada,
+        novoNome,
+        novas[index].nivel || 1
+      );
+      fichaAtualizada = {
+        ...fichaAtualizada,
+        habilidadesClasse: habsAtualizadas,
+      };
+    }
+
+    onChange(fichaAtualizada);
   };
 
   const handleAlterarNivelClasse = (index: number, delta: number) => {
     const novas = [...classesAtuais];
     const atual = novas[index].nivel || 1;
     const novoNivel = Math.max(1, Math.min(20, atual + delta));
+    if (novoNivel === atual) return;
+
     novas[index] = { ...novas[index], nivel: novoNivel };
-    onChange(atualizarClassesFicha(ficha, novas));
+    let fichaAtualizada = atualizarClassesFicha(ficha, novas);
+
+    if (novas[index].nome?.trim()) {
+      const habsAtualizadas = sincronizarHabilidadesDeClasse(
+        fichaAtualizada,
+        novas[index].nome,
+        novoNivel
+      );
+      fichaAtualizada = {
+        ...fichaAtualizada,
+        habilidadesClasse: habsAtualizadas,
+      };
+    }
+
+    onChange(fichaAtualizada);
   };
 
   const handleAdicionarNovaClasse = () => {
@@ -75,14 +124,35 @@ export const AbaDadosCadastrais: React.FC<Props> = ({ ficha, onChange }) => {
   };
 
   const handleRemoverClasse = (index: number) => {
+    const classeRemovida = classesAtuais[index];
+    let habsAtualizadas = ficha.habilidadesClasse || [];
+
+    if (classeRemovida?.nome?.trim()) {
+      const classeInfo = getClassePorNome(classeRemovida.nome);
+      if (classeInfo) {
+        habsAtualizadas = sincronizarHabilidadesClassePorNivel(
+          habsAtualizadas,
+          classeInfo,
+          0
+        );
+      }
+    }
+
     if (classesAtuais.length <= 1) {
       // Deixa a única classe vazia com nível 1
       const reset: ClassePersonagem[] = [{ id: gerarId(), nome: '', nivel: 1 }];
-      onChange(atualizarClassesFicha(ficha, reset));
+      onChange({
+        ...atualizarClassesFicha(ficha, reset),
+        classe: '',
+        habilidadesClasse: habsAtualizadas,
+      });
       return;
     }
     const novas = classesAtuais.filter((_, i) => i !== index);
-    onChange(atualizarClassesFicha(ficha, novas));
+    onChange({
+      ...atualizarClassesFicha(ficha, novas),
+      habilidadesClasse: habsAtualizadas,
+    });
   };
 
   return (

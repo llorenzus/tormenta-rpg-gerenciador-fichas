@@ -16,12 +16,18 @@ import {
   zerarBuffsTemporarios,
   calcularPmInicialTexto,
   aplicarClasseNaFicha,
+  sincronizarHabilidadesClassePorNivel,
+  obterBbaTotal,
+  obterPvMaxEfetivo,
+  obterPmMaxEfetivo,
+  normalizarFicha,
   FichaPersonagem,
   ArmaduraEquipamento,
   ArmaItem,
   PericiaItem,
 } from '../src/models/ficha';
 import { calcularSugestoesClasses } from '../src/data/consultaUtils';
+import { getClassePorNome } from '../src/data/classes';
 
 const criarFichaBase = (): FichaPersonagem => ({
   id: 'test-1',
@@ -400,5 +406,116 @@ describe('Regras do Tormenta RPG - Cálculos e Modificadores', () => {
     ficha.pmAtual += deltaPm;
     assert.strictEqual(ficha.pmTotal, 12);
     assert.strictEqual(ficha.pmAtual, 12);
+  });
+
+  it('deve calcular BBA total incluindo bbaOutros e refletir em calcularAtaqueArma', () => {
+    const ficha = criarFichaBase();
+    ficha.bba = 5;
+    ficha.bbaOutros = 2;
+    ficha.forca = 16; // mod = +3
+    ficha.caBonusTamanho = 0;
+
+    assert.strictEqual(obterBbaTotal(ficha), 7);
+
+    const espada: ArmaItem = {
+      id: 'arm-espada',
+      nome: 'Espada Bastarda',
+      bonusAtaque: '+0',
+      dano: '1d10',
+      critico: '19-20/x2',
+      tipo: 'Corpo a corpo',
+      outrosBonus: '1',
+    };
+
+    // BBA total (5 + 2 = 7) + FOR (3) + Tam (0) + Outros (1) = 11
+    assert.strictEqual(calcularAtaqueArma(ficha, espada), 11);
+  });
+
+  it('deve normalizar ficha preservando abasOcultas e bbaOutros', () => {
+    const fichaIncompleta = {
+      id: 'f-norm',
+      nomePersonagem: 'Normalizado',
+      bba: 3,
+      bbaOutros: 2,
+      abasOcultas: ['manobras', 'magias'],
+    } as unknown as FichaPersonagem;
+
+    const normalizada = normalizarFicha(fichaIncompleta);
+    assert.strictEqual(normalizada.bba, 3);
+    assert.strictEqual(normalizada.bbaOutros, 2);
+    assert.deepStrictEqual(normalizada.abasOcultas, ['manobras', 'magias']);
+  });
+
+  it('deve aplicar buffs temporários de Vida Máxima (pvMax) e Mana Máxima (pmMax)', () => {
+    const ficha = criarFichaBase();
+    ficha.pvTotal = 30;
+    ficha.pmTotal = 15;
+
+    // Sem buffs
+    assert.strictEqual(obterPvMaxEfetivo(ficha), 30);
+    assert.strictEqual(obterPmMaxEfetivo(ficha), 15);
+
+    // Adiciona buff de Fúria (+10 PV Máximo) e Concentração (+5 PM Máximo)
+    ficha.buffsTemporarios = {
+      pvMax: 10,
+      pmMax: 5,
+    };
+
+    assert.strictEqual(temBuffsAtivos(ficha), true);
+    assert.strictEqual(contarBuffsAtivos(ficha), 2);
+    assert.strictEqual(obterPvMaxEfetivo(ficha), 40);
+    assert.strictEqual(obterPmMaxEfetivo(ficha), 20);
+
+    // Ao zerar
+    const zerada = zerarBuffsTemporarios(ficha);
+    assert.strictEqual(temBuffsAtivos(zerada), false);
+    assert.strictEqual(obterPvMaxEfetivo(zerada), 30);
+    assert.strictEqual(obterPmMaxEfetivo(zerada), 15);
+  });
+
+  it('deve adicionar habilidades ao subir de nível e remover ao diminuir nível preservando manuais e multiclasse', () => {
+    const samurai = getClassePorNome('Samurai');
+    const barbaroSemAcento = getClassePorNome('Barbaro');
+    assert.ok(samurai, 'Samurai deve existir no compêndio');
+    assert.ok(barbaroSemAcento, 'getClassePorNome deve encontrar Bárbaro mesmo sem acento');
+    assert.strictEqual(barbaroSemAcento.nome, 'Bárbaro');
+    assert.strictEqual(getClassePorNome('Samurai 2')?.nome, 'Samurai');
+
+    // Começa com Samurai nível 1 + 1 habilidade manual + 1 habilidade de outra classe
+    let habs = sincronizarHabilidadesClassePorNivel(
+      [
+        { id: 'manual-1', nome: 'Habilidade Customizada da Mesa', descricao: 'Manual' },
+        { id: 'outra-1', nome: 'Fúria 1/dia [Bárbaro 1]', descricao: 'Outra classe' },
+      ],
+      samurai,
+      1
+    );
+    assert.strictEqual(habs.some((h) => h.nome.includes('[Samurai 1]')), true);
+    assert.strictEqual(habs.some((h) => h.nome.includes('[Samurai 2]')), false);
+
+    // Sobe para Samurai nível 3
+    habs = sincronizarHabilidadesClassePorNivel(habs, samurai, 3);
+    assert.strictEqual(habs.some((h) => h.nome.includes('[Samurai 1]')), true);
+    assert.strictEqual(habs.some((h) => h.nome.includes('[Samurai 2]')), true);
+    assert.strictEqual(habs.some((h) => h.nome.includes('[Samurai 3]')), true);
+
+    // Reduz para Samurai nível 2 -> remove nível 3, mantém níveis 1 e 2
+    habs = sincronizarHabilidadesClassePorNivel(habs, samurai, 2);
+    assert.strictEqual(habs.some((h) => h.nome.includes('[Samurai 1]')), true);
+    assert.strictEqual(habs.some((h) => h.nome.includes('[Samurai 2]')), true);
+    assert.strictEqual(habs.some((h) => h.nome.includes('[Samurai 3]')), false);
+
+    // Reduz para Samurai nível 1 -> remove nível 2, mantém nível 1, manual e Bárbaro
+    habs = sincronizarHabilidadesClassePorNivel(habs, samurai, 1);
+    assert.strictEqual(habs.some((h) => h.nome.includes('[Samurai 1]')), true);
+    assert.strictEqual(habs.some((h) => h.nome.includes('[Samurai 2]')), false);
+    assert.strictEqual(habs.some((h) => h.id === 'manual-1'), true);
+    assert.strictEqual(habs.some((h) => h.id === 'outra-1'), true);
+
+    // Remove a classe (nível 0) -> remove todas do Samurai e preserva manual e Bárbaro
+    habs = sincronizarHabilidadesClassePorNivel(habs, samurai, 0);
+    assert.strictEqual(habs.some((h) => h.nome.includes('[Samurai ')), false);
+    assert.strictEqual(habs.some((h) => h.id === 'manual-1'), true);
+    assert.strictEqual(habs.some((h) => h.id === 'outra-1'), true);
   });
 });
