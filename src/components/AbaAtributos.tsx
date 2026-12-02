@@ -54,6 +54,7 @@ export const AbaAtributos: React.FC<Props> = ({ ficha, onChange }) => {
   const isDesktop3Col = larguraContainer >= 1040;
   const isMedio2Col = larguraContainer >= 660 && larguraContainer < 1040;
   const isMobile = larguraContainer < 660;
+  const isMultiCol = isDesktop3Col || isMedio2Col;
 
   const buffs = obterBuffsTemporarios(ficha);
   const temBuffs = temBuffsAtivos(ficha);
@@ -190,12 +191,18 @@ export const AbaAtributos: React.FC<Props> = ({ ficha, onChange }) => {
   // 1. BLOCO DE ATRIBUTOS BÁSICOS
   // =========================================================================
   const cardAtributosBasicos = (
-    <View style={styles.card}>
+    <View style={[styles.card, isMultiCol && styles.cardFlexFill]}>
       <SecaoHeader
         titulo="Atributos Básicos"
         subtitulo="Valores e modificadores"
       />
-      <View style={[styles.cardBody, isMobile && styles.cardBodyCompact]}>
+      <View
+        style={[
+          styles.cardBody,
+          isMobile && styles.cardBodyCompact,
+          isMultiCol && styles.cardBodyStretchBetween,
+        ]}
+      >
         {isMobile ? (
           <View style={styles.atributosGridMobile}>
             {ATRIBUTOS_LISTA.map((atrib) => {
@@ -325,7 +332,7 @@ export const AbaAtributos: React.FC<Props> = ({ ficha, onChange }) => {
   // 2. BLOCO DE PONTOS DE AÇÃO (PA)
   // =========================================================================
   const cardPontosAcao = (
-    <View style={styles.card}>
+    <View style={[styles.card, isMultiCol && styles.cardLastInCol]}>
       <SecaoHeader
         titulo="Pontos de Ação (PA)"
         subtitulo="Dados extras, CA ou ação adicional"
@@ -350,12 +357,17 @@ export const AbaAtributos: React.FC<Props> = ({ ficha, onChange }) => {
   // 3. BLOCO DE VIDA (PV), MANA (PM) E ENERGIA (PE)
   // =========================================================================
   const cardRecursos = (
-    <View style={styles.card}>
+    <View style={[styles.card, isMultiCol && styles.cardFlexFillLast]}>
       <SecaoHeader
         titulo="Vida, Mana & Energia"
         subtitulo="PV, PM e PE do personagem"
       />
-      <View style={styles.cardBodyCompact}>
+      <View
+        style={[
+          styles.cardBodyCompact,
+          isMultiCol && styles.cardBodyStretchBetween,
+        ]}
+      >
         {/* PV - Vermelho */}
         <View style={[styles.statusSubBox, styles.statusSubBoxPv]}>
           <View style={styles.statusHeaderRow}>
@@ -679,13 +691,24 @@ export const AbaAtributos: React.FC<Props> = ({ ficha, onChange }) => {
   // 4. BLOCO DE RESISTÊNCIAS
   // =========================================================================
   const cardResistencias = (
-    <View style={styles.card}>
+    <View
+      style={[
+        styles.card,
+        isDesktop3Col && styles.cardFlexFill,
+        isMedio2Col && styles.cardLastInCol,
+      ]}
+    >
       <SecaoHeader
         titulo="Resistências"
         subtitulo="1/2 Nível + Mod. + Outros"
       />
-      <View style={styles.cardBodyCompact}>
-        <View style={styles.resTable}>
+      <View
+        style={[
+          styles.cardBodyCompact,
+          isDesktop3Col && styles.cardBodyStretch,
+        ]}
+      >
+        <View style={[styles.resTable, isDesktop3Col && styles.resTableStretch]}>
           <View style={styles.resHeaderRow}>
             <Text style={[styles.resTh, styles.resColNome]}>Resistência</Text>
             <Text style={[styles.resTh, styles.resColNum]}>1/2</Text>
@@ -699,6 +722,7 @@ export const AbaAtributos: React.FC<Props> = ({ ficha, onChange }) => {
               key={res.chave}
               style={[
                 styles.resRow,
+                isDesktop3Col && styles.resRowStretch,
                 idx < resistencias.length - 1 && styles.atributoDivider,
               ]}
             >
@@ -760,7 +784,13 @@ export const AbaAtributos: React.FC<Props> = ({ ficha, onChange }) => {
   // 5. BLOCO DE BBA (BÔNUS BASE DE ATAQUE)
   // =========================================================================
   const cardBba = (
-    <View style={styles.card}>
+    <View
+      style={[
+        styles.card,
+        isDesktop3Col && styles.cardLastInCol,
+        isMedio2Col && styles.cardFlexFillLast,
+      ]}
+    >
       <SecaoHeader
         titulo="Bônus Base de Ataque"
         subtitulo={`1/2 Nível = +${meioNivel}`}
@@ -1041,7 +1071,7 @@ const styles = StyleSheet.create({
   },
   desktop3ColRow: {
     flexDirection: 'row',
-    alignItems: 'flex-start',
+    alignItems: 'stretch',
     gap: 12,
   },
   colAtributosDesktop: {
@@ -1058,8 +1088,9 @@ const styles = StyleSheet.create({
   },
   medio2ColRow: {
     flexDirection: 'row',
-    alignItems: 'flex-start',
+    alignItems: 'stretch',
     gap: 12,
+    marginBottom: 12,
   },
   colAtributosMedio: {
     flex: 0.95,
@@ -1083,12 +1114,35 @@ const styles = StyleSheet.create({
     borderColor: COLORS.border,
     overflow: 'hidden',
   },
+  cardFlexFill: {
+    flex: 1,
+  },
+  cardLastInCol: {
+    marginBottom: 0,
+  },
+  cardFlexFillLast: {
+    flex: 1,
+    marginBottom: 0,
+  },
   cardBody: {
     paddingHorizontal: 10,
     paddingVertical: 6,
   },
   cardBodyCompact: {
     padding: 10,
+  },
+  cardBodyStretch: {
+    flex: 1,
+  },
+  cardBodyStretchBetween: {
+    flex: 1,
+    justifyContent: 'space-between',
+  },
+  resTableStretch: {
+    flex: 1,
+  },
+  resRowStretch: {
+    flex: 1,
   },
   rowCompact: {
     flexDirection: 'row',
