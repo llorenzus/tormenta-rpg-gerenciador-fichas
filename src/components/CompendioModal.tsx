@@ -60,6 +60,7 @@ import {
   GolpeMarcialData,
 } from '../data';
 import { FichaPersonagem, gerarId, HabilidadeOuTalento, obterClassesFicha, aplicarClasseNaFicha, atualizarClassesFicha, sincronizarHabilidadesClassePorNivel } from '../models/ficha';
+import { sincronizarTalentosIniciaisDeClasse } from '../utils/talentosIniciaisClasse';
 import { COLORS } from '../theme/colors';
 import { abrirCompendioEmJanelaSeparada } from '../utils/janelaCompendio';
 
@@ -278,11 +279,11 @@ export const CompendioModal: React.FC<Props> = ({
           item as ClasseData,
           0
         );
-        novaFicha = {
+        novaFicha = sincronizarTalentosIniciaisDeClasse({
           ...atualizarClassesFicha(novaFicha, classesRestantes),
           classe: classesRestantes.length === 0 ? '' : atualizarClassesFicha(novaFicha, classesRestantes).classe,
           habilidadesClasse: habsRestantes,
-        };
+        });
       }
 
       if (onAtualizarFichaAtual) {
@@ -338,7 +339,9 @@ export const CompendioModal: React.FC<Props> = ({
           onAplicarClasseAFicha(item as ClasseData);
           return;
         } else if (onAtualizarFichaAtual) {
-          onAtualizarFichaAtual(aplicarClasseNaFicha(fichaAtual, item as ClasseData));
+          onAtualizarFichaAtual(
+            sincronizarTalentosIniciaisDeClasse(aplicarClasseNaFicha(fichaAtual, item as ClasseData))
+          );
           return;
         }
       } else if (tipo === 'equipamento') {
@@ -548,13 +551,9 @@ export const CompendioModal: React.FC<Props> = ({
             </View>
           </View>
 
-          {/* Abas Superiores (Scroll horizontal para comportar todas) */}
+          {/* Abas Superiores com quebra automática para nunca cortar em mobile ou desktop */}
           <View style={styles.tabsWrapper}>
-            <ScrollView
-              horizontal
-              showsHorizontalScrollIndicator={false}
-              contentContainerStyle={styles.tabsRow}
-            >
+            <View style={styles.tabsRow}>
               <TouchableOpacity
                 style={[styles.tabBtn, abaAtiva === 'talentos' && styles.tabBtnAtivo]}
                 onPress={() => setAbaAtiva('talentos')}
@@ -661,7 +660,7 @@ export const CompendioModal: React.FC<Props> = ({
                   Regras ({todasRegras.length})
                 </Text>
               </TouchableOpacity>
-            </ScrollView>
+            </View>
           </View>
 
           {/* Barra de Busca */}
@@ -687,14 +686,10 @@ export const CompendioModal: React.FC<Props> = ({
             )}
           </View>
 
-          {/* Barra de Filtros Contextuais */}
+          {/* Barra de Filtros Contextuais (flexWrap impede que chips sejam cortados) */}
           {abaAtiva === 'talentos' && (
             <View style={styles.filtrosContainer}>
-              <ScrollView
-                horizontal
-                showsHorizontalScrollIndicator={false}
-                contentContainerStyle={styles.chipsScroll}
-              >
+              <View style={styles.chipsWrap}>
                 {CATEGORIAS_TALENTO.map((cat) => (
                   <TouchableOpacity
                     key={cat}
@@ -711,7 +706,7 @@ export const CompendioModal: React.FC<Props> = ({
                     </Text>
                   </TouchableOpacity>
                 ))}
-              </ScrollView>
+              </View>
 
               {/* Filtro inteligente de Pré-requisitos cumpridos pelo personagem atual */}
               {fichaAtual && (
@@ -743,11 +738,7 @@ export const CompendioModal: React.FC<Props> = ({
           {abaAtiva === 'magias' && (
             <View style={styles.filtrosContainer}>
               <View style={styles.magiaFiltrosCol}>
-                <ScrollView
-                  horizontal
-                  showsHorizontalScrollIndicator={false}
-                  contentContainerStyle={styles.chipsScroll}
-                >
+                <View style={styles.chipsWrap}>
                   <TouchableOpacity
                     style={[styles.chip, nivelSel === null && styles.chipAtivo]}
                     onPress={() => setNivelSel(null)}
@@ -777,13 +768,9 @@ export const CompendioModal: React.FC<Props> = ({
                       </Text>
                     </TouchableOpacity>
                   ))}
-                </ScrollView>
+                </View>
 
-                <ScrollView
-                  horizontal
-                  showsHorizontalScrollIndicator={false}
-                  contentContainerStyle={[styles.chipsScroll, { marginTop: 6 }]}
-                >
+                <View style={[styles.chipsWrap, { marginTop: 6 }]}>
                   {(['Todas', 'Arcana', 'Divina'] as const).map((tipo) => (
                     <TouchableOpacity
                       key={tipo}
@@ -822,18 +809,14 @@ export const CompendioModal: React.FC<Props> = ({
                       </Text>
                     </TouchableOpacity>
                   ))}
-                </ScrollView>
+                </View>
               </View>
             </View>
           )}
 
           {abaAtiva === 'racas' && (
             <View style={styles.filtrosContainer}>
-              <ScrollView
-                horizontal
-                showsHorizontalScrollIndicator={false}
-                contentContainerStyle={styles.chipsScroll}
-              >
+              <View style={styles.chipsWrap}>
                 {MANUAIS_RACAS.map((manual) => (
                   <TouchableOpacity
                     key={manual}
@@ -853,17 +836,13 @@ export const CompendioModal: React.FC<Props> = ({
                     </Text>
                   </TouchableOpacity>
                 ))}
-              </ScrollView>
+              </View>
             </View>
           )}
 
           {abaAtiva === 'classes' && (
             <View style={styles.filtrosContainer}>
-              <ScrollView
-                horizontal
-                showsHorizontalScrollIndicator={false}
-                contentContainerStyle={styles.chipsScroll}
-              >
+              <View style={styles.chipsWrap}>
                 {(
                   [
                     { valor: 'Todas', rotulo: 'Todas as Classes' },
@@ -889,12 +868,8 @@ export const CompendioModal: React.FC<Props> = ({
                     </Text>
                   </TouchableOpacity>
                 ))}
-              </ScrollView>
-              <ScrollView
-                horizontal
-                showsHorizontalScrollIndicator={false}
-                contentContainerStyle={[styles.chipsScroll, { marginTop: 6 }]}
-              >
+              </View>
+              <View style={[styles.chipsWrap, { marginTop: 6 }]}>
                 {MANUAIS_CLASSES.map((manual) => (
                   <TouchableOpacity
                     key={manual}
@@ -914,17 +889,13 @@ export const CompendioModal: React.FC<Props> = ({
                     </Text>
                   </TouchableOpacity>
                 ))}
-              </ScrollView>
+              </View>
             </View>
           )}
 
           {abaAtiva === 'equipamentos' && (
             <View style={styles.filtrosContainer}>
-              <ScrollView
-                horizontal
-                showsHorizontalScrollIndicator={false}
-                contentContainerStyle={styles.chipsScroll}
-              >
+              <View style={styles.chipsWrap}>
                 {TIPOS_EQUIPAMENTO.map((tipo) => (
                   <TouchableOpacity
                     key={tipo}
@@ -944,17 +915,13 @@ export const CompendioModal: React.FC<Props> = ({
                     </Text>
                   </TouchableOpacity>
                 ))}
-              </ScrollView>
+              </View>
             </View>
           )}
 
           {abaAtiva === 'manobras' && (
             <View style={styles.filtrosContainer}>
-              <ScrollView
-                horizontal
-                showsHorizontalScrollIndicator={false}
-                contentContainerStyle={styles.chipsScroll}
-              >
+              <View style={styles.chipsWrap}>
                 {(
                   [
                     { valor: 'Todas', rotulo: 'Todas as Manobras' },
@@ -980,17 +947,13 @@ export const CompendioModal: React.FC<Props> = ({
                     </Text>
                   </TouchableOpacity>
                 ))}
-              </ScrollView>
+              </View>
             </View>
           )}
 
           {abaAtiva === 'regras' && (
             <View style={styles.filtrosContainer}>
-              <ScrollView
-                horizontal
-                showsHorizontalScrollIndicator={false}
-                contentContainerStyle={styles.chipsScroll}
-              >
+              <View style={styles.chipsWrap}>
                 {TIPOS_REGRA.map((tipo) => (
                   <TouchableOpacity
                     key={tipo}
@@ -1010,15 +973,9 @@ export const CompendioModal: React.FC<Props> = ({
                     </Text>
                   </TouchableOpacity>
                 ))}
-              </ScrollView>
+              </View>
               {tipoRegraSel === 'Armas Mágicas' && (
-                <ScrollView
-                  horizontal
-                  showsHorizontalScrollIndicator={false}
-                  nestedScrollEnabled={true}
-                  keyboardShouldPersistTaps="handled"
-                  contentContainerStyle={[styles.chipsScroll, { marginTop: 6 }]}
-                >
+                <View style={[styles.chipsWrap, { marginTop: 6 }]}>
                   {NIVEIS_BONUS_ARMAS_MAGICAS.map((bonus) => (
                     <TouchableOpacity
                       key={bonus}
@@ -1038,7 +995,7 @@ export const CompendioModal: React.FC<Props> = ({
                       </Text>
                     </TouchableOpacity>
                   ))}
-                </ScrollView>
+                </View>
               )}
             </View>
           )}
@@ -2407,13 +2364,14 @@ const styles = StyleSheet.create({
   },
   tabsRow: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     padding: 6,
-    gap: 8,
+    gap: 6,
     alignItems: 'center',
   },
   tabBtn: {
-    paddingHorizontal: 14,
-    paddingVertical: 8,
+    paddingHorizontal: 10,
+    paddingVertical: 7,
     alignItems: 'center',
     borderRadius: 6,
     cursor: 'pointer' as any,
@@ -2469,9 +2427,16 @@ const styles = StyleSheet.create({
     gap: 6,
     alignItems: 'center',
   },
-  chip: {
+  chipsWrap: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
     paddingHorizontal: 12,
-    paddingVertical: 6,
+    gap: 6,
+    alignItems: 'center',
+  },
+  chip: {
+    paddingHorizontal: 10,
+    paddingVertical: 5,
     borderRadius: 16,
     backgroundColor: COLORS.surfaceVariant,
     borderWidth: 1,

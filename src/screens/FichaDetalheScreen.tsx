@@ -2,12 +2,14 @@ import React, { useEffect, useRef, useState } from 'react';
 import {
   Alert,
   KeyboardAvoidingView,
+  Modal,
   PanResponder,
   Platform,
   ScrollView,
   StyleSheet,
   Text,
   TouchableOpacity,
+  TouchableWithoutFeedback,
   useWindowDimensions,
   View,
 } from 'react-native';
@@ -51,14 +53,45 @@ import {
   HabilidadeOuTalento,
 } from '../models/ficha';
 import { COLORS } from '../theme/colors';
+import { sincronizarTalentosIniciaisDeClasse } from '../utils/talentosIniciaisClasse';
 import { abrirCompendioEmJanelaSeparada } from '../utils/janelaCompendio';
 import { ModalCompartilharFicha } from '../components/ModalCompartilharFicha';
+import { OverlayAnimacaoDados } from '../components/OverlayAnimacaoDados';
+import { AbaPainelMesa, PainelMesa } from '../components/PainelMesa';
+import { MesaCampanha, MembroSessao, RolagemSessao } from '../models/sessao';
+import { EstadoConexaoSessao, PapelNaMesa } from '../services/sessaoAtivaManager';
+import { NovaRolagemSessaoInput } from '../services/sessionService';
+import {
+  PreferenciaAnimacaoDados,
+  SolicitacaoRolagemRapida,
+} from '../utils/animacaoDadosUtils';
 import { User } from 'firebase/auth';
 
 interface Props {
   ficha: FichaPersonagem;
   somenteLeitura?: boolean;
   usuarioAtual?: User | null;
+  mesaAtiva?: MesaCampanha | null;
+  papelNaMesa?: PapelNaMesa | null;
+  estadoConexaoSessao?: EstadoConexaoSessao;
+  membrosAoVivo?: MembroSessao[];
+  rolagensAoVivo?: RolagemSessao[];
+  entrouEmTimestampSessao?: number | null;
+  rolagemLocalAnimacao?: RolagemSessao | null;
+  preferenciaAnimacao?: PreferenciaAnimacaoDados;
+  onAlterarPreferenciaAnimacao?: (pref: PreferenciaAnimacaoDados) => void;
+  somAtivo?: boolean;
+  onAlterarSomAtivo?: (ativo: boolean) => void;
+  onAnimarRolagemLocal?: (rolagem: RolagemSessao) => void;
+  onRolarRapido?: (solicitacao: SolicitacaoRolagemRapida) => void;
+  onEnviarRolagemSessao?: (rolagem: NovaRolagemSessaoInput) => Promise<RolagemSessao | null>;
+  onIniciarSessao?: () => Promise<void> | void;
+  onEncerrarSessao?: () => Promise<void> | void;
+  onLimparLogSessao?: () => Promise<void> | void;
+  onReconectarSessao?: () => Promise<void> | void;
+  onSairDaSessao?: () => void;
+  onRegistrarAtividadeSessao?: () => void;
+  onAbrirMesas?: () => void;
   onChange: (nova: FichaPersonagem) => void;
   onSalvarManual: () => Promise<boolean> | boolean;
   onExportar: () => void;
@@ -71,6 +104,27 @@ export const FichaDetalheScreen: React.FC<Props> = ({
   ficha,
   somenteLeitura = false,
   usuarioAtual,
+  mesaAtiva = null,
+  papelNaMesa = null,
+  estadoConexaoSessao = 'desconectado',
+  membrosAoVivo = [],
+  rolagensAoVivo = [],
+  entrouEmTimestampSessao = null,
+  rolagemLocalAnimacao = null,
+  preferenciaAnimacao = 'todas',
+  onAlterarPreferenciaAnimacao,
+  somAtivo = true,
+  onAlterarSomAtivo,
+  onAnimarRolagemLocal,
+  onRolarRapido,
+  onEnviarRolagemSessao,
+  onIniciarSessao,
+  onEncerrarSessao,
+  onLimparLogSessao,
+  onReconectarSessao,
+  onSairDaSessao,
+  onRegistrarAtividadeSessao,
+  onAbrirMesas,
   onChange,
   onSalvarManual,
   onExportar,
@@ -81,6 +135,21 @@ export const FichaDetalheScreen: React.FC<Props> = ({
   const isReadOnly = !!somenteLeitura || !!ficha.isCompartilhadaComigo;
 
   const [modalCompartilharAberto, setModalCompartilharAberto] = useState(false);
+  const [menuMobileFichaAberto, setMenuMobileFichaAberto] = useState(false);
+
+  // Estados de interface da Sessão Online (usados SOMENTE quando houver mesaAtiva)
+  const sessaoOnlineAtiva = Boolean(mesaAtiva && estadoConexaoSessao !== 'desconectado');
+  const [painelMesaRecolhidoDesktop, setPainelMesaRecolhidoDesktop] = useState(false);
+  const [faixaGrupoRecolhidaMobile, setFaixaGrupoRecolhidaMobile] = useState(false);
+  const [bottomSheetMesaAberto, setBottomSheetMesaAberto] = useState(false);
+  const [abaBottomSheetMesa, setAbaBottomSheetMesa] = useState<AbaPainelMesa>('rolar');
+
+  // Fecha Bottom Sheet automaticamente caso o usuário saia da sessão
+  useEffect(() => {
+    if (!sessaoOnlineAtiva) {
+      setBottomSheetMesaAberto(false);
+    }
+  }, [sessaoOnlineAtiva]);
 
   // Wrapper seguro para evitar mutações em fichas de somente leitura
   const handleSafeChange = (nova: FichaPersonagem) => {
@@ -244,7 +313,7 @@ export const FichaDetalheScreen: React.FC<Props> = ({
   };
 
   const handleAplicarClasse = (classe: ClasseData) => {
-    handleSafeChange(aplicarClasseNaFicha(ficha, classe));
+    handleSafeChange(sincronizarTalentosIniciaisDeClasse(aplicarClasseNaFicha(ficha, classe)));
   };
 
   const handleAdicionarEquipamento = (equip: EquipamentoData) => {
@@ -379,10 +448,22 @@ export const FichaDetalheScreen: React.FC<Props> = ({
         conteudo = <AbaDadosCadastrais ficha={ficha} onChange={handleSafeChange} />;
         break;
       case 'atributos':
-        conteudo = <AbaAtributos ficha={ficha} onChange={handleSafeChange} />;
+        conteudo = (
+          <AbaAtributos
+            ficha={ficha}
+            onChange={handleSafeChange}
+            onRolarRapido={onRolarRapido}
+          />
+        );
         break;
       case 'pericias':
-        conteudo = <AbaPericias ficha={ficha} onChange={handleSafeChange} />;
+        conteudo = (
+          <AbaPericias
+            ficha={ficha}
+            onChange={handleSafeChange}
+            onRolarRapido={onRolarRapido}
+          />
+        );
         break;
       case 'habilidades_raca':
         conteudo = <AbaHabilidadesRaca ficha={ficha} onChange={handleSafeChange} />;
@@ -400,7 +481,13 @@ export const FichaDetalheScreen: React.FC<Props> = ({
         conteudo = <AbaMagias ficha={ficha} onChange={handleSafeChange} />;
         break;
       case 'equipamentos':
-        conteudo = <AbaEquipamentos ficha={ficha} onChange={handleSafeChange} />;
+        conteudo = (
+          <AbaEquipamentos
+            ficha={ficha}
+            onChange={handleSafeChange}
+            onRolarRapido={onRolarRapido}
+          />
+        );
         break;
       default:
         return null;
@@ -614,25 +701,58 @@ export const FichaDetalheScreen: React.FC<Props> = ({
             </Text>
           </View>
 
-          <View style={styles.topRightActions}>
-            <TouchableOpacity
-              style={styles.compendioTopBtn}
-              onPress={() => {
-                if (isDesktop && Platform.OS === 'web') {
-                  abrirCompendioEmJanelaSeparada();
-                } else {
-                  setCompendioGeralAberto(true);
-                }
-              }}
-              activeOpacity={0.8}
-            >
-              <Text style={styles.compendioTopBtnText}>
-                {isDesktop ? '📖 Compêndio' : '📖'}
-              </Text>
-            </TouchableOpacity>
+          {isDesktop ? (
+            <View style={styles.topRightActions}>
+              {/* Botão discreto no cabeçalho para conectar ou ver/alternar status da mesa */}
+              {(sessaoOnlineAtiva || (usuarioAtual && onAbrirMesas)) && (
+                <TouchableOpacity
+                  style={[
+                    styles.mesaHeaderBtn,
+                    sessaoOnlineAtiva &&
+                      (estadoConexaoSessao === 'conectado'
+                        ? styles.mesaHeaderBtnConectada
+                        : styles.mesaHeaderBtnPausada),
+                  ]}
+                  onPress={() => {
+                    if (sessaoOnlineAtiva) {
+                      onRegistrarAtividadeSessao?.();
+                      setPainelMesaRecolhidoDesktop((prev) => !prev);
+                    } else {
+                      onAbrirMesas?.();
+                    }
+                  }}
+                  activeOpacity={0.8}
+                  accessibilityLabel={
+                    sessaoOnlineAtiva
+                      ? 'Abrir ou recolher painel da mesa online'
+                      : 'Conectar a uma mesa online'
+                  }
+                >
+                  <Text style={styles.mesaHeaderBtnText}>
+                    {sessaoOnlineAtiva
+                      ? estadoConexaoSessao === 'conectado'
+                        ? '🟢 Mesa'
+                        : '⏸️ Mesa'
+                      : '🎲 Mesa'}
+                  </Text>
+                </TouchableOpacity>
+              )}
 
-            {/* Botão para Ativar/Desativar Split View no Desktop */}
-            {isDesktop && (
+              <TouchableOpacity
+                style={styles.compendioTopBtn}
+                onPress={() => {
+                  if (Platform.OS === 'web') {
+                    abrirCompendioEmJanelaSeparada();
+                  } else {
+                    setCompendioGeralAberto(true);
+                  }
+                }}
+                activeOpacity={0.8}
+              >
+                <Text style={styles.compendioTopBtnText}>📖 Compêndio</Text>
+              </TouchableOpacity>
+
+              {/* Botão para Ativar/Desativar Split View no Desktop */}
               <TouchableOpacity
                 style={[styles.splitBtn, splitAtivo && styles.splitBtnActive]}
                 onPress={handleToggleSplit}
@@ -642,103 +762,448 @@ export const FichaDetalheScreen: React.FC<Props> = ({
                   {splitAtivo ? '✕ Fechar Divisão' : '◫ Dividir Tela'}
                 </Text>
               </TouchableOpacity>
-            )}
 
-            {!isReadOnly && usuarioAtual && (
+              {!isReadOnly && usuarioAtual && (
+                <TouchableOpacity
+                  style={styles.btnCompartilharTop}
+                  onPress={() => setModalCompartilharAberto(true)}
+                  activeOpacity={0.8}
+                >
+                  <Text style={styles.btnCompartilharTopText}>👥 Compartilhar</Text>
+                </TouchableOpacity>
+              )}
+
+              <TouchableOpacity style={styles.exportBtn} onPress={onExportar} activeOpacity={0.8}>
+                <Text style={styles.exportBtnText}>Exportar</Text>
+              </TouchableOpacity>
+
+              {!isReadOnly && (
+                <TouchableOpacity style={styles.saveBtn} onPress={handleSalvarClick} activeOpacity={0.8}>
+                  <Text style={styles.saveBtnText}>Salvar</Text>
+                </TouchableOpacity>
+              )}
+            </View>
+          ) : (
+            <View style={styles.topRightActions}>
+              {!isReadOnly && (
+                <TouchableOpacity style={styles.saveBtn} onPress={handleSalvarClick} activeOpacity={0.8}>
+                  <Text style={styles.saveBtnText}>Salvar</Text>
+                </TouchableOpacity>
+              )}
               <TouchableOpacity
-                style={styles.btnCompartilharTop}
-                onPress={() => setModalCompartilharAberto(true)}
+                style={styles.btnMenuHamburgerFicha}
+                onPress={() => setMenuMobileFichaAberto(true)}
                 activeOpacity={0.8}
+                accessibilityRole="button"
+                accessibilityLabel="Abrir menu da ficha"
               >
-                <Text style={styles.btnCompartilharTopText}>
-                  {isDesktop ? '👥 Compartilhar' : '👥'}
-                </Text>
+                <Text style={styles.btnMenuHamburgerFichaText}>☰</Text>
+                {sessaoOnlineAtiva && estadoConexaoSessao === 'conectado' && (
+                  <View style={styles.hamburgerDotOnline} />
+                )}
               </TouchableOpacity>
-            )}
-
-            <TouchableOpacity style={styles.exportBtn} onPress={onExportar} activeOpacity={0.8}>
-              <Text style={styles.exportBtnText}>Exportar</Text>
-            </TouchableOpacity>
-
-            {!isReadOnly && (
-              <TouchableOpacity style={styles.saveBtn} onPress={handleSalvarClick} activeOpacity={0.8}>
-                <Text style={styles.saveBtnText}>Salvar</Text>
-              </TouchableOpacity>
-            )}
-          </View>
+            </View>
+          )}
         </View>
       </View>
 
       {/* Corpo da Ficha: Mobile (1 Coluna) vs Desktop (Split View Redimensionável ou 1 Coluna) */}
       {!isDesktop ? (
-        /* Layout Mobile: 1 Coluna */
+        /* Layout Mobile: 1 Coluna (modo solo 100% inalterado quando não há sessão ativa) */
         <View style={styles.mobileBody}>
           {renderTabBar(abaMobile, setAbaMobile)}
+
+          {/* Faixa fina recolhível (~32px) com PV dos colegas — visível SOMENTE em sessão ativa */}
+          {sessaoOnlineAtiva && (
+            <View style={styles.mobileGrupoStripWrap}>
+              {faixaGrupoRecolhidaMobile ? (
+                <TouchableOpacity
+                  style={styles.mobileGrupoCollapsedBar}
+                  onPress={() => {
+                    onRegistrarAtividadeSessao?.();
+                    setFaixaGrupoRecolhidaMobile(false);
+                  }}
+                  activeOpacity={0.8}
+                >
+                  <Text style={styles.mobileGrupoCollapsedText}>
+                    👥 Grupo ({membrosAoVivo.length}) — {mesaAtiva?.nome} ▼
+                  </Text>
+                </TouchableOpacity>
+              ) : (
+                <View style={styles.mobileGrupoStripRow}>
+                  <ScrollView
+                    horizontal
+                    showsHorizontalScrollIndicator={false}
+                    contentContainerStyle={styles.mobileGrupoPillsScroll}
+                  >
+                    {membrosAoVivo.length === 0 ? (
+                      <TouchableOpacity
+                        style={styles.mobileGrupoPillEmpty}
+                        onPress={() => {
+                          setAbaBottomSheetMesa('grupo');
+                          setBottomSheetMesaAberto(true);
+                        }}
+                      >
+                        <Text style={styles.mobileGrupoPillEmptyText}>
+                          👥 Aguardando colegas na mesa...
+                        </Text>
+                      </TouchableOpacity>
+                    ) : (
+                      membrosAoVivo.map((membro) => {
+                        const pct = membro.pvMax > 0 ? membro.pvAtual / membro.pvMax : 0;
+                        const corPv =
+                          membro.pvAtual <= 0
+                            ? COLORS.danger
+                            : pct <= 0.3
+                            ? COLORS.danger
+                            : pct <= 0.6
+                            ? '#D97706'
+                            : COLORS.success;
+
+                        return (
+                          <TouchableOpacity
+                            key={membro.uid}
+                            style={styles.mobileGrupoPill}
+                            onPress={() => {
+                              onRegistrarAtividadeSessao?.();
+                              setAbaBottomSheetMesa('grupo');
+                              setBottomSheetMesaAberto(true);
+                            }}
+                            activeOpacity={0.8}
+                          >
+                            <Text style={styles.mobileGrupoDot}>
+                              {membro.online ? '🟢' : '⚪'}
+                            </Text>
+                            <Text style={styles.mobileGrupoNome} numberOfLines={1}>
+                              {membro.nomePersonagem}
+                            </Text>
+                            <Text style={[styles.mobileGrupoPv, { color: corPv }]}>
+                              {membro.pvAtual}/{membro.pvMax}
+                            </Text>
+                          </TouchableOpacity>
+                        );
+                      })
+                    )}
+                  </ScrollView>
+
+                  <TouchableOpacity
+                    style={styles.mobileGrupoToggleBtn}
+                    onPress={() => setFaixaGrupoRecolhidaMobile(true)}
+                    activeOpacity={0.75}
+                    accessibilityLabel="Recolher faixa do grupo"
+                  >
+                    <Text style={styles.mobileGrupoToggleText}>▲</Text>
+                  </TouchableOpacity>
+                </View>
+              )}
+            </View>
+          )}
+
           <View style={styles.contentWrap}>
             {renderConteudoAba(abaMobile)}
           </View>
-        </View>
-      ) : splitAtivo ? (
-        /* Layout Desktop: 2 Painéis com Divisória Arrastável */
-        <View
-          style={styles.desktopSplitBody}
-          onLayout={(e) => {
-            const w = e.nativeEvent.layout.width;
-            if (w > 0) setContainerWidth(w);
-          }}
-        >
-          {/* Painel 1 (Esquerda) */}
-          <View style={[styles.paneWrap, { flex: splitRatio }]}>
-            {renderTabBar(
-              abaEsquerda,
-              handleSelecionarAbaEsquerda,
-              abaDireita,
-              'Painel 1'
-            )}
-            <View style={styles.contentWrap}>
-              {renderConteudoAba(abaEsquerda)}
-            </View>
-          </View>
 
-          {/* Barra Divisória Arrastável (Splitter) */}
-          <View
-            style={[styles.resizer, isDragging && styles.resizerActive]}
-            {...panResponder.panHandlers}
-            // @ts-ignore
-            onMouseDown={handleMouseDown}
-            // @ts-ignore
-            onDoubleClick={() => setSplitRatio(0.5)}
-          >
-            <View style={styles.resizerLine} />
-            <View style={styles.resizerHandle}>
-              <Text style={styles.resizerHandleDots}>⋮</Text>
-            </View>
-            <View style={styles.resizerLine} />
-          </View>
-
-          {/* Painel 2 (Direita) */}
-          <View style={[styles.paneWrap, { flex: 1 - splitRatio }]}>
-            {renderTabBar(
-              abaDireita,
-              handleSelecionarAbaDireita,
-              abaEsquerda,
-              'Painel 2',
-              () => setSplitAtivo(false)
-            )}
-            <View style={styles.contentWrap}>
-              {renderConteudoAba(abaDireita)}
-            </View>
-          </View>
+          {/* Botão flutuante discreto 🎲 no canto inferior direito — SOMENTE em sessão ativa */}
+          {sessaoOnlineAtiva && (
+            <TouchableOpacity
+              style={styles.fabMesaMobile}
+              onPress={() => {
+                onRegistrarAtividadeSessao?.();
+                setAbaBottomSheetMesa('rolar');
+                setBottomSheetMesaAberto(true);
+              }}
+              activeOpacity={0.85}
+              accessibilityRole="button"
+              accessibilityLabel="Abrir painel da mesa online"
+            >
+              <Text style={styles.fabMesaMobileIcon}>🎲</Text>
+            </TouchableOpacity>
+          )}
         </View>
       ) : (
-        /* Layout Desktop: Painel Único (Padrão) */
-        <View style={styles.desktopSingleBody}>
-          {renderTabBar(abaEsquerda, setAbaEsquerda)}
-          <View style={styles.contentWrap}>
-            {renderConteudoAba(abaEsquerda)}
+        /* Layout Desktop: Split View 70/30 com PainelMesa à direita quando em sessão ativa; 100% solo caso contrário */
+        <View style={styles.desktopWithMesaWrap}>
+          <View
+            style={[
+              styles.desktopSheetArea,
+              sessaoOnlineAtiva && !painelMesaRecolhidoDesktop && styles.desktopSheetAreaComMesa,
+            ]}
+          >
+            {splitAtivo ? (
+              /* Layout Desktop Interno: 2 Painéis com Divisória Arrastável */
+              <View
+                style={styles.desktopSplitBody}
+                onLayout={(e) => {
+                  const w = e.nativeEvent.layout.width;
+                  if (w > 0) setContainerWidth(w);
+                }}
+              >
+                {/* Painel 1 (Esquerda) */}
+                <View style={[styles.paneWrap, { flex: splitRatio }]}>
+                  {renderTabBar(
+                    abaEsquerda,
+                    handleSelecionarAbaEsquerda,
+                    abaDireita,
+                    'Painel 1'
+                  )}
+                  <View style={styles.contentWrap}>
+                    {renderConteudoAba(abaEsquerda)}
+                  </View>
+                </View>
+
+                {/* Barra Divisória Arrastável (Splitter) */}
+                <View
+                  style={[styles.resizer, isDragging && styles.resizerActive]}
+                  {...panResponder.panHandlers}
+                  // @ts-ignore
+                  onMouseDown={handleMouseDown}
+                  // @ts-ignore
+                  onDoubleClick={() => setSplitRatio(0.5)}
+                >
+                  <View style={styles.resizerLine} />
+                  <View style={styles.resizerHandle}>
+                    <Text style={styles.resizerHandleDots}>⋮</Text>
+                  </View>
+                  <View style={styles.resizerLine} />
+                </View>
+
+                {/* Painel 2 (Direita) */}
+                <View style={[styles.paneWrap, { flex: 1 - splitRatio }]}>
+                  {renderTabBar(
+                    abaDireita,
+                    handleSelecionarAbaDireita,
+                    abaEsquerda,
+                    'Painel 2',
+                    () => setSplitAtivo(false)
+                  )}
+                  <View style={styles.contentWrap}>
+                    {renderConteudoAba(abaDireita)}
+                  </View>
+                </View>
+              </View>
+            ) : (
+              /* Layout Desktop: Painel Único (Padrão) */
+              <View style={styles.desktopSingleBody}>
+                {renderTabBar(abaEsquerda, setAbaEsquerda)}
+                <View style={styles.contentWrap}>
+                  {renderConteudoAba(abaEsquerda)}
+                </View>
+              </View>
+            )}
           </View>
+
+          {/* PainelMesa fixo à direita (~30%, recolhível) no Desktop durante sessão ativa */}
+          {sessaoOnlineAtiva && mesaAtiva && onEnviarRolagemSessao && (
+            painelMesaRecolhidoDesktop ? (
+              <TouchableOpacity
+                style={styles.desktopMesaExpandStrip}
+                onPress={() => {
+                  onRegistrarAtividadeSessao?.();
+                  setPainelMesaRecolhidoDesktop(false);
+                }}
+                activeOpacity={0.85}
+                accessibilityLabel="Expandir painel da mesa online"
+              >
+                <Text style={styles.desktopMesaExpandIcon}>«</Text>
+                <Text style={styles.desktopMesaExpandDice}>🎲</Text>
+                <Text style={styles.desktopMesaExpandLabel}>Mesa</Text>
+              </TouchableOpacity>
+            ) : (
+              <View style={styles.desktopMesaSidebar}>
+                <PainelMesa
+                  mesaAtiva={mesaAtiva}
+                  papelNaMesa={papelNaMesa ?? 'jogador'}
+                  estadoConexao={estadoConexaoSessao}
+                  membrosAoVivo={membrosAoVivo}
+                  rolagensAoVivo={rolagensAoVivo}
+                  usuarioAtual={usuarioAtual}
+                  fichaAtual={ficha}
+                  preferenciaAnimacao={preferenciaAnimacao}
+                  onAlterarPreferenciaAnimacao={onAlterarPreferenciaAnimacao}
+                  somAtivo={somAtivo}
+                  onAlterarSomAtivo={onAlterarSomAtivo}
+                  onAnimarRolagemLocal={onAnimarRolagemLocal}
+                  onEnviarRolagem={onEnviarRolagemSessao}
+                  onIniciarSessao={onIniciarSessao}
+                  onEncerrarSessao={onEncerrarSessao}
+                  onLimparLog={onLimparLogSessao}
+                  onReconectar={onReconectarSessao}
+                  onSairDaSessao={onSairDaSessao}
+                  onRecolher={() => setPainelMesaRecolhidoDesktop(true)}
+                  onRegistrarAtividade={onRegistrarAtividadeSessao}
+                />
+              </View>
+            )
+          )}
         </View>
       )}
+
+      {/* Bottom Sheet Mobile (~60% altura) preservando a aba e posição de scroll da ficha por trás */}
+      {!isDesktop && sessaoOnlineAtiva && mesaAtiva && onEnviarRolagemSessao && (
+        <Modal
+          visible={bottomSheetMesaAberto}
+          transparent
+          animationType="slide"
+          onRequestClose={() => setBottomSheetMesaAberto(false)}
+        >
+          <View style={styles.bottomSheetOverlay}>
+            <TouchableWithoutFeedback onPress={() => setBottomSheetMesaAberto(false)}>
+              <View style={styles.bottomSheetBackdrop} />
+            </TouchableWithoutFeedback>
+
+            <View style={styles.bottomSheetContainer}>
+              <View style={styles.bottomSheetHandleWrap}>
+                <View style={styles.bottomSheetHandle} />
+              </View>
+              <PainelMesa
+                mesaAtiva={mesaAtiva}
+                papelNaMesa={papelNaMesa ?? 'jogador'}
+                estadoConexao={estadoConexaoSessao}
+                membrosAoVivo={membrosAoVivo}
+                rolagensAoVivo={rolagensAoVivo}
+                usuarioAtual={usuarioAtual}
+                fichaAtual={ficha}
+                abaInicial={abaBottomSheetMesa}
+                modoCompacto={true}
+                preferenciaAnimacao={preferenciaAnimacao}
+                onAlterarPreferenciaAnimacao={onAlterarPreferenciaAnimacao}
+                somAtivo={somAtivo}
+                onAlterarSomAtivo={onAlterarSomAtivo}
+                onAnimarRolagemLocal={onAnimarRolagemLocal}
+                onEnviarRolagem={onEnviarRolagemSessao}
+                onIniciarSessao={onIniciarSessao}
+                onEncerrarSessao={onEncerrarSessao}
+                onLimparLog={onLimparLogSessao}
+                onReconectar={onReconectarSessao}
+                onSairDaSessao={() => {
+                  setBottomSheetMesaAberto(false);
+                  onSairDaSessao?.();
+                }}
+                onRecolher={() => setBottomSheetMesaAberto(false)}
+                onRegistrarAtividade={onRegistrarAtividadeSessao}
+              />
+            </View>
+            {bottomSheetMesaAberto && (
+              <OverlayAnimacaoDados
+                rolagensSessao={rolagensAoVivo}
+                entrouEmTimestamp={entrouEmTimestampSessao}
+                rolagemLocalDisparada={rolagemLocalAnimacao}
+                usuarioUid={usuarioAtual?.uid || null}
+                mestreUid={mesaAtiva?.mestreUid || null}
+                preferencia={preferenciaAnimacao}
+                somAtivo={somAtivo}
+              />
+            )}
+          </View>
+        </Modal>
+      )}
+
+      {/* Menu Hambúrguer Mobile da Ficha */}
+      <Modal
+        visible={menuMobileFichaAberto}
+        transparent
+        animationType="fade"
+        onRequestClose={() => setMenuMobileFichaAberto(false)}
+      >
+        <TouchableWithoutFeedback onPress={() => setMenuMobileFichaAberto(false)}>
+          <View style={styles.menuFichaOverlay}>
+            <TouchableWithoutFeedback>
+              <View style={styles.menuFichaSheet}>
+                <View style={styles.menuFichaHeader}>
+                  <Text style={styles.menuFichaTitle}>☰ Opções da Ficha</Text>
+                  <TouchableOpacity
+                    onPress={() => setMenuMobileFichaAberto(false)}
+                    style={styles.menuFichaCloseBtn}
+                  >
+                    <Text style={styles.menuFichaCloseText}>✕</Text>
+                  </TouchableOpacity>
+                </View>
+
+                <View style={styles.menuFichaList}>
+                  {(sessaoOnlineAtiva || (usuarioAtual && onAbrirMesas)) && (
+                    <TouchableOpacity
+                      style={[
+                        styles.menuFichaItem,
+                        sessaoOnlineAtiva && styles.menuFichaItemMesaAtiva,
+                      ]}
+                      onPress={() => {
+                        setMenuMobileFichaAberto(false);
+                        if (sessaoOnlineAtiva) {
+                          onRegistrarAtividadeSessao?.();
+                          setAbaBottomSheetMesa('rolar');
+                          setBottomSheetMesaAberto(true);
+                        } else {
+                          onAbrirMesas?.();
+                        }
+                      }}
+                      activeOpacity={0.8}
+                    >
+                      <Text style={styles.menuFichaIcon}>
+                        {sessaoOnlineAtiva ? '🟢' : '🎲'}
+                      </Text>
+                      <Text style={styles.menuFichaItemText}>
+                        {sessaoOnlineAtiva
+                          ? `Mesa Online: ${mesaAtiva?.nome || 'Abrir Painel'}`
+                          : 'Conectar a uma Mesa Online'}
+                      </Text>
+                    </TouchableOpacity>
+                  )}
+
+                  <TouchableOpacity
+                    style={styles.menuFichaItem}
+                    onPress={() => {
+                      setMenuMobileFichaAberto(false);
+                      setCompendioGeralAberto(true);
+                    }}
+                    activeOpacity={0.8}
+                  >
+                    <Text style={styles.menuFichaIcon}>📖</Text>
+                    <Text style={styles.menuFichaItemText}>Compêndio de Regras</Text>
+                  </TouchableOpacity>
+
+                  {!isReadOnly && usuarioAtual && (
+                    <TouchableOpacity
+                      style={styles.menuFichaItem}
+                      onPress={() => {
+                        setMenuMobileFichaAberto(false);
+                        setModalCompartilharAberto(true);
+                      }}
+                      activeOpacity={0.8}
+                    >
+                      <Text style={styles.menuFichaIcon}>👥</Text>
+                      <Text style={styles.menuFichaItemText}>Compartilhar Ficha</Text>
+                    </TouchableOpacity>
+                  )}
+
+                  <TouchableOpacity
+                    style={styles.menuFichaItem}
+                    onPress={() => {
+                      setMenuMobileFichaAberto(false);
+                      onExportar();
+                    }}
+                    activeOpacity={0.8}
+                  >
+                    <Text style={styles.menuFichaIcon}>📤</Text>
+                    <Text style={styles.menuFichaItemText}>Exportar (PDF / JSON)</Text>
+                  </TouchableOpacity>
+
+                  <TouchableOpacity
+                    style={styles.menuFichaItem}
+                    onPress={() => {
+                      setMenuMobileFichaAberto(false);
+                      setModalReordenarAberto(true);
+                    }}
+                    activeOpacity={0.8}
+                  >
+                    <Text style={styles.menuFichaIcon}>⚙️</Text>
+                    <Text style={styles.menuFichaItemText}>Organizar Ordem das Abas</Text>
+                  </TouchableOpacity>
+                </View>
+              </View>
+            </TouchableWithoutFeedback>
+          </View>
+        </TouchableWithoutFeedback>
+      </Modal>
 
       {/* Modal Reordenador de Abas */}
       <ModalReordenarAbas
@@ -1172,5 +1637,291 @@ const styles = StyleSheet.create({
   bannerReadOnlyAbaBold: {
     fontWeight: 'bold',
     color: '#1E3A8A',
+  },
+  // Estilos discretos da Sessão Online (Desktop Split 70/30 e Mobile Faixa + FAB + Bottom Sheet)
+  mesaHeaderBtn: {
+    backgroundColor: 'rgba(255, 255, 255, 0.14)',
+    borderWidth: 1,
+    borderColor: COLORS.gold,
+    paddingHorizontal: 9,
+    paddingVertical: 6,
+    borderRadius: 7,
+  },
+  mesaHeaderBtnConectada: {
+    backgroundColor: 'rgba(46, 107, 62, 0.45)',
+    borderColor: '#4ADE80',
+  },
+  mesaHeaderBtnPausada: {
+    backgroundColor: 'rgba(217, 119, 6, 0.35)',
+    borderColor: COLORS.gold,
+  },
+  mesaHeaderBtnText: {
+    color: COLORS.white,
+    fontSize: 12,
+    fontWeight: 'bold',
+  },
+  desktopWithMesaWrap: {
+    flex: 1,
+    flexDirection: 'row',
+    width: '100%',
+  },
+  desktopSheetArea: {
+    flex: 1,
+    minWidth: 0,
+  },
+  desktopSheetAreaComMesa: {
+    flex: 7,
+  },
+  desktopMesaSidebar: {
+    flex: 3,
+    minWidth: 300,
+    maxWidth: 440,
+  },
+  desktopMesaExpandStrip: {
+    width: 38,
+    backgroundColor: COLORS.primaryDark,
+    borderLeftWidth: 1,
+    borderLeftColor: COLORS.gold,
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 4,
+    paddingVertical: 12,
+  },
+  desktopMesaExpandIcon: {
+    color: COLORS.gold,
+    fontSize: 16,
+    fontWeight: 'bold',
+  },
+  desktopMesaExpandDice: {
+    fontSize: 16,
+  },
+  desktopMesaExpandLabel: {
+    color: COLORS.white,
+    fontSize: 10,
+    fontWeight: 'bold',
+  },
+  mobileGrupoStripWrap: {
+    backgroundColor: COLORS.surfaceVariant,
+    borderBottomWidth: 1,
+    borderBottomColor: COLORS.border,
+  },
+  mobileGrupoCollapsedBar: {
+    height: 26,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 12,
+  },
+  mobileGrupoCollapsedText: {
+    fontSize: 11,
+    fontWeight: '700',
+    color: COLORS.primary,
+  },
+  mobileGrupoStripRow: {
+    height: 34,
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  mobileGrupoPillsScroll: {
+    alignItems: 'center',
+    paddingHorizontal: 8,
+    gap: 6,
+  },
+  mobileGrupoPill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    backgroundColor: COLORS.surface,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    borderRadius: 14,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    maxWidth: 170,
+  },
+  mobileGrupoDot: {
+    fontSize: 8,
+  },
+  mobileGrupoNome: {
+    fontSize: 11,
+    fontWeight: '700',
+    color: COLORS.text,
+    maxWidth: 90,
+  },
+  mobileGrupoPv: {
+    fontSize: 11,
+    fontWeight: 'bold',
+  },
+  mobileGrupoPillEmpty: {
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+  },
+  mobileGrupoPillEmptyText: {
+    fontSize: 11,
+    color: COLORS.textSecondary,
+    fontStyle: 'italic',
+  },
+  mobileGrupoToggleBtn: {
+    width: 30,
+    height: '100%',
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderLeftWidth: 1,
+    borderLeftColor: COLORS.border,
+    backgroundColor: COLORS.surfaceVariant,
+  },
+  mobileGrupoToggleText: {
+    fontSize: 10,
+    fontWeight: 'bold',
+    color: COLORS.primary,
+  },
+  fabMesaMobile: {
+    position: 'absolute',
+    right: 16,
+    bottom: 18,
+    width: 52,
+    height: 52,
+    borderRadius: 26,
+    backgroundColor: COLORS.primary,
+    borderWidth: 2,
+    borderColor: COLORS.gold,
+    alignItems: 'center',
+    justifyContent: 'center',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.3,
+    shadowRadius: 5,
+    elevation: 6,
+  },
+  fabMesaMobileIcon: {
+    fontSize: 22,
+  },
+  bottomSheetOverlay: {
+    flex: 1,
+    justifyContent: 'flex-end',
+    backgroundColor: 'rgba(0, 0, 0, 0.45)',
+  },
+  bottomSheetBackdrop: {
+    flex: 1,
+  },
+  bottomSheetContainer: {
+    height: '62%',
+    backgroundColor: COLORS.background,
+    borderTopLeftRadius: 16,
+    borderTopRightRadius: 16,
+    borderTopWidth: 2,
+    borderColor: COLORS.gold,
+    overflow: 'hidden',
+  },
+  bottomSheetHandleWrap: {
+    backgroundColor: COLORS.primaryDark,
+    alignItems: 'center',
+    paddingTop: 6,
+    paddingBottom: 2,
+  },
+  bottomSheetHandle: {
+    width: 38,
+    height: 4,
+    borderRadius: 2,
+    backgroundColor: 'rgba(255, 255, 255, 0.35)',
+  },
+  btnMenuHamburgerFicha: {
+    backgroundColor: 'rgba(255, 255, 255, 0.16)',
+    borderWidth: 1,
+    borderColor: COLORS.gold,
+    borderRadius: 7,
+    width: 36,
+    height: 32,
+    alignItems: 'center',
+    justifyContent: 'center',
+    position: 'relative',
+  },
+  btnMenuHamburgerFichaText: {
+    color: COLORS.white,
+    fontSize: 18,
+    fontWeight: 'bold',
+    lineHeight: 20,
+  },
+  hamburgerDotOnline: {
+    position: 'absolute',
+    top: 3,
+    right: 3,
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+    backgroundColor: '#4ADE80',
+    borderWidth: 1,
+    borderColor: '#14532D',
+  },
+  menuFichaOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0, 0, 0, 0.55)',
+    justifyContent: 'flex-start',
+    alignItems: 'flex-end',
+    paddingTop: 52,
+    paddingHorizontal: 12,
+  },
+  menuFichaSheet: {
+    backgroundColor: COLORS.background,
+    borderRadius: 12,
+    width: '100%',
+    maxWidth: 300,
+    borderWidth: 2,
+    borderColor: COLORS.gold,
+    overflow: 'hidden',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.35,
+    shadowRadius: 10,
+    elevation: 10,
+  },
+  menuFichaHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    backgroundColor: COLORS.primary,
+    paddingHorizontal: 14,
+    paddingVertical: 11,
+  },
+  menuFichaTitle: {
+    color: COLORS.white,
+    fontSize: 15,
+    fontWeight: 'bold',
+  },
+  menuFichaCloseBtn: {
+    paddingHorizontal: 6,
+    paddingVertical: 2,
+  },
+  menuFichaCloseText: {
+    color: COLORS.white,
+    fontSize: 15,
+    fontWeight: 'bold',
+  },
+  menuFichaList: {
+    padding: 10,
+    gap: 7,
+  },
+  menuFichaItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    backgroundColor: COLORS.surface,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    borderRadius: 8,
+    paddingHorizontal: 12,
+    paddingVertical: 11,
+  },
+  menuFichaItemMesaAtiva: {
+    backgroundColor: '#ECFDF5',
+    borderColor: COLORS.success,
+  },
+  menuFichaIcon: {
+    fontSize: 16,
+  },
+  menuFichaItemText: {
+    flex: 1,
+    fontSize: 14,
+    fontWeight: '700',
+    color: COLORS.primary,
   },
 });

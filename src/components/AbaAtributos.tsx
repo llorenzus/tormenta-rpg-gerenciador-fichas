@@ -14,6 +14,7 @@ import {
   calcularCaTotal,
   calcularModificador,
   calcularResistencia,
+  calcularTotalPericia,
   contarBuffsAtivos,
   FichaPersonagem,
   formatarModificador,
@@ -25,10 +26,15 @@ import {
   obterModAtributo,
   obterPvMaxEfetivo,
   obterPmMaxEfetivo,
+  PericiaItem,
   temBuffsAtivos,
 } from '../models/ficha';
 import { calcularSugestoesClasses } from '../data';
 import { COLORS } from '../theme/colors';
+import {
+  montarFormulaD20ComBonus,
+  SolicitacaoRolagemRapida,
+} from '../utils/animacaoDadosUtils';
 import { BarraDeProgressoRecurso } from './BarraDeProgressoRecurso';
 import { CampoInteiro, SecaoHeader, StepperValor } from './CommonInput';
 import { ModalBuffsTemporarios } from './ModalBuffsTemporarios';
@@ -36,9 +42,10 @@ import { ModalBuffsTemporarios } from './ModalBuffsTemporarios';
 interface Props {
   ficha: FichaPersonagem;
   onChange: (nova: FichaPersonagem) => void;
+  onRolarRapido?: (solicitacao: SolicitacaoRolagemRapida) => void;
 }
 
-export const AbaAtributos: React.FC<Props> = ({ ficha, onChange }) => {
+export const AbaAtributos: React.FC<Props> = ({ ficha, onChange, onRolarRapido }) => {
   const [modalBuffsAberto, setModalBuffsAberto] = useState(false);
   const { width: windowWidth } = useWindowDimensions();
   const [larguraContainer, setLarguraContainer] = useState(windowWidth);
@@ -124,6 +131,18 @@ export const AbaAtributos: React.FC<Props> = ({ ficha, onChange }) => {
   const fortTotal = calcularResistencia(ficha, 'fortitude');
   const refTotal = calcularResistencia(ficha, 'reflexos');
   const vonTotal = calcularResistencia(ficha, 'vontade');
+
+  const iniciativaPericia: PericiaItem =
+    (Array.isArray(ficha.pericias)
+      ? ficha.pericias.find((p) => p?.nome?.trim().toLowerCase() === 'iniciativa')
+      : undefined) || {
+      id: 'iniciativa-fallback',
+      nome: 'Iniciativa',
+      atributoChave: 'DES',
+      treinada: false,
+      outrosBonus: 0,
+    };
+  const iniciativaTotal = calcularTotalPericia(ficha, iniciativaPericia);
 
   const handleDescansoPleno = () => {
     onChange({
@@ -715,6 +734,7 @@ export const AbaAtributos: React.FC<Props> = ({ ficha, onChange }) => {
             <Text style={[styles.resTh, styles.resColNum]}>Mod</Text>
             <Text style={[styles.resTh, styles.resColOutros]}>Outros</Text>
             <Text style={[styles.resTh, styles.resColTotal]}>Total</Text>
+            {onRolarRapido && <Text style={[styles.resTh, styles.resColRolar]}>🎲</Text>}
           </View>
 
           {resistencias.map((res, idx) => (
@@ -773,8 +793,59 @@ export const AbaAtributos: React.FC<Props> = ({ ficha, onChange }) => {
                   {formatarModificador(res.total)}
                 </Text>
               </View>
+
+              {onRolarRapido && (
+                <TouchableOpacity
+                  style={styles.btnRolarRes}
+                  onPress={() =>
+                    onRolarRapido({
+                      origem: `Resistência: ${res.nome}`,
+                      formula: montarFormulaD20ComBonus(res.total),
+                    })
+                  }
+                  activeOpacity={0.75}
+                  hitSlop={{ top: 6, bottom: 6, left: 4, right: 4 }}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Rolar ${res.nome}`}
+                >
+                  <Text style={styles.btnRolarResIcon}>🎲</Text>
+                </TouchableOpacity>
+              )}
             </View>
           ))}
+        </View>
+
+        {/* Faixa de Iniciativa com rolagem rápida 1 toque */}
+        <View style={styles.iniciativaStrip}>
+          <View style={styles.iniciativaLeft}>
+            <Text style={styles.iniciativaTitle}>⚡ Iniciativa</Text>
+            <Text style={styles.iniciativaSub}>
+              {iniciativaPericia.treinada ? 'Treinada • DES' : 'Não treinada • DES'}
+            </Text>
+          </View>
+          <View style={styles.iniciativaRight}>
+            <View style={styles.iniciativaBadge}>
+              <Text style={styles.iniciativaValor}>
+                {formatarModificador(iniciativaTotal)}
+              </Text>
+            </View>
+            {onRolarRapido && (
+              <TouchableOpacity
+                style={styles.btnRolarIniciativa}
+                onPress={() =>
+                  onRolarRapido({
+                    origem: 'Iniciativa',
+                    formula: montarFormulaD20ComBonus(iniciativaTotal),
+                  })
+                }
+                activeOpacity={0.8}
+                accessibilityRole="button"
+                accessibilityLabel="Rolar Iniciativa"
+              >
+                <Text style={styles.btnRolarIniciativaText}>🎲 Rolar</Text>
+              </TouchableOpacity>
+            )}
+          </View>
         </View>
       </View>
     </View>
@@ -1704,5 +1775,79 @@ const styles = StyleSheet.create({
     fontSize: 15,
     fontWeight: 'bold',
     color: COLORS.primaryDark,
+  },
+  resColRolar: {
+    width: 34,
+    textAlign: 'center',
+  },
+  btnRolarRes: {
+    width: 30,
+    height: 30,
+    borderRadius: 7,
+    backgroundColor: COLORS.surfaceVariant,
+    borderWidth: 1,
+    borderColor: COLORS.gold,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginLeft: 4,
+  },
+  btnRolarResIcon: {
+    fontSize: 14,
+  },
+  iniciativaStrip: {
+    marginTop: 10,
+    paddingTop: 10,
+    borderTopWidth: 1,
+    borderTopColor: COLORS.border,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 8,
+  },
+  iniciativaLeft: {
+    flex: 1,
+    minWidth: 0,
+  },
+  iniciativaTitle: {
+    fontSize: 13.5,
+    fontWeight: 'bold',
+    color: COLORS.primary,
+  },
+  iniciativaSub: {
+    fontSize: 11,
+    color: COLORS.textSecondary,
+  },
+  iniciativaRight: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+  },
+  iniciativaBadge: {
+    backgroundColor: COLORS.surfaceVariant,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    borderRadius: 7,
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    minWidth: 44,
+    alignItems: 'center',
+  },
+  iniciativaValor: {
+    fontSize: 14,
+    fontWeight: 'bold',
+    color: COLORS.primaryDark,
+  },
+  btnRolarIniciativa: {
+    backgroundColor: COLORS.primary,
+    borderWidth: 1,
+    borderColor: COLORS.gold,
+    borderRadius: 7,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+  },
+  btnRolarIniciativaText: {
+    color: COLORS.white,
+    fontSize: 12,
+    fontWeight: 'bold',
   },
 });

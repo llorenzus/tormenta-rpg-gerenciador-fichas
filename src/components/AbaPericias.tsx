@@ -22,11 +22,16 @@ import {
   PericiaItem,
 } from '../models/ficha';
 import { COLORS } from '../theme/colors';
+import {
+  montarFormulaD20ComBonus,
+  SolicitacaoRolagemRapida,
+} from '../utils/animacaoDadosUtils';
 import { CampoInteiro, CampoTexto, SecaoHeader } from './CommonInput';
 
 interface Props {
   ficha: FichaPersonagem;
   onChange: (nova: FichaPersonagem) => void;
+  onRolarRapido?: (solicitacao: SolicitacaoRolagemRapida) => void;
 }
 
 type TipoPericiaComplementar = 'Atuação' | 'Conhecimento' | 'Ofício';
@@ -84,7 +89,7 @@ function montarNomeComComplemento(nomeBase: string, complemento: string): string
   return limpo ? `${nomeBase} (${limpo})` : nomeBase;
 }
 
-export const AbaPericias: React.FC<Props> = ({ ficha, onChange }) => {
+export const AbaPericias: React.FC<Props> = ({ ficha, onChange, onRolarRapido }) => {
   const [modalVisivel, setModalVisivel] = useState(false);
   const [tipoSelecionado, setTipoSelecionado] =
     useState<TipoPericiaComplementar>('Ofício');
@@ -234,6 +239,7 @@ export const AbaPericias: React.FC<Props> = ({ ficha, onChange }) => {
       <Text style={[styles.th, styles.colNum]}>Mod.</Text>
       <Text style={[styles.th, styles.colOutros]}>Outros</Text>
       <Text style={[styles.th, styles.colTotal]}>Total</Text>
+      {onRolarRapido && <Text style={[styles.th, styles.colRolar]}>🎲</Text>}
     </View>
   );
 
@@ -354,6 +360,24 @@ export const AbaPericias: React.FC<Props> = ({ ficha, onChange }) => {
             {formatarModificador(total)}
           </Text>
         </View>
+
+        {onRolarRapido && (
+          <TouchableOpacity
+            style={styles.btnRolarPericia}
+            onPress={() =>
+              onRolarRapido({
+                origem: `Perícia: ${pericia.nome}`,
+                formula: montarFormulaD20ComBonus(total),
+              })
+            }
+            activeOpacity={0.75}
+            hitSlop={{ top: 6, bottom: 6, left: 4, right: 4 }}
+            accessibilityRole="button"
+            accessibilityLabel={`Rolar ${pericia.nome}`}
+          >
+            <Text style={styles.btnRolarPericiaIcon}>🎲</Text>
+          </TouchableOpacity>
+        )}
       </View>
     );
   };
@@ -817,5 +841,23 @@ const styles = StyleSheet.create({
   btnPrimarioText: {
     color: COLORS.white,
     fontWeight: 'bold',
+  },
+  colRolar: {
+    width: 32,
+    textAlign: 'center',
+  },
+  btnRolarPericia: {
+    width: 30,
+    height: 30,
+    borderRadius: 7,
+    backgroundColor: COLORS.surfaceVariant,
+    borderWidth: 1,
+    borderColor: COLORS.gold,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginLeft: 4,
+  },
+  btnRolarPericiaIcon: {
+    fontSize: 14,
   },
 });

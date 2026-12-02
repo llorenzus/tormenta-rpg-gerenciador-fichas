@@ -1,0 +1,340 @@
+import {
+  FichaPersonagem,
+  PericiaItem,
+  calcularCaTotal,
+  calcularResistencia,
+  calcularTotalPericia,
+  obterPmMaxEfetivo,
+  obterPvMaxEfetivo,
+} from './ficha';
+import {
+  DadoRolado,
+  MAX_DADOS_POR_ROLAGEM,
+  MAX_LADOS_DADO,
+  MIN_LADOS_DADO,
+} from '../utils/diceRoller';
+
+export type StatusSessao = 'ao_vivo' | 'pausada';
+
+export interface MesaCampanha {
+  id: string;
+  nome: string;
+  codigoConvite: string;
+  mestreUid: string;
+  mestreNome: string;
+  status: StatusSessao;
+  participantesUids: string[];
+  criadaEm: number;
+  atualizadaEm: number;
+}
+
+export interface MembroSessao {
+  uid: string;
+  jogadorNome: string;
+  characterId: string;
+  nomePersonagem: string;
+  pvAtual: number;
+  pvMax: number;
+  pmAtual: number;
+  pmMax: number;
+  peAtual: number;
+  peMax: number;
+  ca: number;
+  fortitude: number;
+  reflexos: number;
+  vontade: number;
+  percepcao: number;
+  condicoes: string[];
+  online: boolean;
+  atualizadoEm: number;
+}
+
+export interface RolagemSessao {
+  id: string;
+  autorUid: string;
+  autorNome: string;
+  personagemNome: string;
+  origem: string;
+  formula: string;
+  dados: DadoRolado[];
+  modificador: number;
+  total: number;
+  critico: boolean;
+  falhaCritica: boolean;
+  secreta: boolean;
+  criadoEm: number;
+}
+
+export interface OpcoesResumoMembro {
+  condicoes?: string[];
+  online?: boolean;
+  atualizadoEm?: number;
+}
+
+const ALFABETO_CONVITE = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+
+function normalizarTexto(valor: unknown, fallback = ''): string {
+  if (typeof valor !== 'string') return fallback;
+  const limpo = valor.trim();
+  return limpo || fallback;
+}
+
+function normalizarNumeroInteiro(valor: unknown, fallback = 0): number {
+  const num = typeof valor === 'number' ? valor : Number(valor);
+  if (!Number.isFinite(num)) return fallback;
+  return Math.trunc(num);
+}
+
+function normalizarTimestamp(valor: unknown, fallback: number): number {
+  if (typeof valor === 'number' && Number.isFinite(valor) && valor > 0) {
+    return Math.trunc(valor);
+  }
+  if (valor instanceof Date && Number.isFinite(valor.getTime())) {
+    return valor.getTime();
+  }
+  if (valor && typeof valor === 'object') {
+    const obj = valor as { toMillis?: () => number; seconds?: number; nanoseconds?: number };
+    if (typeof obj.toMillis === 'function') {
+      const ms = obj.toMillis();
+      if (Number.isFinite(ms) && ms > 0) return Math.trunc(ms);
+    }
+    if (typeof obj.seconds === 'number' && Number.isFinite(obj.seconds)) {
+      const nanos = typeof obj.nanoseconds === 'number' && Number.isFinite(obj.nanoseconds)
+        ? obj.nanoseconds
+        : 0;
+      return Math.trunc(obj.seconds * 1000 + nanos / 1_000_000);
+    }
+  }
+  if (typeof valor === 'string' && valor.trim()) {
+    const parsed = Number(valor);
+    if (Number.isFinite(parsed) && parsed > 0) return Math.trunc(parsed);
+  }
+  return fallback;
+}
+
+function normalizarListaStringsUnicas(valor: unknown): string[] {
+  if (!Array.isArray(valor)) return [];
+  const vistos = new Set<string>();
+  const resultado: string[] = [];
+
+  for (const item of valor) {
+    if (typeof item !== 'string') continue;
+    const limpo = item.trim();
+    if (!limpo || vistos.has(limpo)) continue;
+    vistos.add(limpo);
+    resultado.push(limpo);
+  }
+
+  return resultado;
+}
+
+function normalizarChaveSemAcento(texto: string): string {
+  return (texto || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .trim()
+    .toLowerCase();
+}
+
+export function normalizarStatusSessao(valor: unknown): StatusSessao {
+  return valor === 'ao_vivo' ? 'ao_vivo' : 'pausada';
+}
+
+export function normalizarCodigoConvite(valor: unknown): string {
+  if (typeof valor !== 'string') return '';
+  return valor
+    .trim()
+    .toUpperCase()
+    .replace(/[^A-Z0-9]/g, '');
+}
+
+export function gerarCodigoConvite(
+  tamanho: number = 6,
+  rng: () => number = Math.random
+): string {
+  const comprimento = Math.max(4, Math.min(12, Math.trunc(tamanho) || 6));
+  let codigo = '';
+  for (let i = 0; i < comprimento; i++) {
+    const amostra = rng();
+    const clamped = Number.isFinite(amostra) ? Math.min(Math.max(amostra, 0), 0.999999999999) : 0;
+    const idx = Math.floor(clamped * ALFABETO_CONVITE.length);
+    codigo += ALFABETO_CONVITE[idx];
+  }
+  return codigo;
+}
+
+export function normalizarMesaCampanha(
+  raw: (Partial<MesaCampanha> & Record<string, unknown>) | null | undefined,
+  fallbackId = ''
+): MesaCampanha {
+  const dados = raw && typeof raw === 'object' ? raw : {};
+  const agora = Date.now();
+  const criadaEm = normalizarTimestamp(dados.criadaEm, agora);
+  const atualizadaEm = normalizarTimestamp(dados.atualizadaEm, criadaEm);
+
+  return {
+    id: normalizarTexto(dados.id, fallbackId),
+    nome: normalizarTexto(dados.nome, 'Mesa sem nome'),
+    codigoConvite: normalizarCodigoConvite(dados.codigoConvite),
+    mestreUid: normalizarTexto(dados.mestreUid, ''),
+    mestreNome: normalizarTexto(dados.mestreNome, 'Mestre'),
+    status: normalizarStatusSessao(dados.status),
+    participantesUids: normalizarListaStringsUnicas(dados.participantesUids),
+    criadaEm,
+    atualizadaEm,
+  };
+}
+
+export function normalizarMembroSessao(
+  raw: (Partial<MembroSessao> & Record<string, unknown>) | null | undefined,
+  fallbackUid = ''
+): MembroSessao {
+  const dados = raw && typeof raw === 'object' ? raw : {};
+  const agora = Date.now();
+
+  return {
+    uid: normalizarTexto(dados.uid, fallbackUid),
+    jogadorNome: normalizarTexto(dados.jogadorNome, 'Jogador'),
+    characterId: normalizarTexto(dados.characterId, ''),
+    nomePersonagem: normalizarTexto(dados.nomePersonagem, 'Sem Nome'),
+    pvAtual: normalizarNumeroInteiro(dados.pvAtual, 0),
+    pvMax: Math.max(1, normalizarNumeroInteiro(dados.pvMax, 1)),
+    pmAtual: normalizarNumeroInteiro(dados.pmAtual, 0),
+    pmMax: Math.max(0, normalizarNumeroInteiro(dados.pmMax, 0)),
+    peAtual: normalizarNumeroInteiro(dados.peAtual, 0),
+    peMax: Math.max(0, normalizarNumeroInteiro(dados.peMax, 0)),
+    ca: normalizarNumeroInteiro(dados.ca, 10),
+    fortitude: normalizarNumeroInteiro(dados.fortitude, 0),
+    reflexos: normalizarNumeroInteiro(dados.reflexos, 0),
+    vontade: normalizarNumeroInteiro(dados.vontade, 0),
+    percepcao: normalizarNumeroInteiro(dados.percepcao, 0),
+    condicoes: normalizarListaStringsUnicas(dados.condicoes),
+    online: Boolean(dados.online),
+    atualizadoEm: normalizarTimestamp(dados.atualizadoEm, agora),
+  };
+}
+
+function normalizarDadosRolados(valor: unknown): DadoRolado[] {
+  if (!Array.isArray(valor)) return [];
+
+  const resultado: DadoRolado[] = [];
+  for (const item of valor) {
+    if (resultado.length >= MAX_DADOS_POR_ROLAGEM) break;
+    if (!item || typeof item !== 'object') continue;
+
+    const rawDado = item as Record<string, unknown>;
+    const lados = normalizarNumeroInteiro(rawDado.lados, 0);
+    if (lados < MIN_LADOS_DADO || lados > MAX_LADOS_DADO) continue;
+
+    const face = normalizarNumeroInteiro(rawDado.resultado, 1);
+    const faceSegura = Math.min(Math.max(face, 1), lados);
+    const sinal: 1 | -1 = rawDado.sinal === -1 ? -1 : 1;
+
+    const dadoNormalizado: DadoRolado = {
+      lados,
+      resultado: faceSegura,
+      sinal,
+    };
+
+    if (rawDado.descartado === true) {
+      dadoNormalizado.descartado = true;
+    }
+
+    resultado.push(dadoNormalizado);
+  }
+
+  return resultado;
+}
+
+export function normalizarRolagemSessao(
+  raw: (Partial<RolagemSessao> & Record<string, unknown>) | null | undefined,
+  fallbackId = ''
+): RolagemSessao {
+  const dados = raw && typeof raw === 'object' ? raw : {};
+  const agora = Date.now();
+  const dadosNormalizados = normalizarDadosRolados(dados.dados);
+  const modificador = normalizarNumeroInteiro(dados.modificador, 0);
+
+  const somaCalculada =
+    dadosNormalizados.reduce(
+      (acc, dado) => (dado.descartado ? acc : acc + dado.resultado * dado.sinal),
+      0
+    ) + modificador;
+
+  const total =
+    dados.total !== undefined && dados.total !== null && Number.isFinite(Number(dados.total))
+      ? normalizarNumeroInteiro(dados.total, somaCalculada)
+      : somaCalculada;
+
+  return {
+    id: normalizarTexto(dados.id, fallbackId),
+    autorUid: normalizarTexto(dados.autorUid, ''),
+    autorNome: normalizarTexto(dados.autorNome, 'Jogador'),
+    personagemNome: normalizarTexto(dados.personagemNome, ''),
+    origem: normalizarTexto(dados.origem, 'Rolagem livre'),
+    formula: normalizarTexto(dados.formula, ''),
+    dados: dadosNormalizados,
+    modificador,
+    total,
+    critico: Boolean(dados.critico),
+    falhaCritica: Boolean(dados.falhaCritica),
+    secreta: Boolean(dados.secreta),
+    criadoEm: normalizarTimestamp(dados.criadoEm, agora),
+  };
+}
+
+function calcularPercepcaoDaFicha(ficha: FichaPersonagem): number {
+  const pericias = Array.isArray(ficha.pericias) ? ficha.pericias : [];
+  const percepcao = pericias.find(
+    (p) => normalizarChaveSemAcento(p?.nome) === 'percepcao'
+  );
+
+  if (percepcao) {
+    return calcularTotalPericia(ficha, percepcao);
+  }
+
+  const fallbackPercepcao: PericiaItem = {
+    id: 'percepcao-fallback',
+    nome: 'Percepção',
+    atributoChave: 'SAB',
+    treinada: false,
+    outrosBonus: 0,
+  };
+  return calcularTotalPericia(ficha, fallbackPercepcao);
+}
+
+/**
+ * Extrai o resumo leve de combate e status de um personagem para sincronização
+ * em tempo real na sessão online, reaproveitando os cálculos oficiais de `ficha.ts`.
+ */
+export function extrairResumoMembroDaFicha(
+  ficha: FichaPersonagem,
+  uid: string,
+  jogadorNome: string,
+  opcoes?: OpcoesResumoMembro
+): MembroSessao {
+  const pvMax = obterPvMaxEfetivo(ficha);
+  const pmMax = obterPmMaxEfetivo(ficha);
+  const peMax = Math.max(0, normalizarNumeroInteiro(ficha.peTotal, 0));
+
+  return normalizarMembroSessao({
+    uid,
+    jogadorNome: normalizarTexto(jogadorNome, normalizarTexto(ficha.jogador, 'Jogador')),
+    characterId: ficha.id,
+    nomePersonagem: normalizarTexto(ficha.nomePersonagem, 'Sem Nome'),
+    pvAtual: normalizarNumeroInteiro(ficha.pvAtual, 0),
+    pvMax,
+    pmAtual: normalizarNumeroInteiro(ficha.pmAtual, 0),
+    pmMax,
+    peAtual: normalizarNumeroInteiro(ficha.peAtual, 0),
+    peMax,
+    ca: calcularCaTotal(ficha),
+    fortitude: calcularResistencia(ficha, 'fortitude'),
+    reflexos: calcularResistencia(ficha, 'reflexos'),
+    vontade: calcularResistencia(ficha, 'vontade'),
+    percepcao: calcularPercepcaoDaFicha(ficha),
+    condicoes: opcoes?.condicoes ?? [],
+    online: opcoes?.online ?? true,
+    atualizadoEm: opcoes?.atualizadoEm ?? Date.now(),
+  });
+}

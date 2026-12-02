@@ -214,4 +214,73 @@ describe('Consistência de Layout, Temas e Plataformas (Android / Windows)', () 
       );
     }
   });
+
+  it('deve validar o layout responsivo da Sessão Online (Home, PainelMesa e FichaDetalheScreen)', () => {
+    const fs = require('node:fs');
+    const path = require('node:path');
+
+    // 1. Home (ListaFichasScreen) com 3 abas incluindo Mesas Online e modais de mesa
+    const homeSrc = fs.readFileSync(
+      path.resolve(__dirname, '../src/screens/ListaFichasScreen.tsx'),
+      'utf8'
+    );
+    assert.ok(homeSrc.includes("abaAtiva === 'mesas'"), 'Home deve possuir a 3ª aba Mesas Online');
+    assert.ok(homeSrc.includes('Mesas Online'), 'Home deve exibir rótulo Mesas Online');
+    assert.ok(homeSrc.includes('+ Criar Mesa (Mestre)'), 'Aba Mesas deve ter ação Criar Mesa (Mestre)');
+    assert.ok(homeSrc.includes('Entrar com Código'), 'Aba Mesas deve ter ação Entrar com Código');
+    assert.ok(homeSrc.includes('Escolher Ficha para a Mesa'), 'Aba Mesas deve possuir modal de seleção de ficha');
+    assert.ok(homeSrc.includes('🟢 Ao Vivo') && homeSrc.includes('⚪ Pausada'), 'Cards devem indicar status Ao Vivo / Pausada');
+
+    // 2. PainelMesa com as 3 mini-abas (Rolar, Log, Grupo) e bandeja interativa
+    const painelSrc = fs.readFileSync(
+      path.resolve(__dirname, '../src/components/PainelMesa.tsx'),
+      'utf8'
+    );
+    assert.ok(painelSrc.includes('[4, 6, 8, 10, 12, 20, 100]'), 'Bandeja deve conter d4 a d100');
+    assert.ok(painelSrc.includes('🎲 Rolar'), 'PainelMesa deve possuir mini-aba Rolar');
+    assert.ok(painelSrc.includes('📜 Log'), 'PainelMesa deve possuir mini-aba Log');
+    assert.ok(painelSrc.includes('👥 Grupo'), 'PainelMesa deve possuir mini-aba Grupo');
+    assert.ok(painelSrc.includes('montarFormulaDaBandeja'), 'Bandeja deve acumular dados via montarFormulaDaBandeja');
+    assert.ok(painelSrc.includes('FALHA CRÍTICA'), 'Log deve destacar selos de crítico/falha crítica');
+    assert.ok(painelSrc.includes('COLORS.'), 'PainelMesa deve seguir o tema oficial COLORS');
+
+    // 3. FichaDetalheScreen com Split View 70/30 no Desktop e Faixa + FAB + Bottom Sheet no Mobile
+    const fichaSrc = fs.readFileSync(
+      path.resolve(__dirname, '../src/screens/FichaDetalheScreen.tsx'),
+      'utf8'
+    );
+    assert.ok(fichaSrc.includes('desktopSheetAreaComMesa'), 'Desktop deve ajustar ficha (~70%) ao abrir PainelMesa');
+    assert.ok(fichaSrc.includes('desktopMesaSidebar'), 'Desktop deve renderizar sidebar fixa (~30%) do PainelMesa');
+    assert.ok(fichaSrc.includes('desktopMesaExpandStrip'), 'Desktop deve permitir recolher/expandir o PainelMesa');
+    assert.ok(fichaSrc.includes('mobileGrupoStripWrap'), 'Mobile deve possuir faixa superior recolhível de PV do grupo');
+    assert.ok(fichaSrc.includes('fabMesaMobile'), 'Mobile deve possuir botão flutuante discreto 🎲');
+    assert.ok(fichaSrc.includes('bottomSheetContainer'), 'Mobile deve abrir PainelMesa em Bottom Sheet');
+    assert.ok(fichaSrc.includes('mesaHeaderBtn'), 'Cabeçalho da ficha deve possuir botão discreto da mesa');
+
+    // 4. PainelMestreScreen (Fase 6) com grade responsiva, Ver Ficha somente leitura e Escudo do Mestre
+    const mestreSrc = fs.readFileSync(
+      path.resolve(__dirname, '../src/screens/PainelMestreScreen.tsx'),
+      'utf8'
+    );
+    assert.ok(mestreSrc.includes('Copiar Código'), 'PainelMestre deve ter botão Copiar Código');
+    assert.ok(
+      mestreSrc.includes('🟢 Sessão Ao Vivo') && mestreSrc.includes('⚪ Sessão Pausada'),
+      'PainelMestre deve exibir indicador de status Ao Vivo / Pausada'
+    );
+    assert.ok(
+      mestreSrc.includes('Iniciar Sessão') && mestreSrc.includes('Encerrar Sessão'),
+      'PainelMestre deve ter botão principal Iniciar / Encerrar Sessão'
+    );
+    assert.ok(
+      mestreSrc.includes('playerCardCol2') && mestreSrc.includes('playerCardCol3'),
+      'PainelMestre deve possuir grade responsiva de 1, 2 e 3 colunas'
+    );
+    assert.ok(mestreSrc.includes('Ver Ficha'), 'Cards do Mestre devem ter botão Ver Ficha');
+    assert.ok(mestreSrc.includes('somenteLeitura={true}'), 'Ver Ficha deve abrir FichaDetalheScreen em modo somente leitura');
+    assert.ok(mestreSrc.includes('Aplicar Dano') && mestreSrc.includes('Aplicar Cura'), 'PainelMestre deve suportar ajuste rápido de PV');
+    assert.ok(painelSrc.includes('Rolagem Secreta (Escudo do Mestre)'), 'PainelMesa deve destacar toggle Escudo do Mestre');
+
+    const appSrc = fs.readFileSync(path.resolve(__dirname, '../App.tsx'), 'utf8');
+    assert.ok(appSrc.includes('PainelMestreScreen'), 'App.tsx deve integrar PainelMestreScreen');
+  });
 });
