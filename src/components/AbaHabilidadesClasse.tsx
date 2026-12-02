@@ -22,7 +22,7 @@ import {
   HabilidadeOuTalento,
 } from '../models/ficha';
 import { COLORS } from '../theme/colors';
-import { BarraDeProgressoRecurso } from './BarraDeProgressoRecurso';
+import { sincronizarTalentosIniciaisDeClasse } from '../utils/talentosIniciaisClasse';
 import { CampoTexto } from './CommonInput';
 import { AbaCompendio, CompendioModal } from './CompendioModal';
 
@@ -102,7 +102,7 @@ export const AbaHabilidadesClasse: React.FC<Props> = ({ ficha, onChange }) => {
   };
 
   const handleAplicarClasseCompendio = (classe: ClasseData) => {
-    onChange(aplicarClasseNaFicha(ficha, classe));
+    onChange(sincronizarTalentosIniciaisDeClasse(aplicarClasseNaFicha(ficha, classe)));
   };
 
   return (
@@ -116,36 +116,8 @@ export const AbaHabilidadesClasse: React.FC<Props> = ({ ficha, onChange }) => {
       keyboardShouldPersistTaps="handled"
       onLayout={handleLayout}
     >
-      {/* BARRA DE RECURSOS: PONTOS DE ENERGIA (PE) E PONTOS DE AÇÃO (PA) */}
+      {/* BARRA DE RECURSOS: PONTOS DE AÇÃO (PA) */}
       <View style={styles.cardRecursos}>
-        <View style={styles.recursoItem}>
-          <Text style={[styles.recursoLabel, { color: '#D87A00' }]}>⚡ Pontos de Energia (PE)</Text>
-          <View style={styles.recursoRow}>
-            <Text style={[styles.recursoVal, { color: '#D87A00' }]}>{ficha.peAtual ?? 0} / {ficha.peTotal ?? 0}</Text>
-            <TouchableOpacity
-              style={styles.btnRecursoDelta}
-              onPress={() => onChange({ ...ficha, peAtual: Math.max(0, (ficha.peAtual ?? 0) - 1) })}
-            >
-              <Text style={styles.btnRecursoDeltaText}>-1</Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              style={styles.btnRecursoDelta}
-              onPress={() => onChange({ ...ficha, peAtual: (ficha.peAtual ?? 0) + 1 })}
-            >
-              <Text style={styles.btnRecursoDeltaText}>+1</Text>
-            </TouchableOpacity>
-          </View>
-          <BarraDeProgressoRecurso
-            atual={ficha.peAtual ?? 0}
-            max={ficha.peTotal ?? 0}
-            cor="#E69500"
-            corFundo="rgba(230,149,0,0.15)"
-            mostrarTexto={false}
-          />
-        </View>
-
-        <View style={styles.recursoDivider} />
-
         <View style={styles.recursoItem}>
           <Text style={styles.recursoLabel}>Pontos de Ação (PA)</Text>
           <View style={styles.recursoRow}>
