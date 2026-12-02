@@ -1123,95 +1123,120 @@
     "pvPorNivel": 4,
     "pmPorNivel": 3,
     "bba": "3/4 por nível",
-    "preRequisitos": "Tendência não Leal. Treinado em Conhecimento (natureza).",
-    "proficiencias": "Armas primitivas e de madeira/pedra. Armaduras leves e médias não metálicas, escudos de madeira. Fortitude Maior, Vontade de Ferro.",
-    "descricao": "O mais recluso, primitivo e radical dos druidas, membro da Tradição dos Ermitões. Descarta completamente a civilização, o asseio e o convívio bípede, abrigando musgos e pequenas criaturas no próprio corpo. Guardião perpétuo de um sítio sagrado intocado, comanda espíritos com autoridade primordial e aprende três magias por nível.",
+    "preRequisitos": "Tendência qualquer Neutra (Neutro e Bom, Neutro e Mau, Leal e Neutro, Caótico e Neutro ou Neutro). Devoto de Allihanna, Megalokk ou Oceano.",
+    "proficiencias": "Armas simples, armaduras (leves e médias) não metálicas e escudos de madeira. Talentos adicionais: Usar Armaduras (leves e médias), Usar Armas Simples, Usar Escudos, Fortitude Maior, Vontade de Ferro e Senso da Natureza.",
+    "descricao": "O mais recluso, primitivo e radical dos druidas, membro da Tradição dos Ermitões. Guardião de um sítio sagrado afastado da civilização, troca Forma Selvagem e Mil Faces por maior domínio mágico, afinidade com o terreno e proteção de seu santuário natural.",
     "livroFonte": "Manual do Devoto",
     "habilidades": [
       {
         "nivel": 1,
-        "nome": "Código de Conduta & Devoto",
-        "descricao": "Como um druida padrão, deve ser devoto de Allihanna, Megalokk ou Oceano e respeitar os votos da natureza."
+        "nome": "Código de Conduta",
+        "descricao": "Um druida ermitão não pode usar armaduras ou escudos feitos de metal (apenas armaduras acolchoadas, corselete de couro, gibão de peles e escudo leve de madeira). Um druida que use armadura ou escudo de metal perde todas as suas habilidades de classe por um dia."
       },
       {
         "nivel": 1,
-        "nome": "Empatia Selvagem Ermitã",
-        "descricao": "Você pode se comunicar com animais. Sua empatia afeta também espíritos e monstros que sejam plantas."
+        "nome": "Devoto",
+        "descricao": "Você deve escolher uma divindade padroeira entre aquelas disponíveis para druidas (Allihanna/Deusa da Natureza, Megalokk/Deus dos Monstros ou Oceano/Deus dos Mares) e atuar como seu devoto. Sua divindade determina quais talentos de poderes concedidos você pode ter."
+      },
+      {
+        "nivel": 1,
+        "nome": "Magias",
+        "descricao": "Como um druida padrão, mas você aprende três novas magias a cada nível (em vez de duas).\n• Tipo e níveis de magia: você pode lançar magias divinas de nível 0 (preces) e 1º nível. A cada dois níveis de druida seguintes, você pode lançar magias um nível acima: no 3º nível pode lançar magias de 2º nível, no 5º nível você pode lançar magias de 3º nível e assim por diante até o 17º nível, quando você pode lançar magias de 9º nível.\n• Habilidade-chave: Sabedoria (CD 10 + nível da magia + mod. Sabedoria).\n• Magias Conhecidas: você conhece 4 magias de nível 0, e também um número de magias de 1º nível igual a 1 + seu modificador de Sabedoria. Cada vez que avançar de nível, você aprende três novas magias de qualquer nível que possa lançar.\n• Pontos de Magia: você tem um número de pontos de magia (PM) igual a 1 + modificador de Sabedoria. Cada vez que avança de nível, recebe 3 PM.\n• Preparação de Magia: você precisa preparar suas magias com antecedência. A cada dia, deve passar uma hora rezando para sua divindade. Durante esse tempo, deve gastar seus PM com as magias que vai querer disponíveis durante o dia."
+      },
+      {
+        "nivel": 1,
+        "nome": "Empatia Selvagem",
+        "descricao": "Como um druida padrão (testes de Diplomacia com animais com bônus igual a seu nível de druida + modificador de Carisma), mas você também pode se comunicar com espíritos (normalmente fadas) e plantas inteligentes."
       },
       {
         "nivel": 1,
         "nome": "Vínculo Natural",
-        "descricao": "Você recebe um companheiro animal como um druida padrão."
-      },
-      {
-        "nivel": 1,
-        "nome": "Magias Selvagens Ampliadas",
-        "descricao": "Você aprende 3 magias divinas a cada nível (em vez de 2). Contudo, o ermitão não recebe as habilidades Forma Selvagem nem Mil Faces."
+        "descricao": "Escolha entre ter um elo com as forças da natureza ou com um animal. Uma vez feita, esta escolha não pode ser mudada.\n• Elo com a natureza: você recebe um talento de magia ou poder concedido. No 5º nível, e a cada cinco níveis seguintes (10º, 15º e 20º), recebe outro talento de magia ou de poder concedido.\n• Companheiro animal: você recebe um companheiro animal leal que avança junto com você (veja regras de Companheiro Animal)."
       },
       {
         "nivel": 2,
         "nome": "Caminho da Floresta",
-        "descricao": "Você pode atravessar terrenos difíceis naturais sem sofrer redução no deslocamento."
+        "descricao": "A partir do 2º nível, você pode atravessar terrenos difíceis sem sofrer redução em seu deslocamento. Esta habilidade funciona apenas em terrenos naturais."
       },
       {
         "nivel": 3,
         "nome": "Rastro Invisível",
-        "descricao": "Você não pode ser rastreado em terrenos naturais."
+        "descricao": "A partir do 3º nível, você pode atravessar terrenos naturais sem deixar marcas. A CD para rastreá-lo aumenta em +10."
       },
       {
         "nivel": 3,
         "nome": "Terreno Predileto",
-        "descricao": "Você escolhe um tipo de terreno (floresta, pântano, montanha, etc.). Recebe +2 em testes de Percepção, Furtividade e Sobrevivência nesse terreno."
+        "descricao": "No 3º nível, escolha um tipo de terreno entre os seguintes: deserto, floresta, montanhas, pântano, planície, selva, tundra, aquático ou subterrâneo. Você recebe +2 na CA e testes de Acrobacia, Atletismo, Furtividade, Percepção e Sobrevivência quando estiver no tipo de terreno escolhido."
       },
       {
         "nivel": 5,
-        "nome": "Sítio Sagrado (Refúgio e Metamagia Gratuita +2 PM)",
-        "descricao": "Você é responsável por um sítio sagrado com área de até 5km. Dentro dele, animais são amigáveis a você e você pode aplicar um talento metamágico com custo de até +2 PM sem gastar PM ao lançar magias."
+        "nome": "Sítio Sagrado",
+        "descricao": "Todo druida ermitão é responsável por um sítio sagrado, um local santo para sua divindade, que engloba também uma área de até 5km a partir do sítio. O sítio sagrado deve ser do mesmo tipo de terreno que seu terreno predileto e deve estar afastado da civilização (vilas ou cidades). Ele serve de refúgio para a fauna e flora da região; está sempre coberto de vegetação e rodeado de animais. Dentro do sítio e em seu entorno, todos os animais passam a ter reação amistosa em relação a você. A partir do 10º nível, todos os animais passam a ser prestativos, e os espíritos e monstros passam a ter reação amistosa em relação a você. A partir do 15º nível os espíritos e monstros passam a ser prestativos. Você pode comandar criaturas prestativas para lutar ao seu lado e ajudar a defender o sítio sagrado, mas elas não irão segui-lo para fora do sítio. O mestre decide quais criaturas estão presentes no sítio. Um bom parâmetro é assumir que existe um número total de níveis de criaturas prestativas no sítio igual ao dobro do nível do ermitão. Você também é capaz de atingir uma conexão mais forte com sua divindade dentro do sítio sagrado. Dentro do sítio, sempre que lançar uma magia, pode aplicar um talento metamágico qualquer, com custo de até +2 PM, sem pagar seu custo e mesmo que você não o possua. A partir do 10º nível, pode aplicar até dois talentos metamágicos, cujos custos somem até +3 PM. A partir do 15º nível, pode aplicar até três talentos metamágicos, cujos custos somem até +4 PM. Por fim, no 20º nível, pode aplicar até quatro talentos metamágicos, cujos custos somem até +5 PM."
+      },
+      {
+        "nivel": 5,
+        "nome": "Vínculo Natural (Poder da Natureza)",
+        "descricao": "Se você escolheu elo com a natureza no 1º nível, recebe outro talento de magia ou de poder concedido."
       },
       {
         "nivel": 8,
         "nome": "Comunhão com a Natureza (1/dia)",
-        "descricao": "Você pode lançar comunhão com a natureza uma vez ao dia sem gastar pontos de magia."
+        "descricao": "A partir do 8º nível, você pode lançar comunhão com a natureza uma vez por dia sem gastar pontos de magia."
       },
       {
         "nivel": 9,
         "nome": "Imunidade a Venenos",
-        "descricao": "Você se torna imune a todos os tipos de venenos naturais."
+        "descricao": "No 9º nível, você se torna imune a todos os tipos de venenos."
       },
       {
         "nivel": 10,
-        "nome": "Sítio Sagrado Aprimorado (Animais Prestatívos, Metamagia +3 PM)",
-        "descricao": "No sítio sagrado, animais tornam-se prestativos e espíritos/monstros tornam-se amistosos. Você pode aplicar até 2 talentos metamágicos somando custo de até +3 PM sem pagar."
+        "nome": "Sítio Sagrado (10º nível)",
+        "descricao": "Dentro do sítio sagrado, todos os animais passam a ser prestativos, e os espíritos e monstros passam a ter reação amistosa em relação a você. Sempre que lançar uma magia no sítio, pode aplicar até dois talentos metamágicos cujos custos somem até +3 PM sem pagar seu custo e mesmo que não os possua."
+      },
+      {
+        "nivel": 10,
+        "nome": "Vínculo Natural (Poder da Natureza)",
+        "descricao": "Se você escolheu elo com a natureza no 1º nível, recebe outro talento de magia ou de poder concedido."
       },
       {
         "nivel": 11,
-        "nome": "Temperado pelo Clima (Imunidade a Clima, +2 em Resistências)",
-        "descricao": "Você se torna imune a frio e calor extremos (mundanos) e recebe um bônus de +2 em testes de resistência contra magias de frio e eletricidade."
+        "nome": "Temperado pelo Clima",
+        "descricao": "Com uma grande conexão com o terreno que abriga seu sítio sagrado, no 11º nível você ganha resistência 15 contra um descritor de dano, de acordo com o terreno de seu sítio sagrado. No 17º nível, esta resistência aumenta para 30.\n• Caverna ou masmorra: Esmagamento\n• Deserto: Fogo\n• Floresta: Corte\n• Gelo: Frio\n• Montanha: Frio\n• Pântano: Sônico\n• Rio, lago ou oceano: Eletricidade\n• Vulcão: Fogo"
       },
       {
         "nivel": 14,
         "nome": "Comunhão com a Natureza (À Vontade)",
-        "descricao": "Você pode usar a habilidade comunhão com a natureza à vontade."
+        "descricao": "A partir do 14º nível, você pode lançar comunhão com a natureza à vontade, sem gastar pontos de magia."
       },
       {
         "nivel": 15,
         "nome": "Corpo Atemporal",
-        "descricao": "Você não sofre penalidades por envelhecimento e não pode ser envelhecido magicamente."
+        "descricao": "A partir do 15º nível, você não sofre mais penalidades por envelhecimento e fica imune a envelhecimento mágico (bônus por idade continuam se aplicando). Você ainda morrerá de velhice quando sua hora chegar."
       },
       {
         "nivel": 15,
-        "nome": "Sítio Sagrado Maior (Monstros Prestatívos, Metamagia +4 PM)",
-        "descricao": "Espíritos e monstros tornam-se prestativos dentro do sítio sagrado. Você pode aplicar até 3 talentos metamágicos somando custo de até +4 PM sem pagar."
+        "nome": "Sítio Sagrado (15º nível)",
+        "descricao": "Dentro do sítio sagrado, espíritos e monstros passam a ser prestativos em relação a você. Sempre que lançar uma magia no sítio, pode aplicar até três talentos metamágicos cujos custos somem até +4 PM sem pagar seu custo e mesmo que não os possua."
+      },
+      {
+        "nivel": 15,
+        "nome": "Vínculo Natural (Poder da Natureza)",
+        "descricao": "Se você escolheu elo com a natureza no 1º nível, recebe outro talento de magia ou de poder concedido."
       },
       {
         "nivel": 17,
-        "nome": "Temperado pelo Clima Aprimorado (+4 em Resistências, Cura Acelerada 1)",
-        "descricao": "O bônus contra magias de frio e eletricidade sobe para +4, e sob condições climáticas adversas (chuva, tempestade, etc.) você ganha cura acelerada 1."
+        "nome": "Temperado pelo Clima (17º nível)",
+        "descricao": "A resistência concedida por Temperado pelo Clima aumenta para 30."
       },
       {
         "nivel": 20,
-        "nome": "Sítio Sagrado Supremo (Metamagia +5 PM)",
-        "descricao": "No sítio sagrado você pode aplicar metamagia irrestrita somando custos de até +5 PM gratuitamente."
+        "nome": "Sítio Sagrado (20º nível)",
+        "descricao": "Dentro do sítio sagrado, sempre que lançar uma magia, pode aplicar até quatro talentos metamágicos cujos custos somem até +5 PM sem pagar seu custo e mesmo que não os possua."
+      },
+      {
+        "nivel": 20,
+        "nome": "Vínculo Natural (Poder da Natureza)",
+        "descricao": "Se você escolheu elo com a natureza no 1º nível, recebe outro talento de magia ou de poder concedido."
       }
     ],
     "pmInicial": "1 + mod. Sabedoria",
@@ -1225,90 +1250,95 @@
     "pvPorNivel": 4,
     "pmPorNivel": 0,
     "bba": "3/4 por nível",
-    "preRequisitos": "Força 15.",
-    "proficiencias": "Armas primitivas de druida. Perde Usar Armaduras (não usa armaduras). Fortitude Maior, Vontade de Ferro.",
-    "descricao": "O mais bestial, violento e temível dos druidas, pertencente à Tradição dos Metamorfos. Renuncia ao lançamento de magias em prol de um vínculo carnal supremo com as feras de Arton, desenvolvendo um repertório colossal de transformações físicas selvagens com garras titânicas, asas, carapaças e formas elementais.",
+    "preRequisitos": "Força 15. Tendência qualquer Neutra. Devoto de Allihanna, Megalokk ou Oceano.",
+    "proficiencias": "Armas simples e escudos de madeira (não usa armaduras). Talentos adicionais: Usar Armas Simples, Usar Escudos, Fortitude Maior, Vontade de Ferro e Senso da Natureza.",
+    "descricao": "Membro da Tradição dos Metamorfos. Renuncia ao lançamento de magias e ao uso de armaduras para especializar-se por completo na Forma Selvagem, desbloqueando uma ampla lista de adaptações físicas, armas naturais e formas elementais.",
     "livroFonte": "Manual do Devoto",
     "habilidades": [
       {
         "nivel": 1,
-        "nome": "Código de Conduta & Devoto",
-        "descricao": "Como um druida padrão, deve ser devoto de Allihanna, Megalokk ou Oceano e respeitar os votos da natureza."
+        "nome": "Código de Conduta",
+        "descricao": "Um metamorfo não pode usar armaduras e escudos feitos de metal (apenas escudo leve de madeira). Um metamorfo que use armadura ou escudo de metal perde todas as suas habilidades de classe por um dia."
       },
       {
         "nivel": 1,
-        "nome": "Empatia Selvagem Bestial",
-        "descricao": "Como um druida padrão, mas você pode gastar um uso diário de forma selvagem para receber +4 no teste de Empatia Selvagem."
+        "nome": "Devoto",
+        "descricao": "Você deve escolher uma divindade padroeira entre aquelas disponíveis para druidas (Allihanna/Deusa da Natureza, Megalokk/Deus dos Monstros ou Oceano/Deus dos Mares) e atuar como seu devoto."
       },
       {
         "nivel": 1,
-        "nome": "Forma Selvagem (1 Habilidade)",
-        "descricao": "Você pode adquirir a forma de uma criatura selvagem (3 + mod. Sabedoria vezes ao dia). Suas estatísticas básicas não mudam, mas você recebe 1 habilidade da lista de forma selvagem (como armas afiadas, bote, camuflagem, constrição, escalar, esmagar, etc.). Dura até você decidir voltar à forma normal ou ficar inconsciente."
+        "nome": "Empatia Selvagem",
+        "descricao": "Funciona como a habilidade do druida padrão, mas você pode gastar um uso diário de forma selvagem para assumir um aspecto familiar ao animal com o qual está se comunicando, recebendo um bônus de +4 no teste."
+      },
+      {
+        "nivel": 1,
+        "nome": "Forma Selvagem",
+        "descricao": "A partir do 1º nível, você pode adquirir a forma de uma criatura selvagem. Suas estatísticas não mudam, mas você recebe uma habilidade da lista a seguir, de acordo com o animal em que se transformou (por exemplo, escalar para um macaco, presas para um lobo...). Usar esta habilidade é uma ação padrão. Ela pode ser usada um número de vezes por dia igual a 3 + seu modificador de Sabedoria (diferente do druida padrão, que pode usar esta habilidade um número de vezes por dia igual a 1 + mod. Sab).\n\nOutras criaturas podem fazer um teste de Percepção oposto pelo seu teste de Enganação (você recebe um bônus de +10 neste teste) para perceber que você não é um animal comum. Qualquer roupa ou equipamento que esteja usando é absorvido pela forma selvagem, e ressurge quando você volta ao normal. Cada transformação dura pelo tempo que você quiser, mas você reverte à forma normal se ficar inconsciente ou morrer.\n\nNo 3º nível, e a cada três níveis a partir daí, você recebe uma habilidade adicional quando ativa forma selvagem. Você pode escolher habilidades diferentes a cada transformação, mas não uma mesma habilidade mais de uma vez.\n\nLista de Habilidades de Forma Selvagem:\n• Ataques múltiplos: você recebe o talento Ataques Múltiplos (reduz a penalidade por atacar mais de uma vez por rodada de –4 para –2).\n• Agilidade: você recebe Destreza +4.\n• Armadura natural: você recebe couro, escamas ou carapaça que fornecem CA +4.\n• Carapaça: você recebe redução de dano 2. Pré-requisito: armadura natural.\n• Bocarra: você recebe um ataque natural de mordida que causa dano equivalente a uma espada grande própria para seu tamanho (2d6 para uma criatura Média).\n• Presas perfurantes: cada ataque que você acertar com sua bocarra faz com que a vítima comece a sangrar. No início de cada turno, a vítima deve fazer um teste de Constituição (CD 15). Se for bem-sucedida, não sofre nenhum dano extra e para de sangrar. Se falhar, sofre 1d4 pontos de dano e continua sangrando. Esta condição pode ser removida com um teste de Cura (CD 15) ou com qualquer item ou magia que cure pelo menos 1 PV. Pré-requisito: bocarra.\n• Tirar bocados: seu ataque com a bocarra passa a ter crítico 19-20/x4. Pré-requisito: presas perfurantes.\n• Brutalidade: você recebe Força +4.\n• Escalar: você pode escalar com deslocamento de 9m.\n• Garras e presas: você recebe dois ataques naturais de garras e um ataque natural de mordida. Você pode atacar com as três armas naturais na mesma rodada, mas se fizer isso sofre uma penalidade de –4 em todas as jogadas de ataque.\n• Armas afiadas: o dano de suas garras e de sua mordida aumenta em uma categoria de tamanho. Sua margem de ameaça com estes ataques aumenta em um ponto. Pré-requisito: garras e presas.\n• Armas perfeitas: o dano de suas garras e de sua mordida aumenta em duas categorias de tamanho. Sua margem de ameaça com estes ataques aumenta em dois pontos. Estes efeitos não são cumulativos com armas afiadas. Pré-requisito: armas afiadas.\n• Instintos apurados: você recebe faro, visão na penumbra e +4 de bônus em testes de Percepção.\n• Esquiva sobrenatural: você não pode ser surpreendido. Pré-requisito: instintos apurados.\n• Nadar: você pode nadar com deslocamento de 9m.\n• Presa mágica: você fica sob o efeito da magia presa mágica (+1 nas jogadas de ataque e dano com armas naturais).\n• Rapidez: seu deslocamento aumenta em +9m.\n• Bater e correr: você recebe os talentos Mobilidade e Ataque em Movimento (+2 em CA quando usar uma ação de movimento para se deslocar; pode atacar durante o deslocamento). Pré-requisito: rapidez.\n• Pernas poderosas: você recebe +4 em testes de Atletismo e, quando sofre dano por queda, pode subtrair 6m da altura total para calcular o dano. Pré-requisito: rapidez.\n• Regeneração: você acelera seu metabolismo e recebe cura acelerada 2. Ao contrário de outras habilidades de forma selvagem, regeneração dura 1 minuto. Você pode gastar outro uso diário de forma selvagem para reativar regeneração.\n• Tamanho Grande: seu tamanho muda para Grande. Você recebe +4 de Força, –1 nas jogadas de ataque e CA, e –4 em testes de Furtividade.\n• Tamanho Pequeno: seu tamanho muda para Pequeno. Você recebe +1 em jogadas de ataque e classe de armadura, e +4 em testes de Furtividade."
       },
       {
         "nivel": 2,
         "nome": "Caminho da Floresta",
-        "descricao": "Você pode atravessar terrenos difíceis naturais sem sofrer redução no deslocamento."
+        "descricao": "A partir do 2º nível, você pode atravessar terrenos difíceis sem sofrer redução em seu deslocamento. Esta habilidade funciona apenas em terrenos naturais."
       },
       {
         "nivel": 3,
-        "nome": "Forma Selvagem (2 Habilidades)",
-        "descricao": "Ao assumir forma selvagem, pode escolher 2 habilidades da lista."
+        "nome": "Forma Selvagem (2 habilidades)",
+        "descricao": "Ao ativar forma selvagem, você pode escolher 2 habilidades diferentes da lista."
       },
       {
         "nivel": 6,
-        "nome": "Forma Selvagem (3 Habilidades)",
-        "descricao": "Ao assumir forma selvagem, pode escolher 3 habilidades da lista."
+        "nome": "Forma Selvagem (3 habilidades)",
+        "descricao": "Ao ativar forma selvagem, você pode escolher 3 habilidades diferentes da lista."
       },
       {
         "nivel": 7,
         "nome": "Forma Selvagem Aprimorada",
-        "descricao": "Você tem acesso à lista de habilidades aprimoradas (como agarrar aprimorado, armas perfeitas, instintos apurados, nadar, rapidez, etc.)."
+        "descricao": "A partir do 7º nível, quando usa a forma selvagem, você pode escolher suas habilidades da seguinte lista:\n• Agarrar instantâneo: quando você acerta um ataque corpo-a-corpo, pode começar uma manobra de agarrar contra a criatura atingida como uma ação livre.\n• Agilidade: você recebe Destreza +8.\n• Evasão: você recebe a habilidade evasão (quando sofre um ataque que permite um teste de Reflexos para reduzir o dano à metade, você não sofre nenhum dano se for bem-sucedido). Pré-requisito: agilidade.\n• Armadura natural: você recebe couro, escamas ou carapaça que fornecem CA +6.\n• Carapaça: você recebe redução de dano 4. Pré-requisito: armadura natural.\n• Bote: quando você faz uma investida, pode atacar com todas as suas armas naturais.\n• Dilacerar: se você acertar um mesmo alvo com dois ataques de garra na mesma rodada, causa dano extra igual a um ataque de garra com um dado adicional do mesmo tipo (por exemplo, se o seu ataque de garra causa 1d6 pontos de dano, seu ataque de dilacerar causará 2d6). Pré-requisito: bote.\n• Brutalidade: você recebe Força +8.\n• Escalar: você pode escalar com deslocamento de 18m.\n• Nadar: você pode nadar com deslocamento de 18m.\n• Brânquias: você consegue respirar embaixo d’água. Pré-requisito: nadar.\n• Pinças: você recebe dois ataques naturais de pinças (dano igual ao de garras). Você pode atacar com as duas pinças na mesma rodada, mas se fizer isso sofre uma penalidade de –4 em todas as jogadas de ataque. Além disso você consegue utilizar as pinças como escudos, recebendo um bônus de +2 na CA.\n• Ferrão: além das pinças, você ganha um terceiro ataque com ferrão. Além do dano, o ferrão injeta um veneno. Uma vítima atingida pelo ferrão tem direito a um teste de Fortitude (CD 10 + metade do seu nível + mod. Con) para evitar 1d8 pontos de dano na Força. Pré-requisito: pinças.\n• Planta: sua forma selvagem é feita de matéria vegetal. Você recebe CA +4 e imunidade a veneno, sono, paralisia e atordoamento. Além disso, recebe dois ataques naturais de pancada, que causam dano equivalente a uma clava própria para seu tamanho (1d6 para uma criatura Média). Você pode atacar com as duas pancadas, mas se fizer isso sofre uma penalidade de –4 nas jogadas de ataque. Por fim, você recebe +10 em testes de Furtividade para se esconder onde houver vegetação.\n• Espinhos: suas pancadas causam +2 pontos de dano. Além disso, sempre que uma criatura acertar você com um ataque corpo-a-corpo, sofre 1d12 pontos de dano. Pré-requisito: planta.\n• Esporos: você está constantemente soltando esporos que irritam a visão das criaturas ao seu redor. Cada criatura adjacente a você tem 20% de chance de errar seus ataques. Criaturas que não dependem da visão para atacar são imunes a este efeito. Pré-requisito: planta.\n• Pancada aprimorada: o dano de suas pancadas aumenta em duas categorias de tamanho. Pré-requisito: planta.\n• Presa mágica maior: você fica sob o efeito da magia presa mágica maior (+2 nas jogadas de ataque e dano com armas naturais) enquanto estiver na forma selvagem. Este efeito não pode ser dissipado.\n• Rapidez: seu deslocamento aumenta em +18m.\n• Regeneração: você acelera seu metabolismo e recebe cura acelerada 4. Ao contrário de outras habilidades de forma selvagem, regeneração dura 1 minuto.\n• Sonar: você ganha a habilidade percepção às cegas 18m.\n• Tamanho Enorme: seu tamanho muda para Enorme. Você recebe Força +8 e sofre penalidade de –2 em jogadas de ataque e classe de armadura, e –8 em testes de Furtividade.\n• Tamanho Mínimo: seu tamanho muda para Mínimo. Você recebe +2 em jogadas de ataque e classe de armadura, e +8 em testes de Furtividade.\n• Teia: você pode lançar uma teia em uma criatura a até 18m como uma ação padrão. Faça um ataque de toque à distância (jogada de ataque oposta a teste de Reflexos da vítima). Se você acertar, a vítima fica imobilizada. Ela pode escapar com uma ação completa e um teste bem-sucedido de Força ou Acrobacia (CD 25).\n• Veneno: uma criatura atingida por seu ataque natural deve fazer um teste de Fortitude (CD 10 + metade de seu nível + modificador de Constituição). Se falhar, sofre 2d12 pontos de dano.\n• Voar: você pode voar com deslocamento de 9m.\n• Bico: você ganha um ataque natural com um bico. Este ataque causa o mesmo dano que uma mordida para uma criatura do seu tamanho, mas seu crítico é 19/x3. Pré-requisito: voar.\n• Investida Aérea: enquanto estiver em forma selvagem, você recebe o talento Investida Aérea — quando estiver voando e fizer uma investida, causa dano dobrado com suas armas naturais. Pré-requisito: voar."
       },
       {
         "nivel": 8,
         "nome": "Forma Selvagem Acelerada (Movimento)",
-        "descricao": "Você pode usar Forma Selvagem como uma ação de movimento (em vez de ação padrão)."
+        "descricao": "A partir do 8º nível, você pode usar Forma Selvagem como uma ação de movimento (em vez de ação padrão)."
       },
       {
         "nivel": 9,
-        "nome": "Forma Selvagem (4 Habilidades)",
-        "descricao": "Ao assumir forma selvagem, pode escolher 4 habilidades da lista."
+        "nome": "Forma Selvagem (4 habilidades)",
+        "descricao": "Ao ativar forma selvagem, você pode escolher 4 habilidades diferentes da lista."
       },
       {
         "nivel": 10,
         "nome": "Surto de Adrenalina",
-        "descricao": "Você pode gastar um uso de forma selvagem como uma reação para realizar uma ação de movimento imediata ou rolar novamente um teste de resistência recém realizado."
+        "descricao": "A partir do 10º nível, como uma ação livre, você pode gastar um uso diário de sua forma selvagem para receber um bônus de +8 em Força, Destreza ou Constituição por uma rodada, ou recuperar uma quantidade de PV igual ao dobro do seu nível de druida."
       },
       {
         "nivel": 12,
-        "nome": "Forma Selvagem (5 Habilidades)",
-        "descricao": "Ao assumir forma selvagem, pode escolher 5 habilidades da lista."
+        "nome": "Forma Selvagem (5 habilidades)",
+        "descricao": "Ao ativar forma selvagem, você pode escolher 5 habilidades diferentes da lista."
       },
       {
         "nivel": 13,
         "nome": "Forma Selvagem Maior",
-        "descricao": "Você tem acesso à lista de habilidades maiores (como asas, camuflagem ilusória, cuspir veneno, tamanho enorme, etc.)."
+        "descricao": "A partir do 13º nível, quando usa a forma selvagem, você também pode escolher as seguintes habilidades adicionais:\n• Armadura natural: você recebe couro, escamas ou carapaça que fornecem CA +8.\n• Carapaça: você recebe redução de dano 6. Pré-requisito: armadura natural.\n• Atropelar: quando se movimenta, você pode passar por cima de criaturas duas ou mais categorias de tamanho menores que você, causando 4d6 pontos de dano + modificador de Força. Essas criaturas podem fazer um teste de Reflexos (CD 10 + metade do seu nível + modificador de Força) para reduzir o dano à metade.\n• Constrição: no início de cada rodada, você automaticamente causa 1d8 pontos de dano + modificador de Força a qualquer criatura que esteja agarrando.\n• Elemental: seu corpo se torna feito de água, ar, fogo ou terra. Você recebe redução de dano 10/mágica e imunidade a atordoamento, paralisia, sono e veneno. Além disso, recebe dois ataques naturais de pancada. Você pode atacar com as duas pancadas, mas se fizer isso sofre uma penalidade de –4 nas jogadas de ataque. Por fim, conforme o elemento escolhido, você recebe os poderes a seguir. Esta habilidade não pode ser combinada com quaisquer outras, exceto agilidade, armadura natural, brutalidade, tamanhos, as habilidades derivadas destas e as habilidades que têm “elemental” como pré-requisito.\n  - Água: você pode nadar com deslocamento de 18m e atravessar qualquer barreira que não seja hermeticamente fechada.\n  - Ar: você pode voar com deslocamento de 18m.\n  - Fogo: você recebe imunidade a fogo. Seus ataques naturais causam 1d6 pontos de dano adicional por fogo.\n  - Terra: você recebe CA +4.\n• Raio de energia: você ganha um ataque à distância que causa 6d8 pontos de dano com um descritor de acordo com o elemento que forma seu corpo — frio para água, eletricidade para ar, fogo para fogo e sônico para terra. Pré-requisito: elemental.\n• Força das ondas: o dano de suas pancadas aumenta em uma categoria de tamanho. Sempre que rolar um “1” em um dado de dano, role novamente e some ambos os valores ao dano total. Pré-requisito: elemental (água).\n• Velocidade do vento: você ganha um ataque adicional de pancada sem penalidades. Pré-requisito: elemental (ar).\n• Fúria das chamas: seus ataques naturais causam 2d6 pontos de dano adicional com o descritor fogo (total de 3d6). Pré-requisito: elemental (fogo).\n• Peso das rochas: o dano de suas pancadas aumenta em uma categoria de tamanho. Além disso, se estiver sobre solo natural, como uma ação completa, você consegue entrar na terra e sair em qualquer lugar a até 18m de onde entrou. Pré-requisito: elemental (terra).\n• Presa mágica suprema: você fica sob o efeito da magia presa mágica suprema (+3 nas jogadas de ataque e dano com armas naturais) enquanto estiver na forma selvagem. Este efeito não pode ser dissipado.\n• Regeneração: você acelera seu metabolismo e recebe cura acelerada 6. Ao contrário de outras habilidades de forma selvagem, regeneração dura 1 minuto.\n• Tamanho Descomunal: seu tamanho muda para Descomunal. Você recebe Força +16 e sofre penalidade de –4 nas jogadas de ataque e classe de armadura, e –16 em testes de Furtividade.\n• Tamanho Diminuto: seu tamanho muda para Diminuto. Você recebe +4 em jogadas de ataque e classe de armadura, e +16 em testes de Furtividade.\n• Voar: você pode voar com deslocamento de 18m."
       },
       {
         "nivel": 14,
         "nome": "Forma Selvagem Acelerada (Livre)",
-        "descricao": "Você pode usar Forma Selvagem como uma ação livre."
+        "descricao": "A partir do 14º nível, você pode usar Forma Selvagem como uma ação livre."
       },
       {
         "nivel": 15,
-        "nome": "Forma Selvagem (6 Habilidades)",
-        "descricao": "Ao assumir forma selvagem, pode escolher 6 habilidades da lista."
+        "nome": "Forma Selvagem (6 habilidades)",
+        "descricao": "Ao ativar forma selvagem, você pode escolher 6 habilidades diferentes da lista."
       },
       {
         "nivel": 18,
-        "nome": "Forma Selvagem (7 Habilidades)",
-        "descricao": "Ao assumir forma selvagem, pode escolher 7 habilidades da lista."
+        "nome": "Forma Selvagem (7 habilidades)",
+        "descricao": "Ao ativar forma selvagem, você pode escolher 7 habilidades diferentes da lista."
       },
       {
         "nivel": 20,
         "nome": "Evolucionista",
-        "descricao": "No 20º nível, você atinge o ápice da adaptação biológica: recebe +6 em Força, Destreza e Constituição permanentes, redução de dano 10/magia e todos os seus ataques com armas naturais contam como armas mágicas."
+        "descricao": "No 20º nível, você alcança a compreensão suprema das formas de vida: recebe um bônus permanente de +6 em Força, Destreza e Constituição, além de redução de dano 10/mágico."
       }
     ],
     "pmInicial": 0,
@@ -1322,70 +1352,75 @@
     "pvPorNivel": 4,
     "pmPorNivel": 3,
     "bba": "3/4 por nível",
-    "preRequisitos": "Carisma 13.",
-    "proficiencias": "Armas primitivas de druida, armaduras leves e médias não metálicas, escudos de madeira, Fortitude Maior, Vontade de Ferro.",
-    "descricao": "O mais carismático, afetuoso e amigável dos servos da natureza, membro da Tradição dos Senhores das Feras. Enxerga os animais não como feras inferiores, mas como irmãos e amigos com alma, cercado por uma matilha leal de múltiplos companheiros animais e familiares que obedecem a uma única palavra.",
+    "preRequisitos": "Tendência qualquer Neutra (Neutro e Bom, Neutro e Mau, Leal e Neutro, Caótico e Neutro ou Neutro). Devoto de Allihanna, Megalokk ou Oceano.",
+    "proficiencias": "Armas simples, armaduras (leves e médias) não metálicas e escudos de madeira. Talentos adicionais: Usar Armaduras (leves e médias), Usar Armas Simples, Usar Escudos, Fortitude Maior, Vontade de Ferro e Senso da Natureza.",
+    "descricao": "Membro da Tradição dos Senhores das Feras. Abre mão de Forma Selvagem e Mil Faces e aprende menos magias por nível para comandar múltiplos companheiros animais e familiares leais.",
     "livroFonte": "Manual do Devoto",
     "habilidades": [
       {
         "nivel": 1,
-        "nome": "Código de Conduta & Devoto",
-        "descricao": "Como um druida padrão (Allihanna, Megalokk ou Oceano; não usa metal). Não recebe Forma Selvagem nem Mil Faces."
+        "nome": "Código de Conduta",
+        "descricao": "Um senhor das feras não pode usar armaduras ou escudos feitos de metal (apenas armaduras acolchoadas, corselete de couro, gibão de peles e escudo leve de madeira). Um druida que use armadura ou escudo de metal perde todas as suas habilidades de classe por um dia."
       },
       {
         "nivel": 1,
-        "nome": "Empatia Selvagem das Feras",
-        "descricao": "Como druida padrão, mas caso utilize empatia selvagem com um animal da mesma espécie de um de seus companheiros animais, recebe um bônus adicional de +4 no teste."
+        "nome": "Devoto",
+        "descricao": "Você deve escolher uma divindade padroeira entre aquelas disponíveis para druidas (Allihanna/Deusa da Natureza, Megalokk/Deus dos Monstros ou Oceano/Deus dos Mares) e atuar como seu devoto. Sua divindade determina quais talentos de poderes concedidos você pode ter."
+      },
+      {
+        "nivel": 1,
+        "nome": "Magias",
+        "descricao": "Você pode lançar magias (como um druida padrão, mas, quando avança de nível, você aprende apenas uma magia nova em vez de duas).\n• Tipo e níveis de magia: você pode lançar magias divinas de nível 0 (preces) e 1º nível. A cada dois níveis de druida seguintes, você pode lançar magias um nível acima: no 3º nível pode lançar magias de 2º nível, no 5º nível você pode lançar magias de 3º nível e assim por diante até o 17º nível, quando você pode lançar magias de 9º nível.\n• Habilidade-chave: sua habilidade para lançar magias é Sabedoria (CD 10 + nível da magia + mod. Sabedoria).\n• Magias Conhecidas: você conhece 4 magias de nível 0, e também um número de magias de 1º nível igual a 1 + seu modificador de Sabedoria. Cada vez que avançar de nível, você aprende uma nova magia de qualquer nível que possa lançar.\n• Pontos de Magia: você tem um número de pontos de magia (PM) igual a 1 + modificador de Sabedoria. Cada vez que avança de nível, recebe 3 PM.\n• Preparação de Magia: você precisa preparar suas magias com antecedência. A cada dia, deve passar uma hora rezando para sua divindade. Durante esse tempo, deve gastar seus PM com as magias que vai querer disponíveis durante o dia."
+      },
+      {
+        "nivel": 1,
+        "nome": "Empatia Selvagem",
+        "descricao": "Como um druida padrão (testes de Diplomacia com animais com bônus igual a seu nível de druida + modificador de Carisma), mas caso utilize empatia selvagem com um animal da mesma espécie de um de seus companheiros animais, você recebe um bônus adicional de +4 no teste."
       },
       {
         "nivel": 1,
         "nome": "Senhor das Feras (1º Companheiro Animal)",
-        "descricao": "No 1º nível, você recebe um fiel companheiro animal como um druida padrão, que progride conforme você sobe de nível."
-      },
-      {
-        "nivel": 1,
-        "nome": "Magias Divinas da Tradição",
-        "descricao": "Lança magias divinas preparadas com Sabedoria normalmente, mas ao subir de nível aprende apenas 1 nova magia divina (em vez de duas)."
+        "descricao": "No 1º nível, você recebe um companheiro animal como um druida padrão. Você recebe novos companheiros animais no 5º e 13º níveis, e familiares (como a habilidade de mago) no 7º e 20º níveis. Cada companheiro animal e familiar pode ser de uma espécie diferente e ter habilidades distintas. Você pode gastar uma única ação de movimento para comandar todos os seus companheiros animais simultaneamente, desde que recebam a mesma ordem. Quando um de seus companheiros animais ou familiares for morto, você e todos os seus companheiros animais e familiares ficam atordoados por 1d4 rodadas."
       },
       {
         "nivel": 2,
         "nome": "Caminho da Floresta",
-        "descricao": "Como um druida padrão: move-se livremente por terrenos naturais acidentados sem redução em seu deslocamento."
+        "descricao": "A partir do 2º nível, você pode atravessar terrenos difíceis sem sofrer redução em seu deslocamento. Esta habilidade funciona apenas em terrenos naturais."
       },
       {
         "nivel": 3,
         "nome": "Rastro Invisível",
-        "descricao": "Como um druida padrão: não pode ser rastreado em terrenos naturais a não ser que escolha deixar pistas."
+        "descricao": "A partir do 3º nível, você pode atravessar terrenos naturais sem deixar marcas. A CD para rastreá-lo aumenta em +10."
       },
       {
         "nivel": 5,
         "nome": "Senhor das Feras (2º Companheiro Animal)",
-        "descricao": "No 5º nível, você recebe um segundo companheiro animal completo. Você pode gastar uma única ação de movimento para emitir ordens para todos os seus companheiros animais simultaneamente (desde que executem a mesma ação, como todos atacarem)."
+        "descricao": "No 5º nível, você recebe um segundo companheiro animal."
       },
       {
         "nivel": 7,
         "nome": "Senhor das Feras (1º Familiar)",
-        "descricao": "No 7º nível, você recebe um animal familiar (conforme a habilidade de mago), concedendo bônus nos testes e habilidades sensoriais compartilhadas."
+        "descricao": "No 7º nível, você recebe um familiar (conforme a habilidade de mago)."
       },
       {
         "nivel": 9,
         "nome": "Imunidade a Venenos",
-        "descricao": "Como um druida padrão: imunidade completa a qualquer veneno orgânico ou mágico."
+        "descricao": "No 9º nível, você se torna imune a todos os tipos de venenos."
       },
       {
         "nivel": 13,
         "nome": "Senhor das Feras (3º Companheiro Animal)",
-        "descricao": "No 13º nível, você acolhe um terceiro companheiro animal completo sob sua liderança."
+        "descricao": "No 13º nível, você recebe um terceiro companheiro animal."
       },
       {
         "nivel": 15,
         "nome": "Corpo Atemporal",
-        "descricao": "Como um druida padrão: não sofre mais nenhuma penalidade de envelhecimento nos atributos físicos."
+        "descricao": "A partir do 15º nível, você não sofre mais penalidades por envelhecimento e fica imune a envelhecimento mágico (bônus por idade continuam se aplicando). Você ainda morrerá de velhice quando sua hora chegar."
       },
       {
         "nivel": 20,
         "nome": "Senhor das Feras (2º Familiar)",
-        "descricao": "No 20º nível, você recebe um segundo familiar místico, completando sua corte suprema de criaturas leais."
+        "descricao": "No 20º nível, você recebe um segundo familiar."
       }
     ],
     "pmInicial": "1 + mod. Sabedoria",
@@ -4084,8 +4119,8 @@
     "pmInicial": "0"
   },
   {
-    "id": "feiticeiro",
-    "nome": "Feiticeiro",
+    "id": "feiticeiro_aberrante",
+    "nome": "Feiticeiro: Linhagem Aberrante",
     "tipo": "Basica",
     "pvInicial": 8,
     "pvPorNivel": 2,
@@ -4093,38 +4128,38 @@
     "bba": "1/2 por nível (baixo)",
     "preRequisitos": "Nenhum.",
     "proficiencias": "Armas simples. Nenhuma armadura ou escudo. Talento adicional: Vontade de Ferro.",
-    "descricao": "Conjuradores natos cujo poder provém de sangue mágico e carisma pessoal, manifestando magias de forma espontânea e poderes extraordinários de sua linhagem sobrenatural sem necessidade de grimórios.",
+    "descricao": "Conjurador nato cujo poder provém de sangue tocado por entidades alienígenas ou bizarras, manifestando magias arcanas espontâneas e deformações sobrenaturais.",
     "livroFonte": "Manual Básico",
     "habilidades": [
       {
         "nivel": 1,
         "nome": "Magias Arcanas Espontâneas",
-        "descricao": "Você pode lançar magias arcanas através de poder inato e espontâneo, sem necessidade de preparar em grimórios.\n• Habilidade-Chave: Carisma (determina a CD dos testes de resistência: CD 10 + 1/2 nível + mod. Car).\n• Pontos de Magia Iniciais: Você começa com 3 + modificador de Carisma PM no 1º nível, e recebe 3 PM por nível seguinte.\n• Magias Conhecidas: No 1º nível conhece 4 truques (nível 0) e 1 + mod. Carisma magias de 1º nível. A cada novo nível alcançado, aprende uma nova magia de qualquer nível que possa lançar.\n• Níveis de Magia: No 1º nível lança magias de nível 0 e 1º nível. A cada dois níveis seguintes, pode lançar magias um nível acima: no 3º nível lança magias de 2º nível, no 5º nível lança magias de 3º nível e assim por diante até o 17º nível, quando pode lançar magias de 9º nível."
+        "descricao": "Você pode lançar magias arcanas através de poder inato e espontâneo, sem necessidade de preparar em grimórios.\n• Habilidade-Chave: Carisma (determina a CD dos testes de resistência: CD 10 + nível da magia + mod. Car).\n• Pontos de Magia Iniciais: Você começa com 3 + modificador de Carisma PM no 1º nível, e recebe 3 PM por nível seguinte.\n• Magias Conhecidas: No 1º nível conhece 4 truques (nível 0) e 1 + mod. Carisma magias de 1º nível. A cada novo nível alcançado, aprende uma nova magia de qualquer nível que possa lançar.\n• Níveis de Magia: No 1º nível lança magias de nível 0 e 1º nível. A cada dois níveis seguintes, pode lançar magias um nível acima: no 3º nível lança magias de 2º nível, no 5º nível lança magias de 3º nível e assim por diante até o 17º nível, quando pode lançar magias de 9º nível."
       },
       {
         "nivel": 1,
-        "nome": "Linhagem Sobrenatural",
-        "descricao": "Você descende de uma linhagem mágica que, além de magia, concede diversos poderes especiais. Escolha uma linhagem (escolha definitiva). Você recebe o primeiro poder de linhagem no 1º nível, e novos poderes nos níveis 5, 10, 15 e 20.\n\nLinhagens do Módulo Básico:\n• Linhagem Aberrante: No 1º nível, seu olhar enervante desestabiliza outras criaturas: todos os inimigos a até 9m sofrem –1 nas jogadas de ataque.\n• Linhagem Dracônica: No 1º nível, você recebe dois ataques naturais de garras (1d4 criaturas Médias). Pode atacar com ambas na mesma rodada com penalidade de –4 nas jogadas de ataque.\n• Linhagem Elemental: No 1º nível, escolha água, ar, fogo, luz, terra ou trevas. Pode aprender magias divinas dos descritores de seu elemento como se fossem arcanas (no menor nível possível), e todas as magias desses descritores custam 1 PM a menos para serem lançadas (mínimo 1 PM)."
+        "nome": "Linhagem Aberrante (1º nível)",
+        "descricao": "Seu olhar enervante desestabiliza outras criaturas: todos os inimigos a até 9m sofrem –1 nas jogadas de ataque."
       },
       {
         "nivel": 5,
-        "nome": "Linhagem Sobrenatural (5º nível)",
-        "descricao": "Desperta o segundo poder de sua linhagem escolhida:\n• Aberrante: Seus órgãos vitais mudam de forma bizarra; 25% de chance de ignorar acertos críticos contra você.\n• Dracônica: Pequenas escamas surgem em seu corpo, fornecendo CA +2.\n• Elemental: A dificuldade contra as magias dos descritores ligados ao seu elemento aumenta em CD +2."
+        "nome": "Linhagem Aberrante (5º nível)",
+        "descricao": "Seus órgãos vitais mudam de forma bizarra; você recebe 25% de chance de ignorar acertos críticos realizados contra você."
       },
       {
         "nivel": 10,
-        "nome": "Linhagem Sobrenatural (10º nível)",
-        "descricao": "Desperta o terceiro poder de sua linhagem escolhida:\n• Aberrante: Membros se esticam; deslocamento +3m e alcance natural corpo-a-corpo +1,5m.\n• Dracônica: Ataque de sopro de 1d6 por nível de dano (ácido, eletricidade, fogo ou frio à sua escolha) em cone de 9m (Reflexos CD 10 + 1/2 nível + mod. Car reduz à metade). Usos diários = modificador de Carisma.\n• Elemental: Recebe resistência a energia 15 contra os tipos de energia relacionados ao seu elemento."
+        "nome": "Linhagem Aberrante (10º nível)",
+        "descricao": "Seus membros se esticam; seu deslocamento aumenta em +3m e seu alcance natural corpo-a-corpo aumenta em +1,5m."
       },
       {
         "nivel": 15,
-        "nome": "Linhagem Sobrenatural (15º nível)",
-        "descricao": "Desperta o quarto poder de sua linhagem escolhida:\n• Aberrante: Percepção às cegas 18m.\n• Dracônica: Asas de couro que permitem voar com deslocamento de 18m (ação de movimento para manifestar).\n• Elemental: Habilidade elemental especial: Água (natação 18m e forma líquida livre); Ar (voo 18m); Fogo (+2 no dano por dado de magias de fogo); Luz (enxerga através de ilusões); Terra (Redução de Dano 5); Trevas (75% de chance de ignorar crítico ou ataque furtivo)."
+        "nome": "Linhagem Aberrante (15º nível)",
+        "descricao": "Você passa a perceber o mundo de maneira diferente, recebendo percepção às cegas 18m."
       },
       {
         "nivel": 20,
-        "nome": "Linhagem Sobrenatural (Apoteose)",
-        "descricao": "Atinge a transcendência completa como manifestação viva de sua linhagem:\n• Aberrante: Torna-se imune a acertos críticos e recebe Redução de Dano 5.\n• Dracônica: Ação padrão para transformar-se em dragão Enorme (Força +16, CA +8, 2 garras 2d6, mordida 2d8, –2 no ataque e CA, –8 em Furtividade).\n• Elemental: Imunidade a atordoamento, doenças, paralisia, sono, veneno e aos descritores do seu elemento. 1/dia por 1 minuto pode assumir forma elemental pura (RD 10/mágica, 2 pancadas 2d6 com +4 no ataque, e CD +4 nas magias do seu elemento)."
+        "nome": "Linhagem Aberrante (20º nível)",
+        "descricao": "Seu corpo se torna completamente alienígena: você torna-se imune a acertos críticos e recebe Redução de Dano 5."
       }
     ],
     "pmInicial": "3 + mod. Carisma"
@@ -4138,89 +4173,42 @@
     "pmPorNivel": 3,
     "bba": "1/2 por nível (baixo)",
     "preRequisitos": "Nenhum.",
-    "proficiencias": "Armas simples. Nenhuma armadura ou escudo.",
-    "descricao": "Descendente direto dos dragões de Arton, dotado de escamas resistentes, garras e sopro elemental destruidor.",
-    "livroFonte": "Manual do Arcano",
+    "proficiencias": "Armas simples. Nenhuma armadura ou escudo. Talento adicional: Vontade de Ferro.",
+    "descricao": "Descendente direto dos dragões de Arton, dotado de magias arcanas espontâneas, garras, escamas resistentes e sopro elemental destruidor.",
+    "livroFonte": "Manual Básico",
     "habilidades": [
       {
         "nivel": 1,
         "nome": "Magias Arcanas Espontâneas",
-        "descricao": "Você pode lançar magias arcanas através de poder inato e espontâneo, sem necessidade de preparar em grimórios.\n• Habilidade-Chave: Carisma (determina a CD dos testes de resistência: CD 10 + 1/2 nível + mod. Car).\n• Pontos de Magia Iniciais: Você começa com 3 + modificador de Carisma PM no 1º nível, e recebe 3 PM por nível seguinte.\n• Magias Conhecidas: No 1º nível conhece 4 truques (nível 0) e 1 + mod. Carisma magias de 1º nível. A cada novo nível alcançado, aprende uma nova magia de qualquer nível que possa lançar.\n• Níveis de Magia: No 1º nível lança magias de nível 0 e 1º nível. A cada dois níveis seguintes, pode lançar magias um nível acima: no 3º nível lança magias de 2º nível, no 5º nível lança magias de 3º nível e assim por diante até o 17º nível, quando pode lançar magias de 9º nível."
+        "descricao": "Você pode lançar magias arcanas através de poder inato e espontâneo, sem necessidade de preparar em grimórios.\n• Habilidade-Chave: Carisma (determina a CD dos testes de resistência: CD 10 + nível da magia + mod. Car).\n• Pontos de Magia Iniciais: Você começa com 3 + modificador de Carisma PM no 1º nível, e recebe 3 PM por nível seguinte.\n• Magias Conhecidas: No 1º nível conhece 4 truques (nível 0) e 1 + mod. Carisma magias de 1º nível. A cada novo nível alcançado, aprende uma nova magia de qualquer nível que possa lançar.\n• Níveis de Magia: No 1º nível lança magias de nível 0 e 1º nível. A cada dois níveis seguintes, pode lançar magias um nível acima: no 3º nível lança magias de 2º nível, no 5º nível lança magias de 3º nível e assim por diante até o 17º nível, quando pode lançar magias de 9º nível."
       },
       {
         "nivel": 1,
-        "nome": "Linhagem: Garras Dracônicas",
-        "descricao": "Ganha garras naturais que causam 1d4 de dano e bônus de +1 em armadura natural na CA."
+        "nome": "Linhagem Dracônica (1º nível)",
+        "descricao": "Você recebe dois ataques naturais de garra (dano equivalente a uma adaga para o seu tamanho; 1d4 para criaturas Médias). Pode atacar com ambas na mesma rodada com penalidade de –4 nas jogadas de ataque."
       },
       {
         "nivel": 5,
-        "nome": "Poder da Linhagem (5º): Escamas de Dragão",
-        "descricao": "Bônus de armadura natural na CA sobe para +2 e ganha resistência 10 ao elemento de seu dragão antepassado."
+        "nome": "Linhagem Dracônica (5º nível)",
+        "descricao": "Pequenas escamas surgem em seu corpo, fornecendo CA +2."
       },
       {
         "nivel": 10,
-        "nome": "Poder da Linhagem (10º): Sopro Dracônico",
-        "descricao": "Desfere um sopro elemental (cone de 9m ou linha de 18m) causando 1d6 de dano por nível (Reflexos reduz à metade)."
+        "nome": "Linhagem Dracônica (10º nível)",
+        "descricao": "Como uma ação padrão, você pode usar um ataque de sopro em cone de 9m que causa 1d6 pontos de dano por nível (ácido, eletricidade, fogo ou frio, à sua escolha ao obter a habilidade; Reflexos CD 10 + 1/2 nível + mod. Car reduz à metade). Usos diários iguais ao seu modificador de Carisma."
       },
       {
         "nivel": 15,
-        "nome": "Poder da Linhagem (15º): Asas de Dragão",
-        "descricao": "Com ação de movimento abre grandes asas de couro com deslocamento de voo 18m."
+        "nome": "Linhagem Dracônica (15º nível)",
+        "descricao": "Com uma ação de movimento, você pode fazer surgir grandes asas de couro em suas costas, permitindo voar com deslocamento de 18m."
       },
       {
         "nivel": 20,
-        "nome": "Apoteose da Linhagem (20º): Apoteose Dracônica",
-        "descricao": "Ganha imunidade total ao elemento escolhido, presença aterradora (CD 20) e bônus de +4 em Força e Constituição."
+        "nome": "Linhagem Dracônica (20º nível)",
+        "descricao": "Com uma ação padrão, você pode se transformar em um dragão. Você se torna uma criatura Enorme (–2 nas jogadas de ataque e na CA e –8 em testes de Furtividade), recebe Força +16, CA +8, dois ataques naturais com garras (2d6 de dano) e um ataque natural de mordida (2d8 de dano). Você pode atacar com as duas garras e a mordida, mas se fizer isso sofre uma penalidade de –4 nas jogadas de ataque."
       }
     ],
     "pmInicial": "3 + mod. Carisma"
-  },
-  {
-    "id": "feiticeiro_celestial",
-    "nome": "Feiticeiro Celestial",
-    "tipo": "Basica",
-    "pvInicial": 8,
-    "pvPorNivel": 2,
-    "pmPorNivel": 3,
-    "bba": "1/2 por nível (baixo)",
-    "preRequisitos": "Tendência Bondosa.",
-    "proficiencias": "Armas simples. Nenhuma armadura ou escudo.",
-    "descricao": "Descendente de anjos e arcontes celestiais, abençoado com luz radiante, cura e imunidade a trevas profanas.",
-    "livroFonte": "Manual do Arcano",
-    "habilidades": [
-      {
-        "nivel": 1,
-        "nome": "Magias Arcanas Espontâneas",
-        "descricao": "Você pode lançar magias arcanas espontaneamente através de poder inato (habilidade-chave Carisma; CD 10 + nível da magia + mod. Car)."
-      },
-      {
-        "nivel": 1,
-        "nome": "Linhagem: Radiância Sagrada",
-        "descricao": "Você pode canalizar luz sagrada para purificar o mundo. Você aumenta a CD do teste de resistência de uma magia em +4, somente contra criaturas Malignas. Pode usar esta habilidade um número de vezes por dia igual a 1 + seu modificador de Sabedoria."
-      },
-      {
-        "nivel": 5,
-        "nome": "Poder da Linhagem (5º): Proteção Sagrada",
-        "descricao": "Você está permanentemente sob efeito da magia proteção contra o mal."
-      },
-      {
-        "nivel": 10,
-        "nome": "Poder da Linhagem (10º): Imponência Divina",
-        "descricao": "Sua herança divina se manifesta fisicamente, deixando-o mais belo e imponente. Você recebe um bônus permanente de +2 em Carisma."
-      },
-      {
-        "nivel": 15,
-        "nome": "Poder da Linhagem (15º): Asas Angelicais",
-        "descricao": "Com uma ação de movimento, você pode fazer surgir grandes asas angelicais emplumadas em suas costas, voando com deslocamento de 18m."
-      },
-      {
-        "nivel": 20,
-        "nome": "Apoteose da Linhagem (20º): Avatar Celestial",
-        "descricao": "Se viveu e praticou os ensinamentos do bem, recebe do reino divino um bônus permanente de +2 em Sabedoria e Carisma. Além disso, pode lançar magias divinas como se fossem magias arcanas (usando Carisma como habilidade-chave), conhecendo um número de magias divinas de cada nível igual ao número de arcanas que conhece (efetivamente dobrando sua quantidade de magias conhecidas)."
-      }
-    ],
-    "pmInicial": "3 + mod. Carisma",
-    "baseClass": "feiticeiro"
   },
   {
     "id": "feiticeiro_elemental",
@@ -4231,39 +4219,39 @@
     "pmPorNivel": 3,
     "bba": "1/2 por nível (baixo)",
     "preRequisitos": "Nenhum.",
-    "proficiencias": "Armas simples. Nenhuma armadura ou escudo.",
-    "descricao": "Carrega em seu cerne a força viva dos elementos primordiais (Fogo, Frio, Eletricidade ou Ácido).",
-    "livroFonte": "Manual do Arcano",
+    "proficiencias": "Armas simples. Nenhuma armadura ou escudo. Talento adicional: Vontade de Ferro.",
+    "descricao": "Carrega em seu sangue a força viva de um dos elementos primordiais (Água, Ar, Fogo, Luz, Terra ou Trevas), canalizando magias arcanas e divinas ligadas ao seu elemento.",
+    "livroFonte": "Manual Básico",
     "habilidades": [
       {
         "nivel": 1,
         "nome": "Magias Arcanas Espontâneas",
-        "descricao": "Você pode lançar magias arcanas através de poder inato e espontâneo, sem necessidade de preparar em grimórios.\n• Habilidade-Chave: Carisma (determina a CD dos testes de resistência: CD 10 + 1/2 nível + mod. Car).\n• Pontos de Magia Iniciais: Você começa com 3 + modificador de Carisma PM no 1º nível, e recebe 3 PM por nível seguinte.\n• Magias Conhecidas: No 1º nível conhece 4 truques (nível 0) e 1 + mod. Carisma magias de 1º nível. A cada novo nível alcançado, aprende uma nova magia de qualquer nível que possa lançar.\n• Níveis de Magia: No 1º nível lança magias de nível 0 e 1º nível. A cada dois níveis seguintes, pode lançar magias um nível acima: no 3º nível lança magias de 2º nível, no 5º nível lança magias de 3º nível e assim por diante até o 17º nível, quando pode lançar magias de 9º nível."
+        "descricao": "Você pode lançar magias arcanas através de poder inato e espontâneo, sem necessidade de preparar em grimórios.\n• Habilidade-Chave: Carisma (determina a CD dos testes de resistência: CD 10 + nível da magia + mod. Car).\n• Pontos de Magia Iniciais: Você começa com 3 + modificador de Carisma PM no 1º nível, e recebe 3 PM por nível seguinte.\n• Magias Conhecidas: No 1º nível conhece 4 truques (nível 0) e 1 + mod. Carisma magias de 1º nível. A cada novo nível alcançado, aprende uma nova magia de qualquer nível que possa lançar.\n• Níveis de Magia: No 1º nível lança magias de nível 0 e 1º nível. A cada dois níveis seguintes, pode lançar magias um nível acima: no 3º nível lança magias de 2º nível, no 5º nível lança magias de 3º nível e assim por diante até o 17º nível, quando pode lançar magias de 9º nível."
       },
       {
         "nivel": 1,
-        "nome": "Linhagem: Raio Elemental",
-        "descricao": "Dispara raios de energia do elemento escolhido com ataque de toque à distância causando 1d6 + mod. Car."
+        "nome": "Linhagem Elemental (1º nível)",
+        "descricao": "Escolha um elemento: Água (descritores água e frio), Ar (ar, eletricidade e sônico), Fogo (fogo), Luz (cura, eletricidade e luz), Terra (terra e ácido) ou Trevas (energia negativa, escuridão e necromancia). Você pode aprender magias divinas dos descritores de seu elemento como se fossem arcanas (no menor nível possível se houver ambas as versões), e todas as magias desses descritores custam 1 PM a menos para serem lançadas (mínimo 1 PM)."
       },
       {
         "nivel": 5,
-        "nome": "Poder da Linhagem (5º): Afinidade Elemental",
-        "descricao": "Ganha resistência 10 ao elemento escolhido e todas as suas magias desse elemento causam +1 ponto de dano por dado."
+        "nome": "Linhagem Elemental (5º nível)",
+        "descricao": "A dificuldade (CD) contra as magias dos descritores ligados ao seu elemento aumenta em +2."
       },
       {
         "nivel": 10,
-        "nome": "Poder da Linhagem (10º): Explosão Elemental",
-        "descricao": "Gasta 2 PM para liberar uma onda de energia elemental atingindo todas as criaturas adjacentes."
+        "nome": "Linhagem Elemental (10º nível)",
+        "descricao": "Você recebe resistência a energia 15 contra os tipos de energia relacionados ao seu elemento."
       },
       {
         "nivel": 15,
-        "nome": "Poder da Linhagem (15º): Corpo Elemental",
-        "descricao": "Ganha imunidade ao elemento escolhido e 50% de chance de ignorar acertos críticos e ataques furtivos."
+        "nome": "Linhagem Elemental (15º nível)",
+        "descricao": "Você recebe uma habilidade elemental especial conforme o elemento escolhido:\n• Água: deslocamento de natação 18m e forma líquida (ação livre) para atravessar barreiras não hermeticamente fechadas.\n• Ar: deslocamento de voo 18m.\n• Fogo: +2 pontos de dano por dado em magias de fogo.\n• Luz: enxerga através de ilusões.\n• Terra: Redução de Dano 5.\n• Trevas: 75% de chance de ignorar um acerto crítico ou ataque furtivo."
       },
       {
         "nivel": 20,
-        "nome": "Apoteose da Linhagem (20º): Monólito Elemental",
-        "descricao": "Pode assumir a forma de um Elemental Ancião de seu elemento, recebendo bônus imensos e ataques colossais."
+        "nome": "Linhagem Elemental (20º nível)",
+        "descricao": "Você torna-se imune a atordoamento, doenças, paralisia, sono, veneno e aos descritores ligados ao seu elemento. Além disso, 1 vez por dia, como ação padrão, pode assumir uma forma elemental pura por 1 minuto, recebendo Redução de Dano 10/mágica, dois ataques de pancada com bônus de +4 no ataque causando dano equivalente a uma clava duas categorias maior que a sua (2d6 para uma criatura Média; você pode atacar com as duas pancadas, mas se fizer isso sofre uma penalidade de –4 nas jogadas de ataque) e +4 adicional na CD das magias dos seus descritores elementais."
       }
     ],
     "pmInicial": "3 + mod. Carisma"
@@ -6350,7 +6338,7 @@
     "baseClass": "mago"
   },
   {
-    "id": "feiticeiro_linhagem_caotica",
+    "id": "feiticeiro_caotica",
     "nome": "Feiticeiro: Linhagem Caótica",
     "tipo": "Basica",
     "pvInicial": 8,
@@ -6358,14 +6346,14 @@
     "pmPorNivel": 3,
     "bba": "1/2 por nível (baixo)",
     "preRequisitos": "Tendência Caótica.",
-    "proficiencias": "Armas simples. Nenhuma armadura ou escudo.",
+    "proficiencias": "Armas simples. Nenhuma armadura ou escudo. Talento adicional: Vontade de Ferro.",
     "descricao": "Feiticeiro cujo sangue carrega a bênção e maldição do Deus Nimb e das energias entrópicas.",
     "livroFonte": "Manual do Arcano",
     "habilidades": [
       {
         "nivel": 1,
         "nome": "Magias Arcanas Espontâneas",
-        "descricao": "Você pode lançar magias arcanas espontaneamente através de poder inato (habilidade-chave Carisma; CD 10 + nível da magia + mod. Car)."
+        "descricao": "Você pode lançar magias arcanas através de poder inato e espontâneo, sem necessidade de preparar em grimórios.\n• Habilidade-Chave: Carisma (determina a CD dos testes de resistência: CD 10 + nível da magia + mod. Car).\n• Pontos de Magia Iniciais: Você começa com 3 + modificador de Carisma PM no 1º nível, e recebe 3 PM por nível seguinte.\n• Magias Conhecidas: No 1º nível conhece 4 truques (nível 0) e 1 + mod. Carisma magias de 1º nível. A cada novo nível alcançado, aprende uma nova magia de qualquer nível que possa lançar.\n• Níveis de Magia: No 1º nível lança magias de nível 0 e 1º nível. A cada dois níveis seguintes, pode lançar magias um nível acima: no 3º nível lança magias de 2º nível, no 5º nível lança magias de 3º nível e assim por diante até o 17º nível, quando pode lançar magias de 9º nível."
       },
       {
         "nivel": 1,
@@ -6393,11 +6381,10 @@
         "descricao": "Sua habilidade de moldar as chances é suprema: o bônus de Vácuo de Sorte aumenta para +6 (e a penalidade correspondente do mestre também passa a ser de -6). Além disso, você se torna permanentemente imune a magias com o descritor ordem."
       }
     ],
-    "pmInicial": "3 + mod. Carisma",
-    "baseClass": "feiticeiro"
+    "pmInicial": "3 + mod. Carisma"
   },
   {
-    "id": "feiticeiro_linhagem_celestial",
+    "id": "feiticeiro_celestial",
     "nome": "Feiticeiro: Linhagem Celestial",
     "tipo": "Basica",
     "pvInicial": 8,
@@ -6405,19 +6392,19 @@
     "pmPorNivel": 3,
     "bba": "1/2 por nível (baixo)",
     "preRequisitos": "Tendência Bondosa.",
-    "proficiencias": "Armas simples. Nenhuma armadura ou escudo.",
+    "proficiencias": "Armas simples. Nenhuma armadura ou escudo. Talento adicional: Vontade de Ferro.",
     "descricao": "Descendente de anjos e arcontes dos Reinos dos deuses bondosos, canalizando luz e salvação.",
     "livroFonte": "Manual do Arcano",
     "habilidades": [
       {
         "nivel": 1,
         "nome": "Magias Arcanas Espontâneas",
-        "descricao": "Você pode lançar magias arcanas espontaneamente através de poder inato (habilidade-chave Carisma; CD 10 + nível da magia + mod. Car)."
+        "descricao": "Você pode lançar magias arcanas através de poder inato e espontâneo, sem necessidade de preparar em grimórios.\n• Habilidade-Chave: Carisma (determina a CD dos testes de resistência: CD 10 + nível da magia + mod. Car).\n• Pontos de Magia Iniciais: Você começa com 3 + modificador de Carisma PM no 1º nível, e recebe 3 PM por nível seguinte.\n• Magias Conhecidas: No 1º nível conhece 4 truques (nível 0) e 1 + mod. Carisma magias de 1º nível. A cada novo nível alcançado, aprende uma nova magia de qualquer nível que possa lançar.\n• Níveis de Magia: No 1º nível lança magias de nível 0 e 1º nível. A cada dois níveis seguintes, pode lançar magias um nível acima: no 3º nível lança magias de 2º nível, no 5º nível lança magias de 3º nível e assim por diante até o 17º nível, quando pode lançar magias de 9º nível."
       },
       {
         "nivel": 1,
         "nome": "Linhagem: Radiância Sagrada",
-        "descricao": "Você pode canalizar luz sagrada para purificar o mundo. Você aumenta a CD do teste de resistência de uma magia em +4, somente contra criaturas Malignas. Pode usar esta habilidade um número de vezes por dia igual a 1 + seu modificador de Sabedoria."
+        "descricao": "Suas magias estão destinadas a purificar o mundo. Você pode aumentar a dificuldade do teste de resistência de uma magia em CD +4, somente contra criaturas Malignas. Você pode usar esta habilidade um número de vezes por dia igual ao seu modificador de Sabedoria."
       },
       {
         "nivel": 5,
@@ -6440,11 +6427,10 @@
         "descricao": "Se viveu e praticou os ensinamentos do bem, recebe do reino divino um bônus permanente de +2 em Sabedoria e Carisma. Além disso, pode lançar magias divinas como se fossem magias arcanas (usando Carisma como habilidade-chave), conhecendo um número de magias divinas de cada nível igual ao número de arcanas que conhece (efetivamente dobrando sua quantidade de magias conhecidas)."
       }
     ],
-    "pmInicial": "3 + mod. Carisma",
-    "baseClass": "feiticeiro"
+    "pmInicial": "3 + mod. Carisma"
   },
   {
-    "id": "feiticeiro_linhagem_demoniaca",
+    "id": "feiticeiro_demoniaca",
     "nome": "Feiticeiro: Linhagem Demoníaca",
     "tipo": "Basica",
     "pvInicial": 8,
@@ -6452,19 +6438,19 @@
     "pmPorNivel": 3,
     "bba": "1/2 por nível (baixo)",
     "preRequisitos": "Tendência não Bondosa e não Leal.",
-    "proficiencias": "Armas simples. Nenhuma armadura ou escudo.",
+    "proficiencias": "Armas simples. Nenhuma armadura ou escudo. Talento adicional: Vontade de Ferro.",
     "descricao": "Herdeiro das profundezas abissais, mestre da destruição descontrolada e das chamas profanas.",
     "livroFonte": "Manual do Arcano",
     "habilidades": [
       {
         "nivel": 1,
         "nome": "Magias Arcanas Espontâneas",
-        "descricao": "Você pode lançar magias arcanas espontaneamente através de poder inato (habilidade-chave Carisma; CD 10 + nível da magia + mod. Car)."
+        "descricao": "Você pode lançar magias arcanas através de poder inato e espontâneo, sem necessidade de preparar em grimórios.\n• Habilidade-Chave: Carisma (determina a CD dos testes de resistência: CD 10 + nível da magia + mod. Car).\n• Pontos de Magia Iniciais: Você começa com 3 + modificador de Carisma PM no 1º nível, e recebe 3 PM por nível seguinte.\n• Magias Conhecidas: No 1º nível conhece 4 truques (nível 0) e 1 + mod. Carisma magias de 1º nível. A cada novo nível alcançado, aprende uma nova magia de qualquer nível que possa lançar.\n• Níveis de Magia: No 1º nível lança magias de nível 0 e 1º nível. A cada dois níveis seguintes, pode lançar magias um nível acima: no 3º nível lança magias de 2º nível, no 5º nível lança magias de 3º nível e assim por diante até o 17º nível, quando pode lançar magias de 9º nível."
       },
       {
         "nivel": 1,
         "nome": "Linhagem: Olhar Amedrontador",
-        "descricao": "Como uma ação padrão, você pode amedrontar uma criatura a até 9m com seu olhar. A vítima faz um teste de Vontade (CD 10 + 1/2 do nível + mod. Carisma); se falhar, fica abalada (-2 em jogadas de ataque e testes) por um minuto."
+        "descricao": "Como uma ação padrão, você pode amedrontar uma criatura a até 9m com seu olhar. A vítima faz um teste de Vontade (CD 10 + metade do seu nível + seu modificador de Carisma). Se falhar, fica abalada (-2 em jogadas de ataque e testes de habilidade, perícia e resistência) por um minuto."
       },
       {
         "nivel": 5,
@@ -6474,7 +6460,7 @@
       {
         "nivel": 10,
         "nome": "Poder da Linhagem (10º): Rajada de Fogo Infernal",
-        "descricao": "Como uma ação padrão, você pode disparar uma rajada de fogo infernal em cone de 9m que causa 1d6 pontos de dano por nível de personagem (Reflexos CD 10 + 1/2 nível + mod. Car reduz à metade). Usos diários: 1 + mod. Carisma."
+        "descricao": "Como uma ação padrão, você pode disparar uma rajada de fogo infernal que causa 1d6 pontos de dano por nível de feiticeiro contra um alvo a até 18m (Reflexos CD 10 + 1/2 nível + mod. Carisma reduz à metade). Você pode usar esta habilidade um número de vezes por dia igual ao seu modificador de Carisma."
       },
       {
         "nivel": 15,
@@ -6487,11 +6473,10 @@
         "descricao": "Você recebe o poder infernal: um bônus permanente de +2 em Sabedoria e Carisma. Além disso, pode lançar magias divinas como se fossem magias arcanas (usando Carisma como habilidade-chave), conhecendo um número de magias divinas de cada nível igual ao número de arcanas que conhece (efetivamente dobrando a quantidade de magias que você conhece)."
       }
     ],
-    "pmInicial": "3 + mod. Carisma",
-    "baseClass": "feiticeiro"
+    "pmInicial": "3 + mod. Carisma"
   },
   {
-    "id": "feiticeiro_linhagem_diabolica",
+    "id": "feiticeiro_diabolica",
     "nome": "Feiticeiro: Linhagem Diabólica",
     "tipo": "Basica",
     "pvInicial": 8,
@@ -6499,14 +6484,14 @@
     "pmPorNivel": 3,
     "bba": "1/2 por nível (baixo)",
     "preRequisitos": "Tendência Maligna e não Caótica.",
-    "proficiencias": "Armas simples. Nenhuma armadura ou escudo.",
+    "proficiencias": "Armas simples. Nenhuma armadura ou escudo. Talento adicional: Vontade de Ferro.",
     "descricao": "Carrega no sangue a herança dos diabos de Arton, mestre de pactos, tirania e roubo de poder arcano.",
     "livroFonte": "Manual do Arcano",
     "habilidades": [
       {
         "nivel": 1,
         "nome": "Magias Arcanas Espontâneas",
-        "descricao": "Você pode lançar magias arcanas espontaneamente através de poder inato (habilidade-chave Carisma; CD 10 + nível da magia + mod. Car)."
+        "descricao": "Você pode lançar magias arcanas através de poder inato e espontâneo, sem necessidade de preparar em grimórios.\n• Habilidade-Chave: Carisma (determina a CD dos testes de resistência: CD 10 + nível da magia + mod. Car).\n• Pontos de Magia Iniciais: Você começa com 3 + modificador de Carisma PM no 1º nível, e recebe 3 PM por nível seguinte.\n• Magias Conhecidas: No 1º nível conhece 4 truques (nível 0) e 1 + mod. Carisma magias de 1º nível. A cada novo nível alcançado, aprende uma nova magia de qualquer nível que possa lançar.\n• Níveis de Magia: No 1º nível lança magias de nível 0 e 1º nível. A cada dois níveis seguintes, pode lançar magias um nível acima: no 3º nível lança magias de 2º nível, no 5º nível lança magias de 3º nível e assim por diante até o 17º nível, quando pode lançar magias de 9º nível."
       },
       {
         "nivel": 1,
@@ -6534,11 +6519,10 @@
         "descricao": "Você pode tentar drenar um artefato concentrando-se durante um dia inteiro isolado. Ao final, faça um teste de Identificar Magia contra CD 45. Se falhar, o artefato é destruído e você sofre -2 permanente em Carisma. Se tiver sucesso, recebe um bônus permanente de +2 em Carisma e um poder do artefato à escolha do mestre."
       }
     ],
-    "pmInicial": "3 + mod. Carisma",
-    "baseClass": "feiticeiro"
+    "pmInicial": "3 + mod. Carisma"
   },
   {
-    "id": "feiticeiro_linhagem_feerica",
+    "id": "feiticeiro_feerica",
     "nome": "Feiticeiro: Linhagem Feérica",
     "tipo": "Basica",
     "pvInicial": 8,
@@ -6546,14 +6530,14 @@
     "pmPorNivel": 3,
     "bba": "1/2 por nível (baixo)",
     "preRequisitos": "Nenhum.",
-    "proficiencias": "Armas simples. Nenhuma armadura ou escudo.",
+    "proficiencias": "Armas simples. Nenhuma armadura ou escudo. Talento adicional: Vontade de Ferro.",
     "descricao": "Descendente das fadas e dos espíritos brincalhões de Pondsmânia, mestre dos encantos e ilusões sutis.",
     "livroFonte": "Manual do Arcano",
     "habilidades": [
       {
         "nivel": 1,
         "nome": "Magias Arcanas Espontâneas",
-        "descricao": "Você pode lançar magias arcanas espontaneamente através de poder inato (habilidade-chave Carisma; CD 10 + nível da magia + mod. Car)."
+        "descricao": "Você pode lançar magias arcanas através de poder inato e espontâneo, sem necessidade de preparar em grimórios.\n• Habilidade-Chave: Carisma (determina a CD dos testes de resistência: CD 10 + nível da magia + mod. Car).\n• Pontos de Magia Iniciais: Você começa com 3 + modificador de Carisma PM no 1º nível, e recebe 3 PM por nível seguinte.\n• Magias Conhecidas: No 1º nível conhece 4 truques (nível 0) e 1 + mod. Carisma magias de 1º nível. A cada novo nível alcançado, aprende uma nova magia de qualquer nível que possa lançar.\n• Níveis de Magia: No 1º nível lança magias de nível 0 e 1º nível. A cada dois níveis seguintes, pode lançar magias um nível acima: no 3º nível lança magias de 2º nível, no 5º nível lança magias de 3º nível e assim por diante até o 17º nível, quando pode lançar magias de 9º nível."
       },
       {
         "nivel": 1,
@@ -6578,14 +6562,13 @@
       {
         "nivel": 20,
         "nome": "Apoteose da Linhagem (20º): Imortalidade e Poder Ilusório",
-        "descricao": "Você se torna imortal: não sofre penalidades por envelhecimento e não pode morrer de velhice. Além disso, ao lançar uma magia sendo observado por alguém, faça um teste de Enganação oposto pelo teste de Intuição do oponente; se vencer, você lança a magia gastando apenas metade dos PMs."
+        "descricao": "Você se torna imortal: não sofre mais penalidades por envelhecimento e não pode morrer por velhice (embora ainda possa morrer por causas violentas). Além disso, sempre que lança uma magia sendo observado, faça um teste de Enganação oposto pelo teste de Intuição do oponente ou aliado com maior modificador que esteja vendo-o; se for bem-sucedido, você lança a magia normalmente gastando apenas metade dos PM (você não pode usar esta habilidade se não estiver sendo observado)."
       }
     ],
-    "pmInicial": "3 + mod. Carisma",
-    "baseClass": "feiticeiro"
+    "pmInicial": "3 + mod. Carisma"
   },
   {
-    "id": "feiticeiro_linhagem_ofidica",
+    "id": "feiticeiro_ofidica",
     "nome": "Feiticeiro: Linhagem Ofídica",
     "tipo": "Basica",
     "pvInicial": 8,
@@ -6593,46 +6576,45 @@
     "pmPorNivel": 3,
     "bba": "1/2 por nível (baixo)",
     "preRequisitos": "Tendência não Bondosa.",
-    "proficiencias": "Armas simples. Nenhuma armadura ou escudo.",
+    "proficiencias": "Armas simples. Nenhuma armadura ou escudo. Talento adicional: Vontade de Ferro.",
     "descricao": "Feiticeiro com o sangue da Grande Serpente, senhor dos venenos, hipnose e metamorfose réptil.",
     "livroFonte": "Manual do Arcano",
     "habilidades": [
       {
         "nivel": 1,
         "nome": "Magias Arcanas Espontâneas",
-        "descricao": "Você pode lançar magias arcanas espontaneamente através de poder inato (habilidade-chave Carisma; CD 10 + nível da magia + mod. Car)."
+        "descricao": "Você pode lançar magias arcanas através de poder inato e espontâneo, sem necessidade de preparar em grimórios.\n• Habilidade-Chave: Carisma (determina a CD dos testes de resistência: CD 10 + nível da magia + mod. Car).\n• Pontos de Magia Iniciais: Você começa com 3 + modificador de Carisma PM no 1º nível, e recebe 3 PM por nível seguinte.\n• Magias Conhecidas: No 1º nível conhece 4 truques (nível 0) e 1 + mod. Carisma magias de 1º nível. A cada novo nível alcançado, aprende uma nova magia de qualquer nível que possa lançar.\n• Níveis de Magia: No 1º nível lança magias de nível 0 e 1º nível. A cada dois níveis seguintes, pode lançar magias um nível acima: no 3º nível lança magias de 2º nível, no 5º nível lança magias de 3º nível e assim por diante até o 17º nível, quando pode lançar magias de 9º nível."
       },
       {
         "nivel": 1,
         "nome": "Linhagem: Forma de Serpente",
-        "descricao": "Como uma ação de movimento, você pode fechar os olhos e gastar 1 PM para revelar seu verdadeiro poder. Seus olhos se abrem dourados, com íris de serpente. Esta forma de serpente dura 10 minutos. Enquanto estiver ativa, você recebe um bônus de +2 em Destreza. Contudo, você sofre 2 pontos de dano adicionais por frio mágico ou mundano."
+        "descricao": "Como uma ação de movimento, você pode fechar os olhos e gastar 1 PM para revelar seu verdadeiro poder. Quando seus olhos se abrem, revelam uma coloração dourada, com íris de serpente. Esta 'forma de serpente' dura 10 minutos. Enquanto estiver ativa, você recebe um bônus de +2 em Destreza. Contudo, você sofre 2 pontos de dano adicionais por frio mágico ou mundano."
       },
       {
         "nivel": 5,
         "nome": "Poder da Linhagem (5º): Presença Sinuosa",
-        "descricao": "Você recebe um bônus de +3 em testes de Diplomacia, Enganação e Intimidação. Além disso, quando assume sua forma de serpente, recebe +2 na CA e Destreza."
+        "descricao": "Você recebe um bônus de +3 em testes de Diplomacia, Enganação e Intimidação. Além disso, quando você assume sua forma de serpente, recebe +2 em CA e Destreza."
       },
       {
         "nivel": 10,
         "nome": "Poder da Linhagem (10º): Agilidade Serpentina",
-        "descricao": "Quando você assume sua forma de serpente, recebe +3 na CA e Destreza. Além disso, enquanto estiver em forma de serpente, fica sob efeito contínuo da magia liberdade de movimento."
+        "descricao": "Quando você assume sua forma de serpente, recebe +3 em CA e Destreza. Além disso, enquanto estiver em sua forma de serpente, você fica sob efeito da magia liberdade de movimento."
       },
       {
         "nivel": 15,
         "nome": "Poder da Linhagem (15º): Maestria da Serpente",
-        "descricao": "Seu bônus em testes de Diplomacia, Enganação e Intimidação sobe para +6. Além disso, quando assume sua forma de serpente, recebe +4 na CA e Destreza."
+        "descricao": "Você recebe um bônus de +6 em testes de Diplomacia, Enganação e Intimidação. Além disso, quando você assume sua forma de serpente, recebe +4 em CA e Destreza."
       },
       {
         "nivel": 20,
         "nome": "Apoteose da Linhagem (20º): Avatar da Serpente",
-        "descricao": "Você se torna imune a todos os tipos de venenos. Além disso, quando assume sua forma de serpente, o bônus aumenta para +5 na CA e Destreza."
+        "descricao": "Você torna-se imune a todos os tipos de venenos. Além disso, quando você assume sua forma de serpente, recebe +5 em CA e Destreza."
       }
     ],
-    "pmInicial": "3 + mod. Carisma",
-    "baseClass": "feiticeiro"
+    "pmInicial": "3 + mod. Carisma"
   },
   {
-    "id": "feiticeiro_linhagem_ordeira",
+    "id": "feiticeiro_ordeira",
     "nome": "Feiticeiro: Linhagem Ordeira",
     "tipo": "Basica",
     "pvInicial": 8,
@@ -6640,14 +6622,14 @@
     "pmPorNivel": 3,
     "bba": "1/2 por nível (baixo)",
     "preRequisitos": "Tendência Leal.",
-    "proficiencias": "Armas simples. Nenhuma armadura ou escudo.",
+    "proficiencias": "Armas simples. Nenhuma armadura ou escudo. Talento adicional: Vontade de Ferro.",
     "descricao": "Feiticeiro moldado pelas leis perfeitas dos Reinos da Ordem, eliminando o acaso com lógica absoluta.",
     "livroFonte": "Manual do Arcano",
     "habilidades": [
       {
         "nivel": 1,
         "nome": "Magias Arcanas Espontâneas",
-        "descricao": "Você pode lançar magias arcanas espontaneamente através de poder inato (habilidade-chave Carisma; CD 10 + nível da magia + mod. Car)."
+        "descricao": "Você pode lançar magias arcanas através de poder inato e espontâneo, sem necessidade de preparar em grimórios.\n• Habilidade-Chave: Carisma (determina a CD dos testes de resistência: CD 10 + nível da magia + mod. Car).\n• Pontos de Magia Iniciais: Você começa com 3 + modificador de Carisma PM no 1º nível, e recebe 3 PM por nível seguinte.\n• Magias Conhecidas: No 1º nível conhece 4 truques (nível 0) e 1 + mod. Carisma magias de 1º nível. A cada novo nível alcançado, aprende uma nova magia de qualquer nível que possa lançar.\n• Níveis de Magia: No 1º nível lança magias de nível 0 e 1º nível. A cada dois níveis seguintes, pode lançar magias um nível acima: no 3º nível lança magias de 2º nível, no 5º nível lança magias de 3º nível e assim por diante até o 17º nível, quando pode lançar magias de 9º nível."
       },
       {
         "nivel": 1,
@@ -6672,14 +6654,13 @@
       {
         "nivel": 20,
         "nome": "Apoteose da Linhagem (20º): Estado Superior",
-        "descricao": "Através de uma vida de meditação, você se eleva a um estado superior: torna-se imune a atordoamento, doenças, paralisia, sono e veneno, e não precisa mais comer ou dormir. Além disso, você recupera 1 PM por minuto, desde que não esteja em combate."
+        "descricao": "Através de uma vida de meditação, você se eleva a um estado superior. Você se torna imune a atordoamento, doenças, paralisia, sono e veneno, e não precisa mais comer ou dormir. Você recupera 1 PM por minuto, desde que não esteja em combate."
       }
     ],
-    "pmInicial": "3 + mod. Carisma",
-    "baseClass": "feiticeiro"
+    "pmInicial": "3 + mod. Carisma"
   },
   {
-    "id": "feiticeiro_linhagem_primordial",
+    "id": "feiticeiro_primordial",
     "nome": "Feiticeiro: Linhagem Primordial",
     "tipo": "Basica",
     "pvInicial": 8,
@@ -6687,14 +6668,14 @@
     "pmPorNivel": 3,
     "bba": "1/2 por nível (baixo)",
     "preRequisitos": "Nenhum.",
-    "proficiencias": "Armas simples. Nenhuma armadura ou escudo.",
+    "proficiencias": "Armas simples. Nenhuma armadura ou escudo. Talento adicional: Vontade de Ferro.",
     "descricao": "Ser nascido da pura urdidura mágica do cosmos, cujo corpo biológico é mantido pelo próprio fluxo arcano.",
     "livroFonte": "Manual do Arcano",
     "habilidades": [
       {
         "nivel": 1,
         "nome": "Magias Arcanas Espontâneas",
-        "descricao": "Você pode lançar magias arcanas espontaneamente através de poder inato (habilidade-chave Carisma; CD 10 + nível da magia + mod. Car)."
+        "descricao": "Você pode lançar magias arcanas através de poder inato e espontâneo, sem necessidade de preparar em grimórios.\n• Habilidade-Chave: Carisma (determina a CD dos testes de resistência: CD 10 + nível da magia + mod. Car).\n• Pontos de Magia Iniciais: Você começa com 3 + modificador de Carisma PM no 1º nível, e recebe 3 PM por nível seguinte.\n• Magias Conhecidas: No 1º nível conhece 4 truques (nível 0) e 1 + mod. Carisma magias de 1º nível. A cada novo nível alcançado, aprende uma nova magia de qualquer nível que possa lançar.\n• Níveis de Magia: No 1º nível lança magias de nível 0 e 1º nível. A cada dois níveis seguintes, pode lançar magias um nível acima: no 3º nível lança magias de 2º nível, no 5º nível lança magias de 3º nível e assim por diante até o 17º nível, quando pode lançar magias de 9º nível."
       },
       {
         "nivel": 1,
@@ -6719,11 +6700,56 @@
       {
         "nivel": 20,
         "nome": "Apoteose da Linhagem (20º): Ser de Pura Magia",
-        "descricao": "Você transcende sua forma física, tornando-se um ser de pura energia mágica: torna-se imune a atordoamento, doença, paralisia, sono, veneno e ao descritor essência. Além disso, a atitude de todas as criaturas com habilidades mágicas raciais (como qareen ou sprites) é uma categoria melhor em relação a você."
+        "descricao": "Você transcende sua forma física, tornando-se um ser de pura energia mágica. Você se torna imune a atordoamento, doença, paralisia, sono, veneno e ao descritor essência. Além disso, todas as criaturas mágicas reconhecem-no como parte da energia arcana em Arton. A atitude de todas as criaturas com habilidades mágicas raciais (como Meio-Gênios ou Sprites) é uma categoria melhor em relação a você (por exemplo, uma criatura normalmente amistosa torna-se prestativa)."
       }
     ],
-    "pmInicial": "3 + mod. Carisma",
-    "baseClass": "feiticeiro"
+    "pmInicial": "3 + mod. Carisma"
+  },
+  {
+    "id": "feiticeiro_selvagem",
+    "nome": "Feiticeiro: Linhagem Selvagem",
+    "tipo": "Basica",
+    "pvInicial": 8,
+    "pvPorNivel": 2,
+    "pmPorNivel": 3,
+    "bba": "1/2 por nível (baixo)",
+    "preRequisitos": "Nenhum.",
+    "proficiencias": "Armas simples. Nenhuma armadura ou escudo. Talento adicional: Vontade de Ferro.",
+    "descricao": "Feiticeiro cujo sangue carrega a força instintiva e indomável da Linhagem Selvagem.",
+    "livroFonte": "Manual do Arcano",
+    "habilidades": [
+      {
+        "nivel": 1,
+        "nome": "Magias Arcanas Espontâneas",
+        "descricao": "Você pode lançar magias arcanas através de poder inato e espontâneo, sem necessidade de preparar em grimórios.\n• Habilidade-Chave: Carisma (determina a CD dos testes de resistência: CD 10 + nível da magia + mod. Car).\n• Pontos de Magia Iniciais: Você começa com 3 + modificador de Carisma PM no 1º nível, e recebe 3 PM por nível seguinte.\n• Magias Conhecidas: No 1º nível conhece 4 truques (nível 0) e 1 + mod. Carisma magias de 1º nível. A cada novo nível alcançado, aprende uma nova magia de qualquer nível que possa lançar.\n• Níveis de Magia: No 1º nível lança magias de nível 0 e 1º nível. A cada dois níveis seguintes, pode lançar magias um nível acima: no 3º nível lança magias de 2º nível, no 5º nível lança magias de 3º nível e assim por diante até o 17º nível, quando pode lançar magias de 9º nível."
+      },
+      {
+        "nivel": 1,
+        "nome": "Linhagem Selvagem (1º nível)",
+        "descricao": "Você recebe a habilidade de classe empatia selvagem, como um druida de mesmo nível. Além disso, deve escolher um tipo de terreno entre deserto, floresta, montanha, pântano, planície, selva, tundra, aquático ou subterrâneo. No 5º nível, e a cada 5 níveis (10º, 15º e 20º), você pode escolher outro terreno selvagem. Quando estiver em um de seus terrenos selvagens, você recebe +2 em seus testes de resistência e pode adicionar seu modificador de Carisma ao dano de suas magias."
+      },
+      {
+        "nivel": 5,
+        "nome": "Linhagem Selvagem (5º nível)",
+        "descricao": "Quando estiver em seus terrenos selvagens, você não deixa rastros ou pegadas, e a dificuldade para resistir às suas magias aumenta em CD +2."
+      },
+      {
+        "nivel": 10,
+        "nome": "Linhagem Selvagem (10º nível)",
+        "descricao": "Quando estiver em um de seus terrenos selvagens, você nunca se perde e não precisa comer e beber. Cada terreno também oferece uma habilidade de deslocamento adicional. Aquático: deslocamento de natação igual a seu deslocamento em terra. Deserto, Pântano ou Tundra: ignora os efeitos negativos de terreno difícil. Floresta, Montanha ou Selva: deslocamento de escalada igual a seu deslocamento em terra. Planície: +6m no deslocamento em terra. Subterrâneo: deslocamento de escavar igual a seu deslocamento em terra."
+      },
+      {
+        "nivel": 15,
+        "nome": "Linhagem Selvagem (15º nível)",
+        "descricao": "Uma vez por dia, como uma ação completa, você é capaz de criar uma área selvagem, trazendo os traços de um ou mais de seus terrenos selvagens para o local em que se encontra. Isso afeta uma área de 30m de raio, centrada em você. Esta área dura 1 minuto e nesse período você recebe todos os bônus a que teria direito em um de seus terrenos selvagens."
+      },
+      {
+        "nivel": 20,
+        "nome": "Linhagem Selvagem (20º nível)",
+        "descricao": "Você compreende os verdadeiros segredos do mundo natural. Se estiver em um de seus terrenos selvagens, pode usar uma ação completa para assumir a forma de qualquer criatura (exceto construtos e mortos-vivos) com no máximo 20 níveis, como na magia alterar forma. Seres naturais o reconhecem como parte do mundo natural. A atitude de qualquer criatura nativa de um de seus terrenos selvagens é melhorada em uma categoria (por exemplo, uma criatura normalmente inamistosa torna-se neutra). A CD para resistir a suas magias em seus terrenos selvagens aumenta em CD +4."
+      }
+    ],
+    "pmInicial": "3 + mod. Carisma"
   },
   {
     "id": "amador_farsante",
