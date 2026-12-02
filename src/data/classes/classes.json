@@ -769,139 +769,139 @@
     "pmPorNivel": 2,
     "bba": "3/4 por nível",
     "preRequisitos": "Força 13. Não há cruzados de Lena, Marah, Sszzaas e Wynna.",
-    "proficiencias": "Usar Armas Simples, Usar Armas Marciais, Usar Armaduras Leves, Usar Armaduras Médias, Usar Escudos, Fortitude Maior, Vontade de Ferro. (Ganha Usar Armas Marciais; perde Usar Armaduras Pesadas).",
+    "proficiencias": "Armas (simples e marciais), armaduras (leves, médias e pesadas) e escudos. Talentos adicionais: Usar Armaduras (leves, médias e pesadas), Usar Armas Simples, Usar Armas Marciais, Usar Escudos, Fortitude Maior e Vontade de Ferro.",
     "descricao": "Os mais combativos e implacáveis sacerdotes de Arton, pertencentes à Congregação dos Cruzados. Treinados em templos que se assemelham a casernas, veem o combate como forma suprema de louvor à divindade, empunhando armas abençoadas presenteadas pelos deuses para expurgar a heresia.",
     "livroFonte": "Manual do Devoto",
     "habilidades": [
       {
         "nivel": 1,
         "nome": "Devoto",
-        "descricao": "Você deve ser devoto de uma divindade permitida a clérigos cruzados (não há cruzados de Lena, Marah, Sszzaas e Wynna)."
+        "descricao": "Como um clérigo padrão: você deve escolher uma divindade padroeira e atuar como seu devoto, respeitando as restrições de deuses disponíveis para cruzados (não há cruzados de Lena, Marah, Sszzaas e Wynna). Sua divindade determina quais talentos de poderes concedidos você pode ter."
       },
       {
         "nivel": 1,
         "nome": "Canalizar Energia (1d6)",
-        "descricao": "Você pode liberar uma onda de energia positiva ou negativa afetando criaturas em um raio de 9m (1d6 de dano ou cura, Reflexos ou Vontade CD 10 + 1/2 nível + mod. Car para meio). O dano aumenta para 2d6 no 3º nível e +1d6 a cada dois níveis seguintes (até 10d6 no 19º nível)."
+        "descricao": "Você pode liberar uma onda de energia positiva ou negativa (conforme sua tendência) com alcance de até 9m a partir de você. Clérigos de tendência Bondosa canalizam energia positiva; Malignos canalizam energia negativa; Neutros devem escolher no 1º nível o tipo de energia (escolha definitiva). Energia positiva cura criaturas vivas ou causa dano a mortos-vivos; energia negativa cura mortos-vivos ou causa dano a criaturas vivas (à sua escolha no momento do uso). A quantidade é igual a 1d6 no 1º nível, aumentando em +1d6 a cada dois níveis seguintes (até 10d6 no 19º nível). Criaturas que sofrem dano têm direito a um teste de Vontade (CD 10 + metade do seu nível + mod. Carisma) para reduzir esse dano à metade. Usar esta habilidade é uma ação padrão e pode ser usada 1 + mod. Carisma vezes por dia."
       },
       {
         "nivel": 1,
-        "nome": "Guerreiro Abençoado (1º talento)",
-        "descricao": "Você recebe um talento de combate à sua escolha (deve cumprir seus pré-requisitos). No 5º nível, e a cada cinco níveis seguintes (10º, 15º e 20º), você recebe um talento de combate adicional."
+        "nome": "Guerreiro Abençoado",
+        "descricao": "Você recebe um talento adicional de combate ou de poder concedido. No 5º nível, e a cada cinco níveis seguintes (10º, 15º e 20º), recebe outro talento de combate ou de poder concedido. Além disso, níveis de clérigo cruzado contam como níveis de guerreiro para escolher o talento Especialização em Arma (mas apenas este)."
       },
       {
         "nivel": 1,
-        "nome": "Magias Divinas da Cruzada",
-        "descricao": "Você pode lançar magias divinas baseadas em Sabedoria (CD 10 + nível da magia + mod. Sab). Você começa sabendo 4 magias de nível 0 e uma magia de 1º nível (em vez de 1 + Sab). A cada nível ímpar, aprende uma magia de cada novo nível que possa lançar. A cada nível par, aprende uma magia de qualquer nível que possa lançar. Você recebe 2 PM por nível (em vez de 3). Não recebe a habilidade Poder Divino."
+        "nome": "Magias",
+        "descricao": "Como um clérigo padrão, mas ao avançar de nível o cruzado aprende apenas uma nova magia (em vez de duas) e recebe apenas 2 PM (em vez de 3). O cruzado não recebe a habilidade Poder Divino.\n• Tipo e níveis de magia: você pode lançar magias divinas de nível 0 (preces) e 1º nível. A cada dois níveis de clérigo seguintes, pode lançar magias um nível acima: no 3º nível lança magias de 2º nível, no 5º nível de 3º nível e assim por diante até o 17º nível, quando pode lançar magias de 9º nível.\n• Habilidade-chave: Sabedoria (CD 10 + nível da magia + mod. Sabedoria).\n• Magias Conhecidas: você recebe 4 preces (nível 0) e 1 + seu modificador de Sabedoria magias de 1º nível. Cada vez que avançar de nível, aprende uma nova magia de qualquer nível que possa lançar.\n• Pontos de Magia: você tem 1 + modificador de Sabedoria PM no 1º nível e recebe 2 PM a cada nível seguinte.\n• Preparação de Magia: você precisa preparar suas magias com antecedência, passando uma hora por dia rezando para sua divindade e gastando seus PM com as magias que deseja disponíveis durante o dia."
       },
       {
         "nivel": 2,
         "nome": "Presente dos Deuses (+1)",
-        "descricao": "No 2º nível, você recebe uma arma mágica com bônus de +1 concedida por sua divindade (normalmente a arma preferida de seu deus). A cada três níveis (5º, 8º, 11º, 14º, 17º e 20º nível), esse bônus aumenta em +1 (até +7 no 20º nível). Pode ser usado como melhoria de ataque e dano ou para adquirir habilidades mágicas."
+        "descricao": "Sua arma é um presente dos deuses. No 2º nível, você recebe uma arma com bônus mágico de +1 (que pode ser de melhoria ou usado para adquirir habilidades mágicas). Normalmente é a arma preferida de seu deus, mas pode ser outra de acordo com o mestre. A cada três níveis (5º, 8º, 11º, 14º, 17º e 20º), o bônus da arma aumenta em +1 (até +7 no 20º nível). Nas mãos de quem não seja devoto de sua divindade, a arma se comporta como uma peça comum. Se a arma for perdida ou destruída, você sofre penalidade de –1 em todas as jogadas e testes até cumprir uma penitência (uma missão para seu deus), ao final da qual recebe uma nova arma mágica."
       },
       {
         "nivel": 3,
         "nome": "Canalizar Energia (2d6)",
-        "descricao": "O poder de canalizar energia aumenta para 2d6."
+        "descricao": "O poder de cura ou dano da sua canalização de energia aumenta para 2d6."
       },
       {
         "nivel": 5,
         "nome": "Canalizar Energia (3d6)",
-        "descricao": "O poder de canalizar energia aumenta para 3d6."
+        "descricao": "O poder de cura ou dano da sua canalização de energia aumenta para 3d6."
       },
       {
         "nivel": 5,
-        "nome": "Guerreiro Abençoado (2º talento)",
-        "descricao": "Você recebe um talento de combate adicional à sua escolha."
+        "nome": "Guerreiro Abençoado",
+        "descricao": "Você recebe outro talento adicional de combate ou de poder concedido."
       },
       {
         "nivel": 5,
         "nome": "Presente dos Deuses (+2)",
-        "descricao": "O bônus mágico de sua arma sagrada aumenta para +2."
+        "descricao": "O bônus mágico da sua arma concedida pelos deuses aumenta para +2."
       },
       {
         "nivel": 6,
         "nome": "Prece de Combate",
-        "descricao": "Você é capaz de acelerar o lançamento de magias pessoais. Ao lançar uma magia de alcance pessoal com tempo de execução de uma ação padrão, você pode pagar 2 PM adicionais para lançá-la como uma ação de movimento."
+        "descricao": "Você é capaz de acelerar o lançamento de magias pessoais. A partir do 6º nível, pode pagar 2 PM adicionais ao lançar uma magia de alcance pessoal com tempo de conjuração de uma ação padrão para lançá-la como uma ação de movimento."
       },
       {
         "nivel": 7,
         "nome": "Canalizar Energia (4d6)",
-        "descricao": "O poder de canalizar energia aumenta para 4d6."
+        "descricao": "O poder de cura ou dano da sua canalização de energia aumenta para 4d6."
       },
       {
         "nivel": 8,
         "nome": "Presente dos Deuses (+3)",
-        "descricao": "O bônus mágico de sua arma sagrada aumenta para +3."
+        "descricao": "O bônus mágico da sua arma concedida pelos deuses aumenta para +3."
       },
       {
         "nivel": 9,
         "nome": "Canalizar Energia (5d6)",
-        "descricao": "O poder de canalizar energia aumenta para 5d6."
+        "descricao": "O poder de cura ou dano da sua canalização de energia aumenta para 5d6."
       },
       {
         "nivel": 10,
-        "nome": "Guerreiro Abençoado (3º talento)",
-        "descricao": "Você recebe um talento de combate adicional à sua escolha."
+        "nome": "Guerreiro Abençoado",
+        "descricao": "Você recebe outro talento adicional de combate ou de poder concedido."
       },
       {
         "nivel": 11,
         "nome": "Canalizar Energia (6d6)",
-        "descricao": "O poder de canalizar energia aumenta para 6d6."
+        "descricao": "O poder de cura ou dano da sua canalização de energia aumenta para 6d6."
       },
       {
         "nivel": 11,
         "nome": "Presente dos Deuses (+4)",
-        "descricao": "O bônus mágico de sua arma sagrada aumenta para +4."
+        "descricao": "O bônus mágico da sua arma concedida pelos deuses aumenta para +4."
       },
       {
         "nivel": 12,
         "nome": "Fanatismo",
-        "descricao": "A partir do 12º nível, você pode resistir a golpes e feitiços fatais com uma determinação sem igual. Se sofrer dano que for deixá-lo com menos do que 1 PV, você é reduzido a 1 PV e desconta o dano em excesso de seus PM."
+        "descricao": "A partir do 12º nível, você pode resistir a golpes e feitiços fatais com uma determinação sem igual. Se sofrer dano que for deixá-lo com menos do que 1 PV, você é reduzido a 1 PV e desconta o dano em excesso de seus PM (seus PM funcionam como um segundo montante de PV). Se você ficar sem PM, o dano que sobrar é aplicado normalmente aos seus PV."
       },
       {
         "nivel": 13,
         "nome": "Canalizar Energia (7d6)",
-        "descricao": "O poder de canalizar energia aumenta para 7d6."
+        "descricao": "O poder de cura ou dano da sua canalização de energia aumenta para 7d6."
       },
       {
         "nivel": 14,
         "nome": "Presente dos Deuses (+5)",
-        "descricao": "O bônus mágico de sua arma sagrada aumenta para +5."
+        "descricao": "O bônus mágico da sua arma concedida pelos deuses aumenta para +5."
       },
       {
         "nivel": 15,
         "nome": "Canalizar Energia (8d6)",
-        "descricao": "O poder de canalizar energia aumenta para 8d6."
+        "descricao": "O poder de cura ou dano da sua canalização de energia aumenta para 8d6."
       },
       {
         "nivel": 15,
-        "nome": "Guerreiro Abençoado (4º talento)",
-        "descricao": "Você recebe um talento de combate adicional à sua escolha."
+        "nome": "Guerreiro Abençoado",
+        "descricao": "Você recebe outro talento adicional de combate ou de poder concedido."
       },
       {
         "nivel": 17,
         "nome": "Canalizar Energia (9d6)",
-        "descricao": "O poder de canalizar energia aumenta para 9d6."
+        "descricao": "O poder de cura ou dano da sua canalização de energia aumenta para 9d6."
       },
       {
         "nivel": 17,
         "nome": "Presente dos Deuses (+6)",
-        "descricao": "O bônus mágico de sua arma sagrada aumenta para +6."
+        "descricao": "O bônus mágico da sua arma concedida pelos deuses aumenta para +6."
       },
       {
         "nivel": 19,
         "nome": "Canalizar Energia (10d6)",
-        "descricao": "O poder de canalizar energia aumenta para 10d6."
+        "descricao": "O poder de cura ou dano da sua canalização de energia aumenta para 10d6."
       },
       {
         "nivel": 20,
-        "nome": "Guerreiro Abençoado (5º talento)",
-        "descricao": "Você recebe um talento de combate adicional à sua escolha."
+        "nome": "Guerreiro Abençoado",
+        "descricao": "Você recebe outro talento adicional de combate ou de poder concedido."
       },
       {
         "nivel": 20,
         "nome": "Presente dos Deuses (+7)",
-        "descricao": "O bônus mágico de sua arma sagrada atinge o ápice de +7."
+        "descricao": "O bônus mágico da sua arma concedida pelos deuses aumenta para +7."
       }
     ],
     "pmInicial": "1 + mod. Sabedoria",
@@ -916,84 +916,84 @@
     "pmPorNivel": 3,
     "bba": "3/4 por nível",
     "preRequisitos": "Tendência não Bondosa. Não pode ter a capacidade de lançar magias divinas por outra classe prévia.",
-    "proficiencias": "Usar Armas Simples, Usar Armaduras Leves, Usar Escudos, Fortitude Maior, Vontade de Ferro. (Perde Usar Armaduras Médias e Pesadas).",
+    "proficiencias": "Armas simples, armaduras leves e escudos. Talentos adicionais: Usar Armaduras (leves), Usar Armas Simples, Usar Escudos, Fortitude Maior e Vontade de Ferro.",
     "descricao": "Hereges audaciosos da Congregação dos Usurpadores que descobriram os ritos proibidos para roubar o poder milagroso dos próprios deuses. Não servem a nenhum patrono, não seguem dogmas e são caçados por todas as igrejas de Arton, arrancando a magia sacra pelo Carisma e pura força de vontade.",
     "livroFonte": "Manual do Devoto",
     "habilidades": [
       {
         "nivel": 1,
         "nome": "Inimigo dos Deuses",
-        "descricao": "Um usurpador é afetado por canalizar energia positiva/negativa sempre da pior maneira (sofre dano tanto por energia positiva quanto por energia negativa)."
+        "descricao": "Um usurpador é afetado por canalizar energia positiva/negativa sempre da pior maneira. Tanto a energia positiva de um clérigo Bondoso quanto a energia negativa de um clérigo Maligno causam dano ao usurpador."
       },
       {
         "nivel": 1,
         "nome": "Má Reputação",
-        "descricao": "Por roubar o poder de todos os deuses, o usurpador não é tolerado por nenhuma religião. Devotos que descubram sua natureza tendem a hostilizá-lo."
+        "descricao": "Por roubar o poder de todos os deuses, o usurpador não é tolerado por nenhuma religião. Quase qualquer devoto que descubra um usurpador irá hostilizá-lo, desde um olhar reprovador até um ataque ou ordem de prisão."
       },
       {
         "nivel": 1,
-        "nome": "Usurpar Magia Divina",
-        "descricao": "Você lança magias divinas usurpando o poder dos deuses. Sua habilidade-chave é Carisma (determina a CD: 10 + nível da magia + mod. Car e PM inicial: 1 + Car). Para lançar qualquer magia divina, você deve ser bem-sucedido em um Teste de Usurpação (1d20 + nível de usurpador + mod. Carisma contra CD 10 + 2x nível da magia; +5 se for magia sagrada)."
+        "nome": "Magias",
+        "descricao": "Você usurpa o poder dos deuses para lançar magias divinas.\n• Tipo e níveis de magia: você pode lançar magias divinas de nível 0 (preces) e 1º nível. A cada dois níveis de usurpador seguintes, pode lançar magias um nível acima: no 3º nível lança magias de 2º nível, no 5º nível de 3º nível e assim por diante até o 17º nível, quando pode lançar magias de 9º nível.\n• Habilidade-chave: Carisma (CD 10 + nível da magia + mod. Carisma).\n• Magias Conhecidas e Teste de Usurpação: o usurpador não conhece nenhuma magia, mas “compartilha” do conhecimento dos deuses, podendo lançar qualquer magia divina sem preparação prévia. Para cada magia que quiser lançar, deve gastar PM em número igual ao custo da magia e fazer um teste de usurpação (1d20 + nível de usurpador + mod. Carisma) contra CD 10 + (2 × nível da magia), com +5 na CD se estiver em um lugar sagrado. Caso seja bem-sucedido, rouba o poder divino e lança a magia; caso falhe, ainda assim gasta os PM necessários. Para aplicar um talento metamágico, some o custo em PM antes do teste de usurpação. O teste de usurpação é uma ação livre, mas a magia consome o tempo de conjuração normal.\n• Pontos de Magia: você tem 1 + modificador de Carisma PM no 1º nível e recebe 3 PM a cada nível seguinte."
       },
       {
         "nivel": 2,
         "nome": "Discrição (Perícias +2)",
-        "descricao": "Você recebe um bônus de +2 em testes de Enganação, Furtividade e Intuição."
+        "descricao": "O usurpador aprende a ser discreto para garantir a própria sobrevivência. No 2º nível, você recebe um bônus de +2 em testes de Enganação, Furtividade e Intuição."
       },
       {
         "nivel": 3,
         "nome": "Proteção Antidivina (+2)",
-        "descricao": "Você recebe um bônus de +2 em testes de resistência contra quaisquer magias divinas."
+        "descricao": "Você recebe um bônus de +2 em testes de resistência contra quaisquer magias divinas. Este bônus aumenta para +4 no 8º nível, +6 no 13º nível e +8 no 18º nível."
       },
       {
         "nivel": 5,
         "nome": "Roubo de Poder Divino",
-        "descricao": "Você consegue roubar uma fração da essência de um deus. Você recebe um poder concedido como se fosse devoto de qualquer divindade à sua escolha (sem precisar cumprir obrigações ou restrições). Novos poderes são roubados no 10º, 15º e 20º níveis."
+        "descricao": "No 5º nível, e a cada cinco níveis seguintes (10º, 15º e 20º), você recebe um talento de magia ou de poder concedido. O talento de poder concedido pode ser de qualquer divindade à sua escolha."
       },
       {
         "nivel": 6,
         "nome": "Autoconfiança",
-        "descricao": "Você pode somar seu modificador de Carisma à Classe de Armadura, desde que não esteja usando armadura média ou pesada."
+        "descricao": "No 6º nível, a certeza de ser impune mesmo aos deuses afeta o usurpador. Você passa a somar seu bônus de Carisma à sua Classe de Armadura."
       },
       {
         "nivel": 7,
         "nome": "Discrição (Perícias +4)",
-        "descricao": "O bônus de Discrição em Enganação, Furtividade e Intuição aumenta para +4."
+        "descricao": "O bônus de Discrição em testes de Enganação, Furtividade e Intuição aumenta para +4."
       },
       {
         "nivel": 8,
         "nome": "Proteção Antidivina (+4)",
-        "descricao": "O bônus contra magias divinas aumenta para +4."
+        "descricao": "O bônus em testes de resistência contra magias divinas aumenta para +4."
       },
       {
         "nivel": 10,
         "nome": "Roubo de Poder Divino",
-        "descricao": "Você rouba um segundo poder concedido à sua escolha de qualquer divindade."
+        "descricao": "Você recebe outro talento de magia ou de poder concedido (de qualquer divindade à sua escolha)."
       },
       {
         "nivel": 12,
         "nome": "Discrição (Imunidade a Adivinhação)",
-        "descricao": "Você passa a ser um fantasma para os deuses, saindo do campo de visão divino. Fica imune a qualquer magia ou habilidade mágica de adivinhação que revele sua posição, tendência ou características."
+        "descricao": "A partir do 12º nível, você passa a ser um fantasma para os deuses, saindo do campo de visão divino. Você fica imune a qualquer magia ou habilidade mágica que revele sua posição, tendência ou qualquer outra característica que possa lhe ser prejudicial. Você ainda pode ser encontrado por meios mundanos, como investigação ou boataria."
       },
       {
         "nivel": 13,
         "nome": "Proteção Antidivina (+6)",
-        "descricao": "O bônus contra magias divinas aumenta para +6."
+        "descricao": "O bônus em testes de resistência contra magias divinas aumenta para +6."
       },
       {
         "nivel": 15,
         "nome": "Roubo de Poder Divino",
-        "descricao": "Você rouba um terceiro poder concedido à sua escolha de qualquer divindade."
+        "descricao": "Você recebe outro talento de magia ou de poder concedido (de qualquer divindade à sua escolha)."
       },
       {
         "nivel": 18,
         "nome": "Proteção Antidivina (+8)",
-        "descricao": "O bônus contra magias divinas atinge +8."
+        "descricao": "O bônus em testes de resistência contra magias divinas aumenta para +8."
       },
       {
         "nivel": 20,
         "nome": "Roubo de Poder Divino",
-        "descricao": "Você rouba um quarto poder concedido à sua escolha de qualquer divindade."
+        "descricao": "Você recebe outro talento de magia ou de poder concedido (de qualquer divindade à sua escolha)."
       }
     ],
     "pmInicial": "1 + mod. Carisma",
@@ -2942,145 +2942,175 @@
     "tipo": "Basica",
     "pvInicial": 20,
     "pvPorNivel": 5,
-    "pmPorNivel": 1,
+    "pmPorNivel": 0,
     "bba": "1 por nível (total)",
-    "preRequisitos": "Força 15, Destreza 15, Carisma 15, treinado em Sobrevivência. Não há caçadores de horrores de Allihanna, Lena, Marah e Tauron.",
-    "proficiencias": "Usar Armas Simples, Usar Armas Marciais, Usar Armaduras Leves, Usar Escudos, Reflexos Rápidos, Fortitude Maior, Vontade de Ferro. (Perde Armaduras Médias e Pesadas, ganha Reflexos Rápidos).",
+    "preRequisitos": "Tendência: Sempre Leal e Bom. Força 15, Destreza 15 e Carisma 15, treinado em Sobrevivência (ou escolher esta perícia como uma de suas perícias iniciais). Não há caçadores de horrores de Allihanna (Natureza), Marah (Paz), Lena (Vida) e Tauron (Força).",
+    "proficiencias": "Armas (simples e marciais), armaduras leves e escudos. Talentos adicionais: Usar Armaduras Leves, Usar Armas (simples e marciais), Usar Escudos, Fortitude Maior e Reflexos Rápidos.",
     "descricao": "Campeões sagrados sombrios da Ordem dos Caçadores de Horrores que operam na calada da noite expurgando vampiros, liches, múmias, mortos-vivos e abominações. Trocam armaduras pesadas por agilidade letal e desferem Destruir o Mal com frequência duas vezes maior que outros paladinos.",
     "livroFonte": "Manual do Devoto",
     "habilidades": [
       {
         "nivel": 1,
-        "nome": "Código de Conduta & Devoto",
-        "descricao": "Como um paladino padrão, segue rígido código moral e é devoto de um deus compatível."
-      },
-      {
-        "nivel": 1,
-        "nome": "Detectar o Mal",
-        "descricao": "Você pode lançar detectar o mal à vontade, sem gastar PM."
+        "nome": "Código de Conduta",
+        "descricao": "Paladinos não aceitam aliados de tendência Maligna. Além disso, um paladino que voluntariamente execute um ato maligno perde todas as habilidades de classe até que realize uma penitência."
       },
       {
         "nivel": 1,
         "nome": "Destruir o Mal (1/dia)",
-        "descricao": "Você pode desferir um golpe somando Carisma no ataque e nível no dano contra criaturas Malignas. Ganha um uso adicional no 3º nível e a cada dois níveis seguintes (até 10/dia no 19º nível)."
+        "descricao": "Como uma ação livre, pode anunciar o uso desta habilidade antes de rolar um ataque corpo-a-corpo. Se o alvo for Maligno, você soma seu bônus de Carisma à jogada de ataque e seu nível de paladino ao dano. Contra um alvo não Maligno, a habilidade não tem efeito, mas o uso diário é gasto mesmo assim. Pode ser usada 1 vez por dia no 1º nível, recebendo +1 uso diário a cada dois níveis seguintes (3º, 5º, 7º, 9º, 11º, 13º, 15º, 17º e 19º níveis, até 10/dia)."
+      },
+      {
+        "nivel": 1,
+        "nome": "Detectar o Mal",
+        "descricao": "Você pode lançar a magia detectar o mal à vontade, sem gastar PM."
+      },
+      {
+        "nivel": 1,
+        "nome": "Devoto",
+        "descricao": "Você deve escolher uma divindade padroeira entre aquelas disponíveis para caçadores de horrores (Azgher/Sol, Khalmyr/Justiça, Lin-Wu/Honra, Tanna-Toh/Conhecimento, Thyatis/Ressurreição ou Valkaria/Ambição) e atuar como seu devoto. Sua divindade determina quais poderes concedidos você pode ter."
       },
       {
         "nivel": 2,
         "nome": "Graça Divina",
-        "descricao": "Você soma seu modificador de Carisma a todos os seus testes de resistência."
+        "descricao": "No 2º nível, você soma seu bônus de Carisma a todos os testes de resistência."
       },
       {
         "nivel": 2,
         "nome": "Perseguidor Implacável",
-        "descricao": "Você adiciona seu modificador de Carisma em testes de Sobrevivência para rastrear. Além disso, recebe +1 nas jogadas de ataque e dano contra qualquer criatura que esteja rastreando."
+        "descricao": "No 2º nível, você recebe o talento Rastrear e um bônus de +4 quando estiver rastreando mortos-vivos. A partir do 10º nível, também recebe um bônus de +4 quando estiver rastreando monstros."
       },
       {
         "nivel": 3,
         "nome": "Aura de Coragem",
-        "descricao": "Você é imune a medo e aliados a até 3m recebem +4 contra medo."
+        "descricao": "No 3º nível, você se torna imune a medo. Além disso, todos os seus aliados a até 3m recebem +4 em testes de resistência contra medo. (O caçador de horrores não recebe Cura pelas Mãos, Saúde Divina nem Remover Condição.)"
       },
       {
         "nivel": 3,
         "nome": "Destruir o Mal (2/dia)",
-        "descricao": "Você ganha um segundo uso diário de Destruir o Mal."
+        "descricao": "Você pode usar a habilidade Destruir o Mal duas vezes por dia."
       },
       {
         "nivel": 4,
         "nome": "Canalizar Energia Positiva (1d6)",
-        "descricao": "Você pode canalizar energia positiva para curar vivos ou ferir mortos-vivos (1d6, aumenta em +1d6 a cada quatro níveis: 8º, 12º, 16º e 20º nível)."
+        "descricao": "A partir do 4º nível, você pode emanar uma onda de energia positiva com raio de até 9m a partir de você como uma ação padrão. Pode curar criaturas vivas ou causar dano em mortos-vivos (à sua escolha) em quantidade igual a 1d6 (aumenta em +1d6 no 8º, 12º, 16º e 20º níveis). Criaturas que sofrem dano têm direito a um teste de Vontade (CD 10 + metade do seu nível + mod. Carisma) para reduzir o dano à metade. Pode ser usada 1 + mod. Carisma vezes por dia."
       },
       {
         "nivel": 5,
-        "nome": "Bênção da Justiça",
-        "descricao": "Você recebe uma bênção da justiça (não pode escolher a bênção que concede magias adicionais)."
+        "nome": "Bênção da Justiça (Poderes de Paladino)",
+        "descricao": "No 5º nível, o caçador de horrores recebe obrigatoriamente os Poderes de Paladino (não recebe magias):\n• Arma da Fé (5º nível): seus ataques corpo-a-corpo são considerados armas mágicas e bondosas para causar dano a criaturas com redução de dano.\n• Armadura da Fé (9º nível): você recebe CA +2.\n• Poder Sagrado (13º nível): com uma ação padrão, 1 vez por dia, recebe +4 nas jogadas de ataque e dano durante um minuto.\n• Campeão do Bem (17º nível): com uma ação padrão, 1 vez por dia, recebe redução de dano 20 durante um minuto."
       },
       {
         "nivel": 5,
         "nome": "Destruir o Mal (3/dia)",
-        "descricao": "Você ganha um terceiro uso diário de Destruir o Mal."
+        "descricao": "Você pode usar a habilidade Destruir o Mal três vezes por dia."
       },
       {
         "nivel": 5,
         "nome": "Vínculo Divino",
-        "descricao": "Você recebe uma montaria sagrada ou arma sagrada."
-      },
-      {
-        "nivel": 5,
-        "nome": "Magias Divinas",
-        "descricao": "Você pode lançar magias divinas de paladino baseadas em Sabedoria."
+        "descricao": "No 5º nível, escolha entre ter um elo com as forças divinas ou com um animal. Uma vez feita, esta escolha não pode ser mudada:\n• Elo com as Forças Divinas: recebe um talento de combate ou poder concedido no 5º nível, e outro no 10º, 15º e 20º níveis.\n• Elo com um Animal: recebe uma Montaria Sagrada."
       },
       {
         "nivel": 6,
         "nome": "Proteção Positiva",
-        "descricao": "Você recebe resistência a energia negativa igual ao seu nível de classe + modificador de Carisma, e torna-se imune a drenagem de energia."
+        "descricao": "No 6º nível, você se torna imune a efeitos que causem níveis negativos (como a magia drenar energia e o ataque de um inumano). Esta proteção não se aplica aos efeitos de uma área de Tormenta."
       },
       {
         "nivel": 7,
         "nome": "Destruir o Mal (4/dia)",
-        "descricao": "Você ganha um quarto uso diário de Destruir o Mal."
+        "descricao": "Você pode usar a habilidade Destruir o Mal quatro vezes por dia."
       },
       {
         "nivel": 8,
         "nome": "Canalizar Energia Positiva (2d6)",
-        "descricao": "A canalização de energia positiva aumenta para 2d6."
+        "descricao": "Sua canalização de energia positiva aumenta para 2d6."
+      },
+      {
+        "nivel": 9,
+        "nome": "Bênção da Justiça (Armadura da Fé)",
+        "descricao": "Você recebe CA +2."
       },
       {
         "nivel": 9,
         "nome": "Destruir o Mal (5/dia)",
-        "descricao": "Você ganha um quinto uso diário de Destruir o Mal."
+        "descricao": "Você pode usar a habilidade Destruir o Mal cinco vezes por dia."
       },
       {
         "nivel": 10,
         "nome": "Evasão Santa",
-        "descricao": "Você recebe Evasão: se passar em teste de Reflexos contra efeito que permite teste para metade do dano, não sofre nenhum dano."
+        "descricao": "No 10º nível, você recebe a habilidade evasão: quando sofre um ataque que permite um teste de Reflexos para diminuir o dano à metade, não sofre nenhum dano se for bem-sucedido. Esta habilidade exige liberdade de movimentos; você não pode usá-la se estiver imobilizado ou usando uma armadura média ou pesada. Contudo, diferente da evasão normal, pode usá-la se estiver usando um escudo."
+      },
+      {
+        "nivel": 10,
+        "nome": "Perseguidor Implacável (Monstros)",
+        "descricao": "A partir do 10º nível, você também recebe um bônus de +4 quando estiver rastreando monstros."
+      },
+      {
+        "nivel": 10,
+        "nome": "Vínculo Divino (Talento/Poder)",
+        "descricao": "Caso tenha escolhido o elo com as forças divinas, recebe outro talento de combate ou poder concedido."
       },
       {
         "nivel": 11,
         "nome": "Destruir o Mal (6/dia)",
-        "descricao": "Você ganha um sexto uso diário de Destruir o Mal."
+        "descricao": "Você pode usar a habilidade Destruir o Mal seis vezes por dia."
       },
       {
         "nivel": 12,
         "nome": "Canalizar Energia Positiva (3d6)",
-        "descricao": "A canalização de energia positiva aumenta para 3d6."
+        "descricao": "Sua canalização de energia positiva aumenta para 3d6."
+      },
+      {
+        "nivel": 13,
+        "nome": "Bênção da Justiça (Poder Sagrado)",
+        "descricao": "A partir do 13º nível, você pode canalizar energia divina com uma ação padrão (1/dia) para receber +4 nas jogadas de ataque e dano durante um minuto."
       },
       {
         "nivel": 13,
         "nome": "Destruir o Mal (7/dia)",
-        "descricao": "Você ganha um sétimo uso diário de Destruir o Mal."
-      },
-      {
-        "nivel": 14,
-        "nome": "Evasão Santa Aprimorada",
-        "descricao": "Você recebe Evasão Aprimorada: se falhar no teste de Reflexos, sofre apenas metade do dano."
+        "descricao": "Você pode usar a habilidade Destruir o Mal sete vezes por dia."
       },
       {
         "nivel": 15,
         "nome": "Destruir o Mal (8/dia)",
-        "descricao": "Você ganha um oitavo uso diário de Destruir o Mal."
+        "descricao": "Você pode usar a habilidade Destruir o Mal oito vezes por dia."
+      },
+      {
+        "nivel": 15,
+        "nome": "Vínculo Divino (Talento/Poder)",
+        "descricao": "Caso tenha escolhido o elo com as forças divinas, recebe outro talento de combate ou poder concedido."
       },
       {
         "nivel": 16,
         "nome": "Canalizar Energia Positiva (4d6)",
-        "descricao": "A canalização de energia positiva aumenta para 4d6."
+        "descricao": "Sua canalização de energia positiva aumenta para 4d6."
+      },
+      {
+        "nivel": 17,
+        "nome": "Bênção da Justiça (Campeão do Bem)",
+        "descricao": "A partir do 17º nível, você pode usar sua energia divina com uma ação padrão (1/dia) para receber redução de dano 20 durante um minuto."
       },
       {
         "nivel": 17,
         "nome": "Destruir o Mal (9/dia)",
-        "descricao": "Você ganha um nono uso diário de Destruir o Mal."
+        "descricao": "Você pode usar a habilidade Destruir o Mal nove vezes por dia."
       },
       {
         "nivel": 19,
         "nome": "Destruir o Mal (10/dia)",
-        "descricao": "Você ganha o décimo uso diário de Destruir o Mal."
+        "descricao": "Você pode usar a habilidade Destruir o Mal dez vezes por dia."
       },
       {
         "nivel": 20,
         "nome": "Canalizar Energia Positiva (5d6)",
-        "descricao": "A canalização de energia positiva atinge 5d6."
+        "descricao": "Sua canalização de energia positiva aumenta para 5d6."
+      },
+      {
+        "nivel": 20,
+        "nome": "Vínculo Divino (Talento/Poder)",
+        "descricao": "Caso tenha escolhido o elo com as forças divinas, recebe outro talento de combate ou poder concedido."
       }
     ],
-    "pmInicial": "0 (1 + mod. Sabedoria a partir do 5º nível)",
+    "pmInicial": "0",
     "baseClass": "paladino"
   },
   {
@@ -3089,130 +3119,145 @@
     "tipo": "Basica",
     "pvInicial": 20,
     "pvPorNivel": 5,
-    "pmPorNivel": 1,
+    "pmPorNivel": 0,
     "bba": "1 por nível (total)",
-    "preRequisitos": "Carisma 17. Não há santos de Allihanna, Tanna-Toh e Tauron.",
-    "proficiencias": "Todas as armas simples e marciais, todas as armaduras e todos os escudos, Fortitude Maior, Vontade de Ferro.",
+    "preRequisitos": "Tendência: Sempre Leal e Bom. Carisma 17. Não há santos de Allihanna (Natureza), Tanna-Toh (Conhecimento/Sabedoria) e Tauron (Força).",
+    "proficiencias": "Armaduras (leves, médias e pesadas), armas (simples e marciais) e escudos. Talentos adicionais: Usar Armaduras (leves, médias e pesadas), Usar Armas (simples e marciais), Usar Escudos e Fortitude Maior.",
     "descricao": "O mais altruísta, puro e abnegado guerreiro sagrado de Arton, membro da Ordem dos Santos. Não deseja bens mundanos e abre mão de seu ego para tornar-se um instrumento vivo da divindade, entoando ladainhas de combate santas, operando curas milagrosas e oferecendo seu próprio corpo no sacrifício do martírio.",
     "livroFonte": "Manual do Devoto",
     "habilidades": [
       {
         "nivel": 1,
-        "nome": "Código de Conduta & Devoto",
-        "descricao": "Segue rígido código de honra e sacrifício moral."
+        "nome": "Código de Conduta",
+        "descricao": "Paladinos não aceitam aliados de tendência Maligna. Além disso, um paladino que voluntariamente execute um ato maligno perde todas as habilidades de classe até que realize uma penitência."
       },
       {
         "nivel": 1,
         "nome": "Detectar o Mal",
-        "descricao": "Você pode lançar detectar o mal à vontade, sem gastar PM."
+        "descricao": "Você pode lançar a magia detectar o mal à vontade, sem gastar PM."
+      },
+      {
+        "nivel": 1,
+        "nome": "Devoto",
+        "descricao": "Você deve escolher uma divindade padroeira entre aquelas disponíveis para santos (Azgher/Sol, Khalmyr/Justiça, Lena/Vida, Lin-Wu/Honra, Marah/Paz, Thyatis/Ressurreição ou Valkaria/Ambição) e atuar como seu devoto. Sua divindade determina quais poderes concedidos você pode ter."
       },
       {
         "nivel": 1,
         "nome": "Ladainha de Combate (+1 atq/dano, RD 2, RE 2)",
-        "descricao": "Você pode entoar uma ladainha como ação livre gastando 1 PM por rodada: concede +1 nas jogadas de ataque e dano, redução de dano 2 e resistência a energia 2."
+        "descricao": "Antes de entrar em qualquer combate, o santo deve passar uma rodada inteira ajoelhado rezando (nesta primeira rodada você é considerado desprevenido). Ao terminar a ladainha, é imbuído por um espírito da guerra que o eleva a um transe de batalha: até o fim do combate, você recebe bônus de +1 em jogadas de ataque e dano, redução de dano 2 e resistência a energia 2."
       },
       {
         "nivel": 2,
         "nome": "Graça Divina",
-        "descricao": "Você soma seu modificador de Carisma a todos os seus testes de resistência."
+        "descricao": "No 2º nível, você soma seu bônus de Carisma a todos os testes de resistência."
       },
       {
         "nivel": 2,
         "nome": "Santo Curandeiro",
-        "descricao": "Como uma ação padrão, você reza e cura o seu aliado mais ferido a até 18m em 1d10 PV por nível de santo (1 + mod. Car vezes ao dia)."
+        "descricao": "Como uma ação padrão, você reza para o seu deus e o aliado mais ferido a até 18m recebe uma quantidade de PV igual a 1d10 vezes o seu nível de santo. Você é curado apenas se for o personagem com mais dano. Esta habilidade pode ser usada um número de vezes por dia igual a 1 + seu modificador de Carisma."
       },
       {
         "nivel": 3,
         "nome": "Aura de Coragem",
-        "descricao": "Você é imune a medo e concede +4 em testes contra medo para aliados a até 3m."
+        "descricao": "No 3º nível, você se torna imune a medo. Além disso, todos os seus aliados a até 3m recebem +4 em testes de resistência contra medo."
       },
       {
         "nivel": 3,
         "nome": "Vaso do Espírito (Doenças)",
-        "descricao": "Seu corpo reflete sua pureza espiritual: você se torna imune a todas as doenças mundanas."
+        "descricao": "Seu corpo reflete sua pureza de espírito. No 3º nível, você se torna imune a doenças mundanas."
       },
       {
         "nivel": 4,
-        "nome": "Ladainha de Combate (+1 atq/dano, RD 4, RE 4)",
-        "descricao": "Sua ladainha concede redução de dano 4 e resistência a energia 4."
+        "nome": "Ladainha de Combate (Velocidade, RD 4, RE 4)",
+        "descricao": "Durante o transe da ladainha de combate, você também recebe os efeitos da magia velocidade (+2 nas jogadas de ataque, CA e testes de Reflexos e +9m no deslocamento), redução de dano 4 e resistência a energia 4."
       },
       {
         "nivel": 5,
         "nome": "Vínculo Divino",
-        "descricao": "Você recebe uma montaria sagrada ou arma sagrada."
-      },
-      {
-        "nivel": 5,
-        "nome": "Magias Divinas",
-        "descricao": "Você pode lançar magias divinas de paladino baseadas em Sabedoria."
+        "descricao": "No 5º nível, escolha entre ter um elo com as forças divinas ou com um animal. Uma vez feita, esta escolha não pode ser mudada:\n• Elo com as Forças Divinas: recebe um talento de combate ou poder concedido no 5º nível, e outro no 10º, 15º e 20º níveis.\n• Elo com um Animal: recebe uma Montaria Sagrada."
       },
       {
         "nivel": 6,
-        "nome": "Remover Condição (1/dia)",
-        "descricao": "Você pode tocar uma criatura para remover uma condição prejudicial (como abalado, apavorado, atordoado, cego, doente, etc.). 1 vez ao dia."
+        "nome": "Remover Condição",
+        "descricao": "No 6º nível, escolha uma das condições a seguir: abalado, apavorado, atordoado, cego, doente, envenenado, exausto, fatigado ou surdo. Quando você usa Santo Curandeiro, além de curar PV, também remove essa condição da criatura curada (um alvo apavorado fica abalado; um alvo exausto fica fatigado). No 9º nível, e a cada três níveis seguintes (12º, 15º e 18º), pode escolher outra condição da lista, curando apenas uma condição por uso de Santo Curandeiro."
       },
       {
         "nivel": 8,
         "nome": "Ladainha de Combate (Ataques Sagrados +2d6)",
-        "descricao": "Sob a ladainha, seus ataques são considerados sagrados (vencem RD como Bondosos e causam +2d6 de dano contra criaturas Malignas)."
+        "descricao": "Durante o transe da ladainha de combate, seus ataques são considerados sagrados (vencem redução de dano como se fossem Bondosos e causam +2d6 de dano contra criaturas Malignas)."
       },
       {
         "nivel": 9,
         "nome": "Pira Santa",
-        "descricao": "Se morrer, seu corpo explode em uma coluna de luz sagrada curando todos os aliados a até 9m em 10 PV por nível de santo e causando a mesma quantidade em dano de energia positiva a todos os inimigos na área."
+        "descricao": "A partir do 9º nível, você pode gastar um uso de Santo Curandeiro para queimar um oponente Maligno. Com uma ação padrão, você reza pela intervenção de seu deus e o seu inimigo Maligno mais poderoso a até 18m é atingido por fogo sagrado, sofrendo 1d12 de dano para cada dois níveis de santo, arredondados para baixo (Fortitude CD 10 + metade do seu nível + mod. Carisma reduz à metade). Você só pode usar esta habilidade se estiver em transe de combate."
       },
       {
         "nivel": 9,
-        "nome": "Remover Condição (2/dia)",
-        "descricao": "Você pode usar Remover Condição duas vezes ao dia."
+        "nome": "Remover Condição (2ª condição)",
+        "descricao": "Você escolhe uma segunda condição da lista para poder remover ao usar Santo Curandeiro."
       },
       {
         "nivel": 10,
         "nome": "Vaso do Espírito (Venenos)",
-        "descricao": "Você se torna imune a todos os venenos mundanos."
+        "descricao": "No 10º nível, você se torna imune a venenos mundanos."
+      },
+      {
+        "nivel": 10,
+        "nome": "Vínculo Divino (Talento/Poder)",
+        "descricao": "Caso tenha escolhido o elo com as forças divinas, recebe outro talento de combate ou poder concedido."
       },
       {
         "nivel": 12,
         "nome": "Ladainha de Combate (+2 atq/dano, RD 6, RE 6)",
-        "descricao": "Sua ladainha passa a conceder +2 nas jogadas de ataque e dano, RD 6 e resistência a energia 6."
+        "descricao": "Durante o transe da ladainha de combate, você recebe um bônus total de +2 em jogadas de ataque e dano, redução de dano 6 e resistência a energia 6."
       },
       {
         "nivel": 12,
-        "nome": "Remover Condição (3/dia)",
-        "descricao": "Você pode usar Remover Condição três vezes ao dia."
+        "nome": "Remover Condição (3ª condição)",
+        "descricao": "Você escolhe uma terceira condição da lista para poder remover ao usar Santo Curandeiro."
       },
       {
         "nivel": 13,
         "nome": "Mártir",
-        "descricao": "Sempre que um aliado a até 9m sofrer dano, você pode sofrer o dano em seu lugar como uma reação imediata."
+        "descricao": "A partir do 13º nível, uma vez por rodada, quando estiver adjacente a um aliado e não estiver desprevenido, você pode se jogar na frente de um ataque que atingiu seu aliado: você sofre o dano e seu aliado não sofre nada. Além disso, sempre que um aliado seu a até 9m sofrer uma condição entre atordoado, cego, enjoado, exausto, fatigado, lento, paralisado, sangrando ou surdo, você pode escolher sofrer a condição no lugar dele."
       },
       {
         "nivel": 15,
-        "nome": "Remover Condição (4/dia)",
-        "descricao": "Você pode usar Remover Condição quatro vezes ao dia."
+        "nome": "Remover Condição (4ª condição)",
+        "descricao": "Você escolhe uma quarta condição da lista para poder remover ao usar Santo Curandeiro."
+      },
+      {
+        "nivel": 15,
+        "nome": "Vínculo Divino (Talento/Poder)",
+        "descricao": "Caso tenha escolhido o elo com as forças divinas, recebe outro talento de combate ou poder concedido."
       },
       {
         "nivel": 16,
         "nome": "Ladainha de Combate (+3 atq/dano, RD 10, RE 10)",
-        "descricao": "Sua ladainha passa a conceder +3 nas jogadas de ataque e dano, RD 10 e resistência a energia 10."
+        "descricao": "Durante o transe da ladainha de combate, você recebe um bônus total de +3 em jogadas de ataque e dano, redução de dano 10 e resistência a energia 10."
       },
       {
         "nivel": 17,
         "nome": "Vaso do Espírito (Paralisia e Metamorfose)",
-        "descricao": "Você se torna imune a efeitos de paralisia e metamorfose."
+        "descricao": "No 17º nível, você se torna imune a paralisia e metamorfose."
       },
       {
         "nivel": 18,
-        "nome": "Remover Condição (5/dia)",
-        "descricao": "Você pode usar Remover Condição cinco vezes ao dia."
+        "nome": "Remover Condição (5ª condição)",
+        "descricao": "Você escolhe uma quinta condição da lista para poder remover ao usar Santo Curandeiro."
       },
       {
         "nivel": 20,
-        "nome": "Ladainha de Combate (Imunidade a Críticos, RD 10)",
-        "descricao": "Você se torna permanentemente imune a acertos críticos e recebe redução de dano 10 constante."
+        "nome": "Ladainha de Combate (Imunidade a Críticos, RD 15, RE 15)",
+        "descricao": "Durante o transe da ladainha de combate, você se torna imune a acertos críticos e recebe redução de dano 15 e resistência a energia 15."
+      },
+      {
+        "nivel": 20,
+        "nome": "Vínculo Divino (Talento/Poder)",
+        "descricao": "Caso tenha escolhido o elo com as forças divinas, recebe outro talento de combate ou poder concedido."
       }
     ],
-    "pmInicial": "0 (1 + mod. Sabedoria a partir do 5º nível)",
+    "pmInicial": "0",
     "baseClass": "paladino"
   },
   {
@@ -3221,120 +3266,125 @@
     "tipo": "Basica",
     "pvInicial": 20,
     "pvPorNivel": 5,
-    "pmPorNivel": 1,
+    "pmPorNivel": 0,
     "bba": "1 por nível (total)",
-    "preRequisitos": "Força 15 e Carisma 15. Não há vassalos de Allihanna, Lena e Marah.",
-    "proficiencias": "Todas as armas simples e marciais, todas as armaduras e todos os escudos, Fortitude Maior, Vontade de Ferro.",
+    "preRequisitos": "Tendência: Sempre Leal e Bom. Força 15 e Carisma 15. Não há vassalos de Allihanna, Lena e Marah.",
+    "proficiencias": "Armaduras (leves, médias e pesadas), armas (simples e marciais) e escudos. Talentos adicionais: Usar Armaduras (leves, médias e pesadas), Usar Armas (simples e marciais), Usar Escudos e Fortitude Maior.",
     "descricao": "Cavaleiro sagrado da Ordem dos Vassalos leal a um suserano mundano e ao seu deus. Segue o clássico caminho da aristocracia feudal de Arton, evoluindo de um modesto pajem de estábulo para escudeiro, cavaleiro do reino, barão, conde e, em seu auge lendário, tornando-se imperador soberano.",
     "livroFonte": "Manual do Devoto",
     "habilidades": [
       {
         "nivel": 1,
+        "nome": "Código de Conduta",
+        "descricao": "Paladinos não aceitam aliados de tendência Maligna. Além disso, um paladino que voluntariamente execute um ato maligno perde todas as habilidades de classe até que realize uma penitência."
+      },
+      {
+        "nivel": 1,
+        "nome": "Devoto",
+        "descricao": "Como um paladino padrão, respeitando as restrições de deuses disponíveis para vassalos (não há vassalos de Allihanna, Lena e Marah; disponíveis: Azgher, Khalmyr, Lin-Wu, Tanna-Toh, Tauron, Thyatis e Valkaria). Com exceção de Código de Conduta e Devoto, um vassalo não possui nenhuma outra habilidade de classe de um paladino padrão."
+      },
+      {
+        "nivel": 1,
         "nome": "Pajem",
-        "descricao": "Inicia como servo nobre e recebe treinamento na perícia Adestrar Animais ou Ofício (metalurgia). Se já possuir ambas, recebe Foco em Perícia em uma delas. Possui Código de Conduta e Devoto como um paladino padrão."
+        "descricao": "Você inicia sua carreira servindo a um cavaleiro, guerreiro ou paladino mais experiente, aprendendo a limpar estábulos, afiar armas e remendar armaduras. Você recebe treinamento em Adestrar Animais ou em Ofício (metalurgia). Se já é treinado em ambas, recebe Foco em Perícia em uma delas."
       },
       {
         "nivel": 2,
         "nome": "Valete",
-        "descricao": "Aprende etiqueta social de corte e recebe treinamento em Diplomacia ou Conhecimento (nobreza). Se já for treinado em ambas, recebe Foco em Perícia em uma delas."
+        "descricao": "Você já acompanha seu senhor na corte e nos salões nobres, aprendendo etiqueta social. Recebe treinamento em Diplomacia ou Conhecimento (nobreza). Se já é treinado em ambas, recebe Foco em Perícia em uma delas."
       },
       {
         "nivel": 3,
         "nome": "Escudeiro",
-        "descricao": "Aprende a lutar a cavalo e portar armaduras de justa: recebe treinamento na perícia Cavalgar e o talento Foco em Armadura. Se já possuir Cavalgar, recebe Foco em Perícia (Cavalgar)."
+        "descricao": "Você ajuda seu senhor na batalha e aprende a lutar a cavalo e usar armaduras. Recebe treinamento em Cavalgar e o talento Foco em Armadura. Se já for treinado em Cavalgar, recebe o Foco em Perícia correspondente."
       },
       {
         "nivel": 4,
         "nome": "Guarda do Castelo",
-        "descricao": "Treinado na vigília e disciplina dos castelos: recebe um talento de combate à sua escolha e treinamento na perícia Intuição (ou Foco em Perícia se já treinado)."
+        "descricao": "Você já é independente. Recebe um talento de combate à sua escolha e treinamento em Intuição. Se já for treinado em Intuição, recebe o Foco em Perícia correspondente."
       },
       {
         "nivel": 5,
         "nome": "Vigilante de Estradas",
-        "descricao": "Patrulha as rotas do reino: recebe uma Montaria Sagrada (como a habilidade de paladino) e treinamento em Percepção (ou Foco em Perícia correspondente)."
-      },
-      {
-        "nivel": 5,
-        "nome": "Magias Divinas",
-        "descricao": "A partir do 5º nível, você pode lançar magias divinas concedidas por sua devoção à justiça e à sua divindade.\n• Habilidade-Chave: Sabedoria (determina a CD: CD 10 + 1/2 nível + mod. Sab).\n• Pontos de Magia Iniciais: No 5º nível recebe 1 + mod. Sabedoria PM, e ganha 1 PM por nível seguinte.\n• Magias Conhecidas: Conhece 1 + mod. Sabedoria magias de 1º nível, e aprende 1 nova magia a cada nível seguinte.\n• Níveis de Magia: No 5º nível lança magias de 1º nível. No 9º nível lança magias de 2º nível; no 13º nível lança magias de 3º nível; e no 17º nível lança magias de 4º nível."
+        "descricao": "Você expande suas responsabilidades para além do castelo, protegendo as terras do reino. Recebe uma Montaria Sagrada (como um paladino normal) e treinamento em Percepção. Se já for treinado em Percepção, recebe o Foco em Perícia correspondente."
       },
       {
         "nivel": 6,
         "nome": "Cavaleiro do Reino",
-        "descricao": "Você é sagrado sir cavaleiro, atingindo a nobreza: recebe um escudeiro através do talento Liderança (parceiro) e uma arma ou escudo do seu reino com bônus mágico de +2."
+        "descricao": "Você finalmente é sagrado cavaleiro, obtendo o título sir e atingindo o grau mais baixo da nobreza. Recebe um escudeiro — em termos de regras, o talento Liderança (parceiro) — e um equipamento de seu reino (uma arma ou escudo com bônus mágico +2)."
       },
       {
         "nivel": 7,
         "nome": "Sargento do Reino",
-        "descricao": "Oficial militar combatente: recebe um talento de combate à sua escolha e ganha a habilidade Cura pelas Mãos (no 7º nível cura 2d8+2 PV, aumentando +1d8+1 a cada 4 níveis; usável 1 vez por dia + mod. Carisma)."
+        "descricao": "Você adquire uma posição no exército do reino. Recebe um talento de combate e a habilidade Cura pelas Mãos: no 7º nível cura 2d8+2 pontos de vida, aumentando em +1d8+1 a cada quatro níveis (11º, 15º e 19º). Pode ser usada um número de vezes por dia igual a 1 + seu modificador de Carisma."
       },
       {
         "nivel": 8,
         "nome": "Capitão do Reino",
-        "descricao": "Oficial prestigioso do exército: recebe o talento Liderança (seguidores) e a habilidade Destruir o Mal com 1 uso diário, ganhando um uso diário adicional a cada três níveis (11º, 14º, 17º e 20º)."
+        "descricao": "Oficial respeitado e prestigiado no exército, você recebe o talento Liderança (seguidores) e a habilidade Destruir o Mal com 1 uso diário, ganhando um uso diário adicional a cada três níveis (11º, 14º, 17º e 20º)."
       },
       {
         "nivel": 9,
         "nome": "Lorde",
-        "descricao": "Ascende à nobreza territorial recebendo um feudo. Escolha entre seguir a carreira de General (ganha um talento de combate) ou Administrador (ganha treinamento em Ofício [administração] e Conhecimento [religião], ou Focos em Perícia)."
+        "descricao": "Você ascende na nobreza e recebe um feudo, devendo decidir prosseguir sua carreira como General (líder no campo de batalha) ou Administrador (nobre pio de governo exemplar). Se escolher General, recebe um talento de combate; se escolher Administrador, recebe treinamento em Ofício (administração) e Conhecimento (religião), ou os Focos em Perícia correspondentes se já for treinado."
       },
       {
         "nivel": 10,
         "nome": "Barão",
-        "descricao": "Passa a recolher impostos de suas terras: no início de cada mês ou aventura, faz um teste de Ofício (administração) e recebe Tibares de platina (TP) igual ao resultado do teste multiplicado pelo seu nível de vassalo."
+        "descricao": "Passa a receber impostos de seus plebeus. No início de cada mês (ou de cada aventura, de acordo com o mestre), pode fazer um teste de Ofício (administração) e recebe um número de Tibares de platina igual ao resultado do teste multiplicado por seu nível de vassalo."
       },
       {
         "nivel": 11,
         "nome": "Visconde",
-        "descricao": "Se escolheu a carreira de General, seus pontos de vida aumentam retroativamente para os de um Bárbaro de mesmo nível (24 PV iniciais, +6 PV por nível). Se escolheu Administrador, pode repetir um número de testes de perícia por dia igual a 1 + modificador de Inteligência ficando com o melhor resultado."
+        "descricao": "Prossegue na carreira de General ou Administrador. Se tiver escolhido General, passa a ter os pontos de vida de um bárbaro de mesmo nível (recalcule retroativamente desde o 1º nível). Se escolheu Administrador, pode repetir um número de testes de perícia por dia igual a seu bônus de Inteligência + 1, ficando com o melhor valor entre os dois rolados."
       },
       {
         "nivel": 12,
         "nome": "Conde",
-        "descricao": "Alto nobre de Arton com tesouro de guerra: no início de cada aventura, você recebe um orçamento militar de 100.000 TO em itens mágicos emprestados pelo reino (que devem ser devolvidos ao fim da aventura)."
+        "descricao": "Como alto nobre com acesso a equipamentos poderosos, no início de cada aventura você recebe um orçamento de 100.000 TO para gastar em itens mágicos, que devem ser devolvidos no fim da aventura."
       },
       {
         "nivel": 13,
         "nome": "Marquês",
-        "descricao": "Título régio avançado: se for General, recebe Redução de Dano 2; se for Administrador, recebe Resistência a Magia +4."
+        "descricao": "Se tiver escolhido ser um General, recebe redução de dano 2. Se tiver escolhido ser um Administrador, recebe resistência a magia +4."
       },
       {
         "nivel": 14,
         "nome": "Duque",
-        "descricao": "Um dos mais altos títulos aristocráticos: recebe um castelo fortificado com servos e exército pessoal. O número de níveis de seguidores que você possui pelo talento Liderança é multiplicado por 10."
+        "descricao": "Você recebe um castelo fortificado, com servos e um pequeno exército. O número de níveis de seguidores que você possui é multiplicado por 10."
       },
       {
         "nivel": 15,
         "nome": "Arquiduque",
-        "descricao": "Atinge a aura sublime da alta nobreza: uma vez por dia, você pode ignorar completamente um ataque ou magia direcionada contra você (o ataque erra automaticamente ou a magia é anulada)."
+        "descricao": "Atingindo o mais alto grau da nobreza, você possui uma aura que o torna quase intocável. Uma vez por dia, pode ignorar um ataque ou magia contra você (o ataque erra, a magia não tem efeito, etc.; outras pessoas ainda podem ser atingidas)."
       },
       {
         "nivel": 16,
         "nome": "Conselheiro Real",
-        "descricao": "Braço direito do monarca: escolha uma magia divina de até 7º nível. Você pode lançar esta magia como se fosse um clérigo um número de vezes por dia igual a 1 + modificador de Sabedoria."
+        "descricao": "Tornando-se o braço direito do rei, escolha uma magia divina de até 7º nível. Você pode lançar esta magia como se fosse um clérigo um número de vezes por dia igual ao seu bônus de Sabedoria + 1."
       },
       {
         "nivel": 17,
         "nome": "Rei Mercenário",
-        "descricao": "Soberano de um território independente aliado à coroa: se for General, recebe 6 pontos de atributo para distribuir livremente entre Força, Destreza e Constituição; se for Administrador, recebe 6 pontos para distribuir entre Inteligência, Sabedoria e Carisma."
+        "descricao": "Com terras independentes aliadas ao seu antigo lorde, se tiver escolhido General recebe 6 pontos para distribuir em habilidades físicas (Força, Destreza e Constituição); se tiver escolhido Administrador recebe 6 pontos para distribuir em habilidades mentais (Inteligência, Sabedoria e Carisma)."
       },
       {
         "nivel": 18,
         "nome": "Rei",
-        "descricao": "Monarca de um reino estabelecido: acostumado a sobreviver a atentados e comandar frentes de batalha, você recebe Redução de Dano 10 e imunidade completa a todos os venenos."
+        "descricao": "Acostumado a evitar tentativas de assassinato e sobreviver a batalhas acirradas, você recebe redução de dano 10 e torna-se imune a venenos."
       },
       {
         "nivel": 19,
         "nome": "Alto Rei",
-        "descricao": "Soberano máximo de múltiplos domínios e senhor de reis: seu orçamento militar de itens mágicos por aventura é elevado para 400.000 TO."
+        "descricao": "Senhor de seu reino e do antigo reino de seu lorde, seu orçamento de itens mágicos por aventura aumenta para 400.000 TO."
       },
       {
         "nivel": 20,
         "nome": "Imperador",
-        "descricao": "No ápice do poder político e militar de Arton: escolha uma magia divina de até 9º nível. Você pode lançá-la como se fosse um clérigo um número de vezes por dia igual a 1 + seu modificador de Sabedoria."
+        "descricao": "No ápice político de Arton, escolha uma magia divina de até 9º nível. Você pode lançar esta magia como se fosse um clérigo um número de vezes por dia igual ao seu bônus de Sabedoria + 1."
       }
     ],
-    "pmInicial": "0 (1 + mod. Sabedoria a partir do 5º nível)",
+    "pmInicial": "0",
     "baseClass": "paladino"
   },
   {
@@ -7458,25 +7508,140 @@
     "pvPorNivel": 3,
     "pmPorNivel": 0,
     "bba": "3/4 por nível (médio)",
-    "preRequisitos": "Destreza 13.",
-    "proficiencias": "Armas simples, armaduras leves.",
-    "descricao": "Especialista em invasão furtiva, arrombamento rápido e roubo sem ser percebido nem mesmo pelo mais vigilante guarda.",
+    "preRequisitos": "Nenhum.",
+    "proficiencias": "Armas simples e marciais, armaduras leves e escudos. Talentos adicionais: Reflexos Rápidos e Usar Venenos.",
+    "descricao": "Ladino especializado em furtividade extrema, evasão nas sombras e uso de venenos exclusivos. Abre mão de Ataque Furtivo, Evasão, Técnica Ladina, Sentir Armadilhas e Esquiva Sobrenatural para dominar venenos letais, movimentação silenciosa e técnicas de ocultação.",
     "livroFonte": "Manual do Malandro",
     "habilidades": [
       {
         "nivel": 1,
-        "nome": "Mãos Rápidas",
-        "descricao": "Pode realizar testes de Ladinagem como ação de movimento em vez de ação padrão."
+        "nome": "Ataque Peçonhento",
+        "descricao": "Você consegue utilizar venenos de maneira diferente dos seus colegas de profissão, tendo acesso aos venenos exclusivos de gatunos: Beijo da Escuridão (1º nível), Escolha da Enganação (5º nível), Sangue da Morte (10º nível) e Essência da Traição (15º nível). Estes venenos adicionam dano a qualquer ataque que você realizar com a arma envenenada, não dão direito a teste de resistência e ignoram qualquer imunidade que a vítima tenha. Você pode colocar até 10 doses destes venenos (e apenas deles) em uma arma corpo-a-corpo (munições suportam apenas 1 dose) — cada acerto libera uma dose. Você não pode utilizar este veneno em conjunto com outro veneno na mesma arma. Você ainda pode aplicar venenos normais normalmente, mas eles terão efeito apenas uma vez."
+      },
+      {
+        "nivel": 1,
+        "nome": "Fabricar Venenos (Beijo da Escuridão)",
+        "descricao": "Você conhece as melhores técnicas e matérias-primas para a criação de venenos. Você paga 1/6 do custo de um veneno para fabricá-lo com a perícia Ofício (alquimia), em vez de 1/3, e a CD para resistir a um veneno criado por você aumenta em +1. Venenos de contato fazem efeito ao acertar o ataque; venenos de ferimento exigem causar pelo menos 1 ponto de dano.\n• Beijo da Escuridão (1º nível): Veneno de ferimento exclusivo de gatunos; causa +1d12 pontos de dano (sem teste de resistência e ignora imunidades). Preço: 20 TO por 10 doses."
+      },
+      {
+        "nivel": 1,
+        "nome": "Sombra (1 em 1d20)",
+        "descricao": "Sempre que for atingido por um ataque, efeito ou magia prejudicial, você pode rolar 1d20. Caso o resultado seja 1, você ignora o efeito, seja ele qual for. Você passa a rolar 1d12 no 3º nível, 1d10 no 5º nível, 1d8 no 8º nível, 1d6 no 11º nível e 1d4 no 16º nível (sempre evitando o efeito ao rolar 1). Você não pode usar esta habilidade se estiver desprevenido."
+      },
+      {
+        "nivel": 2,
+        "nome": "Encontrar Armadilhas",
+        "descricao": "O gatuno recebe esta habilidade no 2º nível (em vez do 1º, como o ladino padrão). Você pode usar a perícia Percepção para encontrar armadilhas."
+      },
+      {
+        "nivel": 3,
+        "nome": "Movimento Rápido",
+        "descricao": "A partir do 3º nível, seu deslocamento aumenta em +3m."
+      },
+      {
+        "nivel": 3,
+        "nome": "Sombra (1 em 1d12)",
+        "descricao": "O dado rolado para sua habilidade Sombra melhora para 1d12 (ignora o efeito se rolar 1)."
+      },
+      {
+        "nivel": 4,
+        "nome": "Furtividade Rápida",
+        "descricao": "A partir do 4º nível, você pode usar Furtividade mesmo se estiver se movendo com seu deslocamento normal, sem sofrer penalidades no teste de perícia."
       },
       {
         "nivel": 5,
-        "nome": "Infiltração Noturna",
-        "descricao": "Recebe +4 em testes de Furtividade e ignora penalidades de armaduras leves na Furtividade."
+        "nome": "Fabricar Venenos (Escolha da Enganação)",
+        "descricao": "Você passa a poder fabricar e aplicar o veneno Escolha da Enganação (ferimento, exclusivo de gatunos): causa +2d12 pontos de dano (sem teste de resistência e ignora imunidades). Preço: 50 TO por 10 doses."
+      },
+      {
+        "nivel": 5,
+        "nome": "Sombra (1 em 1d10)",
+        "descricao": "O dado rolado para sua habilidade Sombra melhora para 1d10 (ignora o efeito se rolar 1)."
+      },
+      {
+        "nivel": 5,
+        "nome": "Visão no Escuro",
+        "descricao": "No 5º nível, você recebe visão no escuro com alcance de 18m. Se você já possui visão no escuro, seu alcance aumenta em +18m."
+      },
+      {
+        "nivel": 6,
+        "nome": "Guia das Sombras (+4)",
+        "descricao": "No 6º nível, você concede um bônus de +4 nos testes de Furtividade de todos os seus aliados que o estiverem enxergando e em até 30m. Este bônus aumenta para +8 no 12º nível e +12 no 18º nível. Você pode escolher se expor para os seus aliados enquanto se mantém furtivo para seus oponentes."
+      },
+      {
+        "nivel": 7,
+        "nome": "Mimetismo",
+        "descricao": "A partir do 7º nível, você pode usar a perícia Furtividade para se esconder mesmo que esteja sendo observado."
+      },
+      {
+        "nivel": 8,
+        "nome": "Maestria em Perícia (Furtividade; escolher 10)",
+        "descricao": "A partir do 8º nível, você pode escolher 10 em testes de Furtividade mesmo quando distraído ou sob pressão. A partir do 15º nível, pode escolher 15, e no 20º nível, pode escolher 20."
+      },
+      {
+        "nivel": 8,
+        "nome": "Sombra (1 em 1d8)",
+        "descricao": "O dado rolado para sua habilidade Sombra melhora para 1d8 (ignora o efeito se rolar 1)."
+      },
+      {
+        "nivel": 9,
+        "nome": "Resistência a Venenos",
+        "descricao": "No 9º nível, você recebe um bônus de +4 nos testes de resistência contra venenos."
       },
       {
         "nivel": 10,
-        "nome": "Desaparecer nas Sombras",
-        "descricao": "Pode se esconder mesmo sendo observado caso esteja a até 3m de qualquer sombra ou cobertura."
+        "nome": "Fabricar Venenos (Sangue da Morte)",
+        "descricao": "Você passa a poder fabricar e aplicar o veneno Sangue da Morte (ferimento, exclusivo de gatunos): causa +3d12 pontos de dano (sem teste de resistência e ignora imunidades). Preço: 200 TO por 10 doses."
+      },
+      {
+        "nivel": 11,
+        "nome": "Sempre Pronto para Fugir",
+        "descricao": "A partir do 11º nível, você ignora penalidades de movimentação por terrenos difíceis e torna-se imune à condição lento."
+      },
+      {
+        "nivel": 11,
+        "nome": "Sombra (1 em 1d6)",
+        "descricao": "O dado rolado para sua habilidade Sombra melhora para 1d6 (ignora o efeito se rolar 1)."
+      },
+      {
+        "nivel": 12,
+        "nome": "Guia das Sombras (+8)",
+        "descricao": "O bônus nos testes de Furtividade concedido aos aliados por Guia das Sombras aumenta para +8."
+      },
+      {
+        "nivel": 14,
+        "nome": "Imunidade a Venenos",
+        "descricao": "No 14º nível, você se torna imune a todos os venenos — exceto aqueles fabricados e aplicados por outros ladinos gatunos."
+      },
+      {
+        "nivel": 15,
+        "nome": "Fabricar Venenos (Essência da Traição)",
+        "descricao": "Você passa a poder fabricar e aplicar o veneno Essência da Traição (ferimento, exclusivo de gatunos): causa +4d12 pontos de dano (sem teste de resistência e ignora imunidades). Preço: 500 TO por 10 doses."
+      },
+      {
+        "nivel": 15,
+        "nome": "Maestria em Perícia (Furtividade; escolher 15)",
+        "descricao": "A partir do 15º nível, você pode escolher 15 em testes de Furtividade mesmo quando distraído ou sob pressão."
+      },
+      {
+        "nivel": 16,
+        "nome": "Sombra (1 em 1d4)",
+        "descricao": "O dado rolado para sua habilidade Sombra melhora para 1d4 (ignora o efeito se rolar 1)."
+      },
+      {
+        "nivel": 17,
+        "nome": "Passos sem Pegadas",
+        "descricao": "No 17º nível, você fica permanentemente sob o efeito da magia passos sem pegadas. Contudo, este não é realmente um efeito mágico e não pode ser dissipado."
+      },
+      {
+        "nivel": 18,
+        "nome": "Guia das Sombras (+12)",
+        "descricao": "O bônus nos testes de Furtividade concedido aos aliados por Guia das Sombras aumenta para +12."
+      },
+      {
+        "nivel": 20,
+        "nome": "Maestria em Perícia (Furtividade; escolher 20)",
+        "descricao": "No 20º nível, você pode escolher 20 em testes de Furtividade mesmo quando distraído ou sob pressão."
       }
     ],
     "pmInicial": "0"
@@ -7485,29 +7650,149 @@
     "id": "ladino_capangas",
     "nome": "Ladino: Guilda dos Capangas",
     "tipo": "Basica",
-    "pvInicial": 16,
-    "pvPorNivel": 4,
+    "pvInicial": 12,
+    "pvPorNivel": 3,
     "pmPorNivel": 0,
     "bba": "1 por nível (total)",
-    "preRequisitos": "Força 13.",
-    "proficiencias": "Armas simples e marciais, armaduras leves e médias.",
-    "descricao": "Ladino de força física bruta, intimidador e cobrador de dívidas que quebra ossos e intimida oponentes em becos escuros.",
+    "preRequisitos": "Treinado em Iniciativa e Intimidação.",
+    "proficiencias": "Armas simples e marciais, armaduras leves e escudos. Talento adicional: Reflexos Rápidos. Perícias treinadas: 4 + mod. Inteligência.",
+    "descricao": "Ladino brutal voltado ao combate corpo-a-corpo direto, intimidação e ataques furtivos devastadores. Recebe BBA total e Ataque Furtivo Brutal em d8 (apenas corpo-a-corpo), mas abre mão de Encontrar Armadilhas, Técnica Ladina, Sentir Armadilhas e Esquiva Sobrenatural.",
     "livroFonte": "Manual do Malandro",
     "habilidades": [
       {
         "nivel": 1,
-        "nome": "Ataque Brutal",
-        "descricao": "Soma modificador de Força no dano do Ataque Furtivo com armas de esmagamento (como clavas e maças)."
+        "nome": "Ataque Furtivo Brutal (+1d8)",
+        "descricao": "Você sabe aproveitar a distração do inimigo para atingi-lo em pontos vitais. Quando atinge um alvo desprevenido ou flanqueado com um ataque corpo-a-corpo (não à distância), você causa 1d8 pontos de dano adicional. A cada dois níveis seguintes, esse dano adicional aumenta em +1d8. Uma criatura imune a acertos críticos também é imune a ataques furtivos (até obter Debulhar Inimigos no 18º nível)."
+      },
+      {
+        "nivel": 2,
+        "nome": "Rápido e Rasteiro (+4)",
+        "descricao": "No 2º nível, você recebe um bônus de +4 em Iniciativa, CA e jogadas de ataque e dano durante a sua primeira rodada no combate (que dura até você agir pela segunda vez). Este bônus aumenta para +8 no 7º nível e +12 no 11º nível."
+      },
+      {
+        "nivel": 3,
+        "nome": "Ataque Furtivo Brutal (+2d8)",
+        "descricao": "O dano adicional de seu Ataque Furtivo Brutal aumenta para +2d8."
+      },
+      {
+        "nivel": 3,
+        "nome": "Cara Feia (+4/+2)",
+        "descricao": "No 3º nível, você recebe +4 em testes de resistência contra medo e em testes de Vontade para resistir a intimidações, além de +2 em testes de Intimidação. No 9º nível estes bônus aumentam para +8/+4, e no 15º nível para +12/+6."
+      },
+      {
+        "nivel": 4,
+        "nome": "Evasão",
+        "descricao": "A partir do 4º nível, quando sofre um ataque que permite um teste de Reflexos para reduzir o dano à metade, você não sofre nenhum dano se for bem-sucedido (ainda sofre dano normal se falhar). Esta habilidade exige liberdade total de movimentos; você não pode usá-la se estiver imobilizado ou usando armadura média ou pesada."
+      },
+      {
+        "nivel": 4,
+        "nome": "Fintar Aprimorado (ação de movimento)",
+        "descricao": "No 4º nível, você recebe o talento Fintar Aprimorado, mesmo que não tenha seus pré-requisitos, podendo realizar um teste de Enganação para fintar em combate usando uma ação de movimento (em vez de ação padrão). A partir do 10º nível, recebe +4 em Enganação para fintar em combate e pode escolher 10 no teste."
       },
       {
         "nivel": 5,
-        "nome": "Músculos da Máfia",
-        "descricao": "Usa modificador de Força em vez de Carisma para testes de Intimidação e ganha RD 2/–."
+        "nome": "Ataque Furtivo Brutal (+3d8)",
+        "descricao": "O dano adicional de seu Ataque Furtivo Brutal aumenta para +3d8."
+      },
+      {
+        "nivel": 5,
+        "nome": "Flanquear Aprimorado",
+        "descricao": "No 5º nível, você recebe um bônus de +4 (em vez dos +2 normais) quando estiver flanqueando um oponente."
+      },
+      {
+        "nivel": 6,
+        "nome": "Agarrar e Esfaquear",
+        "descricao": "A partir do 6º nível, com uma mão livre e uma arma leve na outra mão, você pode fazer um teste de agarrar (teste oposto de ataque corpo-a-corpo modificado pelo tamanho). Se conseguir agarrar seu oponente, pode realizar um ataque com sua outra mão como uma ação livre. A partir do 10º nível, recebe +4 em testes de agarrar; a partir do 14º nível, recebe +8."
+      },
+      {
+        "nivel": 7,
+        "nome": "Ataque Furtivo Brutal (+4d8)",
+        "descricao": "O dano adicional de seu Ataque Furtivo Brutal aumenta para +4d8."
+      },
+      {
+        "nivel": 7,
+        "nome": "Rápido e Rasteiro (+8)",
+        "descricao": "O bônus em Iniciativa, CA, ataque e dano durante sua primeira rodada de combate aumenta para +8."
+      },
+      {
+        "nivel": 9,
+        "nome": "Ataque Furtivo Brutal (+5d8)",
+        "descricao": "O dano adicional de seu Ataque Furtivo Brutal aumenta para +5d8."
+      },
+      {
+        "nivel": 9,
+        "nome": "Cara Feia (+8/+4)",
+        "descricao": "Os bônus de Cara Feia aumentam para +8 contra medo e intimidações e +4 em testes de Intimidação."
       },
       {
         "nivel": 10,
-        "nome": "Nocaute Arrasador",
-        "descricao": "Ao atingir um inimigo desprevenido com dano não-letal, o alvo deve ter sucesso em Fortitude ou cai inconsciente."
+        "nome": "Agarrar e Esfaquear (+4)",
+        "descricao": "Você recebe um bônus de +4 em testes de agarrar."
+      },
+      {
+        "nivel": 10,
+        "nome": "Fintar Aprimorado (+4, escolher 10)",
+        "descricao": "Você recebe um bônus de +4 em testes de Enganação para fintar em combate e pode escolher 10 no teste."
+      },
+      {
+        "nivel": 11,
+        "nome": "Ataque Furtivo Brutal (+6d8)",
+        "descricao": "O dano adicional de seu Ataque Furtivo Brutal aumenta para +6d8."
+      },
+      {
+        "nivel": 11,
+        "nome": "Rápido e Rasteiro (+12)",
+        "descricao": "O bônus em Iniciativa, CA, ataque e dano durante sua primeira rodada de combate aumenta para +12."
+      },
+      {
+        "nivel": 12,
+        "nome": "Rolamento Defensivo",
+        "descricao": "A partir do 12º nível, quando você sofre dano, pode fazer um teste de Reflexos (CD igual ao dano sofrido). Se for bem-sucedido, sofre apenas metade do dano. Você pode usar esta habilidade apenas uma vez por dia."
+      },
+      {
+        "nivel": 13,
+        "nome": "Ataque Furtivo Brutal (+7d8)",
+        "descricao": "O dano adicional de seu Ataque Furtivo Brutal aumenta para +7d8."
+      },
+      {
+        "nivel": 14,
+        "nome": "Agarrar e Esfaquear (+8)",
+        "descricao": "O bônus em testes de agarrar aumenta para +8."
+      },
+      {
+        "nivel": 15,
+        "nome": "Ataque Furtivo Brutal (+8d8)",
+        "descricao": "O dano adicional de seu Ataque Furtivo Brutal aumenta para +8d8."
+      },
+      {
+        "nivel": 15,
+        "nome": "Cara Feia (+12/+6)",
+        "descricao": "Os bônus de Cara Feia aumentam para +12 contra medo e intimidações e +6 em testes de Intimidação."
+      },
+      {
+        "nivel": 17,
+        "nome": "Ataque Furtivo Brutal (+9d8)",
+        "descricao": "O dano adicional de seu Ataque Furtivo Brutal aumenta para +9d8."
+      },
+      {
+        "nivel": 18,
+        "nome": "Sem Medo",
+        "descricao": "No 18º nível, você se torna imune a medo."
+      },
+      {
+        "nivel": 18,
+        "nome": "Debulhar Inimigos",
+        "descricao": "No 18º nível, você pode utilizar o seu Ataque Furtivo Brutal contra qualquer tipo de criatura ou coisa (inclusive objetos inanimados)."
+      },
+      {
+        "nivel": 19,
+        "nome": "Ataque Furtivo Brutal (+10d8)",
+        "descricao": "O dano adicional de seu Ataque Furtivo Brutal aumenta para +10d8."
+      },
+      {
+        "nivel": 20,
+        "nome": "Assassino Frontal",
+        "descricao": "No 20º nível, sempre que você for bem-sucedido em utilizar a manobra de finta em combate contra um oponente flanqueado, seu próximo ataque corpo-a-corpo é considerado um golpe de misericórdia (acerto crítico automático; além de sofrer dano, a vítima deve ser bem-sucedida num teste de Fortitude CD 10 + dano sofrido ou morrerá)."
       }
     ],
     "pmInicial": "0"
@@ -7518,35 +7803,90 @@
     "tipo": "Basica",
     "pvInicial": 16,
     "pvPorNivel": 4,
-    "pmPorNivel": 1,
+    "pmPorNivel": 0,
     "bba": "1 por nível (total)",
-    "preRequisitos": "Sabedoria 13.",
-    "proficiencias": "Armas marciais, armaduras leves e médias, escudos.",
-    "descricao": "Ranger especializado em caçar monstros gigantescos, aberrações e criaturas místicas perigosas.",
+    "preRequisitos": "Não pode possuir a habilidade de classe Empatia Selvagem.",
+    "proficiencias": "Armaduras (leves e médias), armas (simples e marciais), escudos. Talentos adicionais: Fortitude Maior, Reflexos Rápidos e Rastrear. Perícias de classe como ranger padrão, exceto Adestrar Animais.",
+    "descricao": "Ranger especializado em caçar espécies específicas de monstros e exibir seus troféus. Abre mão de Empatia Selvagem, Inimigo/Terreno Predileto, Estilo de Combate padrão, Vínculo Selvagem, Bênção da Natureza e Magias em favor de Lista de Presas, Estilo de Combate do Caçador, Troféus e talentos de Armadilha.",
     "livroFonte": "Manual do Malandro",
     "habilidades": [
       {
         "nivel": 1,
-        "nome": "Inimigo Monstruoso",
-        "descricao": "Recebe Inimigo Predileto contra Monstros ou Aberrações com bônus de +4 no ataque e dano."
+        "nome": "Estilo de Combate do Caçador",
+        "descricao": "Escolha três armas marciais — uma de ataque à distância ou de arremesso, uma arma de haste e uma arma leve. Com estas armas, sempre que atacar uma das criaturas da sua lista você ganha +4 nas jogadas de ataque e +4 nas jogadas de dano. Contra criaturas da sua lista que já derrotou, esses bônus sobem para +8. A partir do 2º nível, você pode gastar um talento para aprender uma arma exótica e trocar uma arma desta lista por ela."
+      },
+      {
+        "nivel": 1,
+        "nome": "Furtividade do Caçador",
+        "descricao": "Você recebe um bônus de +4 em testes de Furtividade e Sobrevivência contra criaturas da sua lista. Contra criaturas que já derrotou, estes bônus aumentam para +8."
+      },
+      {
+        "nivel": 1,
+        "nome": "Lista de Presas",
+        "descricao": "No 1º nível, você cria uma lista com 10 espécies específicas de criaturas (como trolls, dragões, grifos, etc.), com aprovação do mestre (só pode escolher criaturas de tendência Bondosa se você mesmo não for Bondoso; em geral não escolhe raças humanoides civilizadas, e o mestre pode proibir quaisquer humanoides). Contra qualquer criatura da lista, você aplica os bônus da sua classe. Uma vez que tenha derrotado uma dessas criaturas em um combate no qual teve papel relevante (decisão do mestre), pode riscar o nome da criatura da sua lista e adicionar uma nova criatura — seus bônus ficam aprimorados para criaturas já derrotadas e também se aplicam às novas criaturas da lista."
+      },
+      {
+        "nivel": 3,
+        "nome": "Tolerância",
+        "descricao": "No 3º nível, você recebe Tolerância como um talento adicional."
       },
       {
         "nivel": 4,
-        "nome": "Magias Divinas",
-        "descricao": "A partir do 4º nível, você pode lançar magias divinas através de sua comunhão íntima com os ermos e animais.\n• Habilidade-Chave: Sabedoria (determina a CD: CD 10 + 1/2 nível + mod. Sab).\n• Pontos de Magia Iniciais: No 4º nível recebe 1 + mod. Sabedoria PM, e ganha 1 PM por nível seguinte.\n• Magias Conhecidas: Conhece 1 + mod. Sabedoria magias de 1º nível, e aprende 1 nova magia a cada nível seguinte.\n• Níveis de Magia: No 4º nível lança magias de 1º nível. No 8º nível lança magias de 2º nível; no 12º nível lança magias de 3º nível; e no 16º nível lança magias de 4º nível."
+        "nome": "Troféus",
+        "descricao": "A partir do 4º nível, sempre que derrotar uma criatura da lista, você pode criar um troféu a partir de algum pedaço de seu corpo ou item que ela possuía (máximo um troféu por espécie derrotada; os bônus só funcionam com você; não ocupa espaço de item mágico nem concede outros bônus). Enquanto estiver usando ou vestindo o troféu, recebe +4 na CA e +4 em testes de resistência ao lutar contra criaturas da mesma espécie, e sempre que for bem-sucedido em um teste de resistência contra um ataque ou magia da criatura não sofre nenhum efeito parcial. Contudo, qualquer criatura que o veja usando um troféu de sua espécie tem sua atitude movida dois passos na direção da hostilidade."
       },
       {
-        "nivel": 5,
-        "nome": "Resistência a Garras e Presas",
-        "descricao": "Ganha +2 na CA contra ataques de armas naturais de monstros e bônus de +2 contra venenos de feras."
+        "nivel": 6,
+        "nome": "Armadilhas",
+        "descricao": "A partir do 6º nível, você recebe um talento do tipo Armadilha (diferente da habilidade armadilhas do ranger padrão). Quando usa uma armadilha, aplica os modificadores de Estilo de Combate do Caçador (+4/+8 em ataque e dano) nos efeitos das armadilhas — apenas para criaturas da sua lista. Você recebe mais um talento do tipo Armadilha nos níveis 10, 14 e 18."
+      },
+      {
+        "nivel": 7,
+        "nome": "Caminho da Floresta",
+        "descricao": "A partir do 7º nível, você pode atravessar terrenos difíceis sem sofrer redução em seu deslocamento. Esta habilidade só funciona em terrenos naturais."
+      },
+      {
+        "nivel": 8,
+        "nome": "Rastreador Eficaz",
+        "descricao": "A partir do 8º nível, você consegue se mover com seu deslocamento normal enquanto rastreia, sem sofrer penalidade no teste de Sobrevivência."
       },
       {
         "nivel": 10,
-        "nome": "Derrubar Colossos",
-        "descricao": "Ao atingir criatura de tamanho Grande ou maior, pode tentar uma manobra de derrubar como ação livre."
+        "nome": "Armadilhas",
+        "descricao": "Você recebe mais um talento do tipo Armadilha."
+      },
+      {
+        "nivel": 11,
+        "nome": "Temido",
+        "descricao": "A partir do 11º nível, criaturas da sua lista sofrem uma penalidade de –2 em jogadas de ataque contra você. Criaturas que você já tenha derrotado sofrem uma penalidade de –4."
+      },
+      {
+        "nivel": 13,
+        "nome": "Camuflagem",
+        "descricao": "A partir do 13º nível, você pode usar a perícia Furtividade para se esconder mesmo sem cobertura disponível."
+      },
+      {
+        "nivel": 14,
+        "nome": "Armadilhas",
+        "descricao": "Você recebe mais um talento do tipo Armadilha."
+      },
+      {
+        "nivel": 17,
+        "nome": "Olho do Caçador",
+        "descricao": "A partir do 17º nível, você pode usar uma ação de movimento para analisar uma criatura que consiga ver e que esteja na sua lista, a até 60m de distância. Contra essa criatura, durante um dia, você recebe +4 nas jogadas de ataque e sua margem de ameaça é dobrada."
+      },
+      {
+        "nivel": 18,
+        "nome": "Armadilhas",
+        "descricao": "Você recebe mais um talento do tipo Armadilha."
+      },
+      {
+        "nivel": 20,
+        "nome": "Troféu Supremo",
+        "descricao": "No 20º nível, após vencer uma das criaturas em sua lista, escolha um item mágico qualquer com valor de até 200.000 TO. Você cria um troféu que imita perfeitamente todos os poderes deste item mágico, sem ocupar um espaço de item mágico."
       }
     ],
-    "pmInicial": "0 (1 + mod. Sabedoria a partir do 4º nível)"
+    "pmInicial": "0"
   },
   {
     "id": "ranger_arqueiros",
@@ -7554,35 +7894,150 @@
     "tipo": "Basica",
     "pvInicial": 16,
     "pvPorNivel": 4,
-    "pmPorNivel": 1,
+    "pmPorNivel": 0,
     "bba": "1 por nível (total)",
-    "preRequisitos": "Destreza 13.",
-    "proficiencias": "Armas marciais, arcos, armaduras leves.",
-    "descricao": "Atirador de elite dos ermos com precisão cirúrgica e maestria com arcos longos e compostos.",
+    "preRequisitos": "Talento Esquiva, treinado em Acrobacia.",
+    "proficiencias": "Armaduras (leves e médias), armas (simples e marciais), escudos. Talentos adicionais: Fortitude Maior, Reflexos Rápidos e Rastrear. Perícias de classe como ranger padrão, substituindo Adestrar Animais por Acrobacia (Des).",
+    "descricao": "Ranger especializado em arquearia acrobática e mobilidade extrema. Abre mão do treinamento convencional e de magias para trilhar O Caminho do Atirador, dominando rajadas, saraivadas, interceptações de projéteis e manobras evasivas.",
     "livroFonte": "Manual do Malandro",
     "habilidades": [
       {
         "nivel": 1,
-        "nome": "Olho de Rapina",
-        "descricao": "Recebe os talentos Tiro Certeiro e Tiro Longo como talentos adicionais."
+        "nome": "O Caminho do Atirador (Supremacia à Distância +3 / +1d6)",
+        "descricao": "As habilidades do Caminho do Atirador não se acumulam com nenhum outro talento ou habilidade de classe (apenas bônus por atributos básicos, BBA e itens mágicos se acumulam) e funcionam apenas com arcos ou bestas (nenhuma arma de fogo, de arremesso ou de outros tipos).\n• Nível 1 – Supremacia à Distância: Você recebe um bônus de +3 nos ataques com arco ou besta e causa +1d6 pontos de dano adicional com estas armas."
+      },
+      {
+        "nivel": 2,
+        "nome": "O Caminho do Atirador (Rajada — 2 disparos)",
+        "descricao": "Nível 2 – Rajada: Como uma ação padrão, você pode disparar duas vezes na mesma rodada contra o mesmo alvo."
+      },
+      {
+        "nivel": 2,
+        "nome": "Zigue-Zague (+4)",
+        "descricao": "Você recebe o talento Mobilidade (se já tiver este talento, recebe outro talento de combate). Além disso, aumenta o bônus do talento Mobilidade para +4 (em vez dos +2 normais), passando para +6 no 8º nível e +8 no 14º nível. Finalmente, enquanto não estiver usando nenhuma armadura ou escudo, você soma o seu bônus de Carisma à sua classe de armadura."
+      },
+      {
+        "nivel": 3,
+        "nome": "1º Terreno Predileto (+2)",
+        "descricao": "No 3º nível, escolha um tipo de terreno entre: deserto, floresta, montanha, pântano, planície, selva, tundra, aquático, subterrâneo ou área de Tormenta. Você recebe +2 na classe de armadura e em testes de Acrobacia, Atletismo, Furtividade, Percepção e Sobrevivência quando estiver no tipo de terreno escolhido. No 7º, 12º e 18º níveis, escolhe outro terreno e aumenta o bônus em um terreno já escolhido (podendo ser o novo) em +2."
       },
       {
         "nivel": 4,
-        "nome": "Magias Divinas",
-        "descricao": "A partir do 4º nível, você pode lançar magias divinas através de sua comunhão íntima com os ermos e animais.\n• Habilidade-Chave: Sabedoria (determina a CD: CD 10 + 1/2 nível + mod. Sab).\n• Pontos de Magia Iniciais: No 4º nível recebe 1 + mod. Sabedoria PM, e ganha 1 PM por nível seguinte.\n• Magias Conhecidas: Conhece 1 + mod. Sabedoria magias de 1º nível, e aprende 1 nova magia a cada nível seguinte.\n• Níveis de Magia: No 4º nível lança magias de 1º nível. No 8º nível lança magias de 2º nível; no 12º nível lança magias de 3º nível; e no 16º nível lança magias de 4º nível."
+        "nome": "Acrobacia Defensiva",
+        "descricao": "A partir do 4º nível, uma vez por rodada, quando seu adversário errar um ataque corpo-a-corpo em você, você pode realizar um rolamento para se afastar até 6m dele. Se o atacante puder fazer vários ataques e errar o primeiro, não poderá atacá-lo mais vezes se não for capaz de alcançá-lo sem se mover. A partir do 16º nível, pode utilizar esta habilidade duas vezes por rodada."
       },
       {
-        "nivel": 5,
-        "nome": "Chuva de Flechas",
-        "descricao": "Ao realizar ataque total à distância, pode desferir um disparo adicional com bônus pleno."
+        "nivel": 4,
+        "nome": "O Caminho do Atirador (Saraivada — 3 alvos)",
+        "descricao": "Nível 4 – Saraivada: Como uma ação completa, você pode atirar até três vezes na mesma rodada contra três alvos diferentes."
+      },
+      {
+        "nivel": 6,
+        "nome": "Caminho da Floresta",
+        "descricao": "A partir do 6º nível, você pode atravessar terrenos difíceis sem sofrer redução em seu deslocamento. Esta habilidade só funciona em terrenos naturais."
+      },
+      {
+        "nivel": 6,
+        "nome": "O Caminho do Atirador (Supremacia à Distância +4 / +1d8)",
+        "descricao": "Nível 6 – Supremacia à Distância: Você recebe um bônus total de +4 nos ataques com arco ou besta e causa +1d8 pontos de dano adicional total com estas armas."
+      },
+      {
+        "nivel": 7,
+        "nome": "2º Terreno Predileto",
+        "descricao": "Você escolhe outro tipo de terreno predileto, e seus bônus em um terreno já escolhido aumentam em +2."
+      },
+      {
+        "nivel": 8,
+        "nome": "O Caminho do Atirador (Interceptação Improvável –8)",
+        "descricao": "Nível 8 – Interceptação Improvável: Uma vez por dia, como uma reação (ação livre fora de seu turno), você pode tentar interceptar um ataque à distância com seu próprio ataque à distância com penalidade de –8. Se a sua jogada de ataque for maior que a do oponente, você anula o ataque dele. Pode declarar o uso desta habilidade depois que o mestre disser que o ataque inimigo acertou."
+      },
+      {
+        "nivel": 8,
+        "nome": "Rastreador Eficaz",
+        "descricao": "A partir do 8º nível, você consegue se mover com seu deslocamento normal enquanto rastreia, sem sofrer penalidade no teste de Sobrevivência."
+      },
+      {
+        "nivel": 8,
+        "nome": "Zigue-Zague (+6)",
+        "descricao": "O bônus do talento Mobilidade concedido por Zigue-Zague aumenta para +6."
+      },
+      {
+        "nivel": 9,
+        "nome": "O Caminho do Atirador (Rajada — 3 disparos)",
+        "descricao": "Nível 9 – Rajada: Como uma ação padrão, você pode atirar até três vezes na mesma rodada contra o mesmo alvo."
+      },
+      {
+        "nivel": 9,
+        "nome": "Evasão",
+        "descricao": "A partir do 9º nível, quando sofre um ataque que permite um teste de Reflexos para reduzir o dano à metade, você não sofre nenhum dano se for bem-sucedido (ainda sofre dano normal se falhar). Esta habilidade exige liberdade total de movimentos; você não pode usá-la se estiver imobilizado ou usando escudo ou armadura média ou pesada."
       },
       {
         "nivel": 10,
-        "nome": "Disparo Penetrante",
-        "descricao": "Seus disparos ignoram até 5 pontos de Redução de Dano do alvo."
+        "nome": "Acrobacia com Contra-Ataque",
+        "descricao": "A partir do 10º nível, quando você utilizar seu rolamento defensivo (Acrobacia Defensiva), pode fazer um ataque à distância com uma penalidade de –4 contra o adversário que gerou o rolamento."
+      },
+      {
+        "nivel": 10,
+        "nome": "O Caminho do Atirador (Saraivada — 4 alvos)",
+        "descricao": "Nível 10 – Saraivada: Como uma ação completa, você pode atirar até quatro vezes na mesma rodada contra quatro alvos diferentes."
+      },
+      {
+        "nivel": 11,
+        "nome": "Rastro Invisível",
+        "descricao": "A partir do 11º nível, você pode atravessar terrenos naturais sem deixar rastros. A dificuldade para rastreá-lo aumenta em CD +10."
+      },
+      {
+        "nivel": 12,
+        "nome": "O Caminho do Atirador (Supremacia à Distância +7 / +2d6)",
+        "descricao": "Nível 12 – Supremacia à Distância: Você recebe um bônus total de +7 nos ataques com arco ou besta e causa +2d6 pontos de dano adicional total com estas armas."
+      },
+      {
+        "nivel": 12,
+        "nome": "3º Terreno Predileto",
+        "descricao": "Você escolhe outro tipo de terreno predileto, e seus bônus em um terreno já escolhido aumentam em +2."
+      },
+      {
+        "nivel": 14,
+        "nome": "O Caminho do Atirador (Interceptação Improvável –4)",
+        "descricao": "Nível 14 – Interceptação Improvável: Como a habilidade de 8º nível, mas você faz a jogada de ataque com penalidade de –4 (em vez de –8)."
+      },
+      {
+        "nivel": 14,
+        "nome": "Zigue-Zague (+8)",
+        "descricao": "O bônus do talento Mobilidade concedido por Zigue-Zague aumenta para +8."
+      },
+      {
+        "nivel": 15,
+        "nome": "Evasão Aprimorada",
+        "descricao": "A partir do 15º nível, quando sofre um ataque que permite um teste de Reflexos para reduzir o dano à metade, você não sofre dano algum se for bem-sucedido, e sofre apenas metade do dano se falhar."
+      },
+      {
+        "nivel": 16,
+        "nome": "Acrobacia Defensiva (2/rodada)",
+        "descricao": "A partir do 16º nível, você pode utilizar Acrobacia Defensiva duas vezes por rodada."
+      },
+      {
+        "nivel": 16,
+        "nome": "O Caminho do Atirador (Acerto Garantido)",
+        "descricao": "Nível 16 – Acerto Garantido: Como uma ação completa, você faz um ataque à distância que acerta automaticamente, sem necessidade de uma jogada de ataque. Contudo, você causa apenas 1 ponto de dano (mais metade do seu nível). Pode ser usada com venenos administrados por meio de ferimentos ou outros itens que dependam de ferir seu oponente."
+      },
+      {
+        "nivel": 18,
+        "nome": "O Caminho do Atirador (Supremacia à Distância +11 / +1d20)",
+        "descricao": "Nível 18 – Supremacia à Distância: Você recebe um bônus total de +11 nos ataques com arco ou besta e causa +1d20 pontos de dano adicional total com estas armas."
+      },
+      {
+        "nivel": 18,
+        "nome": "4º Terreno Predileto",
+        "descricao": "Você escolhe outro tipo de terreno predileto, e seus bônus em um terreno já escolhido aumentam em +2."
+      },
+      {
+        "nivel": 20,
+        "nome": "O Caminho do Atirador (Interceptação Improvável — 2/dia, sem penalidade)",
+        "descricao": "Nível 20 – Interceptação Improvável: Como a habilidade de 8º nível, mas você pode usá-la duas vezes por dia e não sofre penalidade nenhuma em sua jogada de ataque."
       }
     ],
-    "pmInicial": "0 (1 + mod. Sabedoria a partir do 4º nível)"
+    "pmInicial": "0"
   },
   {
     "id": "swashbuckler_duelistas",
@@ -7592,25 +8047,105 @@
     "pvPorNivel": 4,
     "pmPorNivel": 0,
     "bba": "1 por nível (total)",
-    "preRequisitos": "Destreza 13, Inteligência 13.",
-    "proficiencias": "Armas marciais leves, florete, nenhuma armadura ou armadura leve.",
-    "descricao": "Duelista gracioso que trata o combate como uma dança de esgrima com floretes e lâminas rápidas.",
+    "preRequisitos": "Carisma 15, tendência Bondosa (Autoridade) ou Maligna (Fora da Lei). Não existem duelistas Neutros.",
+    "proficiencias": "Armaduras leves, armas simples e marciais. Talento adicional: Reflexos Rápidos. Perícias de classe como swashbuckler padrão, exceto Furtividade.",
+    "descricao": "O mais sério e dedicado dos swashbucklers, um verdadeiro paladino ou algoz entre os fanfarrões. Troca Técnica de Luta, Estilo de Combate, Evasão, Bônus na CA, Herói Ávido e Mente Escorregadia pelo estilo Espadachim (florete e adaga), Capa Esvoaçante e o Caminho da Autoridade ou do Fora da Lei.",
     "livroFonte": "Manual do Malandro",
     "habilidades": [
       {
         "nivel": 1,
-        "nome": "Postura do Duelista",
-        "descricao": "Recebe +1 na CA e margem de crítico expandida em +1 ao lutar empunhando arma em uma mão e a outra livre."
+        "nome": "Autoconfiança",
+        "descricao": "Você soma seu bônus de Carisma à sua classe de armadura. Esta habilidade exige liberdade de movimentos; você não pode usá-la se estiver imobilizado, ou usando qualquer tipo de armadura ou escudo. (O duelista não recebe o Bônus na CA progressivo do swashbuckler padrão.)"
+      },
+      {
+        "nivel": 1,
+        "nome": "Espadachim (Lâmina Dupla)",
+        "descricao": "Você é treinado no estilo de luta com florete e adaga. As habilidades de Espadachim não se acumulam com nenhum outro talento ou habilidade de classe (apenas bônus por atributos básicos, BBA e itens mágicos se acumulam) e funcionam apenas com florete e adaga.\n• Nível 1 – Lâmina Dupla: Você pode lutar com um florete na mão principal e uma adaga na mão secundária sem nenhuma penalidade, fazendo dois ataques (um com cada arma, como Combater com Duas Armas sem penalidades). Se você adquirir algum nível em uma classe que não seja duelista, perde esta habilidade."
+      },
+      {
+        "nivel": 2,
+        "nome": "Espadachim (Aparar Duplo)",
+        "descricao": "Nível 2 – Aparar Duplo: Se você estiver lutando contra exatamente dois oponentes e fizer (pelo menos) um ataque em cada, recebe +4 em CA contra estes oponentes até o início da sua próxima rodada."
+      },
+      {
+        "nivel": 3,
+        "nome": "Presença Paralisante",
+        "descricao": "No 3º nível, você soma seu bônus de Carisma aos testes de Iniciativa."
+      },
+      {
+        "nivel": 4,
+        "nome": "Capa Esvoaçante",
+        "descricao": "A partir do 4º nível, três vezes ao dia (no máximo uma vez por rodada), como ação livre, você pode usar uma das habilidades a seguir:\n• Impulso: Aumenta seu deslocamento em +9m durante a rodada.\n• Capa-Escudo: Recebe +8 no seu próximo teste de Reflexos ou Vontade (pode usar fora de sua rodada, como reação).\n• Efeito Dramático: Recebe +4 no seu próximo teste de Carisma.\n• Capa Inoportuna: Teste de Enganação oposto a Iniciativa do alvo; sucesso deixa o oponente desprevenido contra seu próximo ataque até o fim da próxima rodada.\n• Paraquedas: Como reação enquanto cai, reduz o dano de queda em 3d6.\n• Rasgar a Capa: Como reação quando atingido por ataque ou magia que o reduziria a 0 ou menos PV, sacrifica a capa para evitar completamente o efeito (máximo 1/dia, mesmo com várias capas)."
+      },
+      {
+        "nivel": 4,
+        "nome": "Espadachim (Velocidade de Ataque)",
+        "descricao": "Nível 4 – Velocidade de Ataque: Em vez de Força, você adiciona o seu modificador de Destreza às suas jogadas de ataque com florete ou adaga."
       },
       {
         "nivel": 5,
-        "nome": "Aparar Lâmina",
-        "descricao": "Uma vez por rodada como reação, pode gastar um ataque de oportunidade para tentar desviar um golpe corpo a corpo recebido."
+        "nome": "Caminho da Autoridade / Caminho do Fora da Lei (5º nível)",
+        "descricao": "No 5º nível, escolha seu caminho conforme sua tendência (Bondosa ou Maligna):\n• Caminho da Autoridade (Bondoso): Recebe Inimigo Predileto (fora da lei — bandidos e inimigos do reino, a critério do mestre), com +2 nas jogadas de dano e testes de Percepção, Intuição e Sobrevivência contra eles.\n• Caminho do Fora da Lei (Maligno): Recebe Inimigo Predileto (autoridades — agentes da lei e representantes do reino, a critério do mestre), com +2 nas jogadas de dano e testes de Percepção, Intuição e Sobrevivência contra eles."
+      },
+      {
+        "nivel": 6,
+        "nome": "Espadachim (Golpes Precisos)",
+        "descricao": "Nível 6 – Golpes Precisos: Você adiciona o seu modificador de Destreza ao dano com seus ataques de adaga ou florete."
+      },
+      {
+        "nivel": 8,
+        "nome": "Caminho da Autoridade / Caminho do Fora da Lei (8º nível)",
+        "descricao": "• Caminho da Autoridade: Ao interagir com cidadãos 'de bem', a atitude deles para com você é aprimorada em uma categoria; ao interagir com fora da lei, piora em uma categoria.\n• Caminho do Fora da Lei: Ao interagir com outros fora da lei, a atitude deles para com você é aprimorada em uma categoria; ao interagir com autoridades e cidadãos comuns, piora em uma categoria."
+      },
+      {
+        "nivel": 8,
+        "nome": "Espadachim (Bloqueio Duplo)",
+        "descricao": "Nível 8 – Bloqueio Duplo: Se você estiver lutando contra apenas um oponente e errar dois ou mais ataques, recebe +8 em CA contra este oponente até o início da sua próxima rodada."
       },
       {
         "nivel": 10,
-        "nome": "Estocada no Coração",
-        "descricao": "Seus acertos críticos causam dano adicional igual ao seu bônus de Inteligência multiplicado por 2."
+        "nome": "Espadachim (Velocidade Crítica)",
+        "descricao": "Nível 10 – Velocidade Crítica: A sua chance de acertos críticos com adaga ou florete torna-se 16–20/x2."
+      },
+      {
+        "nivel": 11,
+        "nome": "Sortudo",
+        "descricao": "A partir do 11º nível, você pode repetir uma jogada ou teste em que tenha falhado. Você deve ficar com o segundo resultado, mesmo que seja pior que o primeiro. Pode ser usada uma vez por dia."
+      },
+      {
+        "nivel": 12,
+        "nome": "Caminho da Autoridade / Caminho do Fora da Lei (12º nível)",
+        "descricao": "• Caminho da Autoridade: Ganha acesso livre à cúpula das cortes de justiça, tribunais e governantes; uma vez por mês pode invocar o favor de um nobre ou regente para receber +10 em um teste de Diplomacia, além das vantagens de ter a confiança dessas autoridades.\n• Caminho do Fora da Lei: Ganha acesso livre ao submundo do crime; pode comprar itens no mercado negro a 75% do preço padrão ou vendê-los a 125% do preço padrão, além de ter acesso a tavernas de vilões e guildas criminosas."
+      },
+      {
+        "nivel": 12,
+        "nome": "Espadachim (Florete Veloz)",
+        "descricao": "Nível 12 – Florete Veloz: Você ganha um ataque adicional sem penalidades com florete."
+      },
+      {
+        "nivel": 14,
+        "nome": "Espadachim (Adaga Veloz)",
+        "descricao": "Nível 14 – Adaga Veloz: Você ganha um ataque adicional sem penalidades com adaga."
+      },
+      {
+        "nivel": 16,
+        "nome": "Caminho da Autoridade / Caminho do Fora da Lei (16º nível)",
+        "descricao": "Como a habilidade de 8º nível, mas você aprimora ou piora a atitude em relação a você em duas categorias."
+      },
+      {
+        "nivel": 16,
+        "nome": "Espadachim (Pose de Duelista)",
+        "descricao": "Nível 16 – Pose de Duelista: Você pode trocar todos os seus ataques na rodada por um ataque único. Se fizer isso, recebe +8 em CA contra um oponente e +8 nas jogadas de ataque e dano contra esse mesmo oponente enquanto fizer esta troca."
+      },
+      {
+        "nivel": 18,
+        "nome": "Espadachim (Vigor de Duelista)",
+        "descricao": "Nível 18 – Vigor de Duelista: Enquanto estiver usando sua Pose de Duelista contra um oponente, todo dano que você receber deste é reduzido pela metade (arredondado para baixo)."
+      },
+      {
+        "nivel": 20,
+        "nome": "Caminho da Autoridade / Caminho do Fora da Lei (20º nível)",
+        "descricao": "Você se torna um comandante lendário de outros duelistas (a serviço do reino, na Autoridade, ou aterrorizando os reinos, no Fora da Lei). Recebe os serviços de 8 duelistas de nível 10 com lealdade total; cada vez que você sobe de nível, seus duelistas também sobem."
       }
     ],
     "pmInicial": "0"
@@ -7623,25 +8158,120 @@
     "pvPorNivel": 4,
     "pmPorNivel": 0,
     "bba": "1 por nível (total)",
-    "preRequisitos": "Destreza 13, Carisma 13.",
-    "proficiencias": "Armas marciais leves, armaduras leves.",
-    "descricao": "Viajante audaz acostumado a selvas inexploradas, ruínas antigas e navegação pelos mares de Arton.",
+    "preRequisitos": "Nenhum.",
+    "proficiencias": "Armaduras leves, armas simples e marciais. Talento adicional: Reflexos Rápidos.",
+    "descricao": "Swashbuckler aventureiro dedicado à exploração de ruínas, masmorras e relíquias antigas. Abre mão de Técnica de Luta, Estilo de Combate e Presença Paralisante para adquirir Encontrar e Sentir Armadilhas, Investigador, Arqueólogo, Pega Leve!, Caminho da Floresta e Rolamento Defensivo.",
     "livroFonte": "Manual do Malandro",
     "habilidades": [
       {
         "nivel": 1,
-        "nome": "Pé na Estrada",
-        "descricao": "Seu deslocamento aumenta em +3 metros e recebe +2 em testes de Acrobacia e Atletismo."
+        "nome": "Autoconfiança",
+        "descricao": "Você soma seu bônus de Carisma à sua classe de armadura. No 5º nível, e a cada cinco níveis seguintes (10º, 15º e 20º), você também recebe CA +1. Esta habilidade exige liberdade de movimentos; você não pode usá-la se estiver imobilizado, ou usando qualquer tipo de armadura ou escudo."
+      },
+      {
+        "nivel": 1,
+        "nome": "Encontrar Armadilhas",
+        "descricao": "Você pode usar a perícia Percepção para encontrar armadilhas, como um ladino."
+      },
+      {
+        "nivel": 2,
+        "nome": "Investigador",
+        "descricao": "No 2º nível, você recebe o talento Investigador. Se você já tem esse talento, escolha outro talento qualquer."
+      },
+      {
+        "nivel": 3,
+        "nome": "Evasão",
+        "descricao": "A partir do 3º nível, quando sofre um ataque que permite um teste de Reflexos para reduzir o dano à metade, você não sofre nenhum dano se for bem-sucedido (ainda sofre dano normal se falhar). Esta habilidade exige liberdade de movimentos; você não pode usá-la se estiver imobilizado, ou usando qualquer tipo de armadura ou escudo."
+      },
+      {
+        "nivel": 4,
+        "nome": "Sentir Armadilhas (+1)",
+        "descricao": "No 4º nível, você adquire um sentido apurado contra armadilhas, recebendo +1 na classe de armadura contra ataques feitos por armadilhas e em testes de Reflexos contra armadilhas. A cada três níveis seguintes (7º, 10º, 13º, 16º e 19º), esse bônus aumenta em +1."
       },
       {
         "nivel": 5,
-        "nome": "Sorte do Viajante",
-        "descricao": "Pode rolar novamente um teste de resistência que falhou (1/dia)."
+        "nome": "Arqueólogo",
+        "descricao": "No 5º nível, você recebe o talento Foco em Perícia (Conhecimento — história). Quando estiver em masmorras, ruínas, castelos ou outros lugares fechados, recebe um bônus de +8 em testes de Percepção para encontrar passagens secretas. Por fim, sempre que conseguir resgatar um artefato ou relíquia histórica de valor significativo (a critério do mestre), recebe um uso da habilidade Sortudo, podendo guardar indefinidamente os usos desta habilidade e utilizá-los quando quiser (até mais de uma vez por dia), sem interferir com os usos normais de Sortudo."
+      },
+      {
+        "nivel": 5,
+        "nome": "Bônus na CA (+1)",
+        "descricao": "Você recebe +1 na classe de armadura por Autoconfiança (exige liberdade de movimentos; sem armadura ou escudo)."
+      },
+      {
+        "nivel": 6,
+        "nome": "Pega Leve!",
+        "descricao": "Quando o explorador sofre um efeito de magia ou habilidade de classe prejudicial de nível maior ou igual à metade de seu nível, recebe um bônus de +4 em seu teste de resistência contra o efeito. Da mesma maneira, recebe um bônus de +4 na CA contra ataques corpo-a-corpo ou à distância feitos por criaturas de nível ou ND igual ou maior que o seu próprio."
+      },
+      {
+        "nivel": 7,
+        "nome": "Caminho da Floresta",
+        "descricao": "A partir do 7º nível, você pode atravessar terrenos difíceis sem sofrer redução em seu deslocamento. Esta habilidade só funciona em terrenos naturais."
+      },
+      {
+        "nivel": 7,
+        "nome": "Sentir Armadilhas (+2)",
+        "descricao": "Seu bônus na CA e em testes de Reflexos contra armadilhas aumenta para +2."
+      },
+      {
+        "nivel": 8,
+        "nome": "Herói Ávido",
+        "descricao": "A partir do 8º nível, uma vez por dia, você pode realizar uma ação padrão ou de movimento adicional na rodada."
+      },
+      {
+        "nivel": 9,
+        "nome": "Evasão Aprimorada",
+        "descricao": "A partir do 9º nível, quando sofre um ataque que permite um teste de Reflexos para reduzir o dano à metade, você não sofre dano algum se for bem-sucedido, e sofre apenas metade do dano se falhar. Esta habilidade exige liberdade de movimentos; você não pode usá-la se estiver imobilizado, ou usando qualquer tipo de armadura ou escudo."
       },
       {
         "nivel": 10,
-        "nome": "Salto Acrobático Livre",
-        "descricao": "Ignora terreno difícil e não sofre dano por quedas de até 9 metros."
+        "nome": "Bônus na CA (+2)",
+        "descricao": "Seu bônus na classe de armadura por Autoconfiança aumenta para +2."
+      },
+      {
+        "nivel": 10,
+        "nome": "Rolamento Defensivo",
+        "descricao": "A partir do 10º nível, quando você sofre dano, pode fazer um teste de Reflexos (CD igual ao dano sofrido). Se for bem-sucedido, sofre apenas metade do dano. Você pode usar esta técnica apenas uma vez por dia."
+      },
+      {
+        "nivel": 10,
+        "nome": "Sentir Armadilhas (+3)",
+        "descricao": "Seu bônus na CA e em testes de Reflexos contra armadilhas aumenta para +3."
+      },
+      {
+        "nivel": 13,
+        "nome": "Sortudo",
+        "descricao": "A partir do 13º nível, você pode repetir uma jogada ou teste em que tenha falhado, devendo ficar com o segundo resultado mesmo que seja pior que o primeiro. Pode ser usada uma vez por dia."
+      },
+      {
+        "nivel": 13,
+        "nome": "Sentir Armadilhas (+4)",
+        "descricao": "Seu bônus na CA e em testes de Reflexos contra armadilhas aumenta para +4."
+      },
+      {
+        "nivel": 15,
+        "nome": "Bônus na CA (+3)",
+        "descricao": "Seu bônus na classe de armadura por Autoconfiança aumenta para +3."
+      },
+      {
+        "nivel": 16,
+        "nome": "Mente Escorregadia",
+        "descricao": "A partir do 16º nível, sempre que você falha em um teste de Vontade, pode repetir o teste uma vez na rodada seguinte."
+      },
+      {
+        "nivel": 16,
+        "nome": "Sentir Armadilhas (+5)",
+        "descricao": "Seu bônus na CA e em testes de Reflexos contra armadilhas aumenta para +5."
+      },
+      {
+        "nivel": 19,
+        "nome": "Sentir Armadilhas (+6)",
+        "descricao": "Seu bônus na CA e em testes de Reflexos contra armadilhas aumenta para +6."
+      },
+      {
+        "nivel": 20,
+        "nome": "Bônus na CA (+4)",
+        "descricao": "Seu bônus na classe de armadura por Autoconfiança aumenta para +4."
       }
     ],
     "pmInicial": "0"
@@ -9126,125 +9756,130 @@
     "pvPorNivel": 4,
     "pmPorNivel": 3,
     "bba": "3/4 por nível",
-    "preRequisitos": "Tendência Leal. Treinado em Conhecimento (religião).",
-    "proficiencias": "Usar Armas Simples, Usar Escudos, Fortitude Maior, Vontade de Ferro. (Perde Usar Armaduras leves, médias e pesadas).",
+    "preRequisitos": "Tendência Leal, treinado em Conhecimento (religião) ou escolher esta perícia como uma de suas perícias iniciais.",
+    "proficiencias": "Armas simples e escudos (perícias treinadas: 4 + mod. Inteligência). Talentos adicionais: Usar Armas Simples, Usar Escudos, Fortitude Maior e Vontade de Ferro.",
     "descricao": "Sacerdotes reclusos da Congregação dos Enclausurados criados dentro de mosteiros e conventos fechados. Dedicam suas vidas à contemplação teológica, arquivos sacros e meditação. Possuem conhecimentos enciclopédicos e maestria incomparável quando operam dentro de templos sagrados.",
     "livroFonte": "Manual do Devoto",
     "habilidades": [
       {
         "nivel": 1,
-        "nome": "Devoto & Poder Divino",
-        "descricao": "Você recebe um poder concedido de sua divindade. Novos poderes divinos são recebidos no 5º, 10º, 15º e 20º níveis."
+        "nome": "Devoto",
+        "descricao": "Você deve escolher uma divindade padroeira e atuar como seu devoto. As divindades determinam quais talentos de poderes concedidos você pode ter."
       },
       {
         "nivel": 1,
         "nome": "Canalizar Energia (1d6)",
-        "descricao": "Você pode canalizar energia positiva ou negativa em raio de 9m (1d6 a cada dois níveis ímpares)."
+        "descricao": "Você pode liberar uma onda de energia positiva ou negativa (conforme sua tendência) com alcance de até 9m a partir de você. Clérigos de tendência Bondosa canalizam energia positiva; Malignos canalizam energia negativa; Neutros devem escolher no 1º nível o tipo de energia (escolha definitiva). Energia positiva cura criaturas vivas ou causa dano a mortos-vivos; energia negativa cura mortos-vivos ou causa dano a criaturas vivas (à sua escolha no momento do uso). A quantidade é igual a 1d6 no 1º nível, aumentando em +1d6 a cada dois níveis seguintes (até 10d6 no 19º nível). Criaturas que sofrem dano têm direito a um teste de Vontade (CD 10 + metade do seu nível + mod. Carisma) para reduzir esse dano à metade. Usar esta habilidade é uma ação padrão e pode ser usada 1 + mod. Carisma vezes por dia."
       },
       {
         "nivel": 1,
-        "nome": "Estudos Teológicos",
-        "descricao": "Você aprende 3 magias divinas a cada nível (em vez de 2), graças à sua dedicação integral aos estudos sagrados."
+        "nome": "Poder Divino",
+        "descricao": "Você recebe um talento adicional de magia ou de poder concedido. No 5º nível, e a cada cinco níveis seguintes (10º, 15º e 20º), recebe outro talento de magia ou poder concedido."
+      },
+      {
+        "nivel": 1,
+        "nome": "Magias",
+        "descricao": "Como um clérigo padrão, mas você aprende três novas magias a cada nível (em vez de duas).\n• Tipo e níveis de magia: você pode lançar magias divinas de nível 0 (preces) e 1º nível. A cada dois níveis de clérigo seguintes, pode lançar magias um nível acima: no 3º nível lança magias de 2º nível, no 5º nível de 3º nível e assim por diante até o 17º nível, quando pode lançar magias de 9º nível.\n• Habilidade-chave: Sabedoria (CD 10 + nível da magia + mod. Sabedoria).\n• Magias Conhecidas: você recebe 4 preces (nível 0) e 1 + seu modificador de Sabedoria magias de 1º nível. Cada vez que avançar de nível, aprende três novas magias de qualquer nível que possa lançar.\n• Pontos de Magia: você tem 1 + modificador de Sabedoria PM no 1º nível e recebe 3 PM por nível seguinte.\n• Preparação de Magia: você precisa preparar suas magias com antecedência, passando uma hora por dia rezando para sua divindade e gastando seus PM com as magias que deseja disponíveis durante o dia."
       },
       {
         "nivel": 1,
         "nome": "Poço de Sabedoria",
-        "descricao": "Você adiciona seu modificador de Sabedoria (além do modificador de Inteligência) para determinar seus pontos de perícia treinadas (4 + mod. Int + mod. Sab)."
+        "descricao": "Você pode fazer testes de qualquer perícia de Conhecimento como se fosse treinado nela, com um bônus igual a seu nível + modificador de Inteligência."
       },
       {
         "nivel": 3,
         "nome": "Canalizar Energia (2d6)",
-        "descricao": "O dano ou cura de sua canalização de energia aumenta para 2d6."
+        "descricao": "O poder de cura ou dano da sua canalização de energia aumenta para 2d6."
       },
       {
         "nivel": 4,
         "nome": "Em Casa (Magia Gratuita)",
-        "descricao": "Dentro de seu mosteiro ou templo (ou qualquer templo de sua divindade), você pode lançar magias divinas de até 3º nível sem gastar pontos de magia (PM)."
+        "descricao": "O clérigo enclausurado sente-se em casa quando está em seu templo, e lá consegue seu melhor desempenho. No 4º nível, uma vez por dia, você pode lançar uma magia preparada sem perdê-la. Esta habilidade funciona apenas quando você está em um templo de seu deus."
       },
       {
         "nivel": 5,
         "nome": "Canalizar Energia (3d6)",
-        "descricao": "O poder de canalizar energia aumenta para 3d6."
+        "descricao": "O poder de cura ou dano da sua canalização de energia aumenta para 3d6."
       },
       {
         "nivel": 5,
         "nome": "Poder Divino",
-        "descricao": "Você recebe um poder concedido adicional de sua divindade."
+        "descricao": "Você recebe outro talento adicional de magia ou de poder concedido."
       },
       {
         "nivel": 6,
         "nome": "Gestor do Templo (+4 em uma Perícia)",
-        "descricao": "Você recebe um bônus de +4 em uma perícia de classe à sua escolha."
+        "descricao": "A partir do 6º nível, você é responsável por um setor de um templo, igreja ou lugar sagrado (como a biblioteca, o relicário ou a cozinha). Deve dedicar pelo menos 4 horas por dia a esse trabalho (ou arranjar um substituto temporário caso se ausente), recebendo abrigo e alimentação gratuitos no templo e um bônus de +4 em uma perícia à sua escolha relacionada com suas tarefas (o mestre tem a palavra final)."
       },
       {
         "nivel": 7,
         "nome": "Canalizar Energia (4d6)",
-        "descricao": "O poder de canalizar energia aumenta para 4d6."
+        "descricao": "O poder de cura ou dano da sua canalização de energia aumenta para 4d6."
       },
       {
         "nivel": 9,
         "nome": "Canalizar Energia (5d6)",
-        "descricao": "O poder de canalizar energia aumenta para 5d6."
+        "descricao": "O poder de cura ou dano da sua canalização de energia aumenta para 5d6."
       },
       {
         "nivel": 10,
         "nome": "Poder Divino",
-        "descricao": "Você recebe um poder concedido adicional de sua divindade."
+        "descricao": "Você recebe outro talento adicional de magia ou de poder concedido."
       },
       {
         "nivel": 11,
         "nome": "Canalizar Energia (6d6)",
-        "descricao": "O poder de canalizar energia aumenta para 6d6."
+        "descricao": "O poder de cura ou dano da sua canalização de energia aumenta para 6d6."
       },
       {
         "nivel": 11,
         "nome": "Em Casa (CD +2)",
-        "descricao": "Dentro de seu templo, a CD dos testes de resistência contra todas as suas magias aumenta em +2."
+        "descricao": "Quando está em um templo de seu deus, a CD para resistir às suas magias aumenta em +2."
       },
       {
         "nivel": 12,
         "nome": "Gestor do Templo (+4 em Perícias de Classe)",
-        "descricao": "O bônus de +4 passa a se aplicar a todas as suas perícias de classe."
+        "descricao": "A partir do 12º nível, você se torna responsável por uma pequena capela, com seis a vinte seguidores e subalternos responsáveis por diferentes setores, e recebe um bônus de +4 em todas as suas perícias de classe."
       },
       {
         "nivel": 13,
         "nome": "Canalizar Energia (7d6)",
-        "descricao": "O poder de canalizar energia aumenta para 7d6."
+        "descricao": "O poder de cura ou dano da sua canalização de energia aumenta para 7d6."
       },
       {
         "nivel": 15,
         "nome": "Canalizar Energia (8d6)",
-        "descricao": "O poder de canalizar energia aumenta para 8d6."
+        "descricao": "O poder de cura ou dano da sua canalização de energia aumenta para 8d6."
       },
       {
         "nivel": 15,
         "nome": "Poder Divino",
-        "descricao": "Você recebe um poder concedido adicional de sua divindade."
+        "descricao": "Você recebe outro talento adicional de magia ou de poder concedido."
       },
       {
         "nivel": 17,
         "nome": "Canalizar Energia (9d6)",
-        "descricao": "O poder de canalizar energia aumenta para 9d6."
+        "descricao": "O poder de cura ou dano da sua canalização de energia aumenta para 9d6."
       },
       {
         "nivel": 18,
         "nome": "Gestor do Templo (Escolher 20)",
-        "descricao": "Você pode escolher 20 em testes de perícias de classe sem gastar tempo adicional."
+        "descricao": "A partir do 18º nível, você fica responsável por um grande templo, com cinquenta seguidores ou mais e uma grande equipe de subalternos para cada setor. Uma vez por dia, pode escolher 20 em qualquer teste de perícia."
       },
       {
         "nivel": 19,
         "nome": "Canalizar Energia (10d6)",
-        "descricao": "O poder de canalizar energia atinge 10d6."
+        "descricao": "O poder de cura ou dano da sua canalização de energia aumenta para 10d6."
       },
       {
         "nivel": 20,
         "nome": "Em Casa (Magias Gratuitas)",
-        "descricao": "Dentro de seu templo, todas as suas magias divinas podem ser lançadas sem gastar pontos de magia (PM)."
+        "descricao": "Quando está em um templo de seu deus, você pode lançar quaisquer magias preparadas sem perdê-las. Magias com duração maior que instantânea lançadas dessa forma são dissipadas assim que você sai do templo."
       },
       {
         "nivel": 20,
         "nome": "Poder Divino",
-        "descricao": "Você recebe um poder concedido adicional de sua divindade."
+        "descricao": "Você recebe outro talento adicional de magia ou de poder concedido."
       }
     ],
     "pmInicial": "1 + mod. Sabedoria",
