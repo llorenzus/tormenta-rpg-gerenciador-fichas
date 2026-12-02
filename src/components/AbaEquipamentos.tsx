@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import {
+  Alert,
   LayoutChangeEvent,
   ScrollView,
   StyleSheet,
@@ -31,6 +32,11 @@ import {
   obterModAtributo,
 } from '../models/ficha';
 import { COLORS } from '../theme/colors';
+import {
+  montarFormulaD20ComBonus,
+  normalizarFormulaDanoArma,
+  SolicitacaoRolagemRapida,
+} from '../utils/animacaoDadosUtils';
 import { CampoInteiro, CampoTexto, SecaoHeader } from './CommonInput';
 import { CompendioModal } from './CompendioModal';
 import { ModalPoderesArma, PoderArmaSelecionado } from './ModalPoderesArma';
@@ -38,9 +44,10 @@ import { ModalPoderesArma, PoderArmaSelecionado } from './ModalPoderesArma';
 interface Props {
   ficha: FichaPersonagem;
   onChange: (nova: FichaPersonagem) => void;
+  onRolarRapido?: (solicitacao: SolicitacaoRolagemRapida) => void;
 }
 
-export const AbaEquipamentos: React.FC<Props> = ({ ficha, onChange }) => {
+export const AbaEquipamentos: React.FC<Props> = ({ ficha, onChange, onRolarRapido }) => {
   const [compendioAberto, setCompendioAberto] = useState(false);
   const [modalPoderesArmaId, setModalPoderesArmaId] = useState<string | null>(null);
   const { width: windowWidth } = useWindowDimensions();
@@ -413,6 +420,53 @@ export const AbaEquipamentos: React.FC<Props> = ({ ficha, onChange }) => {
                         {` = ${formatarModificador(totalCalculado)} no Ataque`}
                       </Text>
                     </View>
+
+                    {/* Botões de rolagem rápida 1 toque: Acerto e Dano */}
+                    {onRolarRapido && (
+                      <View style={styles.armaRollRow}>
+                        <TouchableOpacity
+                          style={styles.btnRolarAcerto}
+                          onPress={() =>
+                            onRolarRapido({
+                              origem: `Acerto: ${arma.nome.trim() || 'Arma'}`,
+                              formula: montarFormulaD20ComBonus(totalCalculado),
+                            })
+                          }
+                          activeOpacity={0.8}
+                          accessibilityRole="button"
+                          accessibilityLabel={`Rolar Acerto de ${arma.nome.trim() || 'Arma'}`}
+                        >
+                          <Text style={styles.btnRolarAcertoText}>
+                            🎲 Acerto ({formatarModificador(totalCalculado)})
+                          </Text>
+                        </TouchableOpacity>
+
+                        <TouchableOpacity
+                          style={styles.btnRolarDano}
+                          onPress={() => {
+                            const formulaDano = normalizarFormulaDanoArma(arma.dano);
+                            if (!formulaDano) {
+                              Alert.alert(
+                                'Dano não informado',
+                                'Preencha o campo Dano da arma com uma fórmula de dados válida (ex: 1d8+4) para rolar.'
+                              );
+                              return;
+                            }
+                            onRolarRapido({
+                              origem: `Dano: ${arma.nome.trim() || 'Arma'}`,
+                              formula: formulaDano,
+                            });
+                          }}
+                          activeOpacity={0.8}
+                          accessibilityRole="button"
+                          accessibilityLabel={`Rolar Dano de ${arma.nome.trim() || 'Arma'}`}
+                        >
+                          <Text style={styles.btnRolarDanoText}>
+                            🎲 Dano{arma.dano.trim() ? ` (${arma.dano.trim()})` : ''}
+                          </Text>
+                        </TouchableOpacity>
+                      </View>
+                    )}
                   </View>
 
                   {/* Outros Bônus e Dano */}
@@ -1228,6 +1282,43 @@ const styles = StyleSheet.create({
     color: COLORS.text,
     marginTop: 3,
     lineHeight: 15,
+  },
+  armaRollRow: {
+    flexDirection: 'row',
+    gap: 8,
+    marginTop: 8,
+  },
+  btnRolarAcerto: {
+    flex: 1,
+    backgroundColor: COLORS.primary,
+    borderWidth: 1,
+    borderColor: COLORS.gold,
+    borderRadius: 8,
+    paddingVertical: 8,
+    paddingHorizontal: 10,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  btnRolarAcertoText: {
+    color: COLORS.white,
+    fontSize: 12.5,
+    fontWeight: 'bold',
+  },
+  btnRolarDano: {
+    flex: 1,
+    backgroundColor: COLORS.surface,
+    borderWidth: 1.5,
+    borderColor: COLORS.primary,
+    borderRadius: 8,
+    paddingVertical: 8,
+    paddingHorizontal: 10,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  btnRolarDanoText: {
+    color: COLORS.primary,
+    fontSize: 12.5,
+    fontWeight: 'bold',
   },
 });
 

@@ -1,0 +1,662 @@
+import { describe, it } from 'node:test';
+import assert from 'node:assert';
+import fs from 'node:fs';
+import path from 'node:path';
+import { criarNovaFichaPadrao, FichaPersonagem } from '../src/models/ficha';
+import { MesaCampanha, MembroSessao, RolagemSessao, extrairResumoMembroDaFicha } from '../src/models/sessao';
+import {
+  DEBOUNCE_ESPELHAMENTO_MS,
+  MAX_SESSOES_PERSISTIDAS_LOCAL,
+  SessaoAtivaManager,
+  SessionServiceAdapter,
+  StorageAssincronoLeve,
+  TIMEOUT_BACKGROUND_MS,
+  TIMEOUT_INATIVIDADE_MS,
+  TimerAdapter,
+  carregarMapaUltimaFichaPorSessao,
+  determinarPapelNaMesa,
+  gerarHashResumoCombate,
+  obterUltimaFichaDaSessao,
+  removerUltimaFichaDaSessao,
+  salvarUltimaFichaDaSessao,
+} from '../src/services/sessaoAtivaManager';
+import { NovaRolagemSessaoInput, OpcoesObservarRolagens } from '../src/services/sessionService';
+
+// ========================================================
+// Helpers determinísticos (Fake Clock, Fake Storage e Fake Firestore Service)
+// ========================================================
+
+function criarFakeStorage(): StorageAssincronoLeve & { dados: Map<string, string> } {
+  const dados = new Map<string, string>();
+  return {
+    dados,
+    async getItem(key: string) {
+      return dados.has(key) ? dados.get(key)! : null;
+    },
+    async setItem(key: string, value: string) {
+      dados.set(key, value);
+    },
+    async removeItem(key: string) {
+      dados.delete(key);
+    },
+  };
+}
+
+interface FakeTimerTask {
+  id: number;
+  runAt: number;
+  fn: () => void;
+  cancelled: boolean;
+}
+
+function criarFakeTimers(inicio = 1_700_000_000_000) {
+  let tempoAtual = inicio;
+  let proximoId = 1;
+  const tarefas: FakeTimerTask[] = [];
+
+  const adapter: TimerAdapter = {
+    now: () => tempoAtual,
+    setTimeout: (fn: () => void, ms: number) => {
+      const id = proximoId++;
+      tarefas.push({ id, runAt: tempoAtual + ms, fn, cancelled: false });
+      return id as unknown as ReturnType<typeof setTimeout>;
+    },
+    clearTimeout: (handle: ReturnType<typeof setTimeout>) => {
+      const id = handle as unknown as number;
+      const tarefa = tarefas.find((t) => t.id === id);
+      if (tarefa) tarefa.cancelled = true;
+    },
+  };
+
+  function avancarTempo(ms: number) {
+    const alvo = tempoAtual + ms;
+    while (true) {
+      const pendentes = tarefas
+        .filter((t) => !t.cancelled && t.runAt <= alvo)
+        .sort((a, b) => a.runAt - b.runAt || a.id - b.id);
+      if (pendentes.length === 0) break;
+      const proxima = pendentes[0];
+      proxima.cancelled = true;
+      tempoAtual = proxima.runAt;
+      proxima.fn();
+    }
+    tempoAtual = alvo;
+  }
+
+  function saltarRelogioSemDispararTimers(ms: number) {
+    tempoAtual += ms;
+  }
+
+  return { adapter, avancarTempo, saltarRelogioSemDispararTimers, getNow: () => tempoAtual };
+}
+
+function criarFakeSessionService() {
+  const callbacksSessao: Array<(mesa: MesaCampanha | null) => void> = [];
+  const callbacksMembros: Array<(membros: MembroSessao[]) => void> = [];
+  const callbacksRolagens: Array<(rolagens: RolagemSessao[]) => void> = [];
+  const opcoesRolagensRecebidas: Array<OpcoesObservarRolagens | undefined> = [];
+
+  const contadores = {
+    observarSessao: 0,
+    observarMembros: 0,
+    observarRolagens: 0,
+    unsubSessao: 0,
+    unsubMembros: 0,
+    unsubRolagens: 0,
+    atualizarResumoCalls: [] as Array<{ sessionId: string; uid: string; resumo: Partial<MembroSessao> }>,
+    presencaCalls: [] as Array<{ sessionId: string; uid: string; online: boolean }>,
+    alterarStatusCalls: [] as Array<{ sessionId: string; status: 'ao_vivo' | 'pausada' }>,
+    enviarRolagemCalls: [] as Array<{ sessionId: string; rolagem: NovaRolagemSessaoInput }>,
+    entrarCodigoCalls: 0,
+  };
+
+  let listenersAtivos = 0;
+
+  const adapter: SessionServiceAdapter = {
+    observarSessao: (_sessionId, cb) => {
+      contadores.observarSessao += 1;
+      listenersAtivos += 1;
+      callbacksSessao.push(cb);
+      let ativo = true;
+      return () => {
+        if (!ativo) return;
+        ativo = false;
+        contadores.unsubSessao += 1;
+        listenersAtivos -= 1;
+      };
+    },
+    observarMembrosSessao: (_sessionId, cb) => {
+      contadores.observarMembros += 1;
+      listenersAtivos += 1;
+      callbacksMembros.push(cb);
+      let ativo = true;
+      return () => {
+        if (!ativo) return;
+        ativo = false;
+        contadores.unsubMembros += 1;
+        listenersAtivos -= 1;
+      };
+    },
+    observarRolagensSessao: (_sessionId, cb, _limite, opcoes) => {
+      contadores.observarRolagens += 1;
+      listenersAtivos += 1;
+      callbacksRolagens.push(cb);
+      opcoesRolagensRecebidas.push(opcoes);
+      let ativo = true;
+      return () => {
+        if (!ativo) return;
+        ativo = false;
+        contadores.unsubRolagens += 1;
+        listenersAtivos -= 1;
+      };
+    },
+    atualizarResumoMembroSessao: async (sessionId, uid, resumo) => {
+      contadores.atualizarResumoCalls.push({ sessionId, uid, resumo });
+    },
+    definirPresencaMembroSessao: async (sessionId, uid, online) => {
+      contadores.presencaCalls.push({ sessionId, uid, online });
+    },
+    alterarStatusSessao: async (sessionId, status) => {
+      contadores.alterarStatusCalls.push({ sessionId, status });
+    },
+    entrarMesaPorCodigo: async (user, codigo, ficha) => {
+      contadores.entrarCodigoCalls += 1;
+      const mesa = criarMesaExemplo({ codigoConvite: codigo });
+      return {
+        mesa,
+        membro: ficha ? extrairResumoMembroDaFicha(ficha, user.uid, user.displayName || 'Jogador') : undefined,
+      };
+    },
+    enviarRolagemSessao: async (sessionId, rolagem) => {
+      contadores.enviarRolagemCalls.push({ sessionId, rolagem });
+      return {
+        ...rolagem,
+        id: 'roll-mock-1',
+        criadoEm: Date.now(),
+      };
+    },
+  };
+
+  return {
+    adapter,
+    contadores,
+    opcoesRolagensRecebidas,
+    getListenersAtivos: () => listenersAtivos,
+    emitirSessao: (mesa: MesaCampanha | null) => {
+      const ultima = callbacksSessao[callbacksSessao.length - 1];
+      ultima?.(mesa);
+    },
+    emitirMembros: (membros: MembroSessao[]) => {
+      const ultima = callbacksMembros[callbacksMembros.length - 1];
+      ultima?.(membros);
+    },
+    emitirRolagens: (rolagens: RolagemSessao[]) => {
+      const ultima = callbacksRolagens[callbacksRolagens.length - 1];
+      ultima?.(rolagens);
+    },
+  };
+}
+
+function criarMesaExemplo(override?: Partial<MesaCampanha>): MesaCampanha {
+  return {
+    id: 'mesa-1',
+    nome: 'Guerra Artoniana',
+    codigoConvite: 'TRPG-4F9K',
+    mestreUid: 'uid-mestre',
+    mestreNome: 'Mestre',
+    status: 'ao_vivo',
+    participantesUids: ['uid-jogador'],
+    criadaEm: 1_700_000_000_000,
+    atualizadaEm: 1_700_000_000_000,
+    ...override,
+  };
+}
+
+function criarFichaExemplo(id = 'ficha-1', nome = 'Valeros'): FichaPersonagem {
+  const base = criarNovaFichaPadrao();
+  return {
+    ...base,
+    id,
+    nomePersonagem: nome,
+    pvTotal: 30,
+    pvAtual: 25,
+    pmTotal: 12,
+    pmAtual: 10,
+    peTotal: 5,
+    peAtual: 5,
+  };
+}
+
+// ========================================================
+// Testes
+// ========================================================
+
+describe('sessaoAtivaManager - Constantes, Papéis e Persistência Local Leve', () => {
+  it('deve manter os tempos obrigatórios das travas de economia de cota', () => {
+    assert.strictEqual(TIMEOUT_INATIVIDADE_MS, 2 * 60 * 60 * 1000);
+    assert.strictEqual(TIMEOUT_BACKGROUND_MS, 3 * 60 * 1000);
+    assert.strictEqual(DEBOUNCE_ESPELHAMENTO_MS, 800);
+  });
+
+  it('deve determinar corretamente o papel na mesa (mestre vs jogador)', () => {
+    const mesa = criarMesaExemplo();
+    assert.strictEqual(determinarPapelNaMesa(mesa, 'uid-mestre'), 'mestre');
+    assert.strictEqual(determinarPapelNaMesa(mesa, 'uid-jogador'), 'jogador');
+    assert.strictEqual(determinarPapelNaMesa(null, 'uid-jogador'), null);
+    assert.strictEqual(determinarPapelNaMesa(mesa, ''), null);
+  });
+
+  it('deve persistir, recuperar e remover o último characterId por sessionId com limite LRU', async () => {
+    const storage = criarFakeStorage();
+
+    await salvarUltimaFichaDaSessao('mesa-1', 'char-a', storage);
+    await salvarUltimaFichaDaSessao('mesa-2', 'char-b', storage);
+
+    assert.strictEqual(await obterUltimaFichaDaSessao('mesa-1', storage), 'char-a');
+    assert.strictEqual(await obterUltimaFichaDaSessao('mesa-2', storage), 'char-b');
+    assert.strictEqual(await obterUltimaFichaDaSessao('mesa-inexistente', storage), null);
+
+    await removerUltimaFichaDaSessao('mesa-1', storage);
+    assert.strictEqual(await obterUltimaFichaDaSessao('mesa-1', storage), null);
+
+    // Testa limite máximo de sessões salvas (política LRU leve)
+    for (let i = 0; i < MAX_SESSOES_PERSISTIDAS_LOCAL + 10; i++) {
+      await salvarUltimaFichaDaSessao(`mesa-lru-${i}`, `char-${i}`, storage);
+    }
+    const mapaFinal = await carregarMapaUltimaFichaPorSessao(storage);
+    assert.strictEqual(Object.keys(mapaFinal).length, MAX_SESSOES_PERSISTIDAS_LOCAL);
+    assert.strictEqual(mapaFinal[`mesa-lru-${MAX_SESSOES_PERSISTIDAS_LOCAL + 9}`], `char-${MAX_SESSOES_PERSISTIDAS_LOCAL + 9}`);
+  });
+
+  it('deve restaurar automaticamente o último characterId ao reentrar na mesma sessão sem escolher ficha', async () => {
+    const storage = criarFakeStorage();
+    const timers = criarFakeTimers();
+    const fakeService = criarFakeSessionService();
+
+    const manager = new SessaoAtivaManager({
+      storage,
+      timers: timers.adapter,
+      sessionService: fakeService.adapter,
+    });
+    manager.definirUsuario({ uid: 'uid-jogador', displayName: 'Lorenzo' });
+
+    const mesa = criarMesaExemplo();
+    const ficha = criarFichaExemplo('ficha-guerreiro', 'Tordek');
+
+    // Primeira semana: jogador escolhe a ficha
+    await manager.entrarNaSessao(mesa, { fichaSelecionada: ficha });
+    assert.strictEqual(manager.getEstado().fichaVinculadaId, 'ficha-guerreiro');
+    await manager.sairDaSessao();
+
+    // Segunda semana: jogador entra sem passar fichaSelecionada
+    await manager.entrarNaSessao(mesa, { fichasLocais: [ficha] });
+    assert.strictEqual(manager.getEstado().fichaVinculadaId, 'ficha-guerreiro');
+    assert.strictEqual(manager.getEstado().estadoConexao, 'conectado');
+    assert.strictEqual(fakeService.getListenersAtivos(), 3);
+    assert.strictEqual(fakeService.opcoesRolagensRecebidas[fakeService.opcoesRolagensRecebidas.length - 1]?.ehMestre, false);
+    assert.strictEqual(fakeService.opcoesRolagensRecebidas[fakeService.opcoesRolagensRecebidas.length - 1]?.usuarioUid, 'uid-jogador');
+
+    manager.destruir();
+  });
+});
+
+describe('sessaoAtivaManager - Zero Chamadas Fora de Sessão', () => {
+  it('não deve fazer NENHUMA chamada ao sessionService quando não houver sessão ativa', async () => {
+    const timers = criarFakeTimers();
+    const fakeService = criarFakeSessionService();
+    const manager = new SessaoAtivaManager({
+      timers: timers.adapter,
+      sessionService: fakeService.adapter,
+    });
+    manager.definirUsuario({ uid: 'uid-jogador', displayName: 'Lorenzo' });
+
+    const ficha = criarFichaExemplo();
+    manager.agendarEspelhamentoFicha({ ...ficha, pvAtual: 10 });
+    timers.avancarTempo(5000);
+    await manager.flushEspelhamentoFicha({ ...ficha, pvAtual: 5 });
+    manager.registrarAtividade();
+    manager.aoIrParaSegundoPlano();
+    timers.avancarTempo(TIMEOUT_BACKGROUND_MS + 10_000);
+    manager.aoVoltarParaPrimeiroPlano();
+    const rollResult = await manager.enviarRolagem({
+      autorUid: 'uid-jogador',
+      autorNome: 'Lorenzo',
+      personagemNome: 'Valeros',
+      origem: 'Ataque',
+      formula: '1d20+5',
+      dados: [{ lados: 20, resultado: 15, sinal: 1 }],
+      modificador: 5,
+      total: 20,
+      critico: false,
+      falhaCritica: false,
+      secreta: false,
+    });
+
+    assert.strictEqual(rollResult, null);
+    assert.strictEqual(fakeService.contadores.observarSessao, 0);
+    assert.strictEqual(fakeService.contadores.observarMembros, 0);
+    assert.strictEqual(fakeService.contadores.observarRolagens, 0);
+    assert.strictEqual(fakeService.contadores.atualizarResumoCalls.length, 0);
+    assert.strictEqual(fakeService.contadores.presencaCalls.length, 0);
+    assert.strictEqual(fakeService.contadores.enviarRolagemCalls.length, 0);
+    assert.strictEqual(fakeService.getListenersAtivos(), 0);
+  });
+});
+
+describe('sessaoAtivaManager - Trava 1 (Fim de Sessão pelo Mestre)', () => {
+  it('deve chamar unsubscribe() em todos os listeners imediatamente ao detectar mesa.status === pausada', async () => {
+    const timers = criarFakeTimers();
+    const fakeService = criarFakeSessionService();
+    const manager = new SessaoAtivaManager({
+      timers: timers.adapter,
+      sessionService: fakeService.adapter,
+    });
+    manager.definirUsuario({ uid: 'uid-jogador', displayName: 'Lorenzo' });
+
+    const mesa = criarMesaExemplo({ status: 'ao_vivo' });
+    const ficha = criarFichaExemplo();
+
+    await manager.entrarNaSessao(mesa, { fichaSelecionada: ficha });
+    assert.strictEqual(manager.getEstado().estadoConexao, 'conectado');
+    assert.strictEqual(fakeService.getListenersAtivos(), 3);
+    const writesAntes = fakeService.contadores.atualizarResumoCalls.length;
+
+    // Mestre altera status para 'pausada'
+    fakeService.emitirSessao({ ...mesa, status: 'pausada' });
+
+    assert.strictEqual(fakeService.getListenersAtivos(), 0);
+    assert.strictEqual(fakeService.contadores.unsubSessao, 1);
+    assert.strictEqual(fakeService.contadores.unsubMembros, 1);
+    assert.strictEqual(fakeService.contadores.unsubRolagens, 1);
+    assert.strictEqual(manager.getEstado().estadoConexao, 'encerrada_mestre');
+    assert.ok(manager.getEstado().avisoSessao?.includes('pausada pelo Mestre'));
+
+    // Edições na ficha após encerramento não devem mais enviar nada ao Firestore
+    manager.agendarEspelhamentoFicha({ ...ficha, pvAtual: 1 });
+    timers.avancarTempo(5000);
+    assert.strictEqual(fakeService.contadores.atualizarResumoCalls.length, writesAntes);
+  });
+
+  it('não deve abrir listeners se a mesa já estiver pausada na entrada', async () => {
+    const timers = criarFakeTimers();
+    const fakeService = criarFakeSessionService();
+    const manager = new SessaoAtivaManager({
+      timers: timers.adapter,
+      sessionService: fakeService.adapter,
+    });
+    manager.definirUsuario({ uid: 'uid-jogador', displayName: 'Lorenzo' });
+
+    await manager.entrarNaSessao(criarMesaExemplo({ status: 'pausada' }));
+
+    assert.strictEqual(fakeService.contadores.observarSessao, 0);
+    assert.strictEqual(fakeService.contadores.observarMembros, 0);
+    assert.strictEqual(fakeService.contadores.observarRolagens, 0);
+    assert.strictEqual(manager.getEstado().estadoConexao, 'encerrada_mestre');
+  });
+});
+
+describe('sessaoAtivaManager - Trava 2 (Timeout de Inatividade — 2 horas)', () => {
+  it('deve desconectar todos os listeners após 2 horas sem atividade e reconectar ao acionar reconectar()', async () => {
+    const timers = criarFakeTimers();
+    const fakeService = criarFakeSessionService();
+    const manager = new SessaoAtivaManager({
+      timers: timers.adapter,
+      sessionService: fakeService.adapter,
+    });
+    manager.definirUsuario({ uid: 'uid-jogador', displayName: 'Lorenzo' });
+
+    const mesa = criarMesaExemplo();
+    await manager.entrarNaSessao(mesa);
+    assert.strictEqual(fakeService.getListenersAtivos(), 3);
+
+    // Após 1h50m ainda conectado; atividade reseta o timer de 2 horas
+    timers.avancarTempo(110 * 60 * 1000);
+    assert.strictEqual(manager.getEstado().estadoConexao, 'conectado');
+    manager.registrarAtividade();
+
+    // Mais 1h50m após o reset: ainda conectado!
+    timers.avancarTempo(110 * 60 * 1000);
+    assert.strictEqual(manager.getEstado().estadoConexao, 'conectado');
+    assert.strictEqual(fakeService.getListenersAtivos(), 3);
+
+    // Mais 10 minutos (completa 2 horas desde a última atividade): Trava 2 dispara!
+    timers.avancarTempo(10 * 60 * 1000);
+    assert.strictEqual(manager.getEstado().estadoConexao, 'pausado_inatividade');
+    assert.strictEqual(manager.getEstado().avisoSessao, 'Conexão pausada por inatividade');
+    assert.strictEqual(fakeService.getListenersAtivos(), 0);
+
+    // Voltar para primeiro plano NÃO reconecta automaticamente estado de inatividade (exige clique em Reconectar)
+    manager.aoVoltarParaPrimeiroPlano();
+    assert.strictEqual(manager.getEstado().estadoConexao, 'pausado_inatividade');
+    assert.strictEqual(fakeService.getListenersAtivos(), 0);
+
+    // Usuário clica em [Reconectar]
+    await manager.reconectar();
+    assert.strictEqual(manager.getEstado().estadoConexao, 'conectado');
+    assert.strictEqual(fakeService.getListenersAtivos(), 3);
+
+    manager.destruir();
+  });
+});
+
+describe('sessaoAtivaManager - Trava 3 (Segundo Plano > 3 minutos)', () => {
+  it('deve manter conexão se voltar antes de 3 min, pausar após > 3 min e reconectar ao retornar', async () => {
+    const timers = criarFakeTimers();
+    const fakeService = criarFakeSessionService();
+    const manager = new SessaoAtivaManager({
+      timers: timers.adapter,
+      sessionService: fakeService.adapter,
+    });
+    manager.definirUsuario({ uid: 'uid-jogador', displayName: 'Lorenzo' });
+
+    await manager.entrarNaSessao(criarMesaExemplo());
+    assert.strictEqual(fakeService.getListenersAtivos(), 3);
+
+    // Vai para background por 2 minutos e volta -> mantém os mesmos listeners sem reconectar
+    manager.aoIrParaSegundoPlano();
+    timers.avancarTempo(2 * 60 * 1000);
+    manager.aoVoltarParaPrimeiroPlano();
+    assert.strictEqual(manager.getEstado().estadoConexao, 'conectado');
+    assert.strictEqual(fakeService.contadores.observarSessao, 1);
+    assert.strictEqual(fakeService.getListenersAtivos(), 3);
+
+    // Vai para background por > 3 minutos -> pausa listeners
+    manager.aoIrParaSegundoPlano();
+    timers.avancarTempo(TIMEOUT_BACKGROUND_MS + 1000);
+    assert.strictEqual(manager.getEstado().estadoConexao, 'pausado_background');
+    assert.strictEqual(fakeService.getListenersAtivos(), 0);
+
+    // Volta para primeiro plano ('active' / 'visible') -> reconecta automaticamente
+    manager.aoVoltarParaPrimeiroPlano();
+    assert.strictEqual(manager.getEstado().estadoConexao, 'conectado');
+    assert.strictEqual(fakeService.contadores.observarSessao, 2);
+    assert.strictEqual(fakeService.getListenersAtivos(), 3);
+
+    manager.destruir();
+  });
+
+  it('deve lidar com timers suspensos pelo SO em background > 3 minutos ao voltar para active', async () => {
+    const timers = criarFakeTimers();
+    const fakeService = criarFakeSessionService();
+    const manager = new SessaoAtivaManager({
+      timers: timers.adapter,
+      sessionService: fakeService.adapter,
+    });
+    manager.definirUsuario({ uid: 'uid-jogador', displayName: 'Lorenzo' });
+
+    await manager.entrarNaSessao(criarMesaExemplo());
+    manager.aoIrParaSegundoPlano();
+    // Simula Android Doze congelando setTimeout por 5 minutos
+    timers.saltarRelogioSemDispararTimers(5 * 60 * 1000);
+    manager.aoVoltarParaPrimeiroPlano();
+
+    assert.strictEqual(manager.getEstado().estadoConexao, 'conectado');
+    assert.strictEqual(fakeService.contadores.observarSessao, 2);
+    assert.strictEqual(fakeService.getListenersAtivos(), 3);
+
+    manager.destruir();
+  });
+});
+
+describe('sessaoAtivaManager - Espelhamento de Ficha (Debounce 800ms + Hash de Combate)', () => {
+  it('deve ignorar campos não-combate, ignorar outra ficha e agrupar mudanças de combate com debounce de 800ms', async () => {
+    const timers = criarFakeTimers();
+    const fakeService = criarFakeSessionService();
+    const manager = new SessaoAtivaManager({
+      timers: timers.adapter,
+      sessionService: fakeService.adapter,
+    });
+    manager.definirUsuario({ uid: 'uid-jogador', displayName: 'Lorenzo' });
+
+    const fichaVinculada = criarFichaExemplo('ficha-vinculada', 'Valeros');
+    const outraFicha = criarFichaExemplo('ficha-outra', 'Merisiel');
+
+    await manager.entrarNaSessao(criarMesaExemplo(), { fichaSelecionada: fichaVinculada });
+    // Entrada já enviou resumo inicial 1 vez
+    assert.strictEqual(fakeService.contadores.atualizarResumoCalls.length, 1);
+
+    // 1. Alterar OUTRA ficha -> zero envios
+    manager.agendarEspelhamentoFicha({ ...outraFicha, pvAtual: 1 });
+    timers.avancarTempo(2000);
+    assert.strictEqual(fakeService.contadores.atualizarResumoCalls.length, 1);
+
+    // 2. Alterar campo narrativo/cadastral (não-combate) na ficha vinculada -> mesmo hash -> zero envios
+    manager.agendarEspelhamentoFicha({
+      ...fichaVinculada,
+      divindade: 'Valkaria',
+      tendencia: 'Caótico e Bom',
+      tibares: '150 TO',
+      idade: '28',
+    });
+    timers.avancarTempo(2000);
+    assert.strictEqual(fakeService.contadores.atualizarResumoCalls.length, 1);
+
+    // 3. Alterar PV e reverter para o valor original antes de 800ms -> zero envios
+    manager.agendarEspelhamentoFicha({ ...fichaVinculada, pvAtual: 20 });
+    timers.avancarTempo(300);
+    manager.agendarEspelhamentoFicha({ ...fichaVinculada, pvAtual: 25 });
+    timers.avancarTempo(1000);
+    assert.strictEqual(fakeService.contadores.atualizarResumoCalls.length, 1);
+
+    // 4. Sequência rápida de 4 alterações de combate em 500ms -> 1 único envio após 800ms da última
+    manager.agendarEspelhamentoFicha({ ...fichaVinculada, pvAtual: 24 });
+    timers.avancarTempo(200);
+    manager.agendarEspelhamentoFicha({ ...fichaVinculada, pvAtual: 20, pmAtual: 8 });
+    timers.avancarTempo(200);
+    manager.agendarEspelhamentoFicha({ ...fichaVinculada, pvAtual: 18, pmAtual: 7, peAtual: 4 });
+    timers.avancarTempo(799);
+    // Com 799ms ainda não disparou!
+    assert.strictEqual(fakeService.contadores.atualizarResumoCalls.length, 1);
+
+    timers.avancarTempo(1);
+    // Exatamente em 800ms envia 1 única vez com os últimos valores
+    assert.strictEqual(fakeService.contadores.atualizarResumoCalls.length, 2);
+    const ultimoEnvio = fakeService.contadores.atualizarResumoCalls[1];
+    assert.strictEqual(ultimoEnvio.sessionId, 'mesa-1');
+    assert.strictEqual(ultimoEnvio.uid, 'uid-jogador');
+    assert.strictEqual(ultimoEnvio.resumo.pvAtual, 18);
+    assert.strictEqual(ultimoEnvio.resumo.pmAtual, 7);
+    assert.strictEqual(ultimoEnvio.resumo.peAtual, 4);
+
+    // 5. Sair da sessão marca presença offline e encerra listeners
+    await manager.sairDaSessao();
+    assert.strictEqual(fakeService.getListenersAtivos(), 0);
+    assert.strictEqual(fakeService.contadores.presencaCalls.length, 1);
+    assert.strictEqual(fakeService.contadores.presencaCalls[0].online, false);
+  });
+
+  it('enviarRolagem deve atualizar rolagensAoVivo imediatamente de forma otimista com criadoEm > entrouEmTimestamp', async () => {
+    const timers = criarFakeTimers(1_700_000_000_000);
+    const fakeService = criarFakeSessionService();
+    const manager = new SessaoAtivaManager({
+      timers: timers.adapter,
+      sessionService: fakeService.adapter,
+    });
+    manager.definirUsuario({ uid: 'uid-jogador', displayName: 'Lorenzo' });
+
+    await manager.entrarNaSessao(criarMesaExemplo());
+    const entrouEm = manager.getEstado().entrouEmTimestamp!;
+
+    const criada = await manager.enviarRolagem({
+      autorUid: 'uid-jogador',
+      autorNome: 'Lorenzo',
+      personagemNome: 'Valeros',
+      origem: 'Ataque',
+      formula: '1d20 + 5',
+      dados: [{ lados: 20, resultado: 19, sinal: 1 }],
+      modificador: 5,
+      total: 24,
+      critico: false,
+      falhaCritica: false,
+      secreta: false,
+    });
+
+    assert.ok(criada);
+    assert.strictEqual(manager.getEstado().rolagensAoVivo.length, 1);
+    assert.strictEqual(manager.getEstado().rolagensAoVivo[0].id, criada.id);
+    assert.ok(
+      (fakeService.contadores.enviarRolagemCalls[0].rolagem.criadoEm ?? 0) > entrouEm,
+      'criadoEm enviado deve ser estritamente maior que entrouEmTimestamp'
+    );
+
+    manager.destruir();
+  });
+
+  it('gerarHashResumoCombate deve ignorar atualizadoEm e ordem das condições', () => {
+    const ficha = criarFichaExemplo();
+    const r1 = extrairResumoMembroDaFicha(ficha, 'u1', 'Jogador', {
+      condicoes: ['Abalado', 'Caído'],
+      atualizadoEm: 1000,
+    });
+    const r2 = extrairResumoMembroDaFicha(ficha, 'u1', 'Jogador', {
+      condicoes: ['Caído', 'Abalado'],
+      atualizadoEm: 99999,
+    });
+    const r3 = extrairResumoMembroDaFicha({ ...ficha, caOutrosBonus: ficha.caOutrosBonus + 2 }, 'u1', 'Jogador', {
+      condicoes: ['Abalado', 'Caído'],
+      atualizadoEm: 1000,
+    });
+
+    assert.strictEqual(gerarHashResumoCombate(r1), gerarHashResumoCombate(r2));
+    assert.notStrictEqual(gerarHashResumoCombate(r1), gerarHashResumoCombate(r3));
+  });
+});
+
+describe('Integração Estrutural da Fase 3 (Hook, Banners, Home e App)', () => {
+  it('useSessaoAtiva.ts deve integrar AppState, visibilitychange e AsyncStorage', () => {
+    const conteudo = fs.readFileSync(
+      path.resolve(__dirname, '..', 'src', 'hooks', 'useSessaoAtiva.ts'),
+      'utf8'
+    );
+    assert.ok(conteudo.includes('AppState.addEventListener'));
+    assert.ok(conteudo.includes('visibilitychange'));
+    assert.ok(conteudo.includes('AsyncStorage'));
+    assert.ok(conteudo.includes('SessaoAtivaManager'));
+  });
+
+  it('BannerSessaoAtiva.tsx deve conter textos das travas e do banner persistente na Home', () => {
+    const conteudo = fs.readFileSync(
+      path.resolve(__dirname, '..', 'src', 'components', 'BannerSessaoAtiva.tsx'),
+      'utf8'
+    );
+    assert.ok(conteudo.includes('🟢 Sessão ativa:'));
+    assert.ok(conteudo.includes('Voltar para a Mesa'));
+    assert.ok(conteudo.includes('Sair'));
+    assert.ok(conteudo.includes('Conexão pausada por inatividade'));
+    assert.ok(conteudo.includes('Reconectar'));
+  });
+
+  it('ListaFichasScreen.tsx e App.tsx devem estar integrados à Sessão Ativa', () => {
+    const home = fs.readFileSync(
+      path.resolve(__dirname, '..', 'src', 'screens', 'ListaFichasScreen.tsx'),
+      'utf8'
+    );
+    const app = fs.readFileSync(path.resolve(__dirname, '..', 'App.tsx'), 'utf8');
+
+    assert.ok(home.includes('BannerSessaoAtivaHome'));
+    assert.ok(app.includes('useSessaoAtiva'));
+    assert.ok(app.includes('BannerEstadoConexaoSessao'));
+    assert.ok(app.includes('agendarEspelhamentoFicha'));
+    assert.ok(app.includes('handleVoltarParaMesa'));
+  });
+});

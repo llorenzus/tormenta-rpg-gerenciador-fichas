@@ -13,6 +13,7 @@ import {
   sincronizarHabilidadesClassePorNivel,
 } from '../models/ficha';
 import { COLORS } from '../theme/colors';
+import { sincronizarTalentosIniciaisDeClasse } from '../utils/talentosIniciaisClasse';
 import { CampoTexto, SecaoHeader } from './CommonInput';
 import { AbaCompendio, CompendioModal } from './CompendioModal';
 
@@ -49,7 +50,7 @@ export const AbaDadosCadastrais: React.FC<Props> = ({ ficha, onChange }) => {
   };
 
   const handleAplicarClasse = (classe: ClasseData) => {
-    onChange(aplicarClasseNaFicha(ficha, classe));
+    onChange(sincronizarTalentosIniciaisDeClasse(aplicarClasseNaFicha(ficha, classe)));
   };
 
 
@@ -88,7 +89,7 @@ export const AbaDadosCadastrais: React.FC<Props> = ({ ficha, onChange }) => {
       };
     }
 
-    onChange(fichaAtualizada);
+    onChange(sincronizarTalentosIniciaisDeClasse(fichaAtualizada));
   };
 
   const handleAlterarNivelClasse = (index: number, delta: number) => {
@@ -141,18 +142,22 @@ export const AbaDadosCadastrais: React.FC<Props> = ({ ficha, onChange }) => {
     if (classesAtuais.length <= 1) {
       // Deixa a única classe vazia com nível 1
       const reset: ClassePersonagem[] = [{ id: gerarId(), nome: '', nivel: 1 }];
-      onChange({
-        ...atualizarClassesFicha(ficha, reset),
-        classe: '',
-        habilidadesClasse: habsAtualizadas,
-      });
+      onChange(
+        sincronizarTalentosIniciaisDeClasse({
+          ...atualizarClassesFicha(ficha, reset),
+          classe: '',
+          habilidadesClasse: habsAtualizadas,
+        })
+      );
       return;
     }
     const novas = classesAtuais.filter((_, i) => i !== index);
-    onChange({
-      ...atualizarClassesFicha(ficha, novas),
-      habilidadesClasse: habsAtualizadas,
-    });
+    onChange(
+      sincronizarTalentosIniciaisDeClasse({
+        ...atualizarClassesFicha(ficha, novas),
+        habilidadesClasse: habsAtualizadas,
+      })
+    );
   };
 
   return (

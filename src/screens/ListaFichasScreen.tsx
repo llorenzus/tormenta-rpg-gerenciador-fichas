@@ -1,9 +1,11 @@
-import React, { useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import {
+  ActivityIndicator,
   Alert,
   FlatList,
   Modal,
   Platform,
+  ScrollView,
   StyleSheet,
   Text,
   TextInput,
@@ -19,13 +21,35 @@ import {
 } from '../models/ficha';
 import { COLORS } from '../theme/colors';
 import { ModalSobre } from '../components/ModalSobre';
+import { BannerSessaoAtivaHome } from '../components/BannerSessaoAtiva';
+import { MesaCampanha } from '../models/sessao';
+import { EstadoConexaoSessao } from '../services/sessaoAtivaManager';
+import {
+  alterarStatusSessao,
+  criarMesaCampanha,
+  listarMinhasMesas,
+} from '../services/sessionService';
 import { abrirCompendioEmJanelaSeparada } from '../utils/janelaCompendio';
 import { User } from 'firebase/auth';
+
+export type AbaHomeKey = 'meus' | 'compartilhados' | 'mesas';
 
 interface Props {
   fichas: FichaPersonagem[];
   fichasCompartilhadas?: FichaPersonagem[];
   usuarioAtual?: User | null;
+  abaInicial?: AbaHomeKey;
+  mesaAtiva?: MesaCampanha | null;
+  estadoConexaoSessao?: EstadoConexaoSessao;
+  onVoltarParaMesa?: () => void;
+  onSairDaSessao?: () => void;
+  onEntrarMesa?: (mesa: MesaCampanha, fichaSelecionada?: FichaPersonagem | null) => Promise<void>;
+  onEntrarMesaPorCodigo?: (
+    codigo: string,
+    fichaSelecionada?: FichaPersonagem | null
+  ) => Promise<MesaCampanha>;
+  onIniciarMesaMestre?: (mesa: MesaCampanha) => Promise<void>;
+  onObterUltimaFichaSalva?: (sessionId: string) => Promise<string | null>;
   onAbrirConta?: () => void;
   onCriarNova: () => void;
   onImportarFicha: () => void;
@@ -39,6 +63,15 @@ export const ListaFichasScreen: React.FC<Props> = ({
   fichas,
   fichasCompartilhadas = [],
   usuarioAtual,
+  abaInicial = 'meus',
+  mesaAtiva = null,
+  estadoConexaoSessao = 'desconectado',
+  onVoltarParaMesa,
+  onSairDaSessao,
+  onEntrarMesa,
+  onEntrarMesaPorCodigo,
+  onIniciarMesaMestre,
+  onObterUltimaFichaSalva,
   onAbrirConta,
   onCriarNova,
   onImportarFicha,
@@ -51,10 +84,187 @@ export const ListaFichasScreen: React.FC<Props> = ({
   const isDesktop = width >= 800;
   const numColumns = width >= 1200 ? 3 : width >= 800 ? 2 : 1;
 
-  const [abaAtiva, setAbaAtiva] = useState<'meus' | 'compartilhados'>('meus');
+  const [abaAtiva, setAbaAtiva] = useState<AbaHomeKey>(abaInicial);
   const [filtroCompartilhados, setFiltroCompartilhados] = useState('');
   const [fichaParaExcluir, setFichaParaExcluir] = useState<FichaPersonagem | null>(null);
   const [sobreVisivel, setSobreVisivel] = useState(false);
+  const [menuMobileAberto, setMenuMobileAberto] = useState(false);
+
+  // Estado exclusivo da aba Mesas Online (carregado sob demanda para economizar cota)
+  const [minhasMesas, setMinhasMesas] = useState<MesaCampanha[]>([]);
+  const [carregandoMesas, setCarregandoMesas] = useState(false);
+  const [erroMesas, setErroMesas] = useState<string | null>(null);
+  const [acaoMesaEmAndamento, setAcaoMesaEmAndamento] = useState(false);
+
+  // Modal Criar Mesa (Mestre)
+  const [modalCriarMesaVisivel, setModalCriarMesaVisivel] = useState(false);
+  const [nomeNovaMesa, setNomeNovaMesa] = useState('');
+  const [erroCriarMesa, setErroCriarMesa] = useState<string | null>(null);
+
+  // Modal Entrar com Código
+  const [modalEntrarCodigoVisivel, setModalEntrarCodigoVisivel] = useState(false);
+  const [codigoConviteInput, setCodigoConviteInput] = useState('');
+  const [fichaSelecionadaCodigoId, setFichaSelecionadaCodigoId] = useState<string | null>(null);
+  const [erroEntrarCodigo, setErroEntrarCodigo] = useState<string | null>(null);
+
+  // Modal Rápido de Seleção de Personagem (1ª entrada ou troca de ficha na campanha)
+  const [mesaParaSelecionarFicha, setMesaParaSelecionarFicha] = useState<MesaCampanha | null>(null);
+  const [ultimaFichaMesaSelecionadaId, setUltimaFichaMesaSelecionadaId] = useState<string | null>(null);
+
+  useEffect(() => {
+    setAbaAtiva(abaInicial);
+  }, [abaInicial]);
+
+  const carregarMesas = useCallback(async () => {
+    if (!usuarioAtual?.uid) {
+      setMinhasMesas([]);
+      setErroMesas(null);
+      return;
+    }
+    setCarregandoMesas(true);
+    setErroMesas(null);
+    try {
+      const lista = await listarMinhasMesas(usuarioAtual.uid);
+      setMinhasMesas(lista);
+    } catch (err: any) {
+      setErroMesas(err?.message || 'Não foi possível carregar suas mesas online.');
+    } finally {
+      setCarregandoMesas(false);
+    }
+  }, [usuarioAtual?.uid]);
+
+  useEffect(() => {
+    if (abaAtiva === 'mesas' && usuarioAtual?.uid) {
+      carregarMesas();
+    }
+  }, [abaAtiva, usuarioAtual?.uid, carregarMesas]);
+
+  const handleCriarMesa = async () => {
+    if (!usuarioAtual?.uid) return;
+    const nomeLimpo = nomeNovaMesa.trim();
+    if (!nomeLimpo) {
+      setErroCriarMesa('Digite um nome para a mesa de campanha.');
+      return;
+    }
+    setAcaoMesaEmAndamento(true);
+    setErroCriarMesa(null);
+    try {
+      const novaMesa = await criarMesaCampanha(usuarioAtual, nomeLimpo);
+      setMinhasMesas((prev) => [novaMesa, ...prev.filter((m) => m.id !== novaMesa.id)]);
+      setNomeNovaMesa('');
+      setModalCriarMesaVisivel(false);
+      if (onIniciarMesaMestre) {
+        await onIniciarMesaMestre(novaMesa);
+      }
+    } catch (err: any) {
+      setErroCriarMesa(err?.message || 'Não foi possível criar a mesa.');
+    } finally {
+      setAcaoMesaEmAndamento(false);
+    }
+  };
+
+  const handleEntrarPorCodigo = async () => {
+    if (!usuarioAtual?.uid || !onEntrarMesaPorCodigo) return;
+    const codigoLimpo = codigoConviteInput.trim();
+    if (!codigoLimpo) {
+      setErroEntrarCodigo('Informe o código de convite fornecido pelo Mestre.');
+      return;
+    }
+    setAcaoMesaEmAndamento(true);
+    setErroEntrarCodigo(null);
+    try {
+      const fichaEscolhida = fichaSelecionadaCodigoId
+        ? fichas.find((f) => f.id === fichaSelecionadaCodigoId) ?? null
+        : null;
+      const mesaEntrou = await onEntrarMesaPorCodigo(codigoLimpo, fichaEscolhida);
+      setMinhasMesas((prev) => [mesaEntrou, ...prev.filter((m) => m.id !== mesaEntrou.id)]);
+      setCodigoConviteInput('');
+      setFichaSelecionadaCodigoId(null);
+      setModalEntrarCodigoVisivel(false);
+    } catch (err: any) {
+      setErroEntrarCodigo(err?.message || 'Código inválido ou não encontrado.');
+    } finally {
+      setAcaoMesaEmAndamento(false);
+    }
+  };
+
+  const handleAbrirMesaCard = async (mesa: MesaCampanha, forcarTrocaFicha = false) => {
+    if (!usuarioAtual?.uid || acaoMesaEmAndamento) return;
+    const ehMestre = mesa.mestreUid === usuarioAtual.uid;
+
+    if (ehMestre) {
+      setAcaoMesaEmAndamento(true);
+      try {
+        if (mesa.status === 'pausada' && onIniciarMesaMestre) {
+          await onIniciarMesaMestre(mesa);
+          setMinhasMesas((prev) =>
+            prev.map((m) => (m.id === mesa.id ? { ...m, status: 'ao_vivo' } : m))
+          );
+        } else if (onEntrarMesa) {
+          await onEntrarMesa(mesa, null);
+        }
+      } catch (err: any) {
+        Alert.alert('Erro na Mesa', err?.message || 'Não foi possível abrir a mesa.');
+      } finally {
+        setAcaoMesaEmAndamento(false);
+      }
+      return;
+    }
+
+    // Jogador: verifica se já existe última ficha salva para esta mesa
+    const ultimaSalvaId = onObterUltimaFichaSalva
+      ? await onObterUltimaFichaSalva(mesa.id)
+      : null;
+    const fichaSalva = ultimaSalvaId
+      ? fichas.find((f) => f.id === ultimaSalvaId && !f.isCompartilhadaComigo) ?? null
+      : null;
+
+    if (forcarTrocaFicha || !fichaSalva) {
+      setUltimaFichaMesaSelecionadaId(ultimaSalvaId);
+      setMesaParaSelecionarFicha(mesa);
+      return;
+    }
+
+    if (onEntrarMesa) {
+      setAcaoMesaEmAndamento(true);
+      try {
+        await onEntrarMesa(mesa, fichaSalva);
+      } catch (err: any) {
+        Alert.alert('Erro ao Entrar', err?.message || 'Não foi possível conectar à mesa.');
+      } finally {
+        setAcaoMesaEmAndamento(false);
+      }
+    }
+  };
+
+  const handleConfirmarFichaNaMesa = async (fichaEscolhida: FichaPersonagem | null) => {
+    const mesa = mesaParaSelecionarFicha;
+    if (!mesa || !onEntrarMesa) return;
+    setAcaoMesaEmAndamento(true);
+    try {
+      setMesaParaSelecionarFicha(null);
+      await onEntrarMesa(mesa, fichaEscolhida);
+    } catch (err: any) {
+      Alert.alert('Erro ao Entrar', err?.message || 'Não foi possível vincular a ficha à mesa.');
+    } finally {
+      setAcaoMesaEmAndamento(false);
+    }
+  };
+
+  const handlePausarMesaCard = async (mesa: MesaCampanha) => {
+    if (!usuarioAtual?.uid || mesa.mestreUid !== usuarioAtual.uid) return;
+    setAcaoMesaEmAndamento(true);
+    try {
+      await alterarStatusSessao(mesa.id, 'pausada');
+      setMinhasMesas((prev) =>
+        prev.map((m) => (m.id === mesa.id ? { ...m, status: 'pausada' } : m))
+      );
+    } catch (err: any) {
+      Alert.alert('Erro ao Pausar', err?.message || 'Não foi possível pausar a mesa.');
+    } finally {
+      setAcaoMesaEmAndamento(false);
+    }
+  };
 
   // Filtro exclusivo para a aba de personagens compartilhados
   const listaCompartilhadosFiltrada = React.useMemo(() => {
@@ -88,6 +298,14 @@ export const ListaFichasScreen: React.FC<Props> = ({
 
   return (
     <View style={styles.container}>
+      {/* Banner persistente de Sessão Online ativa caso o usuário volte para a Home sem sair */}
+      <BannerSessaoAtivaHome
+        mesaAtiva={mesaAtiva}
+        estadoConexao={estadoConexaoSessao}
+        onVoltarParaMesa={onVoltarParaMesa}
+        onSairDaSessao={onSairDaSessao}
+      />
+
       {/* Top Bar Responsiva: Perfeita em Mobile e Desktop */}
       <View style={[styles.topBar, isDesktop ? styles.topBarDesktop : styles.topBarMobile]}>
         <View style={[styles.topBarContent, isDesktop && styles.desktopMaxWidth]}>
@@ -106,92 +324,107 @@ export const ListaFichasScreen: React.FC<Props> = ({
             </Text>
           </View>
 
-          <View style={[styles.topActionsRow, isDesktop ? styles.actionsDesktop : styles.actionsMobile]}>
-            {onAbrirConta && (
-              <TouchableOpacity
-                style={[
-                  styles.btnAction,
-                  styles.btnUserBadge,
-                  isDesktop ? styles.btnUserBadgeDesktop : styles.btnUserBadgeMobile,
-                ]}
-                onPress={onAbrirConta}
-                activeOpacity={0.8}
-                accessibilityLabel="Conta e Perfil"
-              >
-                <Text style={styles.btnUserIcon}>{usuarioAtual ? '👤' : '🔑'}</Text>
-                <Text
-                  style={styles.btnUserText}
-                  numberOfLines={1}
+          {isDesktop ? (
+            <View style={[styles.topActionsRow, styles.actionsDesktop]}>
+              {onAbrirConta && (
+                <TouchableOpacity
+                  style={[
+                    styles.btnAction,
+                    styles.btnUserBadge,
+                    styles.btnUserBadgeDesktop,
+                  ]}
+                  onPress={onAbrirConta}
+                  activeOpacity={0.8}
+                  accessibilityLabel="Conta e Perfil"
                 >
-                  {usuarioAtual
-                    ? usuarioAtual.displayName || usuarioAtual.email?.split('@')[0] || 'Usuário'
-                    : 'Entrar'}
+                  <Text style={styles.btnUserIcon}>{usuarioAtual ? '👤' : '🔑'}</Text>
+                  <Text style={styles.btnUserText} numberOfLines={1}>
+                    {usuarioAtual
+                      ? usuarioAtual.displayName || usuarioAtual.email?.split('@')[0] || 'Usuário'
+                      : 'Entrar'}
+                  </Text>
+                </TouchableOpacity>
+              )}
+
+              <TouchableOpacity
+                style={[styles.btnAction, styles.btnSobreAction]}
+                onPress={() => setSobreVisivel(true)}
+                activeOpacity={0.8}
+                accessibilityLabel="Informações do Aplicativo"
+              >
+                <Text style={styles.btnSobreActionText}>ℹ️</Text>
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                style={[styles.btnAction, styles.btnCompendioDesktop]}
+                onPress={() => {
+                  if (Platform.OS === 'web') {
+                    abrirCompendioEmJanelaSeparada();
+                  } else {
+                    onAbrirCompendio();
+                  }
+                }}
+                activeOpacity={0.8}
+              >
+                <Text style={[styles.btnText, styles.btnTextCompendioDesktop]}>
+                  📖 Compêndio
                 </Text>
               </TouchableOpacity>
-            )}
 
-            <TouchableOpacity
-              style={[styles.btnAction, styles.btnSobreAction]}
-              onPress={() => setSobreVisivel(true)}
-              activeOpacity={0.8}
-              accessibilityLabel="Informações do Aplicativo"
-            >
-              <Text style={styles.btnSobreActionText}>ℹ️</Text>
-            </TouchableOpacity>
+              {abaAtiva === 'meus' && (
+                <>
+                  <TouchableOpacity
+                    style={[styles.btnAction, styles.btnImportarDesktop]}
+                    onPress={onImportarFicha}
+                    activeOpacity={0.8}
+                  >
+                    <Text style={[styles.btnText, styles.btnTextWhiteDesktop]}>
+                      Importar JSON
+                    </Text>
+                  </TouchableOpacity>
 
-            <TouchableOpacity
-              style={[styles.btnAction, isDesktop ? styles.btnCompendioDesktop : styles.btnCompendioMobile]}
-              onPress={() => {
-                if (isDesktop && Platform.OS === 'web') {
-                  abrirCompendioEmJanelaSeparada();
-                } else {
-                  onAbrirCompendio();
-                }
-              }}
-              activeOpacity={0.8}
-            >
-              <Text style={[styles.btnText, isDesktop ? styles.btnTextCompendioDesktop : styles.btnTextCompendioMobile]}>
-                {isDesktop ? '📖 Compêndio' : '📖 Regras'}
-              </Text>
-            </TouchableOpacity>
-
-            {abaAtiva === 'meus' && (
-              <>
-                <TouchableOpacity
-                  style={[styles.btnAction, isDesktop ? styles.btnImportarDesktop : styles.btnImportarMobile]}
-                  onPress={onImportarFicha}
-                  activeOpacity={0.8}
-                >
-                  <Text style={[styles.btnText, isDesktop ? styles.btnTextWhiteDesktop : styles.btnTextWhiteMobile]}>
-                    {isDesktop ? 'Importar JSON' : 'Importar'}
-                  </Text>
-                </TouchableOpacity>
-
-                <TouchableOpacity
-                  style={[styles.btnAction, isDesktop ? styles.btnNovaDesktop : styles.btnNovaMobile]}
-                  onPress={onCriarNova}
-                  activeOpacity={0.8}
-                >
-                  <Text style={[styles.btnText, isDesktop ? styles.btnTextDarkDesktop : styles.btnTextDarkMobile]}>
-                    {isDesktop ? '+ Nova Ficha' : '+ Nova'}
-                  </Text>
-                </TouchableOpacity>
-              </>
-            )}
-          </View>
+                  <TouchableOpacity
+                    style={[styles.btnAction, styles.btnNovaDesktop]}
+                    onPress={onCriarNova}
+                    activeOpacity={0.8}
+                  >
+                    <Text style={[styles.btnText, styles.btnTextDarkDesktop]}>
+                      + Nova Ficha
+                    </Text>
+                  </TouchableOpacity>
+                </>
+              )}
+            </View>
+          ) : (
+            <View style={[styles.topActionsRow, styles.actionsMobile]}>
+              <TouchableOpacity
+                style={styles.btnMenuHamburger}
+                onPress={() => setMenuMobileAberto(true)}
+                activeOpacity={0.8}
+                accessibilityRole="button"
+                accessibilityLabel="Abrir menu principal"
+              >
+                <Text style={styles.btnMenuHamburgerText}>☰</Text>
+              </TouchableOpacity>
+            </View>
+          )}
         </View>
       </View>
 
-      {/* Abas: Meus Personagens vs Personagens Compartilhados */}
+      {/* Abas: Meus Personagens | Compartilhados | Mesas Online */}
       <View style={[styles.tabsBarWrap, isDesktop && styles.tabsBarWrapDesktop]}>
-        <View style={[styles.tabsBarContent, isDesktop && styles.desktopMaxWidth]}>
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={[styles.tabsBarContent, isDesktop && styles.desktopMaxWidth]}
+        >
           <TouchableOpacity
             style={[styles.mainTabBtn, abaAtiva === 'meus' && styles.mainTabBtnActive]}
             onPress={() => setAbaAtiva('meus')}
             activeOpacity={0.8}
           >
             <Text style={[styles.mainTabText, abaAtiva === 'meus' && styles.mainTabTextActive]}>
-              🛡️ Meus Personagens ({fichas.length})
+              🛡️ {isDesktop ? 'Meus Personagens' : 'Personagens'} ({fichas.length})
             </Text>
           </TouchableOpacity>
 
@@ -201,10 +434,20 @@ export const ListaFichasScreen: React.FC<Props> = ({
             activeOpacity={0.8}
           >
             <Text style={[styles.mainTabText, abaAtiva === 'compartilhados' && styles.mainTabTextActive]}>
-              👥 Personagens Compartilhados ({fichasCompartilhadas.length})
+              👥 {isDesktop ? 'Personagens Compartilhados' : 'Compartilhados'} ({fichasCompartilhadas.length})
             </Text>
           </TouchableOpacity>
-        </View>
+
+          <TouchableOpacity
+            style={[styles.mainTabBtn, abaAtiva === 'mesas' && styles.mainTabBtnActive]}
+            onPress={() => setAbaAtiva('mesas')}
+            activeOpacity={0.8}
+          >
+            <Text style={[styles.mainTabText, abaAtiva === 'mesas' && styles.mainTabTextActive]}>
+              🎲 Mesas Online{usuarioAtual ? ` (${minhasMesas.length})` : ''}
+            </Text>
+          </TouchableOpacity>
+        </ScrollView>
       </View>
 
       {/* Barra de Busca e Filtro (Exclusiva para a aba de Personagens Compartilhados) */}
@@ -236,7 +479,209 @@ export const ListaFichasScreen: React.FC<Props> = ({
         </View>
       )}
 
-      {abaAtiva === 'meus' && fichas.length === 0 ? (
+      {abaAtiva === 'mesas' ? (
+        !usuarioAtual ? (
+          <View style={styles.emptyWrap}>
+            <View style={[styles.emptyCard, isDesktop && styles.emptyCardDesktop]}>
+              <Text style={styles.emptyTitle}>🎲 Mesas Online de Tormenta RPG</Text>
+              <Text style={styles.emptyDesc}>
+                Faça login na sua conta para criar mesas como Mestre, entrar com código de convite,
+                acompanhar o grupo ao vivo e rolar dados compartilhados.
+              </Text>
+              {onAbrirConta && (
+                <TouchableOpacity
+                  style={styles.btnCriarGrande}
+                  onPress={onAbrirConta}
+                  activeOpacity={0.85}
+                >
+                  <Text style={styles.btnCriarGrandeText}>🔑 Entrar na Conta</Text>
+                </TouchableOpacity>
+              )}
+            </View>
+          </View>
+        ) : (
+          <ScrollView
+            style={styles.mesasScroll}
+            contentContainerStyle={[
+              styles.listContent,
+              isDesktop && styles.listContentDesktop,
+              styles.mesasContentGap,
+            ]}
+          >
+            {/* Ações Principais de Mesas Online */}
+            <View style={styles.mesasActionsBar}>
+              <TouchableOpacity
+                style={styles.btnCriarMesa}
+                onPress={() => {
+                  setErroCriarMesa(null);
+                  setNomeNovaMesa('');
+                  setModalCriarMesaVisivel(true);
+                }}
+                activeOpacity={0.85}
+              >
+                <Text style={styles.btnCriarMesaText}>+ Criar Mesa (Mestre)</Text>
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                style={styles.btnEntrarCodigo}
+                onPress={() => {
+                  setErroEntrarCodigo(null);
+                  setCodigoConviteInput('');
+                  setFichaSelecionadaCodigoId(fichas.length === 1 ? fichas[0].id : null);
+                  setModalEntrarCodigoVisivel(true);
+                }}
+                activeOpacity={0.85}
+              >
+                <Text style={styles.btnEntrarCodigoText}>🔑 Entrar com Código</Text>
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                style={styles.btnAtualizarMesas}
+                onPress={carregarMesas}
+                disabled={carregandoMesas}
+                activeOpacity={0.8}
+              >
+                <Text style={styles.btnAtualizarMesasText}>
+                  {carregandoMesas ? '...' : '↻ Atualizar'}
+                </Text>
+              </TouchableOpacity>
+            </View>
+
+            {erroMesas && (
+              <View style={styles.mesasErroBox}>
+                <Text style={styles.mesasErroText}>⚠️ {erroMesas}</Text>
+              </View>
+            )}
+
+            {carregandoMesas && minhasMesas.length === 0 ? (
+              <View style={styles.mesasLoadingBox}>
+                <ActivityIndicator size="small" color={COLORS.primary} />
+                <Text style={styles.mesasLoadingText}>Carregando suas mesas...</Text>
+              </View>
+            ) : minhasMesas.length === 0 ? (
+              <View style={styles.emptyWrapMesas}>
+                <View style={[styles.emptyCard, isDesktop && styles.emptyCardDesktop]}>
+                  <Text style={styles.emptyTitle}>Nenhuma mesa cadastrada ainda</Text>
+                  <Text style={styles.emptyDesc}>
+                    Crie uma nova mesa como Mestre para gerar um código de convite (ex: TRPG-4F9K)
+                    ou entre em uma campanha existente usando o código enviado pelo seu Mestre.
+                  </Text>
+                </View>
+              </View>
+            ) : (
+              <View style={[styles.mesasGrid, isDesktop && styles.mesasGridDesktop]}>
+                {minhasMesas.map((mesa) => {
+                  const ehMestre = mesa.mestreUid === usuarioAtual.uid;
+                  const aoVivo = mesa.status === 'ao_vivo';
+                  const ehMesaConectada =
+                    mesaAtiva?.id === mesa.id && estadoConexaoSessao === 'conectado';
+
+                  return (
+                    <View
+                      key={mesa.id}
+                      style={[
+                        styles.mesaCard,
+                        isDesktop && styles.mesaCardDesktop,
+                        ehMesaConectada && styles.mesaCardAtiva,
+                      ]}
+                    >
+                      <View style={styles.mesaCardHeader}>
+                        <View style={styles.mesaBadgesRow}>
+                          <View
+                            style={[
+                              styles.mesaRoleBadge,
+                              ehMestre ? styles.mesaRoleMestre : styles.mesaRoleJogador,
+                            ]}
+                          >
+                            <Text style={styles.mesaRoleText}>
+                              {ehMestre ? '👑 Mestre' : '🛡️ Jogador'}
+                            </Text>
+                          </View>
+
+                          <View
+                            style={[
+                              styles.mesaStatusBadge,
+                              aoVivo ? styles.mesaStatusAoVivo : styles.mesaStatusPausada,
+                            ]}
+                          >
+                            <Text
+                              style={[
+                                styles.mesaStatusText,
+                                aoVivo ? styles.mesaStatusTextAoVivo : styles.mesaStatusTextPausada,
+                              ]}
+                            >
+                              {aoVivo ? '🟢 Ao Vivo' : '⚪ Pausada'}
+                            </Text>
+                          </View>
+
+                          {ehMesaConectada && (
+                            <View style={styles.mesaConectadaBadge}>
+                              <Text style={styles.mesaConectadaText}>Conectado</Text>
+                            </View>
+                          )}
+                        </View>
+
+                        <Text style={styles.mesaNomeCard} numberOfLines={1}>
+                          {mesa.nome}
+                        </Text>
+                        <Text style={styles.mesaMetaCard} numberOfLines={1}>
+                          Mestre: {mesa.mestreNome} • Código: {mesa.codigoConvite}
+                        </Text>
+                      </View>
+
+                      <View style={styles.mesaActionsRow}>
+                        <TouchableOpacity
+                          style={[
+                            styles.btnAbrirMesa,
+                            ehMestre && !aoVivo && styles.btnIniciarMesaCard,
+                          ]}
+                          onPress={() => handleAbrirMesaCard(mesa, false)}
+                          disabled={acaoMesaEmAndamento}
+                          activeOpacity={0.85}
+                        >
+                          <Text style={styles.btnAbrirMesaText}>
+                            {ehMesaConectada
+                              ? '🎲 Abrir Mesa'
+                              : ehMestre
+                              ? aoVivo
+                                ? '🎲 Abrir Mesa'
+                                : '▶️ Iniciar Sessão'
+                              : aoVivo
+                              ? '🎲 Entrar na Mesa'
+                              : 'Abrir Mesa'}
+                          </Text>
+                        </TouchableOpacity>
+
+                        {ehMestre && aoVivo && (
+                          <TouchableOpacity
+                            style={styles.btnSecundarioMesa}
+                            onPress={() => handlePausarMesaCard(mesa)}
+                            disabled={acaoMesaEmAndamento}
+                            activeOpacity={0.8}
+                          >
+                            <Text style={styles.btnSecundarioMesaText}>⏸️ Pausar</Text>
+                          </TouchableOpacity>
+                        )}
+
+                        {!ehMestre && fichas.length > 0 && (
+                          <TouchableOpacity
+                            style={styles.btnSecundarioMesa}
+                            onPress={() => handleAbrirMesaCard(mesa, true)}
+                            disabled={acaoMesaEmAndamento}
+                            activeOpacity={0.8}
+                          >
+                            <Text style={styles.btnSecundarioMesaText}>🔄 Trocar Ficha</Text>
+                          </TouchableOpacity>
+                        )}
+                      </View>
+                    </View>
+                  );
+                })}
+              </View>
+            )}
+          </ScrollView>
+        )
+      ) : abaAtiva === 'meus' && fichas.length === 0 ? (
         <View style={styles.emptyWrap}>
           <View style={[styles.emptyCard, isDesktop && styles.emptyCardDesktop]}>
             <Text style={styles.emptyTitle}>Nenhuma ficha salva ainda</Text>
@@ -477,6 +922,355 @@ export const ListaFichasScreen: React.FC<Props> = ({
           </View>
         </TouchableWithoutFeedback>
       </Modal>
+      {/* Modal Criar Mesa (Mestre) */}
+      <Modal
+        visible={modalCriarMesaVisivel}
+        transparent
+        animationType="fade"
+        onRequestClose={() => setModalCriarMesaVisivel(false)}
+      >
+        <TouchableWithoutFeedback onPress={() => setModalCriarMesaVisivel(false)}>
+          <View style={styles.modalOverlay}>
+            <TouchableWithoutFeedback>
+              <View style={styles.modalCardMesa}>
+                <View style={styles.modalHeader}>
+                  <Text style={styles.modalTitulo}>👑 Criar Nova Mesa (Mestre)</Text>
+                </View>
+                <View style={styles.modalBody}>
+                  <Text style={styles.modalMesaLabel}>Nome da Campanha / Mesa</Text>
+                  <TextInput
+                    style={styles.modalMesaInput}
+                    value={nomeNovaMesa}
+                    onChangeText={(txt) => {
+                      setNomeNovaMesa(txt);
+                      setErroCriarMesa(null);
+                    }}
+                    placeholder="Ex: Guerra Artoniana, Coração de Rubi..."
+                    placeholderTextColor={COLORS.textSecondary}
+                    maxLength={100}
+                    autoFocus
+                  />
+                  {erroCriarMesa && (
+                    <Text style={styles.modalMesaErro}>⚠️ {erroCriarMesa}</Text>
+                  )}
+                  <Text style={styles.modalMesaHint}>
+                    Um código curto (ex: TRPG-4F9K) será gerado automaticamente para compartilhar com seus jogadores.
+                  </Text>
+                  <View style={styles.modalAcoesRow}>
+                    <TouchableOpacity
+                      style={styles.btnModalCancelar}
+                      onPress={() => setModalCriarMesaVisivel(false)}
+                      activeOpacity={0.8}
+                    >
+                      <Text style={styles.btnModalCancelarText}>Cancelar</Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                      style={styles.btnModalConfirmarMesa}
+                      onPress={handleCriarMesa}
+                      disabled={acaoMesaEmAndamento}
+                      activeOpacity={0.85}
+                    >
+                      <Text style={styles.btnModalConfirmarMesaText}>
+                        {acaoMesaEmAndamento ? 'Criando...' : 'Criar e Iniciar'}
+                      </Text>
+                    </TouchableOpacity>
+                  </View>
+                </View>
+              </View>
+            </TouchableWithoutFeedback>
+          </View>
+        </TouchableWithoutFeedback>
+      </Modal>
+
+      {/* Modal Entrar com Código */}
+      <Modal
+        visible={modalEntrarCodigoVisivel}
+        transparent
+        animationType="fade"
+        onRequestClose={() => setModalEntrarCodigoVisivel(false)}
+      >
+        <TouchableWithoutFeedback onPress={() => setModalEntrarCodigoVisivel(false)}>
+          <View style={styles.modalOverlay}>
+            <TouchableWithoutFeedback>
+              <View style={styles.modalCardMesa}>
+                <View style={styles.modalHeader}>
+                  <Text style={styles.modalTitulo}>🔑 Entrar em Mesa por Código</Text>
+                </View>
+                <View style={styles.modalBody}>
+                  <Text style={styles.modalMesaLabel}>Código de Convite</Text>
+                  <TextInput
+                    style={[styles.modalMesaInput, styles.modalCodigoInput]}
+                    value={codigoConviteInput}
+                    onChangeText={(txt) => {
+                      setCodigoConviteInput(txt.toUpperCase());
+                      setErroEntrarCodigo(null);
+                    }}
+                    placeholder="TRPG-4F9K"
+                    placeholderTextColor={COLORS.textSecondary}
+                    autoCapitalize="characters"
+                    autoCorrect={false}
+                    maxLength={16}
+                    autoFocus
+                  />
+
+                  {fichas.length > 0 && (
+                    <>
+                      <Text style={styles.modalMesaLabel}>Escolha seu Personagem</Text>
+                      <ScrollView style={styles.modalFichasScroll}>
+                        {fichas.map((f) => {
+                          const selecionada = fichaSelecionadaCodigoId === f.id;
+                          return (
+                            <TouchableOpacity
+                              key={f.id}
+                              style={[
+                                styles.fichaSelectRow,
+                                selecionada && styles.fichaSelectRowAtiva,
+                              ]}
+                              onPress={() => setFichaSelecionadaCodigoId(f.id)}
+                              activeOpacity={0.8}
+                            >
+                              <View style={styles.fichaSelectInfo}>
+                                <Text style={styles.fichaSelectNome} numberOfLines={1}>
+                                  {selecionada ? '✓ ' : ''}
+                                  {f.nomePersonagem?.trim() || 'Personagem Sem Nome'}
+                                </Text>
+                                <Text style={styles.fichaSelectSub} numberOfLines={1}>
+                                  {[f.raca, f.classe, `Nív. ${f.nivel}`].filter(Boolean).join(' • ')}
+                                </Text>
+                              </View>
+                              <Text style={styles.fichaSelectStats}>
+                                PV {f.pvAtual}/{f.pvTotal}
+                              </Text>
+                            </TouchableOpacity>
+                          );
+                        })}
+                      </ScrollView>
+                    </>
+                  )}
+
+                  {erroEntrarCodigo && (
+                    <Text style={styles.modalMesaErro}>⚠️ {erroEntrarCodigo}</Text>
+                  )}
+
+                  <View style={styles.modalAcoesRow}>
+                    <TouchableOpacity
+                      style={styles.btnModalCancelar}
+                      onPress={() => setModalEntrarCodigoVisivel(false)}
+                      activeOpacity={0.8}
+                    >
+                      <Text style={styles.btnModalCancelarText}>Cancelar</Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                      style={styles.btnModalConfirmarMesa}
+                      onPress={handleEntrarPorCodigo}
+                      disabled={acaoMesaEmAndamento}
+                      activeOpacity={0.85}
+                    >
+                      <Text style={styles.btnModalConfirmarMesaText}>
+                        {acaoMesaEmAndamento ? 'Entrando...' : 'Entrar na Mesa'}
+                      </Text>
+                    </TouchableOpacity>
+                  </View>
+                </View>
+              </View>
+            </TouchableWithoutFeedback>
+          </View>
+        </TouchableWithoutFeedback>
+      </Modal>
+
+      {/* Modal Rápido de Seleção de Personagem (1ª entrada ou troca de ficha na campanha) */}
+      <Modal
+        visible={!!mesaParaSelecionarFicha}
+        transparent
+        animationType="fade"
+        onRequestClose={() => setMesaParaSelecionarFicha(null)}
+      >
+        <TouchableWithoutFeedback onPress={() => setMesaParaSelecionarFicha(null)}>
+          <View style={styles.modalOverlay}>
+            <TouchableWithoutFeedback>
+              <View style={styles.modalCardMesa}>
+                <View style={styles.modalHeader}>
+                  <Text style={styles.modalTitulo}>🛡️ Escolher Ficha para a Mesa</Text>
+                </View>
+                <View style={styles.modalBody}>
+                  <Text style={styles.modalMesaSubtitulo}>
+                    Selecione qual personagem você vai usar em{' '}
+                    <Text style={styles.modalNomeDestaque}>
+                      "{mesaParaSelecionarFicha?.nome}"
+                    </Text>
+                    :
+                  </Text>
+
+                  {fichas.length === 0 ? (
+                    <Text style={styles.modalMesaHint}>
+                      Você ainda não tem fichas criadas. Você pode entrar como espectador agora e
+                      vincular uma ficha depois.
+                    </Text>
+                  ) : (
+                    <ScrollView style={styles.modalFichasScroll}>
+                      {fichas.map((f) => {
+                        const ehUltima = ultimaFichaMesaSelecionadaId === f.id;
+                        return (
+                          <TouchableOpacity
+                            key={f.id}
+                            style={[
+                              styles.fichaSelectRow,
+                              ehUltima && styles.fichaSelectRowAtiva,
+                            ]}
+                            onPress={() => handleConfirmarFichaNaMesa(f)}
+                            activeOpacity={0.8}
+                          >
+                            <View style={styles.fichaSelectInfo}>
+                              <Text style={styles.fichaSelectNome} numberOfLines={1}>
+                                {f.nomePersonagem?.trim() || 'Personagem Sem Nome'}
+                                {ehUltima ? ' (Atual)' : ''}
+                              </Text>
+                              <Text style={styles.fichaSelectSub} numberOfLines={1}>
+                                {[f.raca, f.classe, `Nível ${f.nivel}`].filter(Boolean).join(' • ')}
+                              </Text>
+                            </View>
+                            <Text style={styles.fichaSelectStats}>
+                              PV {f.pvAtual}/{f.pvTotal} • CA {calcularCaTotal(f)}
+                            </Text>
+                          </TouchableOpacity>
+                        );
+                      })}
+                    </ScrollView>
+                  )}
+
+                  <View style={styles.modalAcoesRow}>
+                    <TouchableOpacity
+                      style={styles.btnModalCancelar}
+                      onPress={() => setMesaParaSelecionarFicha(null)}
+                      activeOpacity={0.8}
+                    >
+                      <Text style={styles.btnModalCancelarText}>Cancelar</Text>
+                    </TouchableOpacity>
+
+                    <TouchableOpacity
+                      style={styles.btnModalEspectador}
+                      onPress={() => handleConfirmarFichaNaMesa(null)}
+                      activeOpacity={0.85}
+                    >
+                      <Text style={styles.btnModalEspectadorText}>Entrar sem Ficha</Text>
+                    </TouchableOpacity>
+                  </View>
+                </View>
+              </View>
+            </TouchableWithoutFeedback>
+          </View>
+        </TouchableWithoutFeedback>
+      </Modal>
+
+      {/* Menu Hambúrguer Mobile (evita cortes na barra superior em telas pequenas) */}
+      <Modal
+        visible={menuMobileAberto}
+        transparent
+        animationType="fade"
+        onRequestClose={() => setMenuMobileAberto(false)}
+      >
+        <TouchableWithoutFeedback onPress={() => setMenuMobileAberto(false)}>
+          <View style={styles.menuOverlay}>
+            <TouchableWithoutFeedback>
+              <View style={styles.menuSheet}>
+                <View style={styles.menuSheetHeader}>
+                  <Text style={styles.menuSheetTitle}>☰ Menu</Text>
+                  <TouchableOpacity
+                    onPress={() => setMenuMobileAberto(false)}
+                    style={styles.menuCloseBtn}
+                    accessibilityLabel="Fechar menu"
+                  >
+                    <Text style={styles.menuCloseBtnText}>✕</Text>
+                  </TouchableOpacity>
+                </View>
+
+                <View style={styles.menuItemsList}>
+                  {onAbrirConta && (
+                    <TouchableOpacity
+                      style={styles.menuItemRow}
+                      onPress={() => {
+                        setMenuMobileAberto(false);
+                        onAbrirConta();
+                      }}
+                      activeOpacity={0.8}
+                    >
+                      <Text style={styles.menuItemIcon}>{usuarioAtual ? '👤' : '🔑'}</Text>
+                      <Text style={styles.menuItemText}>
+                        {usuarioAtual
+                          ? `Conta: ${usuarioAtual.displayName || usuarioAtual.email?.split('@')[0] || 'Usuário'}`
+                          : 'Entrar na Conta'}
+                      </Text>
+                    </TouchableOpacity>
+                  )}
+
+                  <TouchableOpacity
+                    style={[styles.menuItemRow, styles.menuItemHighlight]}
+                    onPress={() => {
+                      setMenuMobileAberto(false);
+                      onCriarNova();
+                    }}
+                    activeOpacity={0.8}
+                  >
+                    <Text style={styles.menuItemIcon}>➕</Text>
+                    <Text style={[styles.menuItemText, styles.menuItemTextHighlight]}>
+                      Nova Ficha
+                    </Text>
+                  </TouchableOpacity>
+
+                  <TouchableOpacity
+                    style={styles.menuItemRow}
+                    onPress={() => {
+                      setMenuMobileAberto(false);
+                      onImportarFicha();
+                    }}
+                    activeOpacity={0.8}
+                  >
+                    <Text style={styles.menuItemIcon}>📥</Text>
+                    <Text style={styles.menuItemText}>Importar JSON</Text>
+                  </TouchableOpacity>
+
+                  <TouchableOpacity
+                    style={styles.menuItemRow}
+                    onPress={() => {
+                      setMenuMobileAberto(false);
+                      onAbrirCompendio();
+                    }}
+                    activeOpacity={0.8}
+                  >
+                    <Text style={styles.menuItemIcon}>📖</Text>
+                    <Text style={styles.menuItemText}>Compêndio de Regras</Text>
+                  </TouchableOpacity>
+
+                  <TouchableOpacity
+                    style={styles.menuItemRow}
+                    onPress={() => {
+                      setMenuMobileAberto(false);
+                      setAbaAtiva('mesas');
+                    }}
+                    activeOpacity={0.8}
+                  >
+                    <Text style={styles.menuItemIcon}>🎲</Text>
+                    <Text style={styles.menuItemText}>Mesas Online</Text>
+                  </TouchableOpacity>
+
+                  <TouchableOpacity
+                    style={styles.menuItemRow}
+                    onPress={() => {
+                      setMenuMobileAberto(false);
+                      setSobreVisivel(true);
+                    }}
+                    activeOpacity={0.8}
+                  >
+                    <Text style={styles.menuItemIcon}>ℹ️</Text>
+                    <Text style={styles.menuItemText}>Sobre o Aplicativo</Text>
+                  </TouchableOpacity>
+                </View>
+              </View>
+            </TouchableWithoutFeedback>
+          </View>
+        </TouchableWithoutFeedback>
+      </Modal>
+
       {/* Modal Sobre o Aplicativo & Isenção Legal */}
       <ModalSobre
         visivel={sobreVisivel}
@@ -981,12 +1775,18 @@ const styles = StyleSheet.create({
   },
   mainTabText: {
     fontSize: 14,
-    fontWeight: '600',
-    color: COLORS.textMuted,
+    fontWeight: '700',
+    color: '#F5E6D3',
+    textShadowColor: '#FFFFFF',
+    textShadowOffset: { width: 0, height: 0 },
+    textShadowRadius: 2,
   },
   mainTabTextActive: {
     color: COLORS.gold,
     fontWeight: 'bold',
+    textShadowColor: '#FFFFFF',
+    textShadowOffset: { width: 0, height: 0 },
+    textShadowRadius: 2.5,
   },
   // Estilos de ficha compartilhada e badges
   fichaCardShared: {
@@ -1125,6 +1925,437 @@ const styles = StyleSheet.create({
   negrito: {
     fontWeight: 'bold',
     color: COLORS.gold,
+  },
+  // Estilos da Aba Mesas Online
+  mesasScroll: {
+    flex: 1,
+  },
+  mesasContentGap: {
+    gap: 14,
+  },
+  mesasActionsBar: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    gap: 10,
+  },
+  btnCriarMesa: {
+    backgroundColor: COLORS.primary,
+    borderWidth: 1,
+    borderColor: COLORS.gold,
+    borderRadius: 9,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+  },
+  btnCriarMesaText: {
+    color: COLORS.white,
+    fontWeight: 'bold',
+    fontSize: 13.5,
+  },
+  btnEntrarCodigo: {
+    backgroundColor: COLORS.gold,
+    borderRadius: 9,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+  },
+  btnEntrarCodigoText: {
+    color: '#1F1A17',
+    fontWeight: 'bold',
+    fontSize: 13.5,
+  },
+  btnAtualizarMesas: {
+    backgroundColor: COLORS.surface,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    borderRadius: 9,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+  },
+  btnAtualizarMesasText: {
+    color: COLORS.primary,
+    fontWeight: '700',
+    fontSize: 13,
+  },
+  mesasErroBox: {
+    backgroundColor: 'rgba(179, 38, 30, 0.1)',
+    borderWidth: 1,
+    borderColor: COLORS.danger,
+    borderRadius: 8,
+    padding: 10,
+  },
+  mesasErroText: {
+    color: COLORS.danger,
+    fontSize: 13,
+    fontWeight: '600',
+  },
+  mesasLoadingBox: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    paddingVertical: 32,
+  },
+  mesasLoadingText: {
+    color: COLORS.textSecondary,
+    fontSize: 13,
+    fontWeight: '600',
+  },
+  emptyWrapMesas: {
+    alignItems: 'center',
+    paddingVertical: 20,
+  },
+  mesasGrid: {
+    gap: 12,
+  },
+  mesasGridDesktop: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+  },
+  mesaCard: {
+    backgroundColor: COLORS.surface,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    padding: 14,
+    gap: 12,
+    shadowColor: '#000',
+    shadowOpacity: 0.05,
+    shadowOffset: { width: 0, height: 2 },
+    shadowRadius: 3,
+    elevation: 2,
+  },
+  mesaCardDesktop: {
+    width: '48.5%',
+  },
+  mesaCardAtiva: {
+    borderColor: COLORS.success,
+    borderWidth: 2,
+  },
+  mesaCardHeader: {
+    gap: 4,
+  },
+  mesaBadgesRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    gap: 6,
+    marginBottom: 4,
+  },
+  mesaRoleBadge: {
+    borderRadius: 5,
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+    borderWidth: 1,
+  },
+  mesaRoleMestre: {
+    backgroundColor: '#FEF3C7',
+    borderColor: COLORS.gold,
+  },
+  mesaRoleJogador: {
+    backgroundColor: COLORS.surfaceVariant,
+    borderColor: COLORS.border,
+  },
+  mesaRoleText: {
+    fontSize: 11,
+    fontWeight: 'bold',
+    color: COLORS.text,
+  },
+  mesaStatusBadge: {
+    borderRadius: 5,
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+    borderWidth: 1,
+  },
+  mesaStatusAoVivo: {
+    backgroundColor: '#DCFCE7',
+    borderColor: COLORS.success,
+  },
+  mesaStatusPausada: {
+    backgroundColor: '#F3F4F6',
+    borderColor: '#D1D5DB',
+  },
+  mesaStatusText: {
+    fontSize: 11,
+    fontWeight: 'bold',
+  },
+  mesaStatusTextAoVivo: {
+    color: '#166534',
+  },
+  mesaStatusTextPausada: {
+    color: '#4B5563',
+  },
+  mesaConectadaBadge: {
+    backgroundColor: COLORS.success,
+    borderRadius: 5,
+    paddingHorizontal: 7,
+    paddingVertical: 2,
+  },
+  mesaConectadaText: {
+    color: COLORS.white,
+    fontSize: 10.5,
+    fontWeight: 'bold',
+  },
+  mesaNomeCard: {
+    fontSize: 17,
+    fontWeight: 'bold',
+    color: COLORS.primary,
+  },
+  mesaMetaCard: {
+    fontSize: 12.5,
+    color: COLORS.textSecondary,
+  },
+  mesaActionsRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
+    borderTopWidth: 1,
+    borderTopColor: COLORS.surfaceVariant,
+    paddingTop: 10,
+  },
+  btnAbrirMesa: {
+    backgroundColor: COLORS.primary,
+    borderRadius: 8,
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+  },
+  btnIniciarMesaCard: {
+    backgroundColor: COLORS.success,
+  },
+  btnAbrirMesaText: {
+    color: COLORS.white,
+    fontWeight: 'bold',
+    fontSize: 13,
+  },
+  btnSecundarioMesa: {
+    backgroundColor: COLORS.surfaceVariant,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    borderRadius: 8,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+  },
+  btnSecundarioMesaText: {
+    color: COLORS.primary,
+    fontWeight: '700',
+    fontSize: 12.5,
+  },
+  modalCardMesa: {
+    backgroundColor: COLORS.background,
+    borderRadius: 12,
+    maxWidth: 460,
+    width: '100%',
+    borderWidth: 2,
+    borderColor: COLORS.gold,
+    overflow: 'hidden',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.3,
+    shadowRadius: 8,
+    elevation: 8,
+  },
+  modalMesaLabel: {
+    fontSize: 13,
+    fontWeight: 'bold',
+    color: COLORS.primary,
+    marginBottom: 6,
+  },
+  modalMesaSubtitulo: {
+    fontSize: 14,
+    color: COLORS.text,
+    marginBottom: 12,
+    lineHeight: 20,
+  },
+  modalMesaInput: {
+    backgroundColor: COLORS.surface,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    borderRadius: 8,
+    paddingHorizontal: 12,
+    height: 42,
+    fontSize: 14,
+    color: COLORS.text,
+    marginBottom: 12,
+  },
+  modalCodigoInput: {
+    fontSize: 17,
+    fontWeight: 'bold',
+    letterSpacing: 1.5,
+    textAlign: 'center',
+  },
+  modalMesaHint: {
+    fontSize: 12,
+    color: COLORS.textSecondary,
+    marginBottom: 16,
+    lineHeight: 17,
+  },
+  modalMesaErro: {
+    fontSize: 12.5,
+    color: COLORS.danger,
+    fontWeight: '600',
+    marginBottom: 12,
+  },
+  modalFichasScroll: {
+    maxHeight: 220,
+    marginBottom: 14,
+  },
+  fichaSelectRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 8,
+    backgroundColor: COLORS.surface,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    borderRadius: 8,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    marginBottom: 8,
+  },
+  fichaSelectRowAtiva: {
+    backgroundColor: '#FFF8E7',
+    borderColor: COLORS.gold,
+    borderWidth: 1.5,
+  },
+  fichaSelectInfo: {
+    flex: 1,
+    minWidth: 0,
+  },
+  fichaSelectNome: {
+    fontSize: 14,
+    fontWeight: 'bold',
+    color: COLORS.primary,
+  },
+  fichaSelectSub: {
+    fontSize: 11.5,
+    color: COLORS.textSecondary,
+    marginTop: 1,
+  },
+  fichaSelectStats: {
+    fontSize: 11.5,
+    fontWeight: '700',
+    color: COLORS.text,
+  },
+  btnModalConfirmarMesa: {
+    flex: 1,
+    backgroundColor: COLORS.primary,
+    borderWidth: 1,
+    borderColor: COLORS.gold,
+    paddingVertical: 11,
+    borderRadius: 8,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  btnModalConfirmarMesaText: {
+    fontSize: 14,
+    fontWeight: 'bold',
+    color: COLORS.white,
+  },
+  btnModalEspectador: {
+    flex: 1,
+    backgroundColor: COLORS.surfaceVariant,
+    borderWidth: 1,
+    borderColor: COLORS.primary,
+    paddingVertical: 11,
+    borderRadius: 8,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  btnModalEspectadorText: {
+    fontSize: 13.5,
+    fontWeight: 'bold',
+    color: COLORS.primary,
+  },
+  // Menu Hambúrguer Mobile
+  btnMenuHamburger: {
+    backgroundColor: 'rgba(255, 255, 255, 0.16)',
+    borderWidth: 1,
+    borderColor: COLORS.gold,
+    borderRadius: 8,
+    width: 40,
+    height: 36,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  btnMenuHamburgerText: {
+    color: COLORS.white,
+    fontSize: 20,
+    fontWeight: 'bold',
+    lineHeight: 22,
+  },
+  menuOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0, 0, 0, 0.55)',
+    justifyContent: 'flex-start',
+    alignItems: 'flex-end',
+    paddingTop: 52,
+    paddingHorizontal: 12,
+  },
+  menuSheet: {
+    backgroundColor: COLORS.background,
+    borderRadius: 12,
+    width: '100%',
+    maxWidth: 300,
+    borderWidth: 2,
+    borderColor: COLORS.gold,
+    overflow: 'hidden',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.35,
+    shadowRadius: 10,
+    elevation: 10,
+  },
+  menuSheetHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    backgroundColor: COLORS.primary,
+    paddingHorizontal: 14,
+    paddingVertical: 11,
+  },
+  menuSheetTitle: {
+    color: COLORS.white,
+    fontSize: 15,
+    fontWeight: 'bold',
+  },
+  menuCloseBtn: {
+    paddingHorizontal: 6,
+    paddingVertical: 2,
+  },
+  menuCloseBtnText: {
+    color: COLORS.white,
+    fontSize: 15,
+    fontWeight: 'bold',
+  },
+  menuItemsList: {
+    padding: 10,
+    gap: 7,
+  },
+  menuItemRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    backgroundColor: COLORS.surface,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    borderRadius: 8,
+    paddingHorizontal: 12,
+    paddingVertical: 11,
+  },
+  menuItemHighlight: {
+    backgroundColor: COLORS.gold,
+    borderColor: '#A67C22',
+  },
+  menuItemIcon: {
+    fontSize: 16,
+  },
+  menuItemText: {
+    flex: 1,
+    fontSize: 14,
+    fontWeight: '700',
+    color: COLORS.primary,
+  },
+  menuItemTextHighlight: {
+    color: '#1F1A17',
   },
 });
 
