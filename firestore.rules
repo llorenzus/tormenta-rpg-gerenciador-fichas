@@ -31,11 +31,77 @@ service cloud.firestore {
 
       // Apenas o dono original pode criar, atualizar ou revogar o compartilhamento
       allow create: if isAuthenticated() && request.resource.data.ownerId == request.auth.uid;
-      allow update: if isAuthenticated() && (
-        resource.data.ownerId == request.auth.uid ||
-        request.resource.data.ownerId == request.auth.uid
-      );
+      allow update: if isAuthenticated() &&
+        resource.data.ownerId == request.auth.uid &&
+        request.resource.data.ownerId == request.auth.uid;
       allow delete: if isAuthenticated() && resource.data.ownerId == request.auth.uid;
+    }
+
+    // Convites leves de sessão online: session_invites/{codigo}
+    // Permite apenas leitura direta (get) por código exato para entrar na mesa, impedindo listagem de todas as sessões.
+    match /session_invites/{codigo} {
+      allow get: if isAuthenticated();
+      allow list: if false;
+      allow create: if isAuthenticated() &&
+        request.resource.data.mestreUid == request.auth.uid &&
+        isValidSessionInvite(codigo);
+      allow update: if isAuthenticated() &&
+        resource.data.mestreUid == request.auth.uid &&
+        request.resource.data.mestreUid == request.auth.uid &&
+        isValidSessionInvite(codigo);
+      allow delete: if isAuthenticated() && resource.data.mestreUid == request.auth.uid;
+    }
+
+    // Mesas de campanha / Sessões Online: sessions/{sessionId}
+    match /sessions/{sessionId} {
+      // Leitura: apenas Mestre ou participantes vinculados à sessão
+      allow read: if isAuthenticated() && (
+        resource.data.mestreUid == request.auth.uid ||
+        request.auth.uid in resource.data.participantesUids
+      );
+
+      // Criação: usuário autenticado definindo-se como mestreUid
+      allow create: if isAuthenticated() &&
+        request.resource.data.mestreUid == request.auth.uid &&
+        isValidSession(sessionId);
+
+      // Atualização: Mestre altera status/nome/participantes; jogador com convite válido adiciona apenas o próprio uid
+      allow update: if isValidSessionMasterUpdate(sessionId) || isSelfJoiningSession(sessionId);
+
+      // Exclusão: apenas o Mestre da sessão
+      allow delete: if isAuthenticated() && resource.data.mestreUid == request.auth.uid;
+
+      // Subcoleção de membros da sessão: sessions/{sessionId}/members/{memberUid}
+      match /members/{memberUid} {
+        allow read: if isSessionMemberOrMaster(sessionId);
+        allow create, update: if isSessionMemberOrMaster(sessionId) &&
+          (request.auth.uid == memberUid || isSessionMaster(sessionId)) &&
+          isValidSessionMember(memberUid);
+        allow delete: if isSessionMemberOrMaster(sessionId) &&
+          (request.auth.uid == memberUid || isSessionMaster(sessionId));
+      }
+
+      // Subcoleção de rolagens da sessão: sessions/{sessionId}/rolls/{rollId}
+      match /rolls/{rollId} {
+        // Mestre lê todas as rolagens; participantes leem apenas rolagens públicas ou de própria autoria
+        allow read: if isSessionMaster(sessionId) || (
+          isSessionMemberOrMaster(sessionId) && (
+            resource.data.secreta == false ||
+            resource.data.autorUid == request.auth.uid
+          )
+        );
+
+        // Criação: participantes ou Mestre, garantindo autorUid == request.auth.uid e limites de payload
+        allow create: if isSessionMemberOrMaster(sessionId) &&
+          request.resource.data.autorUid == request.auth.uid &&
+          isValidSessionRoll(rollId);
+
+        // Proibida edição arbitrária de rolagens já registradas
+        allow update: if false;
+
+        // Exclusão permitida apenas ao Mestre (para limpar histórico)
+        allow delete: if isSessionMaster(sessionId);
+      }
     }
 
     // ========================================================
@@ -84,6 +150,185 @@ service cloud.firestore {
         (!('manobras' in data) || (data.manobras is list && data.manobras.size() <= 50)) &&
         (!('itensGerais' in data) || (data.itensGerais is list && data.itensGerais.size() <= 150)) &&
         (!('pericias' in data) || (data.pericias is list && data.pericias.size() <= 60))
+      );
+    }
+
+    // Verifica se o usuário autenticado é o Mestre da sessão informada
+    function isSessionMaster(sessionId) {
+      return isAuthenticated() &&
+        exists(/databases/$(database)/documents/sessions/$(sessionId)) &&
+        get(/databases/$(database)/documents/sessions/$(sessionId)).data.mestreUid == request.auth.uid;
+    }
+
+    // Verifica se o usuário autenticado é o Mestre ou está na lista de participantes da sessão
+    function isSessionMemberOrMaster(sessionId) {
+      return isAuthenticated() &&
+        exists(/databases/$(database)/documents/sessions/$(sessionId)) && (
+          get(/databases/$(database)/documents/sessions/$(sessionId)).data.mestreUid == request.auth.uid ||
+          request.auth.uid in get(/databases/$(database)/documents/sessions/$(sessionId)).data.participantesUids
+        );
+    }
+
+    // Validação do documento leve de convite em session_invites/{codigo}
+    function isValidSessionInvite(codigo) {
+      let data = request.resource.data;
+      return (
+        codigo.size() >= 4 &&
+        codigo.size() <= 16 &&
+        data.keys().size() <= 8 &&
+        data.codigoChave is string &&
+        data.codigoChave == codigo &&
+        data.codigo is string &&
+        data.codigo.size() >= 4 &&
+        data.codigo.size() <= 20 &&
+        data.sessionId is string &&
+        data.sessionId.size() > 0 &&
+        data.sessionId.size() <= 64 &&
+        data.mestreUid is string &&
+        data.mestreUid.size() > 0 &&
+        data.mestreUid.size() <= 128 &&
+        (!('nomeMesa' in data) || (data.nomeMesa is string && data.nomeMesa.size() <= 100)) &&
+        data.criadaEm is number
+      );
+    }
+
+    // Validação estrutural do documento de sessão em sessions/{sessionId}
+    function isValidSession(sessionId) {
+      let data = request.resource.data;
+      return (
+        data.keys().size() <= 14 &&
+        data.id is string &&
+        data.id == sessionId &&
+        data.id.size() > 0 &&
+        data.id.size() <= 64 &&
+        data.nome is string &&
+        data.nome.size() > 0 &&
+        data.nome.size() <= 100 &&
+        data.codigoConvite is string &&
+        data.codigoConvite.size() >= 4 &&
+        data.codigoConvite.size() <= 20 &&
+        data.codigoConviteChave is string &&
+        data.codigoConviteChave.size() >= 4 &&
+        data.codigoConviteChave.size() <= 16 &&
+        data.mestreUid is string &&
+        data.mestreUid.size() > 0 &&
+        data.mestreUid.size() <= 128 &&
+        data.mestreNome is string &&
+        data.mestreNome.size() > 0 &&
+        data.mestreNome.size() <= 80 &&
+        data.status in ['ao_vivo', 'pausada'] &&
+        data.participantesUids is list &&
+        data.participantesUids.size() <= 50 &&
+        data.criadaEm is number &&
+        data.atualizadaEm is number
+      );
+    }
+
+    // Validação de atualização da sessão feita pelo Mestre
+    function isValidSessionMasterUpdate(sessionId) {
+      let changedKeys = request.resource.data.diff(resource.data).affectedKeys();
+      return isAuthenticated() &&
+        resource.data.mestreUid == request.auth.uid &&
+        request.resource.data.mestreUid == resource.data.mestreUid &&
+        request.resource.data.id == resource.data.id &&
+        request.resource.data.criadaEm == resource.data.criadaEm &&
+        changedKeys.hasOnly(['status', 'nome', 'participantesUids', 'mestreNome', 'atualizadaEm']) &&
+        isValidSession(sessionId);
+    }
+
+    // Validação de auto-entrada de usuário autenticado com convite válido em sessions/{sessionId}
+    function isSelfJoiningSession(sessionId) {
+      let oldUids = resource.data.participantesUids;
+      let newUids = request.resource.data.participantesUids;
+      let changedKeys = request.resource.data.diff(resource.data).affectedKeys();
+      return isAuthenticated() &&
+        resource.data.codigoConviteChave is string &&
+        exists(/databases/$(database)/documents/session_invites/$(resource.data.codigoConviteChave)) &&
+        get(/databases/$(database)/documents/session_invites/$(resource.data.codigoConviteChave)).data.sessionId == sessionId &&
+        changedKeys.hasOnly(['participantesUids', 'atualizadaEm']) &&
+        newUids is list &&
+        newUids.size() <= 50 &&
+        request.auth.uid in newUids &&
+        newUids.hasAll(oldUids) &&
+        newUids.removeAll(oldUids).hasOnly([request.auth.uid]) &&
+        (
+          (request.auth.uid in oldUids && newUids.size() == oldUids.size()) ||
+          (!(request.auth.uid in oldUids) && newUids.size() == oldUids.size() + 1)
+        ) &&
+        request.resource.data.atualizadaEm is number;
+    }
+
+    // Validação estrutural do resumo de membro em sessions/{sessionId}/members/{memberUid}
+    function isValidSessionMember(memberUid) {
+      let data = request.resource.data;
+      return (
+        data.keys().size() <= 22 &&
+        data.uid is string &&
+        data.uid == memberUid &&
+        data.uid.size() > 0 &&
+        data.uid.size() <= 128 &&
+        data.jogadorNome is string &&
+        data.jogadorNome.size() > 0 &&
+        data.jogadorNome.size() <= 80 &&
+        data.characterId is string &&
+        data.characterId.size() <= 64 &&
+        data.nomePersonagem is string &&
+        data.nomePersonagem.size() > 0 &&
+        data.nomePersonagem.size() <= 120 &&
+        data.pvAtual is number &&
+        data.pvMax is number &&
+        data.pvMax >= 1 &&
+        data.pmAtual is number &&
+        data.pmMax is number &&
+        data.pmMax >= 0 &&
+        data.peAtual is number &&
+        data.peMax is number &&
+        data.peMax >= 0 &&
+        data.ca is number &&
+        data.fortitude is number &&
+        data.reflexos is number &&
+        data.vontade is number &&
+        data.percepcao is number &&
+        data.condicoes is list &&
+        data.condicoes.size() <= 30 &&
+        data.online is bool &&
+        data.atualizadoEm is number
+      );
+    }
+
+    // Validação estrutural de rolagem em sessions/{sessionId}/rolls/{rollId}
+    function isValidSessionRoll(rollId) {
+      let data = request.resource.data;
+      return (
+        data.keys().size() <= 16 &&
+        data.id is string &&
+        data.id == rollId &&
+        data.id.size() > 0 &&
+        data.id.size() <= 64 &&
+        data.autorUid is string &&
+        data.autorUid == request.auth.uid &&
+        data.autorUid.size() > 0 &&
+        data.autorUid.size() <= 128 &&
+        data.autorNome is string &&
+        data.autorNome.size() > 0 &&
+        data.autorNome.size() <= 80 &&
+        data.personagemNome is string &&
+        data.personagemNome.size() <= 120 &&
+        data.origem is string &&
+        data.origem.size() > 0 &&
+        data.origem.size() <= 120 &&
+        data.formula is string &&
+        data.formula.size() > 0 &&
+        data.formula.size() <= 120 &&
+        data.dados is list &&
+        data.dados.size() >= 1 &&
+        data.dados.size() <= 30 &&
+        data.modificador is number &&
+        data.total is number &&
+        data.critico is bool &&
+        data.falhaCritica is bool &&
+        data.secreta is bool &&
+        data.criadoEm is number
       );
     }
   }

@@ -34,6 +34,7 @@ export interface HabilidadeOuTalento {
   id: string;
   nome: string;
   descricao: string;
+  origemClasseInicial?: string;
 }
 
 export interface MagiaItem {

@@ -1,0 +1,978 @@
+import {
+  Unsubscribe,
+  arrayUnion,
+  collection,
+  doc,
+  getDoc,
+  getDocs,
+  limit,
+  onSnapshot,
+  orderBy,
+  query,
+  setDoc,
+  updateDoc,
+  where,
+  writeBatch,
+} from 'firebase/firestore';
+import { FichaPersonagem } from '../models/ficha';
+import {
+  MesaCampanha,
+  MembroSessao,
+  RolagemSessao,
+  StatusSessao,
+  extrairResumoMembroDaFicha,
+  gerarCodigoConvite,
+  normalizarCodigoConvite,
+  normalizarMesaCampanha,
+  normalizarMembroSessao,
+  normalizarRolagemSessao,
+} from '../models/sessao';
+import { MAX_DADOS_POR_ROLAGEM, MAX_TAMANHO_FORMULA } from '../utils/diceRoller';
+import { db, isFirebaseConfigured } from './firebase';
+
+export const PREFIXO_CODIGO_MESA = 'TRPG';
+export const TAMANHO_SUFIXO_CODIGO_MESA = 4;
+export const LIMITE_ROLAGENS_PADRAO = 30;
+export const MAX_LIMITE_ROLAGENS = 100;
+export const MAX_TAMANHO_NOME_MESA = 100;
+export const MAX_TAMANHO_NOME_AUTOR = 80;
+export const MAX_TAMANHO_NOME_PERSONAGEM = 120;
+export const MAX_TAMANHO_ORIGEM_ROLAGEM = 120;
+export const MAX_TAMANHO_CHARACTER_ID = 64;
+export const MAX_CONDICOES_MEMBRO = 30;
+export const MAX_TENTATIVAS_CODIGO_UNICO = 5;
+
+export interface UsuarioSessaoInput {
+  uid: string;
+  displayName?: string | null;
+  email?: string | null;
+}
+
+export interface ConviteSessao {
+  codigo: string;
+  codigoChave: string;
+  sessionId: string;
+  mestreUid: string;
+  nomeMesa: string;
+  criadaEm: number;
+}
+
+export interface ResultadoEntradaMesa {
+  mesa: MesaCampanha;
+  membro?: MembroSessao;
+}
+
+export type NovaRolagemSessaoInput = Omit<RolagemSessao, 'id' | 'criadoEm'> & {
+  id?: string;
+  criadoEm?: number;
+};
+
+export interface OpcoesObservarRolagens {
+  ehMestre?: boolean;
+  usuarioUid?: string;
+  onError?: (error: Error) => void;
+}
+
+function ehObjetoPlano(valor: unknown): valor is Record<string, unknown> {
+  if (!valor || typeof valor !== 'object' || Array.isArray(valor)) {
+    return false;
+  }
+  const proto = Object.getPrototypeOf(valor);
+  return proto === Object.prototype || proto === null;
+}
+
+function limitarTexto(valor: string, maxLen: number): string {
+  const limpo = valor.trim();
+  return limpo.length > maxLen ? limpo.slice(0, maxLen) : limpo;
+}
+
+function normalizarInteiroSeguro(valor: unknown, fallback = 0): number {
+  const num = typeof valor === 'number' ? valor : Number(valor);
+  if (!Number.isFinite(num)) return fallback;
+  return Math.trunc(num);
+}
+
+function extrairNomeUsuario(user: UsuarioSessaoInput, fallback = 'Jogador'): string {
+  const base =
+    user.displayName?.trim() ||
+    user.email?.split('@')[0]?.trim() ||
+    fallback;
+  return limitarTexto(base, MAX_TAMANHO_NOME_AUTOR) || fallback;
+}
+
+function normalizarMesaComCodigoAmigavel(
+  raw: (Partial<MesaCampanha> & Record<string, unknown>) | null | undefined,
+  fallbackId = ''
+): MesaCampanha {
+  const mesa = normalizarMesaCampanha(raw, fallbackId);
+  return {
+    ...mesa,
+    codigoConvite: formatarCodigoConviteAmigavel(mesa.codigoConvite),
+  };
+}
+
+function exigirFirebaseConfigurado(): void {
+  if (!isFirebaseConfigured()) {
+    throw new Error('Firebase não está configurado para operar sessões online.');
+  }
+}
+
+// ========================================================
+// Funções Puras de Código, Validação, Sanitização e Filtro
+// ========================================================
+
+/**
+ * Gera código curto e amigável para mesas de campanha no formato `TRPG-4F9K`.
+ * Evita caracteres visualmente ambíguos (0, O, 1, I) reaproveitando `gerarCodigoConvite`.
+ */
+export function gerarCodigoMesa(rng: () => number = Math.random): string {
+  const sufixo = gerarCodigoConvite(TAMANHO_SUFIXO_CODIGO_MESA, rng);
+  return `${PREFIXO_CODIGO_MESA}-${sufixo}`;
+}
+
+/**
+ * Converte qualquer variação de código de convite (com hífen, espaços ou minúsculas)
+ * para a chave canônica usada como ID em `session_invites/{codigo}`.
+ */
+export function normalizarChaveConvite(codigo: unknown): string {
+  return normalizarCodigoConvite(codigo);
+}
+
+/**
+ * Formata um código de convite para exibição amigável (ex: `TRPG4F9K` -> `TRPG-4F9K`).
+ */
+export function formatarCodigoConviteAmigavel(codigo: unknown): string {
+  const chave = normalizarChaveConvite(codigo);
+  if (!chave) return '';
+  if (
+    chave.startsWith(PREFIXO_CODIGO_MESA) &&
+    chave.length === PREFIXO_CODIGO_MESA.length + TAMANHO_SUFIXO_CODIGO_MESA
+  ) {
+    return `${PREFIXO_CODIGO_MESA}-${chave.slice(PREFIXO_CODIGO_MESA.length)}`;
+  }
+  return chave;
+}
+
+export function validarUidUsuario(uid: unknown, rotulo = 'Usuário'): string {
+  if (typeof uid !== 'string' || !uid.trim()) {
+    throw new Error(`${rotulo} inválido: UID obrigatório.`);
+  }
+  const limpo = uid.trim();
+  if (limpo.length > 128) {
+    throw new Error(`${rotulo} inválido: UID excede o tamanho máximo permitido.`);
+  }
+  return limpo;
+}
+
+export function validarIdSessao(sessionId: unknown): string {
+  if (typeof sessionId !== 'string' || !sessionId.trim()) {
+    throw new Error('ID da sessão inválido ou ausente.');
+  }
+  const limpo = sessionId.trim();
+  if (limpo.length > 64 || limpo.includes('/')) {
+    throw new Error('ID da sessão possui formato inválido.');
+  }
+  return limpo;
+}
+
+export function validarNomeMesa(nomeMesa: unknown): string {
+  if (typeof nomeMesa !== 'string' || !nomeMesa.trim()) {
+    throw new Error('Informe um nome válido para a mesa de campanha.');
+  }
+  const limpo = nomeMesa.trim();
+  if (limpo.length > MAX_TAMANHO_NOME_MESA) {
+    throw new Error(`O nome da mesa deve ter no máximo ${MAX_TAMANHO_NOME_MESA} caracteres.`);
+  }
+  return limpo;
+}
+
+export function validarCodigoConviteEntrada(codigo: unknown): {
+  codigoAmigavel: string;
+  codigoChave: string;
+} {
+  if (typeof codigo !== 'string') {
+    throw new Error('Código de convite inválido.');
+  }
+  const codigoChave = normalizarChaveConvite(codigo);
+  if (codigoChave.length < 4 || codigoChave.length > 16) {
+    throw new Error('Código de convite inválido. Verifique os caracteres informados.');
+  }
+  return {
+    codigoAmigavel: formatarCodigoConviteAmigavel(codigoChave),
+    codigoChave,
+  };
+}
+
+export function validarStatusSessao(status: unknown): StatusSessao {
+  if (status !== 'ao_vivo' && status !== 'pausada') {
+    throw new Error('Status de sessão inválido. Use "ao_vivo" ou "pausada".');
+  }
+  return status;
+}
+
+export function normalizarLimiteRolagens(limite?: number): number {
+  if (limite === undefined || limite === null || !Number.isFinite(limite)) {
+    return LIMITE_ROLAGENS_PADRAO;
+  }
+  const inteiro = Math.trunc(limite);
+  return Math.max(1, Math.min(MAX_LIMITE_ROLAGENS, inteiro));
+}
+
+/**
+ * Remove recursivamente todas as chaves com valor `undefined` em objetos planos e arrays,
+ * preservando valores especiais do Firestore (como FieldValue/Timestamp) e objetos Date.
+ */
+export function sanitizarPayloadFirestore<T>(valor: T): T {
+  if (valor === null || valor === undefined || typeof valor !== 'object') {
+    return valor;
+  }
+
+  if (Array.isArray(valor)) {
+    const listaLimpa: unknown[] = [];
+    for (const item of valor) {
+      if (item !== undefined) {
+        listaLimpa.push(sanitizarPayloadFirestore(item));
+      }
+    }
+    return listaLimpa as unknown as T;
+  }
+
+  if (valor instanceof Date || !ehObjetoPlano(valor)) {
+    return valor;
+  }
+
+  const objetoLimpo: Record<string, unknown> = {};
+  for (const [chave, item] of Object.entries(valor)) {
+    if (item !== undefined) {
+      objetoLimpo[chave] = sanitizarPayloadFirestore(item);
+    }
+  }
+  return objetoLimpo as T;
+}
+
+/**
+ * Monta e sanitiza um payload parcial ou completo para `sessions/{sessionId}/members/{uid}`,
+ * removendo campos desconhecidos, valores `undefined` e garantindo limites das regras do Firestore.
+ */
+export function prepararPayloadResumoMembro(
+  uid: string,
+  resumo: Partial<MembroSessao>,
+  agora: number = Date.now()
+): Record<string, unknown> {
+  const uidValido = validarUidUsuario(uid, 'Membro');
+  if (!resumo || typeof resumo !== 'object') {
+    throw new Error('Resumo do membro inválido.');
+  }
+
+  const payload: Record<string, unknown> = {
+    uid: uidValido,
+    atualizadoEm:
+      typeof resumo.atualizadoEm === 'number' &&
+      Number.isFinite(resumo.atualizadoEm) &&
+      resumo.atualizadoEm > 0
+        ? Math.trunc(resumo.atualizadoEm)
+        : agora,
+  };
+
+  if ('jogadorNome' in resumo && resumo.jogadorNome !== undefined) {
+    const texto = typeof resumo.jogadorNome === 'string' ? limitarTexto(resumo.jogadorNome, MAX_TAMANHO_NOME_AUTOR) : '';
+    payload.jogadorNome = texto || 'Jogador';
+  }
+
+  if ('characterId' in resumo && resumo.characterId !== undefined) {
+    payload.characterId =
+      typeof resumo.characterId === 'string'
+        ? limitarTexto(resumo.characterId, MAX_TAMANHO_CHARACTER_ID)
+        : '';
+  }
+
+  if ('nomePersonagem' in resumo && resumo.nomePersonagem !== undefined) {
+    const texto =
+      typeof resumo.nomePersonagem === 'string'
+        ? limitarTexto(resumo.nomePersonagem, MAX_TAMANHO_NOME_PERSONAGEM)
+        : '';
+    payload.nomePersonagem = texto || 'Sem Nome';
+  }
+
+  if ('pvAtual' in resumo && resumo.pvAtual !== undefined) {
+    payload.pvAtual = normalizarInteiroSeguro(resumo.pvAtual, 0);
+  }
+  if ('pvMax' in resumo && resumo.pvMax !== undefined) {
+    payload.pvMax = Math.max(1, normalizarInteiroSeguro(resumo.pvMax, 1));
+  }
+  if ('pmAtual' in resumo && resumo.pmAtual !== undefined) {
+    payload.pmAtual = normalizarInteiroSeguro(resumo.pmAtual, 0);
+  }
+  if ('pmMax' in resumo && resumo.pmMax !== undefined) {
+    payload.pmMax = Math.max(0, normalizarInteiroSeguro(resumo.pmMax, 0));
+  }
+  if ('peAtual' in resumo && resumo.peAtual !== undefined) {
+    payload.peAtual = normalizarInteiroSeguro(resumo.peAtual, 0);
+  }
+  if ('peMax' in resumo && resumo.peMax !== undefined) {
+    payload.peMax = Math.max(0, normalizarInteiroSeguro(resumo.peMax, 0));
+  }
+  if ('ca' in resumo && resumo.ca !== undefined) {
+    payload.ca = normalizarInteiroSeguro(resumo.ca, 10);
+  }
+  if ('fortitude' in resumo && resumo.fortitude !== undefined) {
+    payload.fortitude = normalizarInteiroSeguro(resumo.fortitude, 0);
+  }
+  if ('reflexos' in resumo && resumo.reflexos !== undefined) {
+    payload.reflexos = normalizarInteiroSeguro(resumo.reflexos, 0);
+  }
+  if ('vontade' in resumo && resumo.vontade !== undefined) {
+    payload.vontade = normalizarInteiroSeguro(resumo.vontade, 0);
+  }
+  if ('percepcao' in resumo && resumo.percepcao !== undefined) {
+    payload.percepcao = normalizarInteiroSeguro(resumo.percepcao, 0);
+  }
+  if ('condicoes' in resumo && resumo.condicoes !== undefined) {
+    const lista = Array.isArray(resumo.condicoes) ? resumo.condicoes : [];
+    const vistos = new Set<string>();
+    const condicoesLimpas: string[] = [];
+    for (const item of lista) {
+      if (condicoesLimpas.length >= MAX_CONDICOES_MEMBRO) break;
+      if (typeof item !== 'string') continue;
+      const limpo = limitarTexto(item, 60);
+      if (!limpo || vistos.has(limpo)) continue;
+      vistos.add(limpo);
+      condicoesLimpas.push(limpo);
+    }
+    payload.condicoes = condicoesLimpas;
+  }
+  if ('online' in resumo && resumo.online !== undefined) {
+    payload.online = Boolean(resumo.online);
+  }
+
+  return sanitizarPayloadFirestore(payload);
+}
+
+/**
+ * Valida, normaliza e sanitiza uma rolagem antes de gravar o documento leve no Firestore.
+ */
+export function prepararPayloadRolagemSessao(
+  rolagem: NovaRolagemSessaoInput,
+  rollId: string,
+  agora: number = Date.now()
+): RolagemSessao {
+  const idLimpo = typeof rollId === 'string' ? rollId.trim() : '';
+  if (!idLimpo || idLimpo.length > 64) {
+    throw new Error('ID da rolagem inválido.');
+  }
+
+  if (!rolagem || typeof rolagem !== 'object') {
+    throw new Error('Dados da rolagem inválidos.');
+  }
+
+  const autorUid = validarUidUsuario(rolagem.autorUid, 'Autor da rolagem');
+
+  if (typeof rolagem.formula !== 'string' || !rolagem.formula.trim()) {
+    throw new Error('Fórmula da rolagem é obrigatória.');
+  }
+  const formulaLimpa = rolagem.formula.trim();
+  if (formulaLimpa.length > MAX_TAMANHO_FORMULA) {
+    throw new Error(`Fórmula excede o limite de ${MAX_TAMANHO_FORMULA} caracteres.`);
+  }
+
+  if (!Array.isArray(rolagem.dados) || rolagem.dados.length === 0) {
+    throw new Error('A rolagem deve conter ao menos um dado rolado.');
+  }
+  if (rolagem.dados.length > MAX_DADOS_POR_ROLAGEM) {
+    throw new Error(`A rolagem excede o limite máximo de ${MAX_DADOS_POR_ROLAGEM} dados.`);
+  }
+
+  const normalizada = normalizarRolagemSessao(
+    {
+      ...rolagem,
+      id: idLimpo,
+      autorUid,
+      autorNome: limitarTexto(rolagem.autorNome || 'Jogador', MAX_TAMANHO_NOME_AUTOR) || 'Jogador',
+      personagemNome: limitarTexto(rolagem.personagemNome || '', MAX_TAMANHO_NOME_PERSONAGEM),
+      origem: limitarTexto(rolagem.origem || 'Rolagem livre', MAX_TAMANHO_ORIGEM_ROLAGEM) || 'Rolagem livre',
+      formula: formulaLimpa,
+      criadoEm:
+        typeof rolagem.criadoEm === 'number' && Number.isFinite(rolagem.criadoEm) && rolagem.criadoEm > 0
+          ? Math.trunc(rolagem.criadoEm)
+          : agora,
+    },
+    idLimpo
+  );
+
+  if (normalizada.dados.length === 0) {
+    throw new Error('Nenhum dado válido encontrado na rolagem.');
+  }
+
+  return sanitizarPayloadFirestore(normalizada);
+}
+
+/**
+ * Filtra rolagens visíveis para o usuário atual (defesa em profundidade além das regras do Firestore):
+ * - Mestre visualiza todas as rolagens (públicas e secretas).
+ * - Jogadores visualizam rolagens públicas (`secreta === false`) e suas próprias rolagens secretas.
+ */
+export function filtrarRolagensVisiveis(
+  rolagens: RolagemSessao[],
+  usuarioUid?: string,
+  ehMestre: boolean = false
+): RolagemSessao[] {
+  if (!Array.isArray(rolagens)) return [];
+  if (ehMestre) return [...rolagens];
+
+  const uidLimpo = typeof usuarioUid === 'string' ? usuarioUid.trim() : '';
+  return rolagens.filter(
+    (rolagem) => !rolagem.secreta || (Boolean(uidLimpo) && rolagem.autorUid === uidLimpo)
+  );
+}
+
+// ========================================================
+// Camada de Serviço Firestore (Tempo Real e Operações CRUD)
+// ========================================================
+
+/**
+ * Cria uma nova mesa de campanha no Firestore com código de convite curto (ex: `TRPG-4F9K`)
+ * e registra o índice leve em `session_invites/{codigoChave}` em lote atômico.
+ */
+export async function criarMesaCampanha(
+  mestreUser: UsuarioSessaoInput,
+  nomeMesa: string
+): Promise<MesaCampanha> {
+  const mestreUid = validarUidUsuario(mestreUser?.uid, 'Mestre');
+  const nomeValidado = validarNomeMesa(nomeMesa);
+  exigirFirebaseConfigurado();
+
+  let codigoAmigavel = '';
+  let codigoChave = '';
+
+  for (let tentativa = 0; tentativa < MAX_TENTATIVAS_CODIGO_UNICO; tentativa++) {
+    const candidato = gerarCodigoMesa();
+    const chave = normalizarChaveConvite(candidato);
+    const inviteSnap = await getDoc(doc(db, 'session_invites', chave));
+    if (!inviteSnap.exists()) {
+      codigoAmigavel = candidato;
+      codigoChave = chave;
+      break;
+    }
+  }
+
+  if (!codigoAmigavel || !codigoChave) {
+    throw new Error('Não foi possível gerar um código de convite único. Tente novamente.');
+  }
+
+  const agora = Date.now();
+  const sessionRef = doc(collection(db, 'sessions'));
+  const inviteRef = doc(db, 'session_invites', codigoChave);
+
+  const mesa: MesaCampanha = {
+    id: sessionRef.id,
+    nome: nomeValidado,
+    codigoConvite: codigoAmigavel,
+    mestreUid,
+    mestreNome: extrairNomeUsuario(mestreUser, 'Mestre'),
+    status: 'pausada',
+    participantesUids: [],
+    criadaEm: agora,
+    atualizadaEm: agora,
+  };
+
+  const payloadSessao = sanitizarPayloadFirestore({
+    ...mesa,
+    codigoConviteChave: codigoChave,
+  });
+
+  const payloadConvite: ConviteSessao = sanitizarPayloadFirestore({
+    codigo: codigoAmigavel,
+    codigoChave,
+    sessionId: sessionRef.id,
+    mestreUid,
+    nomeMesa: nomeValidado,
+    criadaEm: agora,
+  });
+
+  const batch = writeBatch(db);
+  batch.set(sessionRef, payloadSessao);
+  batch.set(inviteRef, payloadConvite);
+  await batch.commit();
+
+  return mesa;
+}
+
+/**
+ * Entra em uma mesa de campanha a partir do código de convite:
+ * 1. Resolve `session_invites/{codigoChave}` -> `sessionId` (sem listar todas as sessões).
+ * 2. Vincula `user.uid` em `sessions/{sessionId}.participantesUids`.
+ * 3. Se `fichaSelecionada` for informada, cria/atualiza `sessions/{sessionId}/members/{uid}` com `online: true`.
+ */
+export async function entrarMesaPorCodigo(
+  user: UsuarioSessaoInput,
+  codigo: string,
+  fichaSelecionada?: FichaPersonagem | null
+): Promise<ResultadoEntradaMesa> {
+  const uid = validarUidUsuario(user?.uid, 'Jogador');
+  const { codigoChave } = validarCodigoConviteEntrada(codigo);
+  exigirFirebaseConfigurado();
+
+  const inviteRef = doc(db, 'session_invites', codigoChave);
+  const inviteSnap = await getDoc(inviteRef);
+  if (!inviteSnap.exists()) {
+    throw new Error('Código de convite não encontrado. Verifique o código com o Mestre.');
+  }
+
+  const inviteData = inviteSnap.data() as Partial<ConviteSessao>;
+  const sessionId = validarIdSessao(inviteData.sessionId);
+  const sessionRef = doc(db, 'sessions', sessionId);
+  const agora = Date.now();
+
+  // Mestre já possui acesso total via mestreUid; jogadores vinculam o próprio uid em participantesUids
+  if (inviteData.mestreUid !== uid) {
+    await updateDoc(sessionRef, {
+      participantesUids: arrayUnion(uid),
+      atualizadaEm: agora,
+    });
+  }
+
+  const sessionSnap = await getDoc(sessionRef);
+  if (!sessionSnap.exists()) {
+    throw new Error('A mesa associada a este convite não existe mais.');
+  }
+
+  const mesa = normalizarMesaComCodigoAmigavel(
+    sessionSnap.data() as Record<string, unknown>,
+    sessionSnap.id
+  );
+
+  let membro: MembroSessao | undefined;
+  if (fichaSelecionada) {
+    const resumoMembro = extrairResumoMembroDaFicha(
+      fichaSelecionada,
+      uid,
+      extrairNomeUsuario(user, 'Jogador'),
+      {
+        online: true,
+        atualizadoEm: agora,
+      }
+    );
+    const memberRef = doc(db, 'sessions', sessionId, 'members', uid);
+    const payloadMembro = prepararPayloadResumoMembro(uid, resumoMembro, agora);
+    await setDoc(memberRef, payloadMembro, { merge: true });
+    membro = normalizarMembroSessao(payloadMembro, uid);
+  }
+
+  return { mesa, membro };
+}
+
+/**
+ * Lista todas as campanhas em que o usuário atua como Mestre ou participa como jogador.
+ */
+export async function listarMinhasMesas(uid: string): Promise<MesaCampanha[]> {
+  if (!isFirebaseConfigured() || typeof uid !== 'string' || !uid.trim()) {
+    return [];
+  }
+
+  const uidLimpo = validarUidUsuario(uid);
+  const sessionsCol = collection(db, 'sessions');
+
+  const [snapMestre, snapParticipante] = await Promise.all([
+    getDocs(query(sessionsCol, where('mestreUid', '==', uidLimpo))),
+    getDocs(query(sessionsCol, where('participantesUids', 'array-contains', uidLimpo))),
+  ]);
+
+  const mapaMesas = new Map<string, MesaCampanha>();
+
+  for (const docSnap of [...snapMestre.docs, ...snapParticipante.docs]) {
+    if (!mapaMesas.has(docSnap.id)) {
+      mapaMesas.set(
+        docSnap.id,
+        normalizarMesaComCodigoAmigavel(docSnap.data() as Record<string, unknown>, docSnap.id)
+      );
+    }
+  }
+
+  return Array.from(mapaMesas.values()).sort((a, b) => b.atualizadaEm - a.atualizadaEm);
+}
+
+/**
+ * Altera o status da sessão (`ao_vivo` ou `pausada`). Permitido apenas ao Mestre pelas regras do Firestore.
+ */
+export async function alterarStatusSessao(
+  sessionId: string,
+  status: StatusSessao
+): Promise<void> {
+  const idSessao = validarIdSessao(sessionId);
+  const statusValido = validarStatusSessao(status);
+  exigirFirebaseConfigurado();
+
+  const sessionRef = doc(db, 'sessions', idSessao);
+  await updateDoc(sessionRef, {
+    status: statusValido,
+    atualizadaEm: Date.now(),
+  });
+}
+
+/**
+ * Atualiza o resumo do membro em `sessions/{sessionId}/members/{uid}` usando `merge: true`
+ * e payload totalmente sanitizado (sem `undefined`). Ideal para chamadas com debounce.
+ */
+export async function atualizarResumoMembroSessao(
+  sessionId: string,
+  uid: string,
+  resumo: Partial<MembroSessao>
+): Promise<void> {
+  const idSessao = validarIdSessao(sessionId);
+  const uidValido = validarUidUsuario(uid, 'Membro');
+  exigirFirebaseConfigurado();
+
+  const payload = prepararPayloadResumoMembro(uidValido, resumo);
+  const memberRef = doc(db, 'sessions', idSessao, 'members', uidValido);
+  await setDoc(memberRef, payload, { merge: true });
+}
+
+/**
+ * Atualiza explicitamente a presença (`online: true` ao entrar / `online: false` ao sair).
+ * Não utiliza heartbeat nem timers periódicos para preservar cota do Firestore.
+ */
+export async function definirPresencaMembroSessao(
+  sessionId: string,
+  uid: string,
+  online: boolean
+): Promise<void> {
+  const idSessao = validarIdSessao(sessionId);
+  const uidValido = validarUidUsuario(uid, 'Membro');
+  exigirFirebaseConfigurado();
+
+  const memberRef = doc(db, 'sessions', idSessao, 'members', uidValido);
+  try {
+    await updateDoc(memberRef, {
+      online: Boolean(online),
+      atualizadoEm: Date.now(),
+    });
+  } catch (error: any) {
+    if (error?.code === 'not-found') {
+      return;
+    }
+    throw error;
+  }
+}
+
+/**
+ * Envia 1 único documento leve de rolagem em `sessions/{sessionId}/rolls/{rollId}`.
+ */
+export async function enviarRolagemSessao(
+  sessionId: string,
+  rolagem: NovaRolagemSessaoInput
+): Promise<RolagemSessao> {
+  const idSessao = validarIdSessao(sessionId);
+  exigirFirebaseConfigurado();
+
+  const rollRef = doc(collection(db, 'sessions', idSessao, 'rolls'));
+  const payload = prepararPayloadRolagemSessao(rolagem, rollRef.id);
+  await setDoc(rollRef, payload);
+
+  return payload;
+}
+
+/**
+ * Limpa o histórico de rolagens da sessão (operação permitida apenas ao Mestre pelas regras do Firestore).
+ */
+export async function limparHistoricoRolagensSessao(sessionId: string): Promise<number> {
+  const idSessao = validarIdSessao(sessionId);
+  exigirFirebaseConfigurado();
+
+  const rollsCol = collection(db, 'sessions', idSessao, 'rolls');
+  const snapshot = await getDocs(rollsCol);
+  if (snapshot.empty) return 0;
+
+  const TAMANHO_LOTE = 450;
+  for (let i = 0; i < snapshot.docs.length; i += TAMANHO_LOTE) {
+    const batch = writeBatch(db);
+    const fatia = snapshot.docs.slice(i, i + TAMANHO_LOTE);
+    for (const docSnap of fatia) {
+      batch.delete(docSnap.ref);
+    }
+    await batch.commit();
+  }
+
+  return snapshot.docs.length;
+}
+
+// ========================================================
+// Listeners em Tempo Real (retornando unsubscribe())
+// ========================================================
+
+/**
+ * Observa em tempo real os metadados da sessão (`sessions/{sessionId}`).
+ */
+export function observarSessao(
+  sessionId: string,
+  callback: (mesa: MesaCampanha | null) => void,
+  onError?: (error: Error) => void
+): Unsubscribe {
+  if (!isFirebaseConfigured() || typeof sessionId !== 'string' || !sessionId.trim()) {
+    callback(null);
+    return () => {};
+  }
+
+  try {
+    const idSessao = validarIdSessao(sessionId);
+    const sessionRef = doc(db, 'sessions', idSessao);
+
+    return onSnapshot(
+      sessionRef,
+      (docSnap) => {
+        if (!docSnap.exists()) {
+          callback(null);
+          return;
+        }
+        callback(
+          normalizarMesaComCodigoAmigavel(docSnap.data() as Record<string, unknown>, docSnap.id)
+        );
+      },
+      (error) => {
+        console.warn('Erro ao observar sessão online:', error);
+        if (onError) onError(error);
+      }
+    );
+  } catch (error: any) {
+    console.warn('Falha ao iniciar listener de sessão online:', error);
+    if (onError) onError(error);
+    return () => {};
+  }
+}
+
+/**
+ * Observa em tempo real os membros conectados/vinculados à sessão (`sessions/{sessionId}/members`).
+ */
+export function observarMembrosSessao(
+  sessionId: string,
+  callback: (membros: MembroSessao[]) => void,
+  onError?: (error: Error) => void
+): Unsubscribe {
+  if (!isFirebaseConfigured() || typeof sessionId !== 'string' || !sessionId.trim()) {
+    callback([]);
+    return () => {};
+  }
+
+  try {
+    const idSessao = validarIdSessao(sessionId);
+    const membersCol = collection(db, 'sessions', idSessao, 'members');
+
+    return onSnapshot(
+      membersCol,
+      (snapshot) => {
+        const membros = snapshot.docs.map((docSnap) =>
+          normalizarMembroSessao(docSnap.data() as Record<string, unknown>, docSnap.id)
+        );
+
+        membros.sort((a, b) => {
+          if (a.online !== b.online) return a.online ? -1 : 1;
+          return a.nomePersonagem.localeCompare(b.nomePersonagem, 'pt-BR');
+        });
+
+        callback(membros);
+      },
+      (error) => {
+        console.warn('Erro ao observar membros da sessão:', error);
+        if (onError) onError(error);
+      }
+    );
+  } catch (error: any) {
+    console.warn('Falha ao iniciar listener de membros da sessão:', error);
+    if (onError) onError(error);
+    return () => {};
+  }
+}
+
+function ehErroIndiceFirestore(error: unknown): boolean {
+  const err = error as { code?: string; message?: string } | null | undefined;
+  if (!err) return false;
+  if (err.code === 'failed-precondition') return true;
+  const msg = typeof err.message === 'string' ? err.message.toLowerCase() : '';
+  return msg.includes('index') || msg.includes('failed-precondition');
+}
+
+/**
+ * Observa uma query ordenada com fallback automático para uma query sem índice composto
+ * caso o projeto Firestore ainda não tenha os índices compostos publicados.
+ */
+function observarQueryRolagensComFallback(
+  queryPrincipal: ReturnType<typeof query>,
+  queryFallback: ReturnType<typeof query>,
+  onDocs: (docs: Array<{ id: string; data: () => Record<string, unknown> }>) => void,
+  onError?: (error: Error) => void,
+  rotuloLog = 'rolagens da sessão'
+): Unsubscribe {
+  let encerrado = false;
+  let unsubAtual: Unsubscribe = () => {};
+
+  const iniciarFallback = () => {
+    if (encerrado) return;
+    unsubAtual = onSnapshot(
+      queryFallback,
+      (snapshot) => {
+        if (encerrado) return;
+        onDocs(
+          snapshot.docs.map((d) => ({
+            id: d.id,
+            data: () => d.data() as Record<string, unknown>,
+          }))
+        );
+      },
+      (fallbackErr) => {
+        if (encerrado) return;
+        console.warn(`Erro ao observar ${rotuloLog} (fallback):`, fallbackErr);
+        if (onError) onError(fallbackErr);
+      }
+    );
+  };
+
+  unsubAtual = onSnapshot(
+    queryPrincipal,
+    (snapshot) => {
+      if (encerrado) return;
+      onDocs(
+        snapshot.docs.map((d) => ({
+          id: d.id,
+          data: () => d.data() as Record<string, unknown>,
+        }))
+      );
+    },
+    (error) => {
+      if (encerrado) return;
+      if (ehErroIndiceFirestore(error)) {
+        try {
+          unsubAtual();
+        } catch {
+          // Ignora erro ao encerrar listener principal
+        }
+        iniciarFallback();
+        return;
+      }
+      console.warn(`Erro ao observar ${rotuloLog}:`, error);
+      if (onError) onError(error);
+    }
+  );
+
+  return () => {
+    encerrado = true;
+    try {
+      unsubAtual();
+    } catch {
+      // Ignora
+    }
+  };
+}
+
+/**
+ * Observa em tempo real as rolagens mais recentes da sessão (`sessions/{sessionId}/rolls`),
+ * ordenadas por `criadoEm` desc com `limit(limite)` (padrão 30).
+ *
+ * Quando `opcoes.ehMestre === false`, consulta explicitamente rolagens públicas (`secreta == false`)
+ * e, se `opcoes.usuarioUid` for fornecido, também as próprias rolagens do autor — respeitando
+ * integralmente as regras de segurança do Firestore, com fallback automático caso os índices
+ * compostos ainda não estejam criados no projeto Firebase.
+ */
+export function observarRolagensSessao(
+  sessionId: string,
+  callback: (rolagens: RolagemSessao[]) => void,
+  limite: number = LIMITE_ROLAGENS_PADRAO,
+  opcoes?: OpcoesObservarRolagens
+): Unsubscribe {
+  if (!isFirebaseConfigured() || typeof sessionId !== 'string' || !sessionId.trim()) {
+    callback([]);
+    return () => {};
+  }
+
+  try {
+    const idSessao = validarIdSessao(sessionId);
+    const limiteSeguro = normalizarLimiteRolagens(limite);
+    const rollsCol = collection(db, 'sessions', idSessao, 'rolls');
+    const ehMestre = opcoes?.ehMestre ?? true;
+    const usuarioUid = opcoes?.usuarioUid?.trim();
+
+    if (!ehMestre) {
+      const publicas = new Map<string, RolagemSessao>();
+      const proprias = new Map<string, RolagemSessao>();
+
+      const emitirConsolidado = () => {
+        const combinado = new Map<string, RolagemSessao>([...publicas, ...proprias]);
+        const lista = filtrarRolagensVisiveis(Array.from(combinado.values()), usuarioUid, false)
+          .sort((a, b) => b.criadoEm - a.criadoEm)
+          .slice(0, limiteSeguro);
+        callback(lista);
+      };
+
+      const qPublicasPrincipal = query(
+        rollsCol,
+        where('secreta', '==', false),
+        orderBy('criadoEm', 'desc'),
+        limit(limiteSeguro)
+      );
+      const qPublicasFallback = query(rollsCol, where('secreta', '==', false));
+
+      const unsubPublicas = observarQueryRolagensComFallback(
+        qPublicasPrincipal,
+        qPublicasFallback,
+        (docs) => {
+          publicas.clear();
+          for (const docSnap of docs) {
+            publicas.set(docSnap.id, normalizarRolagemSessao(docSnap.data(), docSnap.id));
+          }
+          emitirConsolidado();
+        },
+        opcoes?.onError,
+        'rolagens públicas da sessão'
+      );
+
+      let unsubProprias: Unsubscribe = () => {};
+      if (usuarioUid) {
+        const qPropriasPrincipal = query(
+          rollsCol,
+          where('autorUid', '==', usuarioUid),
+          orderBy('criadoEm', 'desc'),
+          limit(limiteSeguro)
+        );
+        const qPropriasFallback = query(rollsCol, where('autorUid', '==', usuarioUid));
+
+        unsubProprias = observarQueryRolagensComFallback(
+          qPropriasPrincipal,
+          qPropriasFallback,
+          (docs) => {
+            proprias.clear();
+            for (const docSnap of docs) {
+              proprias.set(docSnap.id, normalizarRolagemSessao(docSnap.data(), docSnap.id));
+            }
+            emitirConsolidado();
+          },
+          opcoes?.onError,
+          'rolagens próprias da sessão'
+        );
+      }
+
+      return () => {
+        unsubPublicas();
+        unsubProprias();
+      };
+    }
+
+    const qTodasPrincipal = query(rollsCol, orderBy('criadoEm', 'desc'), limit(limiteSeguro));
+    const qTodasFallback = query(rollsCol);
+
+    return observarQueryRolagensComFallback(
+      qTodasPrincipal,
+      qTodasFallback,
+      (docs) => {
+        const rolagens = docs
+          .map((docSnap) => normalizarRolagemSessao(docSnap.data(), docSnap.id))
+          .sort((a, b) => b.criadoEm - a.criadoEm)
+          .slice(0, limiteSeguro);
+        callback(filtrarRolagensVisiveis(rolagens, usuarioUid, true));
+      },
+      opcoes?.onError,
+      'rolagens da sessão'
+    );
+  } catch (error: any) {
+    console.warn('Falha ao iniciar listener de rolagens da sessão:', error);
+    if (opcoes?.onError) opcoes.onError(error);
+    return () => {};
+  }
+}
