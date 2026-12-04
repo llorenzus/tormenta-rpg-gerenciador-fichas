@@ -257,6 +257,9 @@ export async function compartilharFichaComUsuario(
     const docRef = doc(db, COLECAO_CHARACTERS, ficha.id);
     const payload = prepararFichaParaFirestore(dono.uid, fichaAtualizada);
     await setDoc(docRef, payload);
+
+    // Limpeza automática de eventual cópia legada em `shared_characters` após confirmação em `characters`
+    await deleteDoc(doc(db, 'shared_characters', ficha.id)).catch(() => {});
   }
 
   return fichaAtualizada;
@@ -264,8 +267,8 @@ export async function compartilharFichaComUsuario(
 
 /**
  * Remove o compartilhamento de uma ficha com determinado usuário.
- * Atualiza 1 único documento na coleção raiz `characters/{ficha.id}` e, em best-effort,
- * reflete a revogação em eventual cópia legada de `shared_characters/{ficha.id}`.
+ * Atualiza 1 único documento na coleção raiz `characters/{ficha.id}` e remove
+ * automaticamente eventual cópia legada em `shared_characters/{ficha.id}`.
  */
 export async function removerCompartilhamentoFicha(
   dono: User,
@@ -273,20 +276,14 @@ export async function removerCompartilhamentoFicha(
   alvoUid: string
 ): Promise<FichaPersonagem> {
   const fichaAtualizada = aplicarRevogacaoCompartilhamento(dono, ficha, alvoUid);
-  const uids = fichaAtualizada.sharedWithUids || [];
 
   if (isFirebaseConfigured()) {
     const docRef = doc(db, COLECAO_CHARACTERS, ficha.id);
     const payload = prepararFichaParaFirestore(dono.uid, fichaAtualizada);
     await setDoc(docRef, payload);
 
-    // Garante revogação imediata caso exista cópia legada em `shared_characters` (versões <= 1.4.0)
-    const docLegadoRef = doc(db, 'shared_characters', ficha.id);
-    if (uids.length === 0) {
-      await deleteDoc(docLegadoRef).catch(() => {});
-    } else {
-      await setDoc(docLegadoRef, payload).catch(() => {});
-    }
+    // Remove eventual cópia legada em `shared_characters` após confirmação em `characters`
+    await deleteDoc(doc(db, 'shared_characters', ficha.id)).catch(() => {});
   }
 
   return fichaAtualizada;

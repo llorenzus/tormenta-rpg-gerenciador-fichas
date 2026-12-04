@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {
   mesclarFichasLocalENuvem,
+  planejarMovimentacaoLegado,
   prepararFichaParaFirestore,
   sanitizarParaFirestore,
 } from '../src/services/syncService';
@@ -212,6 +213,44 @@ describe('Serviço de Sincronização e Merge Offline-First (syncService)', () =
     assert.ok(f3);
     assert.strictEqual(f3.nomePersonagem, 'Mago Atualizado na Raiz');
     assert.strictEqual(enviarParaNuvem.some((f) => f.id === 'leg-3'), false);
+  });
+
+  it('planejarMovimentacaoLegado deve apagar legado somente quando confirmado no servidor ou após upload', () => {
+    const novaLocal = criarFichaExemplo('local-nova', 'Bardo Novo', 4000);
+    const legadoParaSubir = criarFichaExemplo('leg-subir', 'Guerreiro Legado', 3000);
+
+    // 1. Quando a leitura de `characters` veio do servidor (online):
+    // - local-nova: apenasUpload (não estava no legado)
+    // - leg-subir: moverAposUpload (sobe primeiro, apaga legado só após setDoc confirmar)
+    // - leg-ja-migrada: limparLegadoJaMigrado (já está atualizada em characters)
+    const planoOnline = planejarMovimentacaoLegado(
+      [novaLocal, legadoParaSubir],
+      ['leg-subir', 'leg-ja-migrada'],
+      true
+    );
+
+    assert.deepStrictEqual(
+      planoOnline.apenasUpload.map((f) => f.id),
+      ['local-nova']
+    );
+    assert.deepStrictEqual(
+      planoOnline.moverAposUpload.map((f) => f.id),
+      ['leg-subir']
+    );
+    assert.deepStrictEqual(planoOnline.limparLegadoJaMigrado, ['leg-ja-migrada']);
+
+    // 2. Quando a leitura veio apenas do cache offline (`fromCache = true`):
+    // NUNCA libera limpeza direta sem confirmação do servidor!
+    const planoOffline = planejarMovimentacaoLegado(
+      [novaLocal, legadoParaSubir],
+      ['leg-subir', 'leg-ja-migrada'],
+      false
+    );
+    assert.deepStrictEqual(planoOffline.limparLegadoJaMigrado, []);
+    assert.deepStrictEqual(
+      planoOffline.moverAposUpload.map((f) => f.id),
+      ['leg-subir']
+    );
   });
 
   it('prepararFichaParaFirestore deve satisfazer todas as validações de isValidRootCharacter em firestore.rules', () => {
