@@ -6,7 +6,32 @@ service cloud.firestore {
     // Por padrão, qualquer coleção ou documento não explicitado é negado automaticamente.
     // A coleção raiz 'users' não possui regra 'allow', logo ninguém pode listá-la nem lê-la.
 
-    // Subcoleção de personagens: users/{userId}/characters/{characterId}
+    // Coleção raiz unificada de personagens (fonte única da verdade): characters/{characterId}
+    match /characters/{characterId} {
+      // Leitura: proprietário (ownerId) ou jogadores explicitamente convidados (sharedWithUids)
+      allow read: if isAuthenticated() && (
+        resource.data.ownerId == request.auth.uid ||
+        request.auth.uid in resource.data.sharedWithUids
+      );
+
+      // Criação: apenas o próprio usuário definindo-se como ownerId, com payload válido
+      allow create: if isAuthenticated() &&
+        request.resource.data.ownerId == request.auth.uid &&
+        isValidRootCharacter(characterId);
+
+      // Atualização: apenas o proprietário original, impedindo alteração/transferência de ownerId
+      allow update: if isAuthenticated() &&
+        resource.data.ownerId == request.auth.uid &&
+        request.resource.data.ownerId == resource.data.ownerId &&
+        isValidRootCharacter(characterId);
+
+      // Exclusão: apenas o proprietário original
+      allow delete: if isAuthenticated() &&
+        resource.data.ownerId == request.auth.uid;
+    }
+
+    // [LEGADO - TRANSIÇÃO SEGURA] Subcoleção de personagens: users/{userId}/characters/{characterId}
+    // Mantida temporariamente para migração não-destrutiva e compatibilidade com versões <= 1.4.0
     match /users/{userId}/characters/{characterId} {
       // Regra 1 e 2: Apenas o próprio usuário autenticado pode ler ou apagar suas fichas
       allow read, delete: if isOwner(userId);
@@ -21,7 +46,7 @@ service cloud.firestore {
       allow write: if isOwner(profileUserId);
     }
 
-    // Personagens compartilhados entre jogadores
+    // [LEGADO - TRANSIÇÃO SEGURA] Personagens compartilhados entre jogadores (versões <= 1.4.0)
     match /shared_characters/{characterId} {
       // Leitura permitida para o proprietário original ou jogadores convidados
       allow read: if isAuthenticated() && (
@@ -137,8 +162,8 @@ service cloud.firestore {
         data.atualizadoEm is number &&
         (!('updatedAt' in data) || data.updatedAt is number) &&
 
-        // Limite de chaves no documento para acomodar todos os campos da ficha (máx ~48) sem injeção arbitrária
-        data.keys().size() <= 60 &&
+        // Limite de chaves no documento para acomodar todos os campos da ficha (máx ~58) sem injeção arbitrária
+        data.keys().size() <= 70 &&
 
         // Limites máximos de itens em listas para impedir estouro de cota e tráfego abusivo
         (!('armas' in data) || (data.armas is list && data.armas.size() <= 50)) &&
@@ -150,6 +175,21 @@ service cloud.firestore {
         (!('manobras' in data) || (data.manobras is list && data.manobras.size() <= 50)) &&
         (!('itensGerais' in data) || (data.itensGerais is list && data.itensGerais.size() <= 150)) &&
         (!('pericias' in data) || (data.pericias is list && data.pericias.size() <= 60))
+      );
+    }
+
+    // Validação para a coleção raiz unificada characters/{characterId}
+    function isValidRootCharacter(characterId) {
+      let data = request.resource.data;
+
+      return isValidCharacter(characterId) && (
+        data.ownerId is string &&
+        data.ownerId == request.auth.uid &&
+        data.ownerId.size() > 0 &&
+        data.ownerId.size() <= 128 &&
+        data.sharedWithUids is list &&
+        data.sharedWithUids.size() <= 50 &&
+        (!('compartilhadaCom' in data) || (data.compartilhadaCom is list && data.compartilhadaCom.size() <= 50))
       );
     }
 
