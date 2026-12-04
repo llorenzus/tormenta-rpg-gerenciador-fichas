@@ -623,6 +623,7 @@ export default function App() {
     const nova = criarNovaFichaPadrao();
     const user = usuarioAtual || obterUsuarioAtual();
     if (user?.uid) {
+      nova.ownerId = user.uid;
       nova.userId = user.uid;
     }
     const nomeJogador = obterNomeJogadorAtual(user);
@@ -639,6 +640,9 @@ export default function App() {
     }
 
     const user = usuarioAtual || obterUsuarioAtual();
+    if (user?.uid && !editada.ownerId) {
+      editada.ownerId = user.uid;
+    }
     if (user?.uid && !editada.userId) {
       editada.userId = user.uid;
     }

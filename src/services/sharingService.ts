@@ -13,7 +13,7 @@ import {
 import { User } from 'firebase/auth';
 import { FichaPersonagem, normalizarFicha } from '../models/ficha';
 import { db, isFirebaseConfigured } from './firebase';
-import { sanitizarParaFirestore } from './syncService';
+import { COLECAO_CHARACTERS, prepararFichaParaFirestore } from './syncService';
 
 export interface PerfilPublicoUsuario {
   uid: string;
@@ -162,15 +162,17 @@ export function aplicarCompartilhamentoFicha(
   }
 
   const donoNome = dono.displayName?.trim() || dono.email?.split('@')[0]?.trim() || 'Jogador';
+  const agora = Date.now();
   return normalizarFicha({
     ...ficha,
+    ownerId: dono.uid,
     userId: dono.uid,
     donoId: dono.uid,
     donoNome,
     sharedWithUids: Array.from(uidsExistentes),
     compartilhadaCom: listaCompartilhada,
-    atualizadoEm: Date.now(),
-    updatedAt: Date.now(),
+    atualizadoEm: agora,
+    updatedAt: agora,
   });
 }
 
@@ -188,20 +190,61 @@ export function aplicarRevogacaoCompartilhamento(
 
   const uids = (ficha.sharedWithUids || []).filter((uid) => uid !== alvoUid);
   const compartilhados = (ficha.compartilhadaCom || []).filter((item) => item.uid !== alvoUid);
+  const agora = Date.now();
 
   return normalizarFicha({
     ...ficha,
+    ownerId: dono.uid,
     userId: dono.uid,
     donoId: dono.uid,
     sharedWithUids: uids,
     compartilhadaCom: compartilhados,
-    atualizadoEm: Date.now(),
-    updatedAt: Date.now(),
+    atualizadoEm: agora,
+    updatedAt: agora,
   });
 }
 
 /**
- * Compartilha uma ficha com outro usuário identificado pelo UID
+ * Função pura: Mescla fichas compartilhadas vindas da coleção raiz `characters` e do legado
+ * `shared_characters` durante a janela de transição, deduplicando por `id` e mantendo
+ * sempre a versão mais recente (com prioridade para `characters` em caso de empate).
+ */
+export function mesclarFichasCompartilhadasPorId(
+  fichasRaiz: FichaPersonagem[] = [],
+  fichasLegado: FichaPersonagem[] = []
+): FichaPersonagem[] {
+  const porId = new Map<string, FichaPersonagem>();
+
+  for (const f of fichasLegado) {
+    if (f && f.id) {
+      porId.set(f.id, f);
+    }
+  }
+
+  for (const f of fichasRaiz) {
+    if (!f || !f.id) continue;
+    const existente = porId.get(f.id);
+    if (!existente) {
+      porId.set(f.id, f);
+      continue;
+    }
+    const timeNova = Number(f.updatedAt || f.atualizadoEm) || 0;
+    const timeLegado = Number(existente.updatedAt || existente.atualizadoEm) || 0;
+    if (timeNova >= timeLegado) {
+      porId.set(f.id, f);
+    }
+  }
+
+  return Array.from(porId.values()).sort((a, b) => {
+    const timeA = Number(a.updatedAt || a.atualizadoEm) || 0;
+    const timeB = Number(b.updatedAt || b.atualizadoEm) || 0;
+    return timeB - timeA;
+  });
+}
+
+/**
+ * Compartilha uma ficha com outro usuário identificado pelo UID.
+ * Grava em 1 único documento na coleção raiz `characters/{ficha.id}`.
  */
 export async function compartilharFichaComUsuario(
   dono: User,
@@ -211,26 +254,21 @@ export async function compartilharFichaComUsuario(
   const fichaAtualizada = aplicarCompartilhamentoFicha(dono, ficha, alvo);
 
   if (isFirebaseConfigured()) {
-    // 1. Salva na coleção pública/compartilhada `shared_characters/{ficha.id}`
-    const docSharedRef = doc(db, 'shared_characters', ficha.id);
-    const dadosShared = sanitizarParaFirestore({
-      ...fichaAtualizada,
-      ownerId: dono.uid,
-      donoId: dono.uid,
-      donoNome: fichaAtualizada.donoNome,
-    });
-    await setDoc(docSharedRef, dadosShared);
+    const docRef = doc(db, COLECAO_CHARACTERS, ficha.id);
+    const payload = prepararFichaParaFirestore(dono.uid, fichaAtualizada);
+    await setDoc(docRef, payload);
 
-    // 2. Atualiza no repositório de personagens do próprio dono
-    const docDonoRef = doc(db, 'users', dono.uid, 'characters', ficha.id);
-    await setDoc(docDonoRef, sanitizarParaFirestore(fichaAtualizada));
+    // Limpeza automática de eventual cópia legada em `shared_characters` após confirmação em `characters`
+    await deleteDoc(doc(db, 'shared_characters', ficha.id)).catch(() => {});
   }
 
   return fichaAtualizada;
 }
 
 /**
- * Remove o compartilhamento de uma ficha com determinado usuário
+ * Remove o compartilhamento de uma ficha com determinado usuário.
+ * Atualiza 1 único documento na coleção raiz `characters/{ficha.id}` e remove
+ * automaticamente eventual cópia legada em `shared_characters/{ficha.id}`.
  */
 export async function removerCompartilhamentoFicha(
   dono: User,
@@ -238,71 +276,39 @@ export async function removerCompartilhamentoFicha(
   alvoUid: string
 ): Promise<FichaPersonagem> {
   const fichaAtualizada = aplicarRevogacaoCompartilhamento(dono, ficha, alvoUid);
-  const uids = fichaAtualizada.sharedWithUids || [];
 
   if (isFirebaseConfigured()) {
-    const docSharedRef = doc(db, 'shared_characters', ficha.id);
-    if (uids.length === 0) {
-      // Se não sobrou ninguém com acesso compartilhado, remove o documento de compartilhamento
-      await deleteDoc(docSharedRef).catch(() => {});
-    } else {
-      const dadosShared = sanitizarParaFirestore({
-        ...fichaAtualizada,
-        ownerId: dono.uid,
-        donoId: dono.uid,
-        donoNome: dono.displayName?.trim() || dono.email?.split('@')[0]?.trim() || 'Jogador',
-      });
-      await setDoc(docSharedRef, dadosShared);
-    }
+    const docRef = doc(db, COLECAO_CHARACTERS, ficha.id);
+    const payload = prepararFichaParaFirestore(dono.uid, fichaAtualizada);
+    await setDoc(docRef, payload);
 
-    // Atualiza a ficha no diretório do dono
-    const docDonoRef = doc(db, 'users', dono.uid, 'characters', ficha.id);
-    await setDoc(docDonoRef, sanitizarParaFirestore(fichaAtualizada)).catch(() => {});
+    // Remove eventual cópia legada em `shared_characters` após confirmação em `characters`
+    await deleteDoc(doc(db, 'shared_characters', ficha.id)).catch(() => {});
   }
 
   return fichaAtualizada;
 }
 
-/**
- * Se a ficha possui compartilhamento ativo, propaga a atualização para `shared_characters/{ficha.id}`
- */
-export async function atualizarFichaCompartilhadaSeHouver(
-  ownerUid: string,
-  ficha: FichaPersonagem
-): Promise<void> {
-  if (!isFirebaseConfigured() || !ownerUid || !ficha || !ficha.id) return;
-  if (!Array.isArray(ficha.sharedWithUids) || ficha.sharedWithUids.length === 0) return;
-
-  try {
-    const docSharedRef = doc(db, 'shared_characters', ficha.id);
-    const dados = sanitizarParaFirestore({
-      ...normalizarFicha(ficha),
-      ownerId: ownerUid,
-      donoId: ownerUid,
-      donoNome: ficha.donoNome || ficha.jogador || 'Jogador',
-    });
-    await setDoc(docSharedRef, dados);
-  } catch (err) {
-    console.warn('Erro ao sincronizar atualização de ficha compartilhada:', err);
-  }
+function normalizarDocumentoCompartilhado(
+  docId: string,
+  dados: FichaPersonagem
+): FichaPersonagem {
+  const donoId = dados.ownerId || dados.donoId || dados.userId;
+  return normalizarFicha({
+    ...dados,
+    id: docId,
+    ownerId: donoId,
+    isCompartilhadaComigo: true,
+    donoNome: dados.donoNome || (dados as any).ownerName || dados.jogador || 'Outro Jogador',
+    donoId,
+  });
 }
 
 /**
- * Remove a ficha da coleção de compartilhamento quando o dono a exclui
- */
-export async function removerFichaCompartilhadaAoExcluir(fichaId: string): Promise<void> {
-  if (!isFirebaseConfigured() || !fichaId) return;
-
-  try {
-    const docSharedRef = doc(db, 'shared_characters', fichaId);
-    await deleteDoc(docSharedRef);
-  } catch (err) {
-    console.warn('Erro ao remover ficha compartilhada excluída:', err);
-  }
-}
-
-/**
- * Escuta em tempo real todas as fichas compartilhadas com o usuário logado
+ * Escuta em tempo real todas as fichas compartilhadas com o usuário logado.
+ * Observa a coleção raiz `characters` (fonte principal) e, durante a fase de transição,
+ * também lê `shared_characters` (legado) deduplicando por `id` para compatibilidade
+ * com jogadores ainda na v1.4.0.
  */
 export function observarFichasCompartilhadasComigo(
   myUid: string,
@@ -314,43 +320,71 @@ export function observarFichasCompartilhadasComigo(
     return () => {};
   }
 
+  let listaRaiz: FichaPersonagem[] = [];
+  let listaLegado: FichaPersonagem[] = [];
+
+  const emitirCombinadas = () => {
+    onAtualizacao(mesclarFichasCompartilhadasPorId(listaRaiz, listaLegado));
+  };
+
+  let unsubRaiz: Unsubscribe = () => {};
+  let unsubLegado: Unsubscribe = () => {};
+
   try {
-    const colRef = collection(db, 'shared_characters');
-    const q = query(colRef, where('sharedWithUids', 'array-contains', myUid));
+    const colRaizRef = collection(db, COLECAO_CHARACTERS);
+    const qRaiz = query(colRaizRef, where('sharedWithUids', 'array-contains', myUid));
 
-    const unsubscribe = onSnapshot(
-      q,
+    unsubRaiz = onSnapshot(
+      qRaiz,
       (snapshot) => {
-        const fichas: FichaPersonagem[] = snapshot.docs.map((docSnap) => {
-          const dados = docSnap.data() as FichaPersonagem;
-          return normalizarFicha({
-            ...dados,
-            id: docSnap.id,
-            isCompartilhadaComigo: true,
-            donoNome: dados.donoNome || (dados as any).ownerName || dados.jogador || 'Outro Jogador',
-            donoId: dados.donoId || (dados as any).ownerId,
-          });
-        });
-
-        // Ordena por data decrescente de atualização
-        fichas.sort((a, b) => {
-          const timeA = Number(a.updatedAt || a.atualizadoEm) || 0;
-          const timeB = Number(b.updatedAt || b.atualizadoEm) || 0;
-          return timeB - timeA;
-        });
-
-        onAtualizacao(fichas);
+        listaRaiz = snapshot.docs.map((docSnap) =>
+          normalizarDocumentoCompartilhado(docSnap.id, docSnap.data() as FichaPersonagem)
+        );
+        emitirCombinadas();
       },
       (error) => {
-        console.warn('Erro ao escutar fichas compartilhadas:', error);
+        console.warn('Erro ao escutar fichas compartilhadas em characters:', error);
         if (onError) onError(error);
       }
     );
-
-    return unsubscribe;
   } catch (error: any) {
-    console.warn('Falha ao inicializar listener de fichas compartilhadas:', error);
+    console.warn('Falha ao inicializar listener principal de fichas compartilhadas:', error);
     if (onError) onError(error);
-    return () => {};
   }
+
+  // Listener secundário de transição (legado `shared_characters`):
+  // falha silenciosa caso a coleção/regra legada seja desativada na Fase 3.
+  try {
+    const colLegadoRef = collection(db, 'shared_characters');
+    const qLegado = query(colLegadoRef, where('sharedWithUids', 'array-contains', myUid));
+
+    unsubLegado = onSnapshot(
+      qLegado,
+      (snapshot) => {
+        listaLegado = snapshot.docs.map((docSnap) =>
+          normalizarDocumentoCompartilhado(docSnap.id, docSnap.data() as FichaPersonagem)
+        );
+        emitirCombinadas();
+      },
+      () => {
+        listaLegado = [];
+        emitirCombinadas();
+      }
+    );
+  } catch {
+    // Ignora falha do listener legado
+  }
+
+  return () => {
+    try {
+      unsubRaiz();
+    } catch {
+      // Ignora
+    }
+    try {
+      unsubLegado();
+    } catch {
+      // Ignora
+    }
+  };
 }

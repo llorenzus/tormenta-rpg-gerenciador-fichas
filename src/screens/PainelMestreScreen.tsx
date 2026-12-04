@@ -113,7 +113,7 @@ export const PainelMestreScreen: React.FC<PainelMestreScreenProps> = ({
   const sessaoAoVivo = mesaAtiva.status === 'ao_vivo' && estadoConexao === 'conectado';
   const membrosOnline = membrosAoVivo.filter((m) => m.online).length;
 
-  // Mantém a ficha inspecionada sincronizada ao vivo via shared_characters
+  // Mantém a ficha inspecionada sincronizada ao vivo via coleção unificada `characters`
   const fichaInspecionada = useMemo(() => {
     if (!fichaInspecionadaId) return null;
     const compartilhada = fichasCompartilhadas.find((f) => f.id === fichaInspecionadaId);
