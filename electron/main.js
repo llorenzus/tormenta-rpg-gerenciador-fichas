@@ -3,6 +3,7 @@ const path = require('path');
 const url = require('url');
 const http = require('http');
 const fs = require('fs');
+const crypto = require('crypto');
 
 // Define um User-Agent padrão Chrome para que o Google OAuth não bloqueie como 'disallowed_useragent'
 app.userAgentFallback =
@@ -28,6 +29,94 @@ let localServer = null;
 let localServerPort = null;
 let activeFirebaseConfig = null;
 let pendingAuthCallback = null;
+let pendingAuthNonce = null;
+
+const MAX_AUTH_CALLBACK_BODY_BYTES = 64 * 1024; // 64 KB
+
+/**
+ * Resolve um caminho relativo garantindo estritamente que permaneça dentro de distPath
+ * (previne Path Traversal no Windows e POSIX).
+ */
+function resolverCaminhoSeguroEmDist(distPath, reqPath) {
+  const resolvedDist = path.resolve(distPath);
+  const cleaned = String(reqPath || '/').replace(/\\/g, '/').replace(/^\/+/, '');
+  const resolvedTarget = path.resolve(resolvedDist, cleaned);
+  if (
+    resolvedTarget !== resolvedDist &&
+    !resolvedTarget.startsWith(resolvedDist + path.sep)
+  ) {
+    return null;
+  }
+  return resolvedTarget;
+}
+
+/**
+ * Serializa JSON com escape seguro para incorporação dentro de tags <script>.
+ */
+function serializarJsonSeguroParaScript(valor) {
+  return JSON.stringify(valor || {})
+    .replace(/</g, '\\u003c')
+    .replace(/>/g, '\\u003e')
+    .replace(/&/g, '\\u0026')
+    .replace(/\u2028/g, '\\u2028')
+    .replace(/\u2029/g, '\\u2029');
+}
+
+/**
+ * Compara dois nonces em tempo constante.
+ */
+function compararNonceSeguro(recebido, esperado) {
+  if (typeof recebido !== 'string' || typeof esperado !== 'string' || !recebido || !esperado) {
+    return false;
+  }
+  const bufA = Buffer.from(recebido, 'utf8');
+  const bufB = Buffer.from(esperado, 'utf8');
+  if (bufA.length !== bufB.length) return false;
+  return crypto.timingSafeEqual(bufA, bufB);
+}
+
+/**
+ * Retorna a origem CORS apenas se corresponder estritamente ao servidor loopback local.
+ */
+function obterOrigemCorsLocal(originHeader) {
+  if (!originHeader || !localServerPort) return null;
+  const permitidas = [
+    `http://localhost:${localServerPort}`,
+    `http://127.0.0.1:${localServerPort}`,
+  ];
+  return permitidas.includes(originHeader) ? originHeader : null;
+}
+
+/**
+ * Valida se uma URL de popup pertence estritamente aos domínios oficiais de autenticação Google/Firebase
+ * ou about:blank (utilizado para pré-visualização/impressão de PDF).
+ */
+function ehUrlPopupPermitida(targetUrl) {
+  if (!targetUrl || targetUrl === 'about:blank') return true;
+  try {
+    const parsed = new URL(targetUrl);
+    if (parsed.protocol !== 'https:') return false;
+    const host = parsed.hostname.toLowerCase();
+    return (
+      host === 'accounts.google.com' ||
+      host === 'google.com' ||
+      host.endsWith('.google.com') ||
+      host.endsWith('.firebaseapp.com') ||
+      host.endsWith('.googleapis.com')
+    );
+  } catch {
+    return false;
+  }
+}
+
+function ehUrlExternaSegura(targetUrl) {
+  try {
+    const parsed = new URL(targetUrl);
+    return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+  } catch {
+    return false;
+  }
+}
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -59,10 +148,18 @@ function startLocalServer(distPath) {
 
           // Rota de callback do Google OAuth vindo do navegador externo
           if (reqPath === '/auth-callback') {
+            const corsOrigin = obterOrigemCorsLocal(req.headers.origin);
+            const corsHeaders = corsOrigin
+              ? {
+                  'Access-Control-Allow-Origin': corsOrigin,
+                  Vary: 'Origin',
+                }
+              : {};
+
             if (req.method === 'OPTIONS') {
               res.writeHead(204, {
-                'Access-Control-Allow-Origin': '*',
-                'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+                ...corsHeaders,
+                'Access-Control-Allow-Methods': 'POST, OPTIONS',
                 'Access-Control-Allow-Headers': 'Content-Type',
               });
               res.end();
@@ -70,30 +167,58 @@ function startLocalServer(distPath) {
             }
 
             if (req.method === 'POST') {
+              if (req.headers.origin && !corsOrigin) {
+                res.writeHead(403, { 'Content-Type': 'application/json' });
+                res.end(JSON.stringify({ ok: false, error: 'Origem não autorizada' }));
+                return;
+              }
+
               let body = '';
+              let bodyBytes = 0;
+              let exceeded = false;
               req.on('data', (chunk) => {
-                body += chunk;
+                bodyBytes += chunk.length;
+                if (bodyBytes > MAX_AUTH_CALLBACK_BODY_BYTES) {
+                  exceeded = true;
+                  req.destroy();
+                  res.writeHead(413, { 'Content-Type': 'application/json', ...corsHeaders });
+                  res.end(JSON.stringify({ ok: false, error: 'Payload excede o limite permitido' }));
+                  return;
+                }
+                body += chunk.toString('utf8');
               });
               req.on('end', () => {
+                if (exceeded) return;
                 try {
                   const data = JSON.parse(body || '{}');
-                  if (pendingAuthCallback) {
-                    pendingAuthCallback(data);
-                    pendingAuthCallback = null;
+                  if (!pendingAuthCallback || !compararNonceSeguro(data.nonce, pendingAuthNonce)) {
+                    res.writeHead(403, {
+                      'Content-Type': 'application/json',
+                      ...corsHeaders,
+                    });
+                    res.end(JSON.stringify({ ok: false, error: 'Sessão de autenticação inválida ou expirada' }));
+                    return;
                   }
+
+                  const callback = pendingAuthCallback;
+                  pendingAuthCallback = null;
+                  pendingAuthNonce = null;
+                  delete data.nonce;
+                  callback(data);
+
                   if (mainWindow && !mainWindow.isDestroyed()) {
                     if (mainWindow.isMinimized()) mainWindow.restore();
                     mainWindow.focus();
                   }
                   res.writeHead(200, {
                     'Content-Type': 'application/json',
-                    'Access-Control-Allow-Origin': '*',
+                    ...corsHeaders,
                   });
                   res.end(JSON.stringify({ ok: true }));
                 } catch (parseErr) {
                   res.writeHead(400, {
                     'Content-Type': 'application/json',
-                    'Access-Control-Allow-Origin': '*',
+                    ...corsHeaders,
                   });
                   res.end(JSON.stringify({ ok: false, error: 'JSON inválido' }));
                 }
@@ -104,7 +229,14 @@ function startLocalServer(distPath) {
 
           // Rota da página bridge de autenticação Google no navegador padrão (RFC 8252)
           if (reqPath === '/auth-google') {
-            const configJson = JSON.stringify(activeFirebaseConfig || {});
+            const reqNonce = typeof parsed.query?.nonce === 'string' ? parsed.query.nonce : '';
+            if (!pendingAuthNonce || !compararNonceSeguro(reqNonce, pendingAuthNonce)) {
+              res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
+              res.end('Sessão de login inválida ou expirada. Inicie o login novamente pelo aplicativo.');
+              return;
+            }
+            const configJson = serializarJsonSeguroParaScript(activeFirebaseConfig || {});
+            const nonceJson = serializarJsonSeguroParaScript(reqNonce);
             const html = `<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -203,6 +335,7 @@ function startLocalServer(distPath) {
   </div>
   <script>
     var fbConfig = ${configJson};
+    var authNonce = ${nonceJson};
     function iniciarAuth() {
       try {
         if (!firebase.apps.length) {
@@ -229,6 +362,7 @@ function startLocalServer(distPath) {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({
+                nonce: authNonce,
                 idToken: idToken,
                 accessToken: accessToken,
                 displayName: result.user.displayName,
@@ -256,7 +390,7 @@ function startLocalServer(distPath) {
             fetch('/auth-callback', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ erro: err.message || err.code || 'Falha no login Google' })
+              body: JSON.stringify({ nonce: authNonce, erro: err.message || err.code || 'Falha no login Google' })
             }).catch(function(){});
           });
       } catch (e) {
@@ -282,8 +416,12 @@ function startLocalServer(distPath) {
           if (reqPath === '/' || !reqPath) {
             reqPath = '/index.html';
           }
-          const safePath = path.normalize(reqPath).replace(/^(\.\.[\/\\])+/, '');
-          const filePath = path.join(distPath, safePath);
+          const filePath = resolverCaminhoSeguroEmDist(distPath, reqPath);
+          if (!filePath) {
+            res.writeHead(403, { 'Content-Type': 'text/plain' });
+            res.end('Forbidden');
+            return;
+          }
 
           fs.stat(filePath, (err, stats) => {
             if (err || !stats.isFile()) {
@@ -372,6 +510,7 @@ function createWindow() {
     webPreferences: {
       nodeIntegration: false,
       contextIsolation: true,
+      sandbox: true,
       preload: path.join(__dirname, 'preload.js'),
     },
   });
@@ -394,14 +533,7 @@ function createWindow() {
 
   // Permite popups de autenticação do Firebase / Google e abre outros links externos no navegador
   mainWindow.webContents.setWindowOpenHandler(({ url: targetUrl }) => {
-    if (
-      !targetUrl ||
-      targetUrl === 'about:blank' ||
-      targetUrl.includes('firebaseapp.com') ||
-      targetUrl.includes('accounts.google.com') ||
-      targetUrl.includes('google.com') ||
-      targetUrl.includes('googleapis.com')
-    ) {
+    if (ehUrlPopupPermitida(targetUrl)) {
       return {
         action: 'allow',
         overrideBrowserWindowOptions: {
@@ -412,16 +544,16 @@ function createWindow() {
           webPreferences: {
             nodeIntegration: false,
             contextIsolation: true,
+            sandbox: true,
           },
         },
       };
     }
 
-    if (targetUrl.startsWith('http:') || targetUrl.startsWith('https:')) {
+    if (ehUrlExternaSegura(targetUrl)) {
       shell.openExternal(targetUrl);
-      return { action: 'deny' };
     }
-    return { action: 'allow' };
+    return { action: 'deny' };
   });
 
   mainWindow.webContents.on('did-create-window', (childWindow) => {
@@ -455,6 +587,7 @@ function createCompendioWindow() {
     webPreferences: {
       nodeIntegration: false,
       contextIsolation: true,
+      sandbox: true,
       preload: path.join(__dirname, 'preload.js'),
     },
   });
@@ -476,14 +609,7 @@ function createCompendioWindow() {
   });
 
   compendioWindow.webContents.setWindowOpenHandler(({ url: targetUrl }) => {
-    if (
-      !targetUrl ||
-      targetUrl === 'about:blank' ||
-      targetUrl.includes('firebaseapp.com') ||
-      targetUrl.includes('accounts.google.com') ||
-      targetUrl.includes('google.com') ||
-      targetUrl.includes('googleapis.com')
-    ) {
+    if (ehUrlPopupPermitida(targetUrl)) {
       return {
         action: 'allow',
         overrideBrowserWindowOptions: {
@@ -493,16 +619,16 @@ function createCompendioWindow() {
           webPreferences: {
             nodeIntegration: false,
             contextIsolation: true,
+            sandbox: true,
           },
         },
       };
     }
 
-    if (targetUrl.startsWith('http:') || targetUrl.startsWith('https:')) {
+    if (ehUrlExternaSegura(targetUrl)) {
       shell.openExternal(targetUrl);
-      return { action: 'deny' };
     }
-    return { action: 'allow' };
+    return { action: 'deny' };
   });
 
   compendioWindow.webContents.on('did-create-window', (childWindow) => {
@@ -529,17 +655,23 @@ ipcMain.handle('iniciar-login-google-navegador', async (event, config) => {
     activeFirebaseConfig = config;
   }
   return new Promise((resolve) => {
+    const nonce = crypto.randomBytes(24).toString('hex');
     pendingAuthCallback = resolve;
+    pendingAuthNonce = nonce;
     if (localServerPort) {
-      shell.openExternal(`http://localhost:${localServerPort}/auth-google`);
+      shell.openExternal(`http://localhost:${localServerPort}/auth-google?nonce=${encodeURIComponent(nonce)}`);
     } else {
+      pendingAuthCallback = null;
+      pendingAuthNonce = null;
       resolve({ erro: 'auth/network-request-failed' });
+      return;
     }
 
     // Timeout de 3 minutos para segurança
     setTimeout(() => {
       if (pendingAuthCallback === resolve) {
         pendingAuthCallback = null;
+        pendingAuthNonce = null;
         resolve({ erro: 'auth/popup-closed-by-user' });
       }
     }, 180000);
@@ -557,7 +689,10 @@ app.whenReady().then(async () => {
       }
 
       const distPath = path.join(__dirname, '../dist');
-      const resolvedPath = path.join(distPath, pathname);
+      const resolvedPath = resolverCaminhoSeguroEmDist(distPath, pathname);
+      if (!resolvedPath) {
+        return new Response('Forbidden', { status: 403 });
+      }
 
       return net.fetch(url.pathToFileURL(resolvedPath).toString());
     } catch (err) {

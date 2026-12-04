@@ -87,6 +87,22 @@ export function compararVersaoMaisNova(versaoRemota: string, versaoAtual: string
 }
 
 /**
+ * Garante que uma URL externa de atualização/release utilize estritamente HTTPS.
+ */
+export function sanitizarUrlHttps(urlCandidata: string | undefined, fallback: string): string {
+  if (!urlCandidata || typeof urlCandidata !== 'string') return fallback;
+  try {
+    const parsed = new URL(urlCandidata.trim());
+    if (parsed.protocol === 'https:') {
+      return parsed.toString();
+    }
+  } catch {
+    // URL malformada
+  }
+  return fallback;
+}
+
+/**
  * Seleciona a URL de download mais apropriada para a plataforma atual (Android APK ou Windows EXE).
  * Aceita uma plataforma explícita opcional para testes ou sobreposição.
  */
@@ -185,10 +201,12 @@ export async function checarAtualizacaoOnline(
     const versaoNovaLimpa = data.tag_name.replace(/^[^\d]*/, '');
     const temNovaVersao = compararVersaoMaisNova(data.tag_name, VERSAO_ATUAL);
 
-    const urlDownload = selecionarUrlDownload(
+    const urlReleaseSegura = sanitizarUrlHttps(data.html_url, GITHUB_RELEASES_URL);
+    const urlDownloadBruta = selecionarUrlDownload(
       data.assets || [],
-      data.html_url || GITHUB_RELEASES_URL
+      urlReleaseSegura
     );
+    const urlDownload = sanitizarUrlHttps(urlDownloadBruta, urlReleaseSegura);
 
     return {
       temAtualizacao: temNovaVersao,
@@ -197,7 +215,7 @@ export async function checarAtualizacaoOnline(
       nomeRelease: data.name || `Versão ${data.tag_name}`,
       notasVersao: data.body || 'Correções e melhorias gerais de estabilidade.',
       urlDownload,
-      urlRelease: data.html_url || GITHUB_RELEASES_URL,
+      urlRelease: urlReleaseSegura,
       publicadoEm: data.published_at,
     };
   } catch (error) {

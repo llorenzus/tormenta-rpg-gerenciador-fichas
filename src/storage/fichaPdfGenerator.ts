@@ -13,6 +13,24 @@ import {
 } from '../models/ficha';
 import { VERSAO_ATUAL } from '../utils/updateChecker';
 
+/**
+ * Escapa caracteres HTML especiais para prevenir XSS / HTML Injection
+ * ao gerar documentos HTML de impressão/PDF a partir de fichas importadas ou compartilhadas.
+ */
+export function escaparHtml(valor: unknown): string {
+  if (valor === null || valor === undefined) return '';
+  return String(valor)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function formatarTextoMultilinhaSeguro(valor: unknown): string {
+  return escaparHtml(valor).replace(/\r?\n/g, '<br/>');
+}
+
 export function gerarHtmlFichaPdf(ficha: FichaPersonagem): string {
   const listaClasses = obterClassesFicha(ficha);
   const nivelTotal = calcularNivelTotal(listaClasses) || Number(ficha.nivel) || 1;
@@ -50,17 +68,17 @@ export function gerarHtmlFichaPdf(ficha: FichaPersonagem): string {
             const habsTexto =
               Array.isArray(a.habilidadesMagicas) && a.habilidadesMagicas.length > 0
                 ? `<div style="font-size:9.5px; color:#8A6414; margin-top:2px; font-weight:500;">✨ ${a.habilidadesMagicas
-                    .map((h: any) => (typeof h === 'string' ? h : h.nome))
+                    .map((h: any) => escaparHtml(typeof h === 'string' ? h : h?.nome))
                     .join(' • ')}</div>`
                 : '';
             return `
         <tr>
-          <td><strong>${a.nome || '-'}${tagAtrib}</strong>${habsTexto}</td>
-          <td style="text-align:center;">${ataqueExibicao}</td>
-          <td style="text-align:center;">${a.dano || '-'}</td>
-          <td style="text-align:center;">${a.critico || '-'}</td>
-          <td style="text-align:center;">${a.distancia || '-'}</td>
-          <td style="text-align:center;">${a.tipoDano || '-'}</td>
+          <td><strong>${escaparHtml(a.nome || '-')}${tagAtrib}</strong>${habsTexto}</td>
+          <td style="text-align:center;">${escaparHtml(ataqueExibicao)}</td>
+          <td style="text-align:center;">${escaparHtml(a.dano || '-')}</td>
+          <td style="text-align:center;">${escaparHtml(a.critico || '-')}</td>
+          <td style="text-align:center;">${escaparHtml(a.distancia || '-')}</td>
+          <td style="text-align:center;">${escaparHtml(a.tipoDano || '-')}</td>
         </tr>
       `;
           })
@@ -93,8 +111,8 @@ export function gerarHtmlFichaPdf(ficha: FichaPersonagem): string {
             return `
             <tr>
               <td style="text-align:center;">${p.treinada ? '☑' : '☐'}</td>
-              <td>${p.nome}${p.complemento ? ` (${p.complemento})` : ''}</td>
-              <td style="text-align:center; font-size:10px; color:#555;">${p.atributoChave}</td>
+              <td>${escaparHtml(p.nome)}${p.complemento ? ` (${escaparHtml(p.complemento)})` : ''}</td>
+              <td style="text-align:center; font-size:10px; color:#555;">${escaparHtml(p.atributoChave)}</td>
               <td style="text-align:center; font-weight:bold;">${total >= 0 ? `+${total}` : total}</td>
             </tr>
           `;
@@ -111,8 +129,8 @@ export function gerarHtmlFichaPdf(ficha: FichaPersonagem): string {
           .map(
             (t) => `
         <div class="bloco-item">
-          <div class="item-titulo">${t.nome}</div>
-          <div class="item-desc">${t.descricao.replace(/\n/g, '<br/>')}</div>
+          <div class="item-titulo">${escaparHtml(t.nome)}</div>
+          <div class="item-desc">${formatarTextoMultilinhaSeguro(t.descricao || '')}</div>
         </div>
       `
           )
@@ -126,8 +144,8 @@ export function gerarHtmlFichaPdf(ficha: FichaPersonagem): string {
     .map(
       (h) => `
       <div class="bloco-item">
-        <div class="item-titulo">[${h.tipo}] ${h.nome}</div>
-        <div class="item-desc">${h.descricao.replace(/\n/g, '<br/>')}</div>
+        <div class="item-titulo">[${escaparHtml(h.tipo)}] ${escaparHtml(h.nome)}</div>
+        <div class="item-desc">${formatarTextoMultilinhaSeguro(h.descricao || '')}</div>
       </div>
     `
     )
@@ -146,8 +164,8 @@ export function gerarHtmlFichaPdf(ficha: FichaPersonagem): string {
               .map(
                 (m) => `
               <div class="bloco-item">
-                <div class="item-titulo">${m.nome} <span style="font-weight:normal; font-size:11px; color:#777;">(Custo: ${m.custoPm || lvl} PM)</span></div>
-                <div class="item-desc">${m.descricao.replace(/\n/g, '<br/>')}</div>
+                <div class="item-titulo">${escaparHtml(m.nome)} <span style="font-weight:normal; font-size:11px; color:#777;">(Custo: ${escaparHtml(m.custoPm || lvl)} PM)</span></div>
+                <div class="item-desc">${formatarTextoMultilinhaSeguro(m.descricao || '')}</div>
               </div>
             `
               )
@@ -164,9 +182,9 @@ export function gerarHtmlFichaPdf(ficha: FichaPersonagem): string {
           .map(
             (arm) => `
         <tr>
-          <td><strong>${arm.nome}</strong></td>
+          <td><strong>${escaparHtml(arm.nome)}</strong></td>
           <td style="text-align:center;">${arm.tipo === 'ARMADURA' ? 'Armadura' : 'Escudo'}</td>
-          <td style="text-align:center; font-weight:bold;">+${arm.bonusCa}</td>
+          <td style="text-align:center; font-weight:bold;">+${escaparHtml(arm.bonusCa)}</td>
           <td style="text-align:center;">${arm.equipada ? 'Sim' : 'Não'}</td>
         </tr>
       `
@@ -179,7 +197,7 @@ export function gerarHtmlFichaPdf(ficha: FichaPersonagem): string {
       ? ficha.itensGerais
           .map(
             (it) => `
-        <span class="tag-item">${it.nome}${it.quantidade ? ` (x${it.quantidade})` : ''}</span>
+        <span class="tag-item">${escaparHtml(it.nome)}${it.quantidade ? ` (x${escaparHtml(it.quantidade)})` : ''}</span>
       `
           )
           .join(' ')
@@ -190,7 +208,8 @@ export function gerarHtmlFichaPdf(ficha: FichaPersonagem): string {
     <html lang="pt-BR">
     <head>
       <meta charset="UTF-8">
-      <title>Ficha de Personagem - ${ficha.nomePersonagem || 'Tormenta RPG'}</title>
+      <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline';">
+      <title>Ficha de Personagem - ${escaparHtml(ficha.nomePersonagem || 'Tormenta RPG')}</title>
       <style>
         @page {
           size: A4;
@@ -421,43 +440,43 @@ export function gerarHtmlFichaPdf(ficha: FichaPersonagem): string {
           <p class="logo-subtitle">Ficha Oficial de Personagem</p>
         </div>
         <div style="text-align:right;">
-          <div style="font-size:16px; font-weight:bold; color:#8B1E1E;">${ficha.nomePersonagem || 'Personagem'}</div>
-          <div style="font-size:11px; color:#555;">Nível Total: ${nivelTotal} • ${ficha.raca || '-'}</div>
-          <div style="font-size:11px; font-weight:600; color:#8B1E1E;">${detalheClasses}</div>
+          <div style="font-size:16px; font-weight:bold; color:#8B1E1E;">${escaparHtml(ficha.nomePersonagem || 'Personagem')}</div>
+          <div style="font-size:11px; color:#555;">Nível Total: ${escaparHtml(nivelTotal)} • ${escaparHtml(ficha.raca || '-')}</div>
+          <div style="font-size:11px; font-weight:600; color:#8B1E1E;">${escaparHtml(detalheClasses)}</div>
         </div>
       </div>
 
       <!-- Dados Gerais -->
       <div class="dados-gerais-grid">
-        <div class="dado-item" style="grid-column: span 2;"><span class="dado-label">Classes & Níveis</span><span class="dado-valor" style="font-weight:bold; color:#8B1E1E;">${detalheClasses} (Nível Total: ${nivelTotal})</span></div>
-        <div class="dado-item"><span class="dado-label">Jogador</span><span class="dado-valor">${ficha.jogador || '-'}</span></div>
-        <div class="dado-item"><span class="dado-label">Tendência</span><span class="dado-valor">${ficha.tendencia || '-'}</span></div>
-        <div class="dado-item"><span class="dado-label">Divindade</span><span class="dado-valor">${ficha.divindade || '-'}</span></div>
-        <div class="dado-item"><span class="dado-label">Tamanho / Desl.</span><span class="dado-valor">${ficha.tamanho || 'Médio'} / ${ficha.deslocamento || '9m'}</span></div>
-        <div class="dado-item"><span class="dado-label">Sexo / Idade</span><span class="dado-valor">${ficha.sexo || '-'} / ${ficha.idade || '-'}</span></div>
-        <div class="dado-item"><span class="dado-label">Tibares (Riqueza)</span><span class="dado-valor">${ficha.tibares || '0 TO'}</span></div>
-        <div class="dado-item"><span class="dado-label">Meio Nível</span><span class="dado-valor">+${meioNivel}</span></div>
-        <div class="dado-item"><span class="dado-label">BBA (Total)</span><span class="dado-valor">+${obterBbaTotal(ficha)}${ficha.bbaOutros ? ` (Base: ${ficha.bba || 0}, Outros: ${ficha.bbaOutros > 0 ? '+' : ''}${ficha.bbaOutros})` : ''}</span></div>
+        <div class="dado-item" style="grid-column: span 2;"><span class="dado-label">Classes & Níveis</span><span class="dado-valor" style="font-weight:bold; color:#8B1E1E;">${escaparHtml(detalheClasses)} (Nível Total: ${escaparHtml(nivelTotal)})</span></div>
+        <div class="dado-item"><span class="dado-label">Jogador</span><span class="dado-valor">${escaparHtml(ficha.jogador || '-')}</span></div>
+        <div class="dado-item"><span class="dado-label">Tendência</span><span class="dado-valor">${escaparHtml(ficha.tendencia || '-')}</span></div>
+        <div class="dado-item"><span class="dado-label">Divindade</span><span class="dado-valor">${escaparHtml(ficha.divindade || '-')}</span></div>
+        <div class="dado-item"><span class="dado-label">Tamanho / Desl.</span><span class="dado-valor">${escaparHtml(ficha.tamanho || 'Médio')} / ${escaparHtml(ficha.deslocamento || '9m')}</span></div>
+        <div class="dado-item"><span class="dado-label">Sexo / Idade</span><span class="dado-valor">${escaparHtml(ficha.sexo || '-')} / ${escaparHtml(ficha.idade || '-')}</span></div>
+        <div class="dado-item"><span class="dado-label">Tibares (Riqueza)</span><span class="dado-valor">${escaparHtml(ficha.tibares || '0 TO')}</span></div>
+        <div class="dado-item"><span class="dado-label">Meio Nível</span><span class="dado-valor">+${escaparHtml(meioNivel)}</span></div>
+        <div class="dado-item"><span class="dado-label">BBA (Total)</span><span class="dado-valor">+${escaparHtml(obterBbaTotal(ficha))}${ficha.bbaOutros ? ` (Base: ${escaparHtml(ficha.bba || 0)}, Outros: ${ficha.bbaOutros > 0 ? '+' : ''}${escaparHtml(ficha.bbaOutros)})` : ''}</span></div>
       </div>
 
       <!-- Atributos e Combate -->
       <div class="secao-topo-combate">
         <div class="bloco-atributos">
-          <div class="card-atributo"><div class="atr-sigla">FOR</div><div class="atr-valor">${ficha.forca}</div><div class="atr-mod">${modFor}</div></div>
-          <div class="card-atributo"><div class="atr-sigla">DES</div><div class="atr-valor">${ficha.destreza}</div><div class="atr-mod">${modDes}</div></div>
-          <div class="card-atributo"><div class="atr-sigla">CON</div><div class="atr-valor">${ficha.constituicao}</div><div class="atr-mod">${modCon}</div></div>
-          <div class="card-atributo"><div class="atr-sigla">INT</div><div class="atr-valor">${ficha.inteligencia}</div><div class="atr-mod">${modInt}</div></div>
-          <div class="card-atributo"><div class="atr-sigla">SAB</div><div class="atr-valor">${ficha.sabedoria}</div><div class="atr-mod">${modSab}</div></div>
-          <div class="card-atributo"><div class="atr-sigla">CAR</div><div class="atr-valor">${ficha.carisma}</div><div class="atr-mod">${modCar}</div></div>
+          <div class="card-atributo"><div class="atr-sigla">FOR</div><div class="atr-valor">${escaparHtml(ficha.forca)}</div><div class="atr-mod">${escaparHtml(modFor)}</div></div>
+          <div class="card-atributo"><div class="atr-sigla">DES</div><div class="atr-valor">${escaparHtml(ficha.destreza)}</div><div class="atr-mod">${escaparHtml(modDes)}</div></div>
+          <div class="card-atributo"><div class="atr-sigla">CON</div><div class="atr-valor">${escaparHtml(ficha.constituicao)}</div><div class="atr-mod">${escaparHtml(modCon)}</div></div>
+          <div class="card-atributo"><div class="atr-sigla">INT</div><div class="atr-valor">${escaparHtml(ficha.inteligencia)}</div><div class="atr-mod">${escaparHtml(modInt)}</div></div>
+          <div class="card-atributo"><div class="atr-sigla">SAB</div><div class="atr-valor">${escaparHtml(ficha.sabedoria)}</div><div class="atr-mod">${escaparHtml(modSab)}</div></div>
+          <div class="card-atributo"><div class="atr-sigla">CAR</div><div class="atr-valor">${escaparHtml(ficha.carisma)}</div><div class="atr-mod">${escaparHtml(modCar)}</div></div>
         </div>
 
         <div class="bloco-combate-status">
-          <div class="card-status"><div class="status-label">PV (Vida)</div><div class="status-val">${ficha.pvAtual}/${ficha.pvTotal}</div></div>
-          <div class="card-status"><div class="status-label">PM (Magia)</div><div class="status-val">${ficha.pmAtual}/${ficha.pmTotal}</div></div>
-          <div class="card-status"><div class="status-label">CA Total</div><div class="status-val">${caTotal}</div></div>
-          <div class="card-status"><div class="status-label">Fortitude</div><div class="status-val">+${fortTotal}</div></div>
-          <div class="card-status"><div class="status-label">Reflexos</div><div class="status-val">+${reflTotal}</div></div>
-          <div class="card-status"><div class="status-label">Vontade</div><div class="status-val">+${vontTotal}</div></div>
+          <div class="card-status"><div class="status-label">PV (Vida)</div><div class="status-val">${escaparHtml(ficha.pvAtual)}/${escaparHtml(ficha.pvTotal)}</div></div>
+          <div class="card-status"><div class="status-label">PM (Magia)</div><div class="status-val">${escaparHtml(ficha.pmAtual)}/${escaparHtml(ficha.pmTotal)}</div></div>
+          <div class="card-status"><div class="status-label">CA Total</div><div class="status-val">${escaparHtml(caTotal)}</div></div>
+          <div class="card-status"><div class="status-label">Fortitude</div><div class="status-val">+${escaparHtml(fortTotal)}</div></div>
+          <div class="card-status"><div class="status-label">Reflexos</div><div class="status-val">+${escaparHtml(reflTotal)}</div></div>
+          <div class="card-status"><div class="status-label">Vontade</div><div class="status-val">+${escaparHtml(vontTotal)}</div></div>
         </div>
       </div>
 

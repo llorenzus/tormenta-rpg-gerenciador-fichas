@@ -171,6 +171,7 @@ export async function salvarPdfNoAparelho(ficha: FichaPersonagem): Promise<boole
   if (Platform.OS === 'web' && typeof window !== 'undefined') {
     const janela = window.open('', '_blank');
     if (janela) {
+      janela.opener = null;
       janela.document.write(html);
       janela.document.close();
       janela.focus();
@@ -459,6 +460,7 @@ export async function imprimirFichaDireto(ficha: FichaPersonagem): Promise<void>
   if (Platform.OS === 'web' && typeof window !== 'undefined') {
     const janela = window.open('', '_blank');
     if (janela) {
+      janela.opener = null;
       janela.document.write(html);
       janela.document.close();
       janela.focus();
