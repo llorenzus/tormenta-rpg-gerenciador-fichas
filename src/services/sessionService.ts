@@ -662,6 +662,7 @@ export async function enviarRolagemSessao(
   rolagem: NovaRolagemSessaoInput
 ): Promise<RolagemSessao> {
   const idSessao = validarIdSessao(sessionId);
+  prepararPayloadRolagemSessao(rolagem, 'validacao-previa');
   exigirFirebaseConfigurado();
 
   const rollRef = doc(collection(db, 'sessions', idSessao, 'rolls'));

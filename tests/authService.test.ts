@@ -1,5 +1,6 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert';
+import { firebaseConfig } from '../src/services/firebase';
 import {
   cadastrarComEmail,
   cancelarConfirmacaoPendente,
@@ -13,6 +14,18 @@ import {
   traduzirErroAuth,
   verificarSeEmailConfirmado,
 } from '../src/services/authService';
+
+async function comFirebaseSimulado<T>(fn: () => Promise<T> | T): Promise<T> {
+  const backup = { ...firebaseConfig };
+  if (!firebaseConfig.apiKey) firebaseConfig.apiKey = 'test-fake-api-key';
+  if (!firebaseConfig.projectId) firebaseConfig.projectId = 'test-fake-project';
+  if (!firebaseConfig.appId) firebaseConfig.appId = '1:000000000:web:testfake';
+  try {
+    return await fn();
+  } finally {
+    Object.assign(firebaseConfig, backup);
+  }
+}
 
 describe('Serviço de Autenticação (Firebase Auth)', () => {
   describe('traduzirErroAuth', () => {
@@ -96,29 +109,33 @@ describe('Serviço de Autenticação (Firebase Auth)', () => {
     });
 
     it('deve delegar login com Google para electronAPI no ambiente Electron Desktop', async () => {
-      let chamouBridgeElectron = false;
-      let configRecebida: any = null;
+      await comFirebaseSimulado(async () => {
+        let chamouBridgeElectron = false;
+        let configRecebida: any = null;
 
-      (global as any).window = {
-        electronAPI: {
-          isElectron: true,
-          iniciarLoginGoogleNavegador: async (config: any) => {
-            chamouBridgeElectron = true;
-            configRecebida = config;
-            return {
-              erro: 'auth/popup-closed-by-user',
-            };
+        (global as any).window = {
+          electronAPI: {
+            isElectron: true,
+            iniciarLoginGoogleNavegador: async (config: any) => {
+              chamouBridgeElectron = true;
+              configRecebida = config;
+              return {
+                erro: 'auth/popup-closed-by-user',
+              };
+            },
           },
-        },
-      };
+        };
 
-      const res = await loginComGoogle();
-      assert.strictEqual(chamouBridgeElectron, true);
-      assert.ok(configRecebida?.apiKey);
-      assert.strictEqual(res.sucesso, false);
-      assert.ok(res.erro?.includes('cancelada pelo usuário'));
-
-      delete (global as any).window;
+        try {
+          const res = await loginComGoogle();
+          assert.strictEqual(chamouBridgeElectron, true);
+          assert.ok(configRecebida?.apiKey);
+          assert.strictEqual(res.sucesso, false);
+          assert.ok(res.erro?.includes('cancelada pelo usuário'));
+        } finally {
+          delete (global as any).window;
+        }
+      });
     });
 
     it('deve preencher automaticamente o nome do jogador com o username logado e manter ficha consistente', () => {
@@ -149,15 +166,19 @@ describe('Serviço de Autenticação (Firebase Auth)', () => {
     });
 
     it('reenviarEmailVerificacao deve falhar com mensagem amigável quando nenhum usuário estiver ativo', async () => {
-      const res = await reenviarEmailVerificacao(null);
-      assert.strictEqual(res.sucesso, false);
-      assert.ok(res.erro?.includes('Nenhum usuário'));
+      await comFirebaseSimulado(async () => {
+        const res = await reenviarEmailVerificacao(null);
+        assert.strictEqual(res.sucesso, false);
+        assert.ok(res.erro?.includes('Nenhum usuário'));
+      });
     });
 
     it('verificarSeEmailConfirmado deve retornar confirmado = false quando usuário for nulo', async () => {
-      const res = await verificarSeEmailConfirmado(null);
-      assert.strictEqual(res.confirmado, false);
-      assert.ok(res.erro?.includes('Nenhum usuário'));
+      await comFirebaseSimulado(async () => {
+        const res = await verificarSeEmailConfirmado(null);
+        assert.strictEqual(res.confirmado, false);
+        assert.ok(res.erro?.includes('Nenhum usuário'));
+      });
     });
 
     it('cancelarConfirmacaoPendente deve executar com segurança sem disparar exceção', async () => {
