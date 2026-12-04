@@ -3,6 +3,7 @@ import assert from 'node:assert';
 import {
   aplicarCompartilhamentoFicha,
   aplicarRevogacaoCompartilhamento,
+  mesclarFichasCompartilhadasPorId,
 } from '../src/services/sharingService';
 import { FichaPersonagem, normalizarFicha } from '../src/models/ficha';
 
@@ -119,5 +120,34 @@ describe('Serviço de Compartilhamento de Fichas (sharingService)', () => {
     assert.strictEqual(atualizada.sharedWithUids[0], 'user-2');
     assert.strictEqual(atualizada.compartilhadaCom?.length, 1);
     assert.strictEqual(atualizada.compartilhadaCom[0].uid, 'user-2');
+    assert.strictEqual(atualizada.ownerId, 'user-dono-123');
+
+    // Revoga o último usuário -> sharedWithUids deve permanecer array vazio [] (nunca undefined)
+    const semCompartilhamento = aplicarRevogacaoCompartilhamento(donoMock, atualizada, 'user-2');
+    assert.deepStrictEqual(semCompartilhamento.sharedWithUids, []);
+    assert.deepStrictEqual(semCompartilhamento.compartilhadaCom, []);
+  });
+
+  it('mesclarFichasCompartilhadasPorId deve deduplicar coleção raiz e legado mantendo a versão mais recente', () => {
+    const raizAtual = { ...criarFichaBase('char-1', 'Paladino Raiz'), updatedAt: 4000, atualizadoEm: 4000 };
+    const legadoAntigo = { ...criarFichaBase('char-1', 'Paladino Legado'), updatedAt: 2000, atualizadoEm: 2000 };
+    const somenteLegado = { ...criarFichaBase('char-2', 'Bardo Legado'), updatedAt: 3000, atualizadoEm: 3000 };
+    const empateRaiz = { ...criarFichaBase('char-3', 'Mago Raiz'), updatedAt: 2500, atualizadoEm: 2500 };
+    const empateLegado = { ...criarFichaBase('char-3', 'Mago Legado'), updatedAt: 2500, atualizadoEm: 2500 };
+
+    const resultado = mesclarFichasCompartilhadasPorId(
+      [raizAtual, empateRaiz],
+      [legadoAntigo, somenteLegado, empateLegado]
+    );
+
+    assert.strictEqual(resultado.length, 3);
+    // Ordenado por timestamp decrescente
+    assert.strictEqual(resultado[0].id, 'char-1');
+    assert.strictEqual(resultado[0].nomePersonagem, 'Paladino Raiz');
+    assert.strictEqual(resultado[1].id, 'char-2');
+    assert.strictEqual(resultado[1].nomePersonagem, 'Bardo Legado');
+    // Em empate de timestamp, prioriza coleção raiz `characters`
+    assert.strictEqual(resultado[2].id, 'char-3');
+    assert.strictEqual(resultado[2].nomePersonagem, 'Mago Raiz');
   });
 });
