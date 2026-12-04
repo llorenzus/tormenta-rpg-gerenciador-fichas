@@ -19,6 +19,58 @@ export interface ResultadoMerge {
   migradasDoLegado: string[];
 }
 
+export interface PlanoMovimentacaoLegado {
+  /** Fichas locais novas (não existiam no legado) que só precisam de upload para `characters/{id}` */
+  apenasUpload: FichaPersonagem[];
+  /** Fichas que precisam gravar em `characters/{id}` e, SOMENTE após confirmação, apagar cópia legada */
+  moverAposUpload: FichaPersonagem[];
+  /** IDs já atualizados em `characters/{id}` (confirmados no servidor) cuja cópia legada pode ser limpa */
+  limparLegadoJaMigrado: string[];
+}
+
+/**
+ * Planeja de forma segura a movimentação automática do legado (`users/{uid}/characters` e
+ * `shared_characters`) para `characters/{id}`:
+ * - Nunca remove um documento legado que ainda precisa de upload antes da gravação ser confirmada.
+ * - Só libera limpeza direta de documentos já existentes em `characters/{id}` quando a leitura
+ *   de `characters` foi confirmada ao vivo no servidor (`!fromCache`).
+ */
+export function planejarMovimentacaoLegado(
+  enviarParaNuvem: FichaPersonagem[],
+  idsNoLegado: string[],
+  nuvemConfirmadaNoServidor: boolean
+): PlanoMovimentacaoLegado {
+  const setLegado = new Set(idsNoLegado.filter((id) => typeof id === 'string' && id.trim()));
+  const idsUpload = new Set<string>();
+  const apenasUpload: FichaPersonagem[] = [];
+  const moverAposUpload: FichaPersonagem[] = [];
+
+  for (const ficha of enviarParaNuvem) {
+    if (!ficha || !ficha.id) continue;
+    idsUpload.add(ficha.id);
+    if (setLegado.has(ficha.id)) {
+      moverAposUpload.push(ficha);
+    } else {
+      apenasUpload.push(ficha);
+    }
+  }
+
+  const limparLegadoJaMigrado: string[] = [];
+  if (nuvemConfirmadaNoServidor) {
+    for (const idLegado of setLegado) {
+      if (!idsUpload.has(idLegado)) {
+        limparLegadoJaMigrado.push(idLegado);
+      }
+    }
+  }
+
+  return {
+    apenasUpload,
+    moverAposUpload,
+    limparLegadoJaMigrado,
+  };
+}
+
 /**
  * Remove propriedades com valor `undefined` e flags exclusivas de estado visual local
  * (`isCompartilhadaComigo`) para garantir compatibilidade estrita com o Firestore.
@@ -216,12 +268,26 @@ export function mesclarFichasLocalENuvem(
 }
 
 /**
+ * Remove cópias legadas de uma ficha (`users/{userId}/characters/{fichaId}` e `shared_characters/{fichaId}`)
+ * em best-effort. Deve ser chamada SOMENTE após confirmação de que a ficha já está salva em `characters/{fichaId}`
+ * ou em exclusão explícita pelo proprietário.
+ */
+async function limparCopiasLegadasDaFicha(userId: string, fichaId: string): Promise<void> {
+  await Promise.allSettled([
+    deleteDoc(doc(db, 'users', userId, 'characters', fichaId)),
+    deleteDoc(doc(db, 'shared_characters', fichaId)),
+  ]);
+}
+
+/**
  * Lógica de Primeira Sincronização ao logar:
  * 1. Lê a coleção raiz `characters` filtrada por `ownerId == userId`.
  * 2. Lê também a coleção legada `users/{userId}/characters` (em try/catch isolado para
  *    continuar funcionando mesmo quando as regras legadas forem desativadas no futuro).
- * 3. Executa o merge em 3 vias sem perda de dados (NUNCA apaga o legado durante migração).
- * 4. Persiste localmente e sobe as pendências/migrações para `characters/{id}` em segundo plano.
+ * 3. Executa o merge em 3 vias sem perda de dados.
+ * 4. Persiste localmente e move automaticamente as fichas legadas para `characters/{id}`:
+ *    só apaga o documento antigo em `users/{userId}/characters/{id}` e `shared_characters/{id}`
+ *    DEPOIS que o servidor confirmar o salvamento em `characters/{id}` (ou se já estava confirmado lá).
  */
 export async function sincronizarPrimeiroLogin(
   userId: string,
@@ -259,8 +325,9 @@ export async function sincronizarPrimeiroLogin(
       ...(docSnap.data() as FichaPersonagem),
       id: docSnap.id,
     }));
+    const nuvemConfirmadaNoServidor = !snapshotRaiz.metadata?.fromCache;
 
-    // 2. Consulta coleção legada `users/{userId}/characters` para migração não-destrutiva
+    // 2. Consulta coleção legada `users/{userId}/characters` para movimentação automática
     let nuvemLegado: FichaPersonagem[] = [];
     try {
       const colLegadoRef = collection(db, 'users', userId, 'characters');
@@ -287,16 +354,35 @@ export async function sincronizarPrimeiroLogin(
     // Salva também no cache isolado deste usuário
     await storage.armazenarCacheUsuario(userId, mescladas);
 
-    // Envia para a coleção raiz `characters/{id}` as fichas locais, migradas ou mais atualizadas
-    // ATENÇÃO: nunca apaga nada de `users/{userId}/characters` durante a migração!
-    if (enviarParaNuvem.length > 0) {
-      Promise.allSettled(
-        enviarParaNuvem.map((ficha) => {
-          const payload = prepararFichaParaFirestore(userId, ficha);
-          return setDoc(doc(db, COLECAO_CHARACTERS, ficha.id), payload);
-        })
-      ).catch((err) => {
-        console.warn('Erro ao sincronizar uploads iniciais para characters:', err);
+    // 3. Executa upload e limpeza automática segura das cópias legadas
+    const plano = planejarMovimentacaoLegado(
+      enviarParaNuvem,
+      nuvemLegado.map((f) => f.id),
+      nuvemConfirmadaNoServidor
+    );
+
+    const tarefasNuvem: Promise<unknown>[] = [
+      // Fichas locais novas: apenas envia para `characters/{id}`
+      ...plano.apenasUpload.map((ficha) => {
+        const payload = prepararFichaParaFirestore(userId, ficha);
+        return setDoc(doc(db, COLECAO_CHARACTERS, ficha.id), payload);
+      }),
+      // Fichas vindas do legado (ou mais novas que `characters`): grava primeiro em `characters/{id}`
+      // e SÓ apaga a cópia legada se o `setDoc` for confirmado pelo servidor sem erro.
+      ...plano.moverAposUpload.map(async (ficha) => {
+        const payload = prepararFichaParaFirestore(userId, ficha);
+        await setDoc(doc(db, COLECAO_CHARACTERS, ficha.id), payload);
+        await limparCopiasLegadasDaFicha(userId, ficha.id);
+      }),
+      // Fichas que já existiam atualizadas em `characters/{id}` (confirmado no servidor): limpa o legado
+      ...plano.limparLegadoJaMigrado.map((fichaId) =>
+        limparCopiasLegadasDaFicha(userId, fichaId)
+      ),
+    ];
+
+    if (tarefasNuvem.length > 0) {
+      Promise.allSettled(tarefasNuvem).catch((err) => {
+        console.warn('Erro ao sincronizar/mover fichas para characters:', err);
       });
     }
 
@@ -338,8 +424,5 @@ export async function excluirFichaDaNuvem(userId: string, fichaId: string): Prom
   }
 
   // Limpeza best-effort de cópias legadas somente em exclusão explícita pelo dono
-  await Promise.allSettled([
-    deleteDoc(doc(db, 'users', userId, 'characters', fichaId)),
-    deleteDoc(doc(db, 'shared_characters', fichaId)),
-  ]);
+  await limparCopiasLegadasDaFicha(userId, fichaId);
 }
