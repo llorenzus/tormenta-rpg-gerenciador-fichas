@@ -110,7 +110,8 @@ export interface FichaPersonagem {
   id: string;
   atualizadoEm: number;
   updatedAt?: number;
-  userId?: string; // ID do usuário proprietário na nuvem (evita vazamento de dados entre contas)
+  ownerId?: string; // UID do proprietário na coleção raiz `characters/{id}`
+  userId?: string; // Compatibilidade legada com cache local e exports JSON (espelha ownerId)
 
   // 1. Dados Cadastrais
   nomePersonagem: string;
@@ -291,7 +292,21 @@ export function obterPmMaxEfetivo(ficha: FichaPersonagem): number {
 }
 
 export function gerarId(): string {
-  return `${Date.now()}-${Math.random().toString(36).substring(2, 9)}`;
+  const timestamp = Date.now().toString(36);
+  const cryptoObj =
+    typeof globalThis !== 'undefined' ? (globalThis as any).crypto : undefined;
+
+  if (cryptoObj && typeof cryptoObj.getRandomValues === 'function') {
+    const bytes = new Uint8Array(12);
+    cryptoObj.getRandomValues(bytes);
+    const hex = Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+    return `${timestamp}-${hex}`;
+  }
+
+  const p1 = Math.random().toString(36).slice(2, 10);
+  const p2 = Math.random().toString(36).slice(2, 10);
+  const p3 = Math.random().toString(36).slice(2, 10);
+  return `${timestamp}-${p1}${p2}${p3}`;
 }
 
 export function calcularModificador(valor: number): number {
@@ -590,6 +605,7 @@ export function criarNovaFichaPadrao(): FichaPersonagem {
     armaduras: [],
     itensGerais: [],
     tibares: '',
+    sharedWithUids: [],
     classes: [{ id: gerarId(), nome: '', nivel: 1 }],
   };
 }
@@ -871,12 +887,28 @@ export function normalizarFicha(ficha: FichaPersonagem): FichaPersonagem {
   const nivelCalculado = calcularNivelTotal(classesNormalizadas);
   const resumoClasse = formatarResumoClasses(classesNormalizadas);
   const timestamp = Number(ficha.updatedAt || ficha.atualizadoEm) || Date.now();
+  const ownerResolvido =
+    (typeof ficha.ownerId === 'string' && ficha.ownerId.trim()) ||
+    (typeof ficha.userId === 'string' && ficha.userId.trim()) ||
+    (typeof ficha.donoId === 'string' && ficha.donoId.trim()) ||
+    undefined;
+  const sharedWithUidsLimpos = Array.isArray(ficha.sharedWithUids)
+    ? Array.from(
+        new Set(
+          ficha.sharedWithUids
+            .filter((uid): uid is string => typeof uid === 'string' && uid.trim().length > 0)
+            .map((uid) => uid.trim())
+        )
+      )
+    : [];
 
   return {
     ...ficha,
     atualizadoEm: timestamp,
     updatedAt: timestamp,
-    userId: ficha.userId || undefined,
+    ownerId: ownerResolvido,
+    userId: ownerResolvido,
+    nomePersonagem: typeof ficha.nomePersonagem === 'string' ? ficha.nomePersonagem : '',
     classes: classesNormalizadas,
     campanha: ficha.campanha || '',
     nivel: nivelCalculado > 0 ? nivelCalculado : Math.max(1, Number(ficha.nivel) || 1),
@@ -924,10 +956,10 @@ export function normalizarFicha(ficha: FichaPersonagem): FichaPersonagem {
     abasOcultas: Array.isArray(ficha.abasOcultas) ? (ficha.abasOcultas as string[]) : [],
     buffsTemporarios: ficha.buffsTemporarios || undefined,
     compartilhadaCom: Array.isArray(ficha.compartilhadaCom) ? ficha.compartilhadaCom : undefined,
-    sharedWithUids: Array.isArray(ficha.sharedWithUids) ? ficha.sharedWithUids : undefined,
+    sharedWithUids: sharedWithUidsLimpos,
     isCompartilhadaComigo: !!ficha.isCompartilhadaComigo,
     donoNome: ficha.donoNome || undefined,
-    donoId: ficha.donoId || undefined,
+    donoId: ficha.donoId || ownerResolvido,
   };
 }
 
