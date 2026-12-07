@@ -66,6 +66,9 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
+      - name: Configurar Gradle com cache
+        uses: gradle/actions/setup-gradle@v6
+
       - name: Instalar dependências
         run: npm install
 
@@ -83,7 +86,23 @@ jobs:
 
       - name: Compilar APK de Release
         working-directory: ./android
-        run: ./gradlew assembleRelease --no-daemon
+        shell: bash
+        run: |
+          for tentativa in 1 2 3; do
+            echo "=== Tentativa $tentativa/3: ./gradlew assembleRelease ==="
+            EXTRA_ARGS=""
+            if [ "$tentativa" -gt 1 ]; then
+              EXTRA_ARGS="--refresh-dependencies"
+            fi
+            if ./gradlew assembleRelease --no-daemon --stacktrace $EXTRA_ARGS; then
+              exit 0
+            fi
+            if [ "$tentativa" -lt 3 ]; then
+              echo "Falha transitória na tentativa $tentativa (ex.: instabilidade no Gradle Plugin Portal). Aguardando 15s antes de tentar novamente..."
+              sleep 15
+            fi
+          done
+          exit 1
 
       - name: Renomear arquivo APK com Tag de Versão
         run: mv android/app/build/outputs/apk/release/app-release.apk "android/app/build/outputs/apk/release/TRPG-Ficha-Android-v${APP_VERSION}.apk"
