@@ -8772,165 +8772,280 @@
     "id": "algoz",
     "nome": "Algoz",
     "tipo": "Prestigio",
-    "pvInicial": 20,
+    "pvInicial": 0,
     "pvPorNivel": 5,
-    "pmPorNivel": 2,
+    "pmPorNivel": 0,
     "bba": "1 por nível (total)",
-    "preRequisitos": "BBA +5, Tendência Maligna, Ataque Poderoso, Foco em Arma (qualquer), Golpe Cruel.",
-    "proficiencias": "Todas as armas marciais, todas as armaduras e escudos.",
-    "descricao": "O campeão sombrio do mal, contraparte profana do paladino. Comanda mortos-vivos, desfere golpes terríveis e conjura magias de trevas.",
-    "livroFonte": "Manual Básico / TSRD",
+    "preRequisitos": "BBA +5. Perícias: treinado em Conhecimento (Religião). Talentos: Ataque Poderoso, Trespassar. Tendência: qualquer Maligna.",
+    "proficiencias": "",
+    "descricao": "",
+    "livroFonte": "Manual das Classes de Prestígio",
     "habilidades": [
       {
         "nivel": 1,
-        "nome": "Aura do Mal",
-        "descricao": "Irradia poderosa aura maligna visível por magias de detecção."
+        "nome": "Detectar o Bem",
+        "descricao": "Você pode lançar a magia detectar o bem à vontade, sem gastar PM."
       },
       {
         "nivel": 1,
-        "nome": "Golpe Profano (1/dia)",
-        "descricao": "Soma Carisma na jogada de ataque e causa +1d6 de dano por nível de algoz contra alvos bondosos."
+        "nome": "Destruir o Bem (1/dia)",
+        "descricao": "Como uma ação livre, o algoz pode usar esta habilidade antes de rolar um ataque corpo-a-corpo. Se o alvo for Bondoso, você soma seu bônus de Carisma à jogada de ataque, e seu nível nesta classe à jogada de dano. Contra um alvo não Bondoso, a habilidade não tem efeito, mas você gasta um uso diário mesmo assim.\nEsta habilidade pode ser usada uma vez por dia. A cada três níveis seguintes, você recebe um uso diário adicional."
+      },
+      {
+        "nivel": 1,
+        "nome": "Paladinos Caídos",
+        "descricao": "Um personagem com níveis de paladino que se torne um algoz perde todos os seus poderes de paladino, mas recebe os seguintes poderes adicionais, de acordo com a quantidade de níveis de paladino que tinha:\n• 1 a 2: um uso diário adicional de destruir o bem.\n• 3 a 4: cura pelas mãos (mas só pode ser usada no algoz ou em seu corcel infernal).\n• 5 a 6: arma de destruição (os ataques corpo-a-corpo do algoz contam como armas mágicas Malignas).\n• 7 a 8: armadura do terror (+2 na classe de armadura).\n• 9 a 10: poder profano (uma vez por dia, pode gastar uma ação padrão para receber +4 nas jogadas de ataque e dano por um minuto).\n• 11+: pode trocar níveis de paladino por níveis de algoz permanentemente. Por exemplo, um paladino 15 pode se tornar um paladino 5/algoz 10."
       },
       {
         "nivel": 2,
-        "nome": "Comandar Mortos-Vivos",
-        "descricao": "Pode subjugar e comandar mortos-vivos através de canalização de energia negativa."
+        "nome": "Bênção das Trevas",
+        "descricao": "No 2º nível, você soma seu bônus de Carisma a todos os testes de resistência."
+      },
+      {
+        "nivel": 2,
+        "nome": "Canalizar Energia Negativa (1d6)",
+        "descricao": "A partir do 2º nível, você pode emanar uma onda de energia negativa que alcança até 9m a partir de você.\nVocê pode causar dano a criaturas vivas ou curar criaturas mortos-vivos, à sua escolha. A quantidade de dano é igual a 1d6, mais 1d6 a cada três níveis seguintes. Criaturas que recebam dano têm direito a um teste de Vontade (CD 10 + metade do seu nível + modificador de Carisma) para reduzir esse dano à metade.\nUsar esta habilidade é uma ação padrão. Ela pode ser usada um número de vezes por dia igual a 1 + seu modificador de Carisma."
       },
       {
         "nivel": 3,
-        "nome": "Montaria Sinistra",
-        "descricao": "Convoca uma montaria das trevas (cavalo de guerra esquelético ou corcel do abismo)."
+        "nome": "Aura de Desespero",
+        "descricao": "A partir do 3º nível, o algoz irradia uma aura de terror que impõe uma penalidade de -2 nos testes de resistência de todos os inimigos a até 3m."
+      },
+      {
+        "nivel": 3,
+        "nome": "Chamas Sombrias (arma)",
+        "descricao": "O Algoz possui a habilidade de criar e manipular chamas sombrias. Usar esta habilidade é uma ação padrão, e ela pode ser usada um número de vezes por dia igual a 1 + mod. de Carisma do Algoz.\nNo 3º nível, o algoz pode usar esta habilidade para cobrir sua arma de chamas. O efeito dura um minuto, e durante este tempo os ataques corpo-a-corpo do algoz causam 1d6 pontos de dano adicional de fogo.\nNo 6º nível, o algoz pode usar esta habilidade para cobrir sua armadura de chamas. O efeito dura um minuto, e durante este tempo o algoz recebe cura acelerada 5.\nNo 9º nível, o algoz pode usar esta habilidade para disparar uma bola de fogo a até 30m. Qualquer criatura a até 6m do centro da explosão sofre 12d6 pontos de dano. Um teste de Reflexos (CD 10 + nível de classe do algoz + modificador de Carisma) reduz o dano pela metade."
+      },
+      {
+        "nivel": 4,
+        "nome": "Destruir o Bem (2/dia)",
+        "descricao": "Você recebe um uso diário adicional de Destruir o Bem (2/dia)."
       },
       {
         "nivel": 5,
-        "nome": "Olhar da Morte",
-        "descricao": "Oponentes atingidos pelo seu golpe profano devem ser bem-sucedidos em Fortitude ou ficam atordoados pelo terror."
+        "nome": "Canalizar Energia Negativa (2d6)",
+        "descricao": "O dano/cura de Canalizar Energia Negativa aumenta para 2d6."
+      },
+      {
+        "nivel": 5,
+        "nome": "Corcel Infernal",
+        "descricao": "No 5º nível, o algoz recebe os serviços de um Pesadelo. O algoz e o pesadelo têm um vínculo mental, sendo capazes de se comunicar telepaticamente. Se o Pesadelo morrer o algoz fica atordoado por 1d4 rodadas. Ele pode invocar um novo pesadelo após um dia de sacrifícios e rituais sombrios."
+      },
+      {
+        "nivel": 6,
+        "nome": "Chamas Sombrias (armadura)",
+        "descricao": "No 6º nível, o algoz pode usar Chamas Sombrias para cobrir sua armadura de chamas. O efeito dura um minuto, e durante este tempo o algoz recebe cura acelerada 5."
+      },
+      {
+        "nivel": 7,
+        "nome": "Destruir o Bem (3/dia)",
+        "descricao": "Você recebe um uso diário adicional de Destruir o Bem (3/dia)."
+      },
+      {
+        "nivel": 8,
+        "nome": "Canalizar Energia Negativa (3d6)",
+        "descricao": "O dano/cura de Canalizar Energia Negativa aumenta para 3d6."
+      },
+      {
+        "nivel": 9,
+        "nome": "Chamas Sombrias (explosão)",
+        "descricao": "No 9º nível, o algoz pode usar Chamas Sombrias para disparar uma bola de fogo a até 30m. Qualquer criatura a até 6m do centro da explosão sofre 12d6 pontos de dano. Um teste de Reflexos (CD 10 + nível de classe do algoz + modificador de Carisma) reduz o dano pela metade."
+      },
+      {
+        "nivel": 10,
+        "nome": "Campeão do Mal",
+        "descricao": "No 10º nível, sempre que o algoz derrotar (reduzir a 0 ou menos pontos de vida) um personagem Bondoso, ele recupera 100 pontos de vida, todo o dano de habilidade e todas as condições (como se tivesse sido afetado pela magia cura completa). Esta habilidade pode ser usada uma vez por dia."
+      },
+      {
+        "nivel": 10,
+        "nome": "Destruir o Bem (4/dia)",
+        "descricao": "Você recebe um uso diário adicional de Destruir o Bem (4/dia)."
       }
     ],
-    "pmInicial": "Conforme classe conjuradora prévia (+2 PM/nível)"
+    "pmInicial": "0"
   },
   {
     "id": "arqueiro_arcano",
     "nome": "Arqueiro Arcano",
     "tipo": "Prestigio",
-    "pvInicial": 16,
+    "pvInicial": 0,
     "pvPorNivel": 4,
-    "pmPorNivel": 3,
+    "pmPorNivel": 0,
     "bba": "1 por nível (total)",
-    "preRequisitos": "BBA +6, capacidade de lançar magias arcanas de 1º nível, Foco em Arma (qualquer arco), Tiro Certeiro, Raça Elfo ou Meio-Elfo.",
-    "proficiencias": "Todos os tipos de arcos, espadas curtas e longas, armaduras leves.",
-    "descricao": "Mestre elfo que funde a arquearia refinada com magia arcana, transformando flechas disparadas em portadoras de chamas, raios e feitiços concentrados.",
-    "livroFonte": "Manual Básico / TSRD",
+    "preRequisitos": "Raça: Elfo. BBA +4. Talentos: Tiro Certeiro. Magias: capacidade de lançar magias arcanas de 1º nível.",
+    "proficiencias": "",
+    "descricao": "",
+    "livroFonte": "Manual das Classes de Prestígio",
     "habilidades": [
       {
         "nivel": 1,
-        "nome": "Flecha Encantada (+1)",
-        "descricao": "Toda flecha comum disparada ganha bônus mágico de +1 no ataque e dano (aumenta para +2 no 3º nível, +3 no 5º nível, etc.)."
+        "nome": "Aprimorar Flecha (+1)",
+        "descricao": "Todas as flechas que você dispara se tornam mágicas (mas apenas para você), fornecendo um bônus de +1 nas jogadas de ataque e dano. A cada dois níveis subsequentes, o bônus da flecha aumenta em +1."
       },
       {
         "nivel": 2,
-        "nome": "Flecha Feitiço",
-        "descricao": "Pode imbuir uma magia de área conhecida em uma flecha; a magia detona no ponto onde a flecha atingir."
+        "nome": "Encantar Flecha",
+        "descricao": "No 2º nível, você adquire a habilidade de carregar uma flecha com uma magia de área. O alcance da magia passa a ser o alcance da flecha, e o ponto central da magia passa a ser o local que a flecha atingir. Lançar a magia e disparar a flecha exige uma ação completa. Note que a flecha continua causando seu dano normal, se atingir uma criatura ou objeto!"
+      },
+      {
+        "nivel": 3,
+        "nome": "Aprimorar Flecha (+2)",
+        "descricao": "O bônus mágico de Aprimorar Flecha nas jogadas de ataque e dano aumenta para +2."
       },
       {
         "nivel": 4,
-        "nome": "Flecha Buscadora",
-        "descricao": "Uma vez por dia, dispara uma flecha que ignora camuflagem, cobertura e contorna obstáculos buscando o alvo."
+        "nome": "Flecha Perseguidora",
+        "descricao": "A partir do 4º nível, uma vez por dia, você pode disparar uma flecha que persegue sua vítima, alcançando-a mesmo que ela esteja escondida ou atrás de uma curva. Você ainda precisa acertar o alvo com sua jogada de ataque, mas recebe um bônus de +4, e ignora quaisquer penalidades por camuflagem ou cobertura."
+      },
+      {
+        "nivel": 5,
+        "nome": "Aprimorar Flecha (+3)",
+        "descricao": "O bônus mágico de Aprimorar Flecha nas jogadas de ataque e dano aumenta para +3."
       },
       {
         "nivel": 6,
-        "nome": "Flecha de Fase",
-        "descricao": "Dispara uma flecha etérea capaz de atravessar paredes e barreiras sólidas para atingir o oponente."
+        "nome": "Flecha Alternante",
+        "descricao": "A partir do 6º nível, uma vez por dia, você pode disparar uma flecha que alterna entre os planos material e etéreo, o que permite que ela atravesse objetos sólidos. Você pode usar esta flecha para atingir uma vítima atrás de uma porta ou parede, ou mesmo dentro de uma sala fechada, por exemplo. Você ainda precisa acertar o alvo com sua jogada de ataque, mas ignora qualquer penalidade por cobertura."
+      },
+      {
+        "nivel": 7,
+        "nome": "Aprimorar Flecha (+4)",
+        "descricao": "O bônus mágico de Aprimorar Flecha nas jogadas de ataque e dano aumenta para +4."
+      },
+      {
+        "nivel": 8,
+        "nome": "Chuva de Flechas",
+        "descricao": "A partir do 8º nível, uma vez por dia, você pode disparar uma flecha em cada inimigo que esteja vendo e que esteja dentro do alcance do arco, até um limite de 10 inimigos por nível de classe. Usar esta habilidade é uma ação completa."
+      },
+      {
+        "nivel": 9,
+        "nome": "Aprimorar Flecha (+5)",
+        "descricao": "O bônus mágico de Aprimorar Flecha nas jogadas de ataque e dano aumenta para +5."
       },
       {
         "nivel": 10,
-        "nome": "Flecha da Morte",
-        "descricao": "Dispara flecha letal: criatura atingida deve ser bem-sucedida em Fortitude (CD 20 + mod. Int/Car) ou morre instantaneamente."
+        "nome": "Criar Flecha da Morte",
+        "descricao": "No 10º nível, você adquire a habilidade de criar uma flecha da morte. Criar esta flecha leva um dia, e você só pode ter uma flecha da morte de cada vez (se você criar uma segunda flecha da morte, a primeira perde seu poder). Um alvo atingido pela flecha da morte deve ser bem-sucedido num teste de Fortitude (CD 20) ou será destruído. Mesmo que o teste de resistência seja bem-sucedido, a flecha da morte causa dano dobrado."
       }
     ],
-    "pmInicial": "Conforme classe conjuradora prévia (+3 PM/nível)"
+    "pmInicial": "0"
   },
   {
     "id": "arquimago",
     "nome": "Arquimago",
     "tipo": "Prestigio",
-    "pvInicial": 10,
+    "pvInicial": 0,
     "pvPorNivel": 2,
-    "pmPorNivel": 4,
+    "pmPorNivel": 3,
     "bba": "1/2 por nível (baixo)",
-    "preRequisitos": "Capacidade de lançar magias arcanas de 7º nível, Conhecimento (arcano) 15 graduações, Identificar Magia 15 graduações, Foco em Perícia (Identificar Magia), três talentos metamágicos.",
-    "proficiencias": "Nenhuma adicional.",
-    "descricao": "O ápice do poder místico em Arton. Mestres que reescrevem as leis fundamentais da trama mágica com a Alta Magia.",
-    "livroFonte": "Manual Básico / TSRD",
+    "preRequisitos": "Perícias: treinado em Conhecimento (arcano), treinado em Identificar Magia. Talentos: Foco em Perícia (Conhecimento [arcano]). Magias: capacidade de lançar magias arcanas de 7º nível.",
+    "proficiencias": "",
+    "descricao": "",
+    "livroFonte": "Manual das Classes de Prestígio",
     "habilidades": [
       {
         "nivel": 1,
-        "nome": "Alta Magia: Alcance Maior",
-        "descricao": "Altera o alcance de magias arcanas (toque passa a curto 9m, curto passa a médio, etc.)."
+        "nome": "Magias",
+        "descricao": "Níveis de arquimago se acumulam com níveis numa classe conjuradora arcana que o personagem já possua para propósitos de magias conhecidas e PM."
+      },
+      {
+        "nivel": 1,
+        "nome": "Alta Arcana",
+        "descricao": "(M) A cada nível, você pode escolher uma habilidade da lista a seguir. Entretanto, cada habilidade exige que você sacrifique permanentemente uma determinada quantidade de PM:\n• Alcance Arcano: você pode usar magias de toque em alvos a até 9m. Você deve fazer um ataque de toque à distância para acertar o alvo. Você pode escolher esta habilidade duas vezes, para aumentar o alcance para 18m. Exige o sacrifício de 4 PM.\n• Domínio da Contramágica: quando você anula uma magia, ela é revertida de volta ao seu conjurador, como se tivesse sido afetada por reverter magia. Se a magia não puder ser afetada por reverter magia é apenas anulada. Exige o sacrifício de 4 PM.\n• Domínio dos Elementos: você pode alterar o elemento que suas magias usam. Quando lança uma magia arcana cujo descritor seja ácido, eletricidade, fogo, frio ou sônico, você pode mudar seu descritor para um outro qualquer desse grupo. Por exemplo, você pode lançar tempestade glacial (descritor frio) como uma magia de ácido, criando uma tempestade ácida. Exige o sacrifício de 4 PM.\n• Domínio da Modelagem: você pode alterar magias de área ou efeito que usem forma de cilindro, cone, dispersão, emanação ou explosão. A alteração consiste em criar espaços dentro da área ou efeito que não são afetados pela magia. A dimensão mínima de um desses espaços é um cubo de 1,5m de lado. Exige o sacrifício de 3 PM.\n• Fogo Arcano: você pode converter energia arcana em um raio de poder bruto. O raio é um ataque de toque à distância com alcance de 90m, que causa 1d6 pontos de dano por nível de classe, mais 1d6 pontos de dano por PM gasto para criar o raio. Por exemplo, um arquimago de 4º nível que converta uma magia de 3º nível dispara um raio que causa 7d6 pontos de dano. Exige o sacrifício de 5 PM.\n• Habilidade Mágica: você pode sacrificar uma quantidade de PM à sua escolha para ganhar uma habilidade mágica que você pode usar duas vezes por dia como uma ação padrão. Essa habilidade mágica será uma magia que possa ser lançada com os PM sacrificados. Por exemplo, um arquimago que sacrifique 4 PM ganha uma habilidade mágica que custa até 4 PM (uma magia de 4º nível, uma magia de 2º nível potencializada, uma magia de 1º nível maximizada...). Exige o sacrifício de 2 PM (além dos PM sacrificados para determinar a habilidade mágica). Usar uma habilidade mágica funciona como lançar uma magia, mas não exige gestos e palavras mágicas, apenas concentração. Você pode escolher esta habilidade diversas vezes, para ganhar novas habilidades mágicas ou para aumentar os usos diários de uma habilidade mágica que já possua.\n• Poder Mágico: a CD dos testes de resistência contra suas magias aumenta em +1. Exige o sacrifício de 5 PM."
       },
       {
         "nivel": 2,
-        "nome": "Alta Magia: Moldar Feitiço",
-        "descricao": "Altera o formato e exclui aliados de áreas de efeito de suas magias."
+        "nome": "Alta Arcana",
+        "descricao": "(M) Escolhe uma nova habilidade da lista de Alta Arcana, sacrificando permanentemente a quantidade de PM correspondente."
       },
       {
         "nivel": 3,
-        "nome": "Alta Magia: Fogo Arcano",
-        "descricao": "Converte o dano de suas magias em energia arcana pura e irresistível."
+        "nome": "Alta Arcana",
+        "descricao": "(M) Escolhe uma nova habilidade da lista de Alta Arcana, sacrificando permanentemente a quantidade de PM correspondente."
       },
       {
         "nivel": 4,
-        "nome": "Alta Magia: Habilidade Similar a Magia",
-        "descricao": "Pode lançar uma magia arcana favorita duas vezes por dia sem gastar PM."
+        "nome": "Alta Arcana",
+        "descricao": "(M) Escolhe uma nova habilidade da lista de Alta Arcana, sacrificando permanentemente a quantidade de PM correspondente."
       },
       {
         "nivel": 5,
-        "nome": "Alta Magia: Poder da Magia",
-        "descricao": "A CD para resistir a todas as suas magias arcanas aumenta permanentemente em +2."
+        "nome": "Alta Arcana",
+        "descricao": "(M) Escolhe uma nova habilidade da lista de Alta Arcana, sacrificando permanentemente a quantidade de PM correspondente."
       }
     ],
-    "pmInicial": "Conforme classe conjuradora prévia (+4 PM/nível)"
+    "pmInicial": "0"
   },
   {
     "id": "assassino",
     "nome": "Assassino",
     "tipo": "Prestigio",
-    "pvInicial": 12,
-    "pvPorNivel": 3,
-    "pmPorNivel": 2,
+    "pvInicial": 0,
+    "pvPorNivel": 4,
+    "pmPorNivel": 0,
     "bba": "1 por nível (total)",
-    "preRequisitos": "Furtividade 8 graduações, Ladinagem 8 graduações, Tendência não Bondosa, Ataque Furtivo +2d6.",
-    "proficiencias": "Armas simples, besta leve e de mão, armas leves, armaduras leves.",
-    "descricao": "Mestre da morte discreta e do assassinato sob encomenda. Especialista em venenos paralisantes e golpes mortais premeditados.",
-    "livroFonte": "Manual Básico / TSRD",
+    "preRequisitos": "Perícias: Enganação 8 graduações, Furtividade 8 graduações. Tendência: qualquer não-bondosa. Talentos: Usar Venenos. Especial: deve matar alguém sem nenhuma razão que não seja se tornar um assassino.",
+    "proficiencias": "",
+    "descricao": "",
+    "livroFonte": "Manual das Classes de Prestígio",
     "habilidades": [
       {
         "nivel": 1,
-        "nome": "Ataque Mortal",
-        "descricao": "Se estudar a vítima por 3 rodadas sem ser notado e desferir ataque furtivo, o alvo deve ter sucesso em Fortitude ou morre (ou fica paralisado por 1d6 rodadas)."
+        "nome": "Ataque Furtivo (+1d6)",
+        "descricao": "Você sabe aproveitar a distração do inimigo para atingi-lo em pontos vitais. Quando atinge um alvo desprevenido ou flanqueado com um ataque corpo-a-corpo (ou à distância a até 9m), você causa 1d6 pontos de dano adicional. A cada dois níveis, esse dano adicional aumenta em +1d6. Uma criatura imune a acertos críticos também é imune a ataques furtivos."
       },
       {
         "nivel": 1,
-        "nome": "Uso de Venenos",
-        "descricao": "Nunca se envenena acidentalmente ao aplicar venenos em armas."
+        "nome": "Ataque Mortal",
+        "descricao": "Se você estudar um alvo e atingi-lo com um ataque furtivo, poderá matá-lo ou paralisá-lo, à sua escolha. Estudar uma vítima exige uma ação de movimento por rodada, durante três rodadas, durante as quais a vítima não pode percebê-lo como um inimigo. O alvo tem direito a um teste de Fortitude (CD 10 + seu nível + mod. Int); se falhar, morrerá ou ficará paralisado por 1 minuto. Se a vítima for bem-sucedida no teste de resistência, ou se você não fizer o ataque na terceira rodada de estudo, deverá passar outras três rodadas estudando sua vítima para usar esta habilidade."
       },
       {
         "nivel": 2,
-        "nome": "Ataque Furtivo (+1d6)",
-        "descricao": "Dano do ataque furtivo aumenta em +1d6 a cada 2 níveis."
+        "nome": "Fabricar Venenos",
+        "descricao": "Você conhece as melhores matérias-primas para a criação de venenos. A partir do 2º nível, você paga 1/6 do custo de um veneno para fabricá-lo com a perícia Ofício, em vez de 1/3. Além disso, a CD para resistir a um veneno criado por você aumenta em +1."
       },
       {
         "nivel": 3,
-        "nome": "Esconder-se à Vista",
-        "descricao": "Pode usar Furtividade mesmo sendo observado caso haja qualquer sombra por perto."
+        "nome": "Ataque Furtivo (+2d6)",
+        "descricao": "O dano adicional do ataque furtivo aumenta para +2d6."
+      },
+      {
+        "nivel": 4,
+        "nome": "Resistência a Venenos",
+        "descricao": "Seu treino com venenos deixou-lhe resistente a eles. No 4º nível, você recebe um bônus de +4 nos testes de resistência contra venenos."
       },
       {
         "nivel": 5,
-        "nome": "Mente Inescrutável",
-        "descricao": "Ganha bônus de +4 em testes de Vontade contra adivinhações e leituras mentais."
+        "nome": "Ataque Furtivo (+3d6)",
+        "descricao": "O dano adicional do ataque furtivo aumenta para +3d6."
+      },
+      {
+        "nivel": 6,
+        "nome": "Golpe Venenoso",
+        "descricao": "Você sabe como golpear com armas envenenadas de modo a maximizar os efeitos do veneno. A partir do 6º nível, quando ataca com uma arma envenenada, você soma seu bônus de Inteligência na CD para resistir ao veneno."
+      },
+      {
+        "nivel": 7,
+        "nome": "Ataque Furtivo (+4d6)",
+        "descricao": "O dano adicional do ataque furtivo aumenta para +4d6."
+      },
+      {
+        "nivel": 8,
+        "nome": "Imunidade a Venenos",
+        "descricao": "Depois de tanto tempo em contato com venenos, seu organismo se habituou a eles. No 8º nível, você se torna imune a qualquer tipo de veneno."
+      },
+      {
+        "nivel": 9,
+        "nome": "Ataque Furtivo (+5d6)",
+        "descricao": "O dano adicional do ataque furtivo aumenta para +5d6."
+      },
+      {
+        "nivel": 10,
+        "nome": "Morte Invisível",
+        "descricao": "Você pode realizar um ataque mortal sem que ninguém perceba sua presença — nem mesmo sua vítima! No 10º nível, quando realiza um ataque mortal, você pode fazer com que o alvo sofra seus efeitos após um minuto ou mais. O alvo, e qualquer outra criatura a até 9m de distância dele, tem direito a um teste de Percepção (CD 30) para perceber o que você fez (por exemplo, notando um filete de sangue no pescoço da vítima...). Caso contrário, só percebem após o assassino fugir do local — mas aí já é tarde demais."
       }
     ],
-    "pmInicial": "Conforme classe conjuradora prévia (+2 PM/nível)"
+    "pmInicial": "0"
   },
   {
     "id": "cavaleiro_do_corvo",
@@ -9052,83 +9167,203 @@
     "id": "dancarino_das_sombras",
     "nome": "Dançarino das Sombras",
     "tipo": "Prestigio",
-    "pvInicial": 14,
+    "pvInicial": 0,
     "pvPorNivel": 3,
-    "pmPorNivel": 2,
+    "pmPorNivel": 0,
     "bba": "3/4 por nível (médio)",
-    "preRequisitos": "Acrobacia 8 graduações, Atuação (dança) 8 graduações, Furtividade 8 graduações, Esquiva, Mobilidade.",
-    "proficiencias": "Armas simples, armaduras leves.",
-    "descricao": "Artista misterioso que se funde com as sombras da realidade, saltando através de fendas escuras e comandando espectros leais.",
-    "livroFonte": "Manual Básico / TSRD",
+    "preRequisitos": "Perícias: Atuação (dança) 8 graduações, Furtividade 8 graduações. Talentos: Mobilidade, Sorrateiro.",
+    "proficiencias": "",
+    "descricao": "",
+    "livroFonte": "Manual das Classes de Prestígio",
     "habilidades": [
       {
         "nivel": 1,
-        "nome": "Esconder-se à Vista",
-        "descricao": "Pode se esconder a até 3m de qualquer sombra sem necessidade de cobertura sólida."
+        "nome": "Mimetismo",
+        "descricao": "Você pode usar a perícia Furtividade para se esconder mesmo que esteja sendo observado."
+      },
+      {
+        "nivel": 1,
+        "nome": "Visão no Escuro",
+        "descricao": "Você recebe visão no escuro 18m. Se você já possui visão no escuro, seu alcance aumenta em +18m."
       },
       {
         "nivel": 2,
-        "nome": "Salto das Sombras (6m)",
-        "descricao": "Pode se teletransportar instantaneamente de uma sombra para outra visível (até 6m por dia)."
+        "nome": "Ataque Furtivo (+1d6)",
+        "descricao": "Você sabe aproveitar a distração do inimigo para atingi-lo em pontos vitais. A partir do 2º nível, quando atinge um alvo desprevenido ou flanqueado com um ataque corpo-a-corpo (ou à distância a até 9m), você causa 1d6 pontos de dano adicional. A cada dois níveis, esse dano adicional aumenta em +1d6. Uma criatura imune a acertos críticos também é imune a ataques furtivos."
+      },
+      {
+        "nivel": 2,
+        "nome": "Ilusão Sombria",
+        "descricao": "(M) A partir do 2º nível, você pode lançar a magia imagem silenciosa uma vez por dia."
       },
       {
         "nivel": 3,
-        "nome": "Ilusão Sombria",
-        "descricao": "Gasta 2 PM para projetar cópias ilusórias como a magia Imagem Espelhada."
+        "nome": "Esquiva Sobrenatural",
+        "descricao": "No 3º nível, seus instintos ficam tão apurados que você consegue reagir ao perigo antes que seus sentidos percebam. Você nunca fica desprevenido. Caso já tenha recebido esquiva sobrenatural de outra classe, você recebe esquiva sobrenatural aprimorada."
+      },
+      {
+        "nivel": 3,
+        "nome": "Invocar Sombra",
+        "descricao": "A partir do 3º nível, você pode invocar uma sombra como uma ação completa, uma vez por dia. Vocês podem se comunicar telepaticamente, e a sombra lhe obedece fielmente. A tendência da sombra é igual à sua, e ela não pode criar outras sombras, mas é imune a expulsar/fascinar mortos-vivos.\nA sombra lhe serve por uma hora, quando então se dissipa.\nA cada dois níveis, a sombra recebe 2 níveis, o que lhe fornece 12 pontos de vida e +1 na classe de armadura, jogadas de ataque e dano e testes de resistência."
       },
       {
         "nivel": 4,
-        "nome": "Invocar Sombra",
-        "descricao": "Pode convocar um espectro de sombra leal sob seu controle por até 1 hora por dia."
+        "nome": "Ataque Furtivo (+2d6)",
+        "descricao": "O dano adicional do ataque furtivo aumenta para +2d6."
+      },
+      {
+        "nivel": 4,
+        "nome": "Salto das Sombras (1/dia)",
+        "descricao": "A partir do 4º nível, se você estiver em uma área coberta de sombras, pode se transportar instantaneamente para qualquer outra área coberta de sombras a até 30m (mesmo que essa área esteja atrás de uma parede). Usar esta habilidade é uma ação livre, e ela pode ser usada uma vez por dia. No 6º e 8º níveis você adquire um uso diário adicional desta habilidade."
       },
       {
         "nivel": 5,
-        "nome": "Manto da Noite",
-        "descricao": "Garante camuflagem permanente de 20% mesmo em plena iluminação."
+        "nome": "Evasão",
+        "descricao": "A partir do 5º nível, quando sofre um ataque que permite um teste de Reflexos para reduzir o dano à metade, você não sofre nenhum dano se for bem-sucedido. Você ainda sofre dano normal se falhar no teste de Reflexos. Caso já tenha recebido evasão de outra classe, você recebe evasão aprimorada."
+      },
+      {
+        "nivel": 5,
+        "nome": "Invocar Sombra (+2 níveis)",
+        "descricao": "A sombra invocada recebe +2 níveis (+12 PV e +1 na CA, jogadas de ataque e dano e testes de resistência)."
+      },
+      {
+        "nivel": 6,
+        "nome": "Ataque Furtivo (+3d6)",
+        "descricao": "O dano adicional do ataque furtivo aumenta para +3d6."
+      },
+      {
+        "nivel": 6,
+        "nome": "Salto das Sombras (2/dia)",
+        "descricao": "Você adquire um uso diário adicional de Salto das Sombras (2/dia)."
+      },
+      {
+        "nivel": 7,
+        "nome": "Esquiva Sobrenatural Aprimorada",
+        "descricao": "A partir do 7º nível, você consegue lutar contra diversos inimigos como se fossem apenas um. Você não pode ser flanqueado."
+      },
+      {
+        "nivel": 7,
+        "nome": "Invocar Sombra (+4 níveis)",
+        "descricao": "A sombra invocada recebe +4 níveis ao todo (+24 PV e +2 na CA, jogadas de ataque e dano e testes de resistência)."
+      },
+      {
+        "nivel": 8,
+        "nome": "Ataque Furtivo (+4d6)",
+        "descricao": "O dano adicional do ataque furtivo aumenta para +4d6."
+      },
+      {
+        "nivel": 8,
+        "nome": "Salto das Sombras (3/dia)",
+        "descricao": "Você adquire um uso diário adicional de Salto das Sombras (3/dia)."
+      },
+      {
+        "nivel": 9,
+        "nome": "Evasão Aprimorada",
+        "descricao": "A partir do 9º nível, quando sofre um ataque que permite um teste de Reflexos para reduzir o dano à metade, você não sofre dano algum se for bem-sucedido, e sofre apenas metade do dano se falhar.\nEsta habilidade exige liberdade de movimentos; você não pode usá-la se estiver imobilizado, ou usando armadura média ou pesada."
+      },
+      {
+        "nivel": 9,
+        "nome": "Invocar Sombra (+6 níveis)",
+        "descricao": "A sombra invocada recebe +6 níveis ao todo (+36 PV e +3 na CA, jogadas de ataque e dano e testes de resistência)."
+      },
+      {
+        "nivel": 10,
+        "nome": "Ataque Furtivo (+5d6)",
+        "descricao": "O dano adicional do ataque furtivo aumenta para +5d6."
+      },
+      {
+        "nivel": 10,
+        "nome": "Forma Sombria",
+        "descricao": "No 10º nível você adquire a habilidade de dissolver seu corpo em um vulto feito de pura escuridão. Quando usa esta habilidade, você fica incorpóreo — só pode ser afetado por armas mágicas, magias ou outras criaturas incorpóreas. Mesmo quando atingido por uma arma mágica ou magia, tem 50% de chance de ignorar o ataque (exceto se for um ataque de essência, como mísseis mágicos). Você pode atravessar objetos sólidos, mas, ao contrário de outras criaturas incorpóreas, pode manipulá-los — você pode ficar sólido quando quiser, mantendo seu valor de Força. Isso permite que você ataque criaturas físicas, tornando-se extremamente perigoso! Usar esta habilidade é uma ação padrão, seus efeitos duram um minuto e ela pode ser usada uma vez por dia."
       }
     ],
-    "pmInicial": "Conforme classe conjuradora prévia (+2 PM/nível)"
+    "pmInicial": "0"
   },
   {
     "id": "discipulo_do_dragao",
     "nome": "Discípulo do Dragão",
     "tipo": "Prestigio",
-    "pvInicial": 20,
-    "pvPorNivel": 5,
-    "pmPorNivel": 2,
+    "pvInicial": 0,
+    "pvPorNivel": 6,
+    "pmPorNivel": 0,
     "bba": "3/4 por nível (médio)",
-    "preRequisitos": "Conhecimento (arcano) 8 graduações, capacidade de lançar magias arcanas espontâneas de 1º nível (feiticeiro ou bardo).",
-    "proficiencias": "Nenhuma adicional.",
-    "descricao": "Conjurador que cultiva seu sangue dracônico latente, manifestando escamas duras, garras, asas e o devastador sopro de dragão.",
-    "livroFonte": "Manual Básico / TSRD",
+    "preRequisitos": "Perícias: Conhecimento (arcano) 8 graduações. Talentos: Vitalidade. Magias: capacidade de lançar magias arcanas de 1º nível sem preparação.",
+    "proficiencias": "",
+    "descricao": "",
+    "livroFonte": "Manual das Classes de Prestígio",
     "habilidades": [
       {
         "nivel": 1,
-        "nome": "Herança Dracônica (+1 CA)",
-        "descricao": "Recebe armadura natural de +1 na CA e garras retráteis que causam 1d6 de dano."
+        "nome": "Armas Dracônicas",
+        "descricao": "Você recebe dois ataques naturais de garras, que causam dano equivalente a uma adaga própria para seu tamanho (1d4 para uma criatura Média) e um ataque natural de mordida, que causa dano equivalente a uma espada curta própria para seu tamanho (1d6 para uma criatura Média). Você pode fazer dois ataques de garras e um de mordida com uma ação padrão, mas se fizer isso sofre uma penalidade de -4 em todas as jogadas de ataque."
+      },
+      {
+        "nivel": 1,
+        "nome": "Bênção do Dragão",
+        "descricao": "No 1º nível, escolha entre poder marcial ou poder mágico. Uma vez feita, esta escolha não pode mais ser mudada.\n• Poder Marcial: o bônus base de ataque desta classe se torna igual ao do guerreiro (+1 por nível). Além disso, no 4º e no 8º níveis você recebe um talento de combate à sua escolha.\n• Poder Mágico: níveis ímpares de discípulo do dragão se acumulam com níveis numa classe conjuradora arcana que o personagem já possua para propósitos de magias conhecidas e PM. Por exemplo, um feiticeiro 8/discípulo do dragão 5 irá lançar magias como um feiticeiro 11."
+      },
+      {
+        "nivel": 1,
+        "nome": "Escamas (+1)",
+        "descricao": "Você recebe um bônus de +1 na CA. A cada três níveis seguintes, esse bônus aumenta em +1, à medida que sua pele se torna mais dura e resistente."
       },
       {
         "nivel": 2,
-        "nome": "Força Dracônica (+2 Força)",
-        "descricao": "Recebe bônus inerente permanente de +2 em Força."
+        "nome": "Herança do Dragão (For +2)",
+        "descricao": "No 2º nível, você recebe +2 de Força; no 4º nível, +2 de Constituição; no 6º nível, +2 de Força (para um total de +4); por fim, no 8º nível, você recebe +2 de Constituição (para um total de +4)."
       },
       {
         "nivel": 3,
-        "nome": "Sopro Dracônico (2d8)",
-        "descricao": "Desfere sopro elemental em cone de 9m ou linha de 18m causando 2d8 de dano elemental (Reflexos metade)."
+        "nome": "Sopro",
+        "descricao": "A partir do 3º nível, você pode disparar um sopro de energia que atinge um cone de 9m e causa 1d10 pontos de dano por nível nesta classe de prestígio (Ref CD 10 + seu nível de classe + mod. Con reduz à metade). O tipo de energia depende do tipo de dragão no qual você está se transformando — dragão branco, frio; negro, energia negativa; marinho, ácido; azul, eletricidade; vermelho, fogo, e verde, ácido. Usar esta habilidade é uma ação padrão, e ela pode ser usada uma vez por dia."
+      },
+      {
+        "nivel": 4,
+        "nome": "Escamas (+2)",
+        "descricao": "O bônus na CA concedido por Escamas aumenta para +2."
+      },
+      {
+        "nivel": 4,
+        "nome": "Herança do Dragão (Con +2)",
+        "descricao": "No 4º nível, você recebe +2 de Constituição."
       },
       {
         "nivel": 5,
-        "nome": "Asas de Dragão",
-        "descricao": "Desenvolve grandes asas de couro que concedem deslocamento de voo de 12 metros."
+        "nome": "Percepção às Cegas (9m)",
+        "descricao": "No 5º nível, você adquire os sentidos apurados de um dragão, e pode usar sensibilidade a tremores e olfato no lugar da visão. A até 9m, escuridão e invisibilidade não afetam-no."
+      },
+      {
+        "nivel": 6,
+        "nome": "Herança do Dragão (For +4)",
+        "descricao": "No 6º nível, você recebe +2 de Força adicionais (para um total de +4)."
+      },
+      {
+        "nivel": 7,
+        "nome": "Escamas (+3)",
+        "descricao": "O bônus na CA concedido por Escamas aumenta para +3."
+      },
+      {
+        "nivel": 8,
+        "nome": "Herança do Dragão (Con +4)",
+        "descricao": "No 8º nível, você recebe +2 de Constituição adicionais (para um total de +4)."
+      },
+      {
+        "nivel": 9,
+        "nome": "Asas",
+        "descricao": "No 9º nível, um par de asas de couro nasce de suas costas. Você pode voar com deslocamento de 18m."
       },
       {
         "nivel": 10,
         "nome": "Apoteose Dracônica",
-        "descricao": "Seu tipo passa a ser Dragão; recebe imunidade total ao seu elemento, sono e paralisia, e percepção às cegas 18m."
+        "descricao": "No 10º nível, seu processo de transformação chega ao fim, e você se torna aquilo que nasceu para ser. Você se torna um meio-dragão, recebendo Força +4, Constituição +2, Inteligência +2, Carisma +2 e imunidade a sono, paralisia e ao mesmo tipo de energia de seu sopro."
+      },
+      {
+        "nivel": 10,
+        "nome": "Escamas (+4)",
+        "descricao": "O bônus na CA concedido por Escamas aumenta para +4."
       }
     ],
-    "pmInicial": "Conforme classe conjuradora prévia (+2 PM/nível)"
+    "pmInicial": "0"
   },
   {
     "id": "mago_de_combate",
@@ -9190,68 +9425,73 @@
     "id": "teurgista_mistico",
     "nome": "Teurgista Místico",
     "tipo": "Prestigio",
-    "pvInicial": 10,
+    "pvInicial": 0,
     "pvPorNivel": 2,
-    "pmPorNivel": 4,
+    "pmPorNivel": 3,
     "bba": "1/2 por nível (baixo)",
-    "preRequisitos": "Capacidade de lançar magias arcanas de 2º nível e magias divinas de 2º nível, Conhecimento (arcano) 6 graduações, Conhecimento (religião) 6 graduações.",
-    "proficiencias": "Nenhuma adicional.",
-    "descricao": "Sábio extraordinário que desvendou a síntese perfeita entre os feitiços arcanos e os milagres divinos.",
-    "livroFonte": "Manual Básico / TSRD",
+    "preRequisitos": "Perícias: treinado em Conhecimento (arcano) e Conhecimento (religião). Magias: capacidade de lançar magias arcanas e divinas de 2º nível.",
+    "proficiencias": "",
+    "descricao": "",
+    "livroFonte": "Manual das Classes de Prestígio",
     "habilidades": [
       {
         "nivel": 1,
-        "nome": "Conexão Teúrgica",
-        "descricao": "A cada nível nesta classe, ganha magias de níveis superiores e PM como se tivesse subido um nível tanto na sua classe arcana quanto divina."
+        "nome": "Magias",
+        "descricao": "Níveis de teurgista místico se acumulam com níveis numa classe conjuradora arcana e numa classe conjuradora divina que o personagem já possua para propósitos de magias conhecidas e PM. Por exemplo, um mago 3/clérigo 3/teurgista místico 5 irá lançar magias como um mago 8/clérigo 8."
       },
       {
-        "nivel": 3,
-        "nome": "Transfusão de Mana",
-        "descricao": "Pode usar Pontos de Magia (PM) de sua reserva para lançar tanto feitiços arcanos quanto divinos indistintamente."
-      },
-      {
-        "nivel": 5,
-        "nome": "Fusão de Feitiço e Milagre",
-        "descricao": "Uma vez por dia, pode lançar uma magia arcana e uma magia divina na mesma rodada gastando uma única ação padrão."
+        "nivel": 10,
+        "nome": "Apoteose Mística",
+        "descricao": "No 10º nível, o teurgista místico consegue unir os dois tipos de energia mística — arcana e divina — em uma só. Ele soma seus pontos de magia arcanos e divinos em um único valor, e pode usar esse valor para memorizar ou lançar tanto magias arcanas quanto divinas."
       }
     ],
-    "pmInicial": "Conforme classe conjuradora prévia (+4 PM/nível)"
+    "pmInicial": "0"
   },
   {
     "id": "hierofante",
     "nome": "Hierofante",
     "tipo": "Prestigio",
-    "pvInicial": 16,
+    "pvInicial": 0,
     "pvPorNivel": 4,
-    "pmPorNivel": 4,
+    "pmPorNivel": 3,
     "bba": "1/2 por nível (baixo)",
-    "preRequisitos": "Capacidade de lançar magias divinas de 7º nível, Conhecimento (religião) 15 graduações.",
-    "proficiencias": "Nenhuma adicional.",
-    "descricao": "O sumo-sacerdote e oráculo vivo dos deuses maiores de Arton. Portador da graça divina suprema.",
-    "livroFonte": "Manual Básico / TSRD",
+    "preRequisitos": "Perícias: treinado em Conhecimento (Religião), treinado em Identificar Magia. Talentos: Foco em Perícia (Conhecimento [Religião]). Magias: capacidade de lançar magias divinas de 7º nível.",
+    "proficiencias": "",
+    "descricao": "",
+    "livroFonte": "Manual das Classes de Prestígio",
     "habilidades": [
       {
         "nivel": 1,
-        "nome": "Poder Divino: Canalização Aprimorada",
-        "descricao": "Sua cura ou dano sagrado por canalização de energia divina é maximizado automaticamente."
+        "nome": "Magias",
+        "descricao": "Níveis de hierofante se acumulam com níveis em classes conjuradoras divinas que o personagem já possua para propósitos de magias conhecidas e PM."
+      },
+      {
+        "nivel": 1,
+        "nome": "Mistérios Divinos",
+        "descricao": "(M) Você aprendeu segredos teológicos, que permitem que você molde magias conforme sua vontade. A cada nível, você pode escolher uma habilidade da lista a seguir. Entretanto, cada habilidade exige que você sacrifique permanentemente uma determinada quantidade de PM:\n• Alcance Divino: você pode usar magias de toque em alvos a até 9m. Você deve fazer um ataque de toque à distância para acertar o alvo. Você pode escolher esta habilidade duas vezes, para aumentar o alcance para 18m. Exige o sacrifício de 4 PM.\n• Cura da Fé: qualquer magia que cure pontos de vida que você lançar em uma criatura da mesma tendência cura a quantidade máxima, como se afetada pelo talento Maximizar Magia (mas sem pagar PM extras). Esta habilidade não funciona em você. Mortos-vivos afetados por esta habilidade sofrem a quantidade máxima de dano. Exige o sacrifício de 5 PM.\n• Dádiva do Divino: você pode transferir um ou mais usos diários de sua habilidade canalizar energia para uma criatura voluntária. A transferência dura de um dia a uma semana, à sua escolha, e durante este período seus usos diários da habilidade ficam reduzidos pela quantidade que você transferiu. A criatura usa o nível do hierofante para determinar o efeito de canalizar energia, mas seu próprio modificador de Carisma. Você deve possuir níveis de clérigo para escolher esta habilidade. Exige o sacrifício de 4 PM.\n• Expurgar Infiéis: qualquer magia que cause dano por energia negativa que você lançar em uma criatura de tendência oposta causa dano máximo, como se afetada pelo talento Maximizar Magia (mas sem pagar PM extras). Mortos-vivos afetados por esta habilidade curam a quantidade máxima de pontos de vida. Exige o sacrifício de 3 PM. Tendências opostas: Leal e Bondoso ↔ Caótico e Maligno; Neutro e Bondoso ↔ Neutro e Maligno; Caótico e Bondoso ↔ Leal e Maligno; Leal e Neutro ↔ Caótico e Neutro; Neutro ↔ Leal e Bondoso, Caótico e Bondoso, Leal e Maligno ou Caótico e Maligno (um hierofante neutro escolhe uma dessas tendências para opor).\n• Habilidade Mágica: você pode sacrificar uma quantidade de PM à sua escolha para ganhar uma habilidade mágica que você pode usar duas vezes por dia como uma ação padrão. Essa habilidade mágica será uma magia que possa ser lançada com os PM sacrificados. Por exemplo, um hierofante que sacrifique 4 PM ganha uma habilidade mágica que custe até 4 PM (uma magia de 4º nível, uma magia de 2º nível potencializada, uma magia de 1º nível maximizada...). Exige o sacrifício de 2 PM (além dos PM sacrificados para determinar a habilidade mágica). Usar uma habilidade mágica funciona como lançar uma magia, mas não exige gestos e palavras mágicas, apenas concentração. Você pode escolher esta habilidade diversas vezes, para ganhar novas habilidades mágicas ou para aumentar os usos diários de uma habilidade mágica já possuída.\n• Maestria da Energia: sempre que você usa a habilidade canalizar energia (positiva ou negativa), seu efeito aumenta em +2d6. Você deve possuir níveis de clérigo para escolher esta habilidade. Exige o sacrifício de 4 PM.\n• Poder da Natureza: você pode transferir suas habilidades de classe de druida para uma criatura voluntária. A transferência dura de um dia a uma semana, e durante este período você não pode usar a habilidade de classe transferida. Você pode transferir qualquer habilidade de classe com exceção da capacidade de lançar magias, podendo transferir empatia selvagem, companheiro animal (seu próprio companheiro animal acompanha a criatura durante o período da transferência), caminho da floresta, rastro invisível, forma selvagem, imunidade a venenos, mil faces e corpo atemporal. No caso de forma selvagem, você pode transferir apenas alguns usos diários, mantendo outros para si. Você deve possuir níveis de druida para escolher esta habilidade. Exige o sacrifício de 4 PM."
       },
       {
         "nivel": 2,
-        "nome": "Poder Divino: Santuário Permanente",
-        "descricao": "Inimigos devem ser bem-sucedidos em Vontade para atacá-lo em qualquer combate."
+        "nome": "Mistérios Divinos",
+        "descricao": "(M) Escolhe uma nova habilidade da lista de Mistérios Divinos, sacrificando permanentemente a quantidade de PM correspondente."
       },
       {
         "nivel": 3,
-        "nome": "Poder Divino: Cura Milagrosa",
-        "descricao": "Suas magias de cura concedem bônus de +4 na CA do alvo curado por 1 rodada."
+        "nome": "Mistérios Divinos",
+        "descricao": "(M) Escolhe uma nova habilidade da lista de Mistérios Divinos, sacrificando permanentemente a quantidade de PM correspondente."
+      },
+      {
+        "nivel": 4,
+        "nome": "Mistérios Divinos",
+        "descricao": "(M) Escolhe uma nova habilidade da lista de Mistérios Divinos, sacrificando permanentemente a quantidade de PM correspondente."
       },
       {
         "nivel": 5,
-        "nome": "Avatar do Sagrado",
-        "descricao": "Ganha imunidade a efeitos de morte, dreno de energia e redução de dano 10/sagrado."
+        "nome": "Mistérios Divinos",
+        "descricao": "(M) Escolhe uma nova habilidade da lista de Mistérios Divinos, sacrificando permanentemente a quantidade de PM correspondente."
       }
     ],
-    "pmInicial": "Conforme classe conjuradora prévia (+4 PM/nível)"
+    "pmInicial": "0"
   },
   {
     "id": "aeronauta_goblin",
@@ -11719,6 +11959,285 @@
         "nivel": 10,
         "nome": "Incorrigível",
         "descricao": "No 10º nível, o pregador não precisa mais seguir as Obrigações e Restrições de sua divindade padroeira e ainda assim recebe o talento adicional."
+      }
+    ],
+    "pmInicial": "0"
+  },
+  {
+    "id": "anao_protetor",
+    "nome": "Anão Protetor",
+    "tipo": "Prestigio",
+    "pvInicial": 0,
+    "pvPorNivel": 6,
+    "pmPorNivel": 0,
+    "bba": "1 por nível (total)",
+    "preRequisitos": "Raça: Anão. BBA +5. Talentos: Vitalidade. Tendência: qualquer Leal.",
+    "proficiencias": "",
+    "descricao": "",
+    "livroFonte": "Manual das Classes de Prestígio",
+    "habilidades": [
+      {
+        "nivel": 1,
+        "nome": "Posição Defensiva (1/dia)",
+        "descricao": "Uma vez por dia, como uma ação livre, você pode adotar uma posição defensiva. Nesta posição, você recebe +1 nas jogadas de ataque e dano corpo-a-corpo e +4 na classe de armadura e nos testes de resistência, mas não pode se mover. A posição defensiva dura um número de rodadas igual a 5 + seu modificador de Constituição (mas você pode terminá-la antes, se quiser). A cada dois níveis, você recebe uma utilização diária adicional."
+      },
+      {
+        "nivel": 2,
+        "nome": "Esquiva Sobrenatural",
+        "descricao": "No 2º nível, seus instintos ficam tão apurados que você consegue reagir ao perigo antes que seus sentidos percebam. Você nunca fica desprevenido. Caso já tenha recebido esquiva sobrenatural de outra classe, você recebe esquiva sobrenatural aprimorada."
+      },
+      {
+        "nivel": 2,
+        "nome": "Redução de Dano 1",
+        "descricao": "No 2º nível, você recebe redução de dano 1. A cada dois níveis, sua RD aumenta em 1."
+      },
+      {
+        "nivel": 3,
+        "nome": "Posição Defensiva (2/dia)",
+        "descricao": "Você recebe uma utilização diária adicional de Posição Defensiva (2/dia)."
+      },
+      {
+        "nivel": 4,
+        "nome": "Defesa Móvel (1,5m)",
+        "descricao": "A partir do 4º nível, você consegue movimentar-se até 1,5m por rodada enquanto mantém sua posição defensiva. A partir do 8º nível, você consegue movimentar-se normalmente enquanto mantém sua posição defensiva."
+      },
+      {
+        "nivel": 4,
+        "nome": "Redução de Dano 2",
+        "descricao": "Sua redução de dano aumenta para 2."
+      },
+      {
+        "nivel": 5,
+        "nome": "Posição Defensiva (3/dia)",
+        "descricao": "Você recebe uma utilização diária adicional de Posição Defensiva (3/dia)."
+      },
+      {
+        "nivel": 6,
+        "nome": "Esquiva Sobrenatural Aprimorada",
+        "descricao": "A partir do 6º nível, você consegue lutar contra diversos inimigos como se fossem apenas um. Você não pode ser flanqueado."
+      },
+      {
+        "nivel": 6,
+        "nome": "Redução de Dano 3",
+        "descricao": "Sua redução de dano aumenta para 3."
+      },
+      {
+        "nivel": 7,
+        "nome": "Posição Defensiva (4/dia)",
+        "descricao": "Você recebe uma utilização diária adicional de Posição Defensiva (4/dia)."
+      },
+      {
+        "nivel": 8,
+        "nome": "Defesa Móvel (total)",
+        "descricao": "A partir do 8º nível, você consegue movimentar-se normalmente enquanto mantém sua posição defensiva."
+      },
+      {
+        "nivel": 8,
+        "nome": "Redução de Dano 4",
+        "descricao": "Sua redução de dano aumenta para 4."
+      },
+      {
+        "nivel": 9,
+        "nome": "Posição Defensiva (5/dia)",
+        "descricao": "Você recebe uma utilização diária adicional de Posição Defensiva (5/dia)."
+      },
+      {
+        "nivel": 10,
+        "nome": "Bastião",
+        "descricao": "No 10º nível, você torna-se um bastião impenetrável de defesa, capaz de suportar qualquer rigor enquanto estiver protegendo algo ou alguém. Enquanto estiver na posição defensiva, você pode continuar agindo normalmente mesmo que seus pontos de vida cheguem a 0 ou menos. Quando a posição defensiva acaba, você sofre todos os efeitos de seu dano atual, podendo até mesmo cair inconsciente ou morrer."
+      },
+      {
+        "nivel": 10,
+        "nome": "Redução de Dano 5",
+        "descricao": "Sua redução de dano aumenta para 5."
+      }
+    ],
+    "pmInicial": "0"
+  },
+  {
+    "id": "mestre_do_conhecimento",
+    "nome": "Mestre do Conhecimento",
+    "tipo": "Prestigio",
+    "pvInicial": 0,
+    "pvPorNivel": 2,
+    "pmPorNivel": 3,
+    "bba": "1/2 por nível (baixo)",
+    "preRequisitos": "Perícias: treinado em duas perícias de Conhecimento. Talentos: Foco em Perícia (qualquer Conhecimento). Magias: conhecer cinco magias de adivinhação, sendo que pelo menos uma deve ser de 3º nível.",
+    "proficiencias": "",
+    "descricao": "",
+    "livroFonte": "Manual das Classes de Prestígio",
+    "habilidades": [
+      {
+        "nivel": 1,
+        "nome": "Magias",
+        "descricao": "Níveis de mestre do conhecimento se acumulam com níveis numa classe conjuradora que o personagem já possua para propósitos de magias conhecidas e PM."
+      },
+      {
+        "nivel": 1,
+        "nome": "Segredo",
+        "descricao": "Durante seus estudos, mestres do conhecimento descobrem mistérios de todos os tipos. No 1º nível, e a cada dois níveis seguintes, você escolhe um segredo da lista a seguir. Cada segredo só pode ser escolhido uma vez:\n• Maestria Instantânea: treinamento em uma perícia\n• Mistério da movimentação: +1,5m de deslocamento\n• Segredo da vitalidade: +3 pontos de vida\n• Segredo do corpo saudável: +2 em testes de Fortitude\n• Segredo da escapada: +2 em testes de Reflexos\n• Segredo da força interior: +2 em testes de Vontade\n• Truque de arma: +1 nas jogadas de ataque\n• Truque de esquiva: +1 na classe de armadura\n• Conhecimento aplicável: um talento qualquer\n• Descoberta arcana: +3 pontos de magia"
+      },
+      {
+        "nivel": 2,
+        "nome": "Conhecimento",
+        "descricao": "A partir do 2º nível, você pode fazer testes de qualquer perícia de Conhecimento como se fosse treinado nela, com um bônus igual ao seu nível + modificador de Inteligência. Esta habilidade funciona como conhecimento de bardo, e níveis de mestre do conhecimento se acumulam com níveis de bardo para determinar o bônus do teste."
+      },
+      {
+        "nivel": 3,
+        "nome": "Segredo",
+        "descricao": "Você escolhe um novo segredo da lista de Segredo (cada segredo só pode ser escolhido uma vez)."
+      },
+      {
+        "nivel": 4,
+        "nome": "Poliglota",
+        "descricao": "A partir do 4º nível, sempre que você tem contato com um idioma que não conhece, pode fazer um teste de Inteligência (CD 15). Se for bem-sucedido, entende o suficiente do idioma para comunicação básica. Se você falhar, pode tentar novamente no dia seguinte, depois de permitir que sua mente descanse por um tempo."
+      },
+      {
+        "nivel": 5,
+        "nome": "Segredo",
+        "descricao": "Você escolhe um novo segredo da lista de Segredo (cada segredo só pode ser escolhido uma vez)."
+      },
+      {
+        "nivel": 6,
+        "nome": "Conhecimento Maior",
+        "descricao": "A partir do 6º nível, você pode identificar itens mágicos com uma análise rápida. Isso exige uma ação completa, e funciona como se você tivesse lançado identificação."
+      },
+      {
+        "nivel": 7,
+        "nome": "Segredo",
+        "descricao": "Você escolhe um novo segredo da lista de Segredo (cada segredo só pode ser escolhido uma vez)."
+      },
+      {
+        "nivel": 8,
+        "nome": "Poliglota Verdadeiro",
+        "descricao": "A partir do 8º nível, você consegue entender e falar perfeitamente qualquer idioma, sem necessidade de teste."
+      },
+      {
+        "nivel": 9,
+        "nome": "Segredo",
+        "descricao": "Você escolhe um novo segredo da lista de Segredo (cada segredo só pode ser escolhido uma vez)."
+      },
+      {
+        "nivel": 10,
+        "nome": "Conhecimento Verdadeiro",
+        "descricao": "A partir do 10º nível, você pode usar seu conhecimento acumulado para descobrir informações sobre um assunto qualquer. Isso exige uma ação completa, e funciona como se você tivesse lançado lendas e histórias. Esta habilidade pode ser usada uma vez por dia."
+      }
+    ],
+    "pmInicial": "0"
+  },
+  {
+    "id": "taumaturgista",
+    "nome": "Taumaturgista",
+    "tipo": "Prestigio",
+    "pvInicial": 0,
+    "pvPorNivel": 2,
+    "pmPorNivel": 3,
+    "bba": "1/2 por nível (baixo)",
+    "preRequisitos": "Talentos: Potencializar Invocação. Magias: capacidade de lançar a magia aliado extraplanar menor.",
+    "proficiencias": "",
+    "descricao": "",
+    "livroFonte": "Manual das Classes de Prestígio",
+    "habilidades": [
+      {
+        "nivel": 1,
+        "nome": "Barganha Planar",
+        "descricao": "Quando você lança uma magia aliado extraplanar (incluindo suas versões menor e maior), pode fazer um teste de Diplomacia oposto pelo teste de Intuição da criatura para convencê-la a ajudá-lo por um preço reduzido. Se você for bem-sucedido, precisa pagar apenas metade do custo normal."
+      },
+      {
+        "nivel": 1,
+        "nome": "Magias",
+        "descricao": "Níveis de taumaturgista se acumulam com níveis numa classe conjuradora divina que o personagem já possua para propósitos de magias conhecidas e PM."
+      },
+      {
+        "nivel": 2,
+        "nome": "Estender Invocação",
+        "descricao": "A partir do 2º nível, qualquer magia de invocação que você lançar tem sua duração duplicada, como se afetada pelo talento Estender Magia. Você ainda pode usar o talento Estender Magia (nesse caso, a duração da magia é triplicada)."
+      },
+      {
+        "nivel": 3,
+        "nome": "Potencializar Invocação Maior",
+        "descricao": "No 3º nível, o bônus que suas criaturas invocadas recebem pelo talento Potencializar Invocação aumenta para +4."
+      },
+      {
+        "nivel": 4,
+        "nome": "Invocação Contingente",
+        "descricao": "A partir do 4º nível, você pode preparar uma magia de invocação para se ativar em resposta a um evento.\nVocê deve lançar a magia de invocação — mas, em vez de funcionar na hora, ela fica dormente até ser ativada por uma condição à sua escolha. Quando essa condição acontecer, a magia funciona imediatamente, sem que você precise gastar uma ação, e mesmo que não seja seu turno. A condição para ativar a magia deve ser clara, mas pode ser genérica (por exemplo, quando você for atacado por uma criatura, quando cair inconsciente, quando estalar os dedos...).\nVocê só pode ter uma magia dormente de cada vez."
+      },
+      {
+        "nivel": 5,
+        "nome": "Parceiro Planar",
+        "descricao": "A partir do 5º nível, você pode usar uma magia aliado extraplanar para ganhar um seguidor permanente. A criatura invocada lhe servirá fielmente enquanto você lutar por uma causa importante para ela. Para ganhar um seguidor permanente, você deve lançar a magia e fazer uma oferenda de 1.000 TO por nível da criatura invocada (a habilidade barganha planar pode ser usada para reduzir esse custo). O nível da criatura deve ser menor que o seu, e você só pode ter um seguidor por vez graças a essa habilidade."
+      }
+    ],
+    "pmInicial": "0"
+  },
+  {
+    "id": "trapaceiro_arcano",
+    "nome": "Trapaceiro Arcano",
+    "tipo": "Prestigio",
+    "pvInicial": 0,
+    "pvPorNivel": 2,
+    "pmPorNivel": 3,
+    "bba": "3/4 por nível (médio)",
+    "preRequisitos": "Perícias: treinado em Enganação e Ladinagem. Tendência: qualquer não-leal. Magias: capacidade de lançar magias arcanas de 2º nível. Especial: Ataque furtivo +2d6.",
+    "proficiencias": "",
+    "descricao": "",
+    "livroFonte": "Manual das Classes de Prestígio",
+    "habilidades": [
+      {
+        "nivel": 1,
+        "nome": "Magias",
+        "descricao": "Níveis de trapaceiro arcano se acumulam com níveis numa classe conjuradora arcana que o personagem já possua para propósitos de magias conhecidas e PM."
+      },
+      {
+        "nivel": 1,
+        "nome": "Ladinagem à Distância (1/dia)",
+        "descricao": "Você pode usar a perícia Ladinagem a uma distância de 9m.\nFazer isso aumenta a CD do teste em +5, e você não pode escolher 10. Qualquer objeto a ser manipulado deve pesar no máximo 2kg.\nVocê pode usar esta habilidade uma vez por dia. No 5º e 9º níveis você recebe um uso diário adicional."
+      },
+      {
+        "nivel": 2,
+        "nome": "Ataque Furtivo (+1d6)",
+        "descricao": "Você sabe aproveitar a distração do inimigo para atingi-lo em pontos vitais. A partir do 2º nível, quando atinge um alvo desprevenido ou flanqueado com um ataque corpo-a-corpo (ou à distância a até 9m), você causa 1d6 pontos de dano adicional. A cada dois níveis, esse dano adicional aumenta em +1d6. Uma criatura imune a acertos críticos também é imune a ataques furtivos."
+      },
+      {
+        "nivel": 3,
+        "nome": "Ataque Furtivo Improvisado (1/dia)",
+        "descricao": "A partir do 3º nível, quando faz um ataque corpo-a-corpo ou à distância a até 9m, você pode declarar que ele será um ataque furtivo. O alvo fica desprevenido, mas apenas contra esse ataque.\nEsta habilidade pode ser usada contra qualquer criatura, mas criaturas imunes a ataques furtivos não sofrem dano adicional (mas ainda ficam desprevenidas). Você pode usar esta habilidade uma vez por dia. No 7º nível você recebe um uso diário adicional."
+      },
+      {
+        "nivel": 4,
+        "nome": "Ataque Furtivo (+2d6)",
+        "descricao": "O dano adicional do ataque furtivo aumenta para +2d6."
+      },
+      {
+        "nivel": 5,
+        "nome": "Ladinagem à Distância (2/dia)",
+        "descricao": "Você recebe um uso diário adicional de Ladinagem à Distância (2/dia)."
+      },
+      {
+        "nivel": 6,
+        "nome": "Ataque Furtivo (+3d6)",
+        "descricao": "O dano adicional do ataque furtivo aumenta para +3d6."
+      },
+      {
+        "nivel": 7,
+        "nome": "Ataque Furtivo Improvisado (2/dia)",
+        "descricao": "Você recebe um uso diário adicional de Ataque Furtivo Improvisado (2/dia)."
+      },
+      {
+        "nivel": 8,
+        "nome": "Ataque Furtivo (+4d6)",
+        "descricao": "O dano adicional do ataque furtivo aumenta para +4d6."
+      },
+      {
+        "nivel": 9,
+        "nome": "Ladinagem à Distância (3/dia)",
+        "descricao": "Você recebe um uso diário adicional de Ladinagem à Distância (3/dia)."
+      },
+      {
+        "nivel": 10,
+        "nome": "Ataque Furtivo (+5d6)",
+        "descricao": "O dano adicional do ataque furtivo aumenta para +5d6."
       }
     ],
     "pmInicial": "0"
