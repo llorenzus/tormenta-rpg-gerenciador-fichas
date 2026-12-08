@@ -12456,5 +12456,538 @@
       }
     ],
     "pmInicial": "0"
+  },
+  {
+    "id": "cavaleiro_de_khalmyr",
+    "nome": "Cavaleiro de Khalmyr",
+    "tipo": "Prestigio",
+    "pvInicial": 0,
+    "pvPorNivel": 5,
+    "pmPorNivel": 2,
+    "bba": "1 por nível (total)",
+    "preRequisitos": "BBA +5. Tendência: Leal e Bom ou Leal e Neutro. Perícias: treinado em Cavalgar e Conhecimento (religião). Talentos: Combate Montado, Vontade de Ferro. Especial: deve ser devoto do Deus da Justiça (Khalmyr), seguir as obrigações e restrições do mesmo e ser aceito na ordem.",
+    "proficiencias": "",
+    "descricao": "",
+    "livroFonte": "Manual do Devoto",
+    "habilidades": [
+      {
+        "nivel": 1,
+        "nome": "Magias/Bênção da Justiça",
+        "descricao": "Os níveis ímpares de cavaleiro do deus da justiça acumulam-se com níveis numa classe conjuradora divina que o personagem já possua para propósitos de magias conhecidas e PM. Como alternativa, à escolha do jogador, níveis de cavaleiro do deus da justiça podem contar como níveis de paladino para determinar efeitos da habilidade bênção da justiça."
+      },
+      {
+        "nivel": 1,
+        "nome": "Vitória da Ordem (1/dia)",
+        "descricao": "Quando fizer um ataque corpo-a-corpo, você pode somar seu bônus de Sabedoria à jogada de ataque e seu nível de classe à jogada de dano. Esta habilidade funciona apenas contra inimigos Caóticos ou que estejam agindo contra a lei. Caso seja usada contra uma criatura que não seja Caótica e esteja seguindo as leis locais, a habilidade não surte efeito, mas seu uso diário ainda é gasto.\nVocê pode usar esta habilidade uma vez por dia. A cada três níveis (4º, 7º e 10º), recebe um uso adicional. Caso você possua a habilidade de classe destruir o mal, pode acumular ambas no mesmo ataque, desde que o inimigo se enquadre em todas as condições."
+      },
+      {
+        "nivel": 2,
+        "nome": "Graça de Khalmyr",
+        "descricao": "A partir do 2º nível, você soma seu bônus de Sabedoria a todos os seus testes de resistência."
+      },
+      {
+        "nivel": 3,
+        "nome": "Seguir a Norma (1/dia)",
+        "descricao": "Seguir a Norma tira parte de sua liberdade, mas fortalece seu espírito. A partir do 3º nível, você pode citar um mandamento da Norma. Fazer isso é uma ação livre, e fornece um dos bônus a seguir, à sua escolha:\n• Recuperar um número de PV igual ao seu nível de classe multiplicado pelo seu bônus de Sabedoria.\n• Recuperar uma magia divina lançada mais cedo no dia.\n• Aumentar a CD de suas magias divinas em +1 (+2 contra criaturas Caóticas), por 1 minuto.\n• Refazer um teste de Fortitude ou de Vontade recém realizado.\nVocê pode usar esta habilidade uma vez por dia. A cada três níveis (6º e 9º), recebe um uso adicional."
+      },
+      {
+        "nivel": 4,
+        "nome": "Vitória da Ordem (2/dia)",
+        "descricao": "Você recebe um uso diário adicional de Vitória da Ordem (2/dia)."
+      },
+      {
+        "nivel": 5,
+        "nome": "Égide da Fé",
+        "descricao": "A partir do 5º nível, você pode sacrificar uma magia divina preparada para ganhar redução de dano igual ao nível da magia por 1 minuto. Esta RD pode ser vencida por armas Caóticas. Usar esta habilidade é uma ação livre."
+      },
+      {
+        "nivel": 6,
+        "nome": "Seguir a Norma (2/dia)",
+        "descricao": "Você recebe um uso diário adicional de Seguir a Norma (2/dia)."
+      },
+      {
+        "nivel": 7,
+        "nome": "Vitória da Ordem (3/dia)",
+        "descricao": "Você recebe um uso diário adicional de Vitória da Ordem (3/dia)."
+      },
+      {
+        "nivel": 8,
+        "nome": "Autoridade da Fé",
+        "descricao": "A partir do 8º nível, você pode sacrificar uma magia divina preparada para ganhar um bônus nas jogadas de dano corpo-a-corpo igual ao nível da magia por 1 minuto. Usar esta habilidade é uma ação livre."
+      },
+      {
+        "nivel": 9,
+        "nome": "Seguir a Norma (3/dia)",
+        "descricao": "Você recebe um uso diário adicional de Seguir a Norma (3/dia)."
+      },
+      {
+        "nivel": 10,
+        "nome": "Manto da Justiça",
+        "descricao": "No 10º nível, uma aura azulada e brilhante o envolve. A aura fornece os mesmos efeitos da magia escudo da ordem:\n• +4 na CA e nos testes de resistência.\n• Impede efeitos de dominação ou possessão. Causa um efeito igual ao da magia lentidão em qualquer criatura Caótica que faça um ataque corpo-a-corpo contra você (Fortitude CD 20 + mod. Sab anula).\nVocê fica permanentemente sob efeito da aura, e ela não pode ser dissipada."
+      },
+      {
+        "nivel": 10,
+        "nome": "Vitória da Ordem (4/dia)",
+        "descricao": "Você recebe um uso diário adicional de Vitória da Ordem (4/dia)."
+      }
+    ],
+    "pmInicial": "0"
+  },
+  {
+    "id": "cenobita",
+    "nome": "Cenobita",
+    "tipo": "Prestigio",
+    "pvInicial": 0,
+    "pvPorNivel": 4,
+    "pmPorNivel": 3,
+    "bba": "3/4 por nível (médio)",
+    "preRequisitos": "Habilidades: Sabedoria 15. Perícias: treinado em Ofício (qualquer). Magias: capacidade de lançar magias divinas de 3º nível. Tendência: qualquer Leal.",
+    "proficiencias": "",
+    "descricao": "",
+    "livroFonte": "Manual do Devoto",
+    "habilidades": [
+      {
+        "nivel": 1,
+        "nome": "Magias",
+        "descricao": "Níveis de cenobita acumulam-se com níveis numa classe conjuradora divina que o personagem já possua para propósitos de magias conhecidas e PM."
+      },
+      {
+        "nivel": 1,
+        "nome": "Armadura da Austeridade",
+        "descricao": "Cenobitas não usam armaduras, considerando que são chamativas demais e conduzem à soberba. Contentam-se com seus robes e, talvez, uma camisa de pelos por baixo (algo que serve apenas para causar desconforto ao cenobita). Contudo, um cenobita sem armadura adiciona seu nível de personagem (em vez de metade de seu nível) à sua CA."
+      },
+      {
+        "nivel": 2,
+        "nome": "Voto Sagrado",
+        "descricao": "No 2º nível, e a cada dois níveis seguintes, o cenobita deve fazer um voto sagrado da lista abaixo. Estas são normas autoimpostas que regem a vida do cenobita. Ele pode escolher qual voto fará a cada nível, mas, uma vez que faça essa escolha, não pode mudá-la. Caso quebre um de seus votos, o cenobita perde todas as suas habilidades de classe até que cumpra uma penitência imposta por outro cenobita da mesma divindade e de nível maior:\n• Voto de Abstinência: o cenobita não consome nenhuma bebida ou substância que possa alterar sua consciência, como álcool ou drogas, e abre mão de poções. Três vezes por dia, como uma ação livre, o cenobita pode lançar agilidade do gato, astúcia da raposa, esplendor da águia, força do touro, sabedoria da coruja ou vigor do urso em si mesmo.\n• Voto de Autoflagelação: o cenobita se pune ativamente com chicotes ou pequenas lâminas todos os dias. O total de PV do cenobita nunca pode ultrapassar três quartos de seu total \"normal\". O cenobita pode usar seus PV no lugar de seus PM para lançar magias ou prepará-las.\n• Voto de Caridade: o cenobita doa para os pobres e necessitados tudo que possui ou conquista, dedicando várias horas de seu dia para o serviço a pessoas carentes. Todo tesouro que o restante do grupo recebe aumenta em 20%.\n• Voto de Castidade: o cenobita não pode ter relações sexuais, casar-se ou mesmo beijar qualquer pessoa. O cenobita pode rolar duas vezes qualquer teste de Intuição ou Vontade, escolhendo o melhor resultado.\n• Voto de Obediência: o cenobita obedece a todas as ordens de seus superiores na fé e a quem tiver status maior na comunidade. Uma vez por dia, o cenobita pode lançar uma magia divina sem pagar PM (ou sem esquecê-la), mas apenas se fizer isso na mesma rodada em que alguém tiver lhe pedido.\n• Voto de Pobreza: o cenobita não pode possuir nenhum item mágico nem nada com valor acima de 10 TO (valor total de todas as suas posses), deve dormir ao relento ou em celeiros/porões e comer apenas o mínimo. Ele recebe todos os benefícios do talento Ao Sabor do Destino (Tormenta RPG, Capítulo 5).\n• Voto de Produtividade: o cenobita realiza trabalho físico duro todos os dias (pelo menos duas horas por dia que beneficie a igreja). O cenobita pode rolar duas vezes qualquer teste de Constituição ou Fortitude, escolhendo o melhor resultado.\n• Voto de Silêncio: o cenobita não pode falar ou se expressar vocalmente de forma alguma. Todas as magias do cenobita passam a ser afetadas pelo talento metamágico Magia Silenciosa, mesmo que ele não possua este talento, sem qualquer aumento nos PM necessários."
+      },
+      {
+        "nivel": 4,
+        "nome": "Voto Sagrado",
+        "descricao": "Você escolhe um novo voto sagrado da lista de Votos Sagrados."
+      },
+      {
+        "nivel": 6,
+        "nome": "Voto Sagrado",
+        "descricao": "Você escolhe um novo voto sagrado da lista de Votos Sagrados."
+      },
+      {
+        "nivel": 8,
+        "nome": "Voto Sagrado",
+        "descricao": "Você escolhe um novo voto sagrado da lista de Votos Sagrados."
+      },
+      {
+        "nivel": 10,
+        "nome": "Voto Sagrado",
+        "descricao": "Você escolhe um novo voto sagrado da lista de Votos Sagrados."
+      }
+    ],
+    "pmInicial": "0"
+  },
+  {
+    "id": "conselheiro",
+    "nome": "Conselheiro",
+    "tipo": "Prestigio",
+    "pvInicial": 0,
+    "pvPorNivel": 3,
+    "pmPorNivel": 3,
+    "bba": "1/2 por nível (baixo)",
+    "preRequisitos": "Perícias: treinado em Diplomacia e Ofício (administração). Talentos: Persuasivo. Magias: capacidade de lançar magias divinas de 3º nível. Especial: deve ter conquistado influência em uma comunidade pequena ou com seu governante (a critério do mestre).",
+    "proficiencias": "",
+    "descricao": "",
+    "livroFonte": "Manual do Devoto",
+    "habilidades": [
+      {
+        "nivel": 1,
+        "nome": "Magias",
+        "descricao": "Níveis de conselheiro acumulam-se com níveis numa classe conjuradora divina que o personagem já possua para propósitos de magias conhecidas e PM."
+      },
+      {
+        "nivel": 1,
+        "nome": "Área de Influência (pequena)",
+        "descricao": "Um conselheiro não é nada sem sua área de influência, a região que ele protege, e cujo destino comanda a partir dos bastidores. O mestre deve aprovar qualquer área de influência proposta pelo jogador. No 1º nível, o conselheiro tem influência sobre uma tribo, aldeia ou castelo com cerca de 1.000 pessoas. O chefe, prefeito ou nobre local (sempre um nobre menor e pouco influente) ouve o conselheiro em quase todos os assuntos, e toma suas decisões após consultá-lo. Na área de influência, o conselheiro é respeitado por todos e não precisa pagar por abrigo ou comida. No começo de cada aventura, pode \"pegar emprestado\" um item qualquer no valor de até 1.000 TO, com a aprovação do mestre. Além disso, dentro da área de influência, o conselheiro pode usar o benefício do talento Liderança (parceiro ou seguidores, à sua escolha). O parceiro e os seguidores ajudam o conselheiro, mas não o acompanham para fora da área de influência."
+      },
+      {
+        "nivel": 2,
+        "nome": "Tônico dos Reis",
+        "descricao": "O conselheiro precisa ser capaz de fortalecer suas marionetes — digo, seus companheiros. A partir do 2º nível, você pode criar uma poção mágica por semana (veja Tormenta RPG, Capítulo 10). Criar a poção não tem nenhum custo em dinheiro ou XP, mas você precisa conhecer a magia que irá colocar nela.\nComo alternativa, se o mestre permitir talentos de criação de itens mágicos, você recebe o talento Preparar Poções. Neste caso, você pode preparar poções gastando apenas metade do custo em dinheiro e XP."
+      },
+      {
+        "nivel": 3,
+        "nome": "Mentor Palpiteiro (1/dia)",
+        "descricao": "Uma das coisas de que um conselheiro mais gosta é apontar os erros dos outros e mostrar-lhes como fazer melhor. A partir do 3º nível, quando um aliado do conselheiro a até 9m errar uma jogada de ataque ou falhar num teste de perícia, o conselheiro pode imediatamente fazer um teste de Diplomacia como uma ação livre. A CD do teste é igual à do teste que acabou de falhar. Caso o conselheiro seja bem-sucedido, o aliado pode repetir o teste imediatamente. O conselheiro pode usar esta habilidade uma vez por dia. A partir do 6º nível, pode usá-la duas vezes por dia e, a partir do 9º nível, três vezes."
+      },
+      {
+        "nivel": 4,
+        "nome": "Área de Influência (média)",
+        "descricao": "No 4º nível, a área de influência do conselheiro aumenta para uma grande tribo, cidade ou grande castelo, com cerca de 10.000 pessoas. O conselheiro continua tendo a mesma influência sobre o líder local, que agora é um burgomestre importante ou nobre de status intermediário. O item emprestado pode custar até 5.000 TO."
+      },
+      {
+        "nivel": 5,
+        "nome": "Herói Marionete",
+        "descricao": "No 5º nível, o conselheiro passa a ser seguido por um jovem herói ou nobre, alguém destinado a governar sua área de influência. Pode ser o filho do líder atual ou algum líder profetizado — ou ainda alguém que o conselheiro está preparando para usurpar a liderança. O conselheiro recebe um parceiro, como se tivesse o talento Liderança. Em geral, os parceiros de conselheiros costumam ser guerreiros ou paladinos de coração puro."
+      },
+      {
+        "nivel": 6,
+        "nome": "Mentor Palpiteiro (2/dia)",
+        "descricao": "Você recebe um uso diário adicional de Mentor Palpiteiro (2/dia)."
+      },
+      {
+        "nivel": 7,
+        "nome": "Área de Influência (grande)",
+        "descricao": "No 7º nível, a área de influência do conselheiro aumenta para uma coalizão tribal, cidade grande ou toda uma região de um reino, incluindo vários castelos. A população chega facilmente a 50.000 pessoas. O líder local é um rei tribal ou um nobre importante, como um conde ou duque. O item emprestado pode custar até 10.000 TO."
+      },
+      {
+        "nivel": 8,
+        "nome": "Missão Heroica",
+        "descricao": "Um conselheiro experiente não precisa sujar as mãos com tudo que quer fazer — ele tem pessoas que cuidam do trabalho sujo. A partir do 8º nível, o conselheiro pode reunir um grupo de aventureiros presentes em sua área de influência e impor-lhes uma missão. Esta missão pode levar o grupo além da área de influência do conselheiro (e muitas vezes além de Arton, até os Reinos dos Deuses). O objetivo da missão pode ser destruir um inimigo, recuperar um item mágico ou qualquer outra coisa que o mestre permitir (como pesquisar informações, etc.). O mestre deve determinar um ND para a missão. Se a missão é destruir um inimigo, o ND da missão é o ND do próprio inimigo. Se for encontrar um item mágico, o ND é 12 para itens de aura tênue, 15 para itens de aura moderada e 20 para itens de aura poderosa. Para outras missões, o mestre deve estipular um ND de acordo com seu julgamento. O tempo que a missão leva é determinado pelo mestre, mas, via de regra, deve ser uma semana por ND. No final deste tempo, o conselheiro faz um teste de nível de personagem contra CD 10 + o ND da missão. Em caso de sucesso, o grupo retorna triunfante, tendo cumprido a missão imposta pelo conselheiro. Em caso de falha, voltam de mãos vazias. Em caso de falha por 5 ou mais pontos, pelo menos metade do grupo morre durante a missão, sem conseguir cumpri-la. Um conselheiro não pode enviar mais de um grupo em missões ao mesmo tempo."
+      },
+      {
+        "nivel": 9,
+        "nome": "Mentor Palpiteiro (3/dia)",
+        "descricao": "Você recebe um uso diário adicional de Mentor Palpiteiro (3/dia)."
+      },
+      {
+        "nivel": 10,
+        "nome": "Área de Influência (enorme)",
+        "descricao": "No 10º nível, o conselheiro influencia um reino inteiro. A população local pode chegar a centenas de milhares — ou até mesmo milhões — de habitantes. O líder local é algum PdM conhecido do cenário, ou então alguém que o conselheiro pôs em seu lugar após destronar o antigo líder. O item emprestado pode custar até 50.000 TO."
+      }
+    ],
+    "pmInicial": "0"
+  },
+  {
+    "id": "guardiao_da_realidade",
+    "nome": "Guardião da Realidade",
+    "tipo": "Prestigio",
+    "pvInicial": 0,
+    "pvPorNivel": 5,
+    "pmPorNivel": 1,
+    "bba": "1 por nível (total)",
+    "preRequisitos": "BBA +8. Perícias: treinado em Conhecimento (Tormenta). Talentos: Trespassar, Vontade de Ferro. Tendência: Leal e Bondoso. Especial: habilidade de classe destruir o mal.",
+    "proficiencias": "",
+    "descricao": "",
+    "livroFonte": "Manual do Devoto",
+    "habilidades": [
+      {
+        "nivel": 1,
+        "nome": "Bênção da Justiça",
+        "descricao": "Níveis de guardião da realidade contam como níveis de paladino para determinar os efeitos da habilidade bênção da justiça (magias ou poderes de paladino)."
+      },
+      {
+        "nivel": 1,
+        "nome": "Destruir Aberração (1/dia)",
+        "descricao": "Quando fizer um ataque corpo-a-corpo, você pode somar seu bônus de Carisma à jogada de ataque e seu nível de classe à jogada de dano (para propósitos desta habilidade, níveis de paladino contam como níveis de guardião da realidade). Esta habilidade funciona apenas contra lefeu, criaturas da Tormenta e monstros que descendem de lefeu (como limos sangrentos, otyughs e outros, de acordo com o mestre). De acordo com o mestre, este efeito também pode se aplicar a outros monstros antinaturais vindos de outros universos — algo que deve ser bem raro. Caso seja usada contra uma criatura que não se encaixe nas restrições acima, a habilidade não surte efeito, mas seu uso diário ainda é gasto.\nVocê pode usar esta habilidade uma vez por dia. A cada dois níveis (3º, 5º, 7º e 9º), recebe um uso adicional. Você pode usar esta habilidade em conjunto com a habilidade destruir o mal, acumulando seus bônus, desde que o inimigo se enquadre em todas as condições."
+      },
+      {
+        "nivel": 1,
+        "nome": "Detectar Aberração",
+        "descricao": "Você pode lançar a magia detectar aberração livremente."
+      },
+      {
+        "nivel": 2,
+        "nome": "Herói dos Reinos",
+        "descricao": "A partir do 2º nível, você recebe um ponto de ação no início de cada cena. O que constitui uma cena fica a critério do mestre — iniciar um combate com um goblin manco apenas para ganhar um ponto de ação certamente não será permitido!"
+      },
+      {
+        "nivel": 3,
+        "nome": "Destruir Aberração (2/dia)",
+        "descricao": "Você recebe um uso diário adicional de Destruir Aberração (2/dia)."
+      },
+      {
+        "nivel": 4,
+        "nome": "Presença Real (adjacente)",
+        "descricao": "Assim como a existência de aberrações é hostil ao nosso mundo, a presença do guardião da realidade perturba monstros antinaturais. No 4º nível, qualquer aberração a até 1,5m de você sofre uma penalidade em suas jogadas de ataque e classe de armadura igual ao seu bônus de Carisma. A partir do 8º nível, o alcance desta habilidade aumenta para 6m."
+      },
+      {
+        "nivel": 5,
+        "nome": "Destruir Aberração (3/dia)",
+        "descricao": "Você recebe um uso diário adicional de Destruir Aberração (3/dia)."
+      },
+      {
+        "nivel": 6,
+        "nome": "Herói de Arton",
+        "descricao": "A partir do 6º nível, com o gasto de um ponto de ação, você pode fazer uma das ações a seguir (além das ações padrão, descritas no Capítulo 6 de Tormenta RPG):\n• Ignorar um acerto crítico recém sofrido.\n• Refazer um teste de resistência recém realizado. Você deve aceitar a segunda rolagem, mesmo que ela seja pior que a primeira.\n• Recuperar-se de uma condição abalado, apavorado, atordoado, cego, confuso, doente, exausto, fatigado ou surdo, ou recuperar 1d4+1 pontos de dano de habilidade.\n• Recuperar um uso diário de sua habilidade destruir o mal ou destruir aberração."
+      },
+      {
+        "nivel": 7,
+        "nome": "Destruir Aberração (4/dia)",
+        "descricao": "Você recebe um uso diário adicional de Destruir Aberração (4/dia)."
+      },
+      {
+        "nivel": 8,
+        "nome": "Presença Real (6m)",
+        "descricao": "O alcance da habilidade Presença Real aumenta para 6m."
+      },
+      {
+        "nivel": 9,
+        "nome": "Destruir Aberração (5/dia)",
+        "descricao": "Você recebe um uso diário adicional de Destruir Aberração (5/dia)."
+      },
+      {
+        "nivel": 10,
+        "nome": "Herói da Realidade",
+        "descricao": "A partir do 10º nível, você recebe mais 1 ponto de ação automaticamente no início de cada cena (cumulativo com Herói dos Reinos, para um ganho total de 2 pontos de ação no início de cada cena). Além disso, sempre que você usa um ponto de ação para adicionar um dado a uma jogada ou teste, em vez de rolar 1d12, você rola 1d20."
+      }
+    ],
+    "pmInicial": "0"
+  },
+  {
+    "id": "profeta",
+    "nome": "Profeta",
+    "tipo": "Prestigio",
+    "pvInicial": 0,
+    "pvPorNivel": 4,
+    "pmPorNivel": 3,
+    "bba": "1/2 por nível (baixo)",
+    "preRequisitos": "Perícias: treinado em Atuação (oratória) e Conhecimento (religião). Talentos: Fundamentalista. Magias: capacidade de lançar magias divinas de 4º nível. Tendência: idêntica à da divindade. Especial: deve ser escolhido pelo deus, segundo a decisão do mestre.",
+    "proficiencias": "",
+    "descricao": "",
+    "livroFonte": "Manual do Devoto",
+    "habilidades": [
+      {
+        "nivel": 1,
+        "nome": "Magias",
+        "descricao": "Níveis de profeta acumulam-se com níveis numa classe conjuradora divina que o personagem já possua para propósitos de magias conhecidas e PM."
+      },
+      {
+        "nivel": 1,
+        "nome": "Profecia",
+        "descricao": "O profeta mostra-se impressionante por sua capacidade parcial de prever o futuro, através de sua divindade. Você pode lançar comunhão uma vez por semana, sem precisar preparar a magia e sem gastar PM e XP."
+      },
+      {
+        "nivel": 2,
+        "nome": "Mandamentos Divinos (obrigações e restrições)",
+        "descricao": "O profeta traz a palavra de sua divindade até os mortais. O profeta pode criar uma nova obrigação ou restrição de seu deus. O jogador deve sugerir a nova obrigação ou restrição, mas o mestre tem a palavra final sobre ela. Esta obrigação ou restrição pode ser mais severa que as já existentes, mas deve ter relação com elas e com a divindade. Por exemplo, um profeta de Khalmyr poderia criar a restrição de proibir todos os itens mágicos, não apenas aqueles de natureza arcana.\nEsta nova obrigação ou restrição afeta um número máximo de criaturas inteligentes igual ao modificador de Carisma do profeta. Todas devem ser capazes de ouvi-lo e entendê-lo. Como uma ação completa, o profeta faz um teste de Atuação (oratória) oposto pelo teste de Vontade de cada criatura afetada. Caso o profeta vença, a criatura deve seguir a nova obrigação ou restrição por 24 horas.\nNo 2º nível, as criaturas afetadas precisam ser seguidores do mesmo deus do profeta, que sigam suas obrigações e restrições normais."
+      },
+      {
+        "nivel": 3,
+        "nome": "Sinal Divino",
+        "descricao": "A divindade guia os passos do profeta. A partir do 3º nível, uma vez por mês, o profeta pode fazer um teste de Sabedoria contra CD 20 para perguntar a seu deus o que fazer a seguir ou qual decisão tomar frente a um dilema. Em caso de sucesso, o deus lhe envia um sinal sobre sua vontade. As respostas dos deuses sempre são por meio de sinais e augúrios encontrados em algum momento nas próximas 24 horas, nunca uma afirmação direta."
+      },
+      {
+        "nivel": 5,
+        "nome": "Mandamentos Divinos (devotos)",
+        "descricao": "A partir do 5º nível, as criaturas afetadas por Mandamentos Divinos devem ser devotos do deus, mas não precisam seguir suas obrigações e restrições normais."
+      },
+      {
+        "nivel": 6,
+        "nome": "Martírio Alheio",
+        "descricao": "Infelizmente, o caminho do profeta é repleto de sacrifícios... nem sempre dele mesmo. A partir do 6º nível, sempre que um devoto do mesmo deus for derrotado por um inimigo (ficar com PV negativos) a até 9 metros do profeta, o profeta recupera um número de PM (ou o equivalente em magias preparadas) igual ao nível do devoto que caiu. Por exemplo, se um devoto de 8º nível cair a até 9m do profeta, o profeta recupera 8 PM (ou magias preparadas com custo total igual a 8 PM)."
+      },
+      {
+        "nivel": 7,
+        "nome": "Transformação da Fé",
+        "descricao": "A partir do 7º nível, uma vez por dia, o profeta pode lançar transformação de guerra, sem precisar preparar a magia e sem gastar PM, sobre um devoto de seu deus (não sobre si mesmo). O profeta precisa tocar o devoto para lançar a magia sobre ele. O devoto afetado adquire uma aparência que lembra o deus — por exemplo, um devoto de Thyatis pode ficar com asas de fogo que não servem para voar nem causam dano, têm apenas valor estético."
+      },
+      {
+        "nivel": 8,
+        "nome": "Mandamentos Divinos (qualquer criatura)",
+        "descricao": "A partir do 8º nível, as criaturas afetadas por Mandamentos Divinos não precisam ser devotas do deus, mas não podem ser devotas de deuses de tendência oposta."
+      },
+      {
+        "nivel": 9,
+        "nome": "Conversão",
+        "descricao": "O profeta espalha sua fé por Arton. No 9º nível, uma vez por dia, pode tentar converter uma criatura inteligente com um teste de Atuação (oratória) como uma ação completa. O alvo pode resistir com um teste de Vontade. Caso o profeta vença a disputa, a criatura torna-se devota do deus do profeta por 1 hora. Em termos de regras, sua tendência muda para a tendência da divindade e ela passa a agir segundo a conduta imposta pela divindade. Após 1 hora, o alvo afetado deve fazer um novo teste de Vontade, com um bônus de +5 (a CD permanece a mesma). Caso falhe, continua devota por 24 horas. No final destas 24 horas, tem direito a um terceiro e último teste, agora com um bônus de +10. Caso falhe mais uma vez, torna-se devota para sempre. O alvo afetado então deve trocar um de seus talentos por Devoto (divindade do profeta)."
+      },
+      {
+        "nivel": 10,
+        "nome": "Mandamentos Divinos (inimigos do deus)",
+        "descricao": "No 10º nível, qualquer criatura inteligente pode ser afetada por Mandamentos Divinos."
+      }
+    ],
+    "pmInicial": "0"
+  },
+  {
+    "id": "protetor_da_podridao",
+    "nome": "Protetor da Podridão",
+    "tipo": "Prestigio",
+    "pvInicial": 0,
+    "pvPorNivel": 4,
+    "pmPorNivel": 3,
+    "bba": "3/4 por nível (médio)",
+    "preRequisitos": "Habilidades: Constituição 15, Sabedoria 15. Magias: capacidade de lançar magias divinas de 4º nível. Especial: habilidade de classe forma selvagem, devoto da deusa da natureza.",
+    "proficiencias": "",
+    "descricao": "",
+    "livroFonte": "Manual do Devoto",
+    "habilidades": [
+      {
+        "nivel": 1,
+        "nome": "Magias",
+        "descricao": "Níveis de protetor da podridão acumulam-se com níveis numa classe conjuradora divina que o personagem já possua para propósitos de magias conhecidas e PM."
+      },
+      {
+        "nivel": 1,
+        "nome": "Magia Repugnante",
+        "descricao": "As magias do protetor da podridão podem ser eficientes, mas não são nada bonitas de se ver. Seus ritos envolvem sangue e substâncias ainda mais nojentas, além de vermes e coisas piores. Todos os seres vivos até 18m que testemunharem-no lançando uma magia devem fazer um teste de Fortitude (CD 20 + nível da magia) ou ficarão enjoados durante a próxima rodada. Uma vez que um ser vivo seja bem-sucedido num teste de Fortitude para evitar o enjoo, nunca pode mais ser afetado pelo enjoo deste protetor da podridão."
+      },
+      {
+        "nivel": 2,
+        "nome": "Companheiros Rastejantes",
+        "descricao": "No 2º nível do protetor da podridão, seu companheiro animal, assim como as criaturas que ele invoca com magias, passam a ser versões insetoides de si mesmos. Estas criaturas tornam-se recobertas de carapaça quitinosa, recebendo um bônus de +2 em CA."
+      },
+      {
+        "nivel": 3,
+        "nome": "Consumir a Podridão do Corpo",
+        "descricao": "A partir do 3º nível, o protetor da podridão é capaz de remover condições negativas (Tormenta RPG, Capítulo 10), venenos ou maldições de seus companheiros. Para fazer isso, você precisa estar adjacente ao companheiro e gastar uma ação completa, enquanto joga vermes e insetos sobre o \"paciente\" e faz um rápido mas macabro ritual, devorando o que o está afligindo. Apenas um efeito pode ser removido por vez. Você pode usar esta habilidade um número de vezes por dia igual ao seu bônus de Sabedoria."
+      },
+      {
+        "nivel": 5,
+        "nome": "Sorriso Aterrorizante",
+        "descricao": "O protetor da podridão gargalha de forma demoníaca, encara com olhos insanos e em geral é uma figura inquietante. A partir do 5º nível, uma vez por cena, você pode gastar uma ação padrão e obrigar um inimigo a fazer um teste de Vontade (CD 10 + metade do nível de personagem do protetor + mod. Car). Em caso de falha, o inimigo fica abalado. Em caso de falha por 5 ou mais pontos, fica apavorado. Esta condição dura 1 minuto."
+      },
+      {
+        "nivel": 6,
+        "nome": "Forma de Enxame",
+        "descricao": "No 6º nível, você recebe o talento Forma de Enxame gratuitamente. Caso já possua este talento, recebe um talento de magia ou de poder concedido à sua escolha."
+      },
+      {
+        "nivel": 7,
+        "nome": "Consumir a Podridão da Alma",
+        "descricao": "No 7º nível, o protetor da podridão recebe sua habilidade mais importante — a capacidade de promover a renovação na alma de outras pessoas. Você pode lançar penitência em qualquer personagem, mesmo que a magia normalmente precise ser lançada por um membro da ordem religiosa do personagem, por um servo do mesmo deus, etc. Você não precisa preparar penitência e não gasta PM para lançá-la.\nContudo, a magia toma a forma de um ritual alucinógeno, que dura uma noite inteira e envolve os aspectos mais repugnantes da prática do protetor da podridão. A tarefa imposta pelo protetor da podridão ao outro personagem em geral é uma busca por renovação ou esperança — ou então o protetor apenas \"cobra\" do personagem algo como uma penalidade permanente em uma habilidade."
+      },
+      {
+        "nivel": 9,
+        "nome": "Ataque dos Mil Minúsculos",
+        "descricao": "A partir do 9º nível, uma vez por dia, você pode lançar destruição rastejante sem precisar preparar a magia e sem gastar PM."
+      },
+      {
+        "nivel": 10,
+        "nome": "Consumir a Morte",
+        "descricao": "No 10º nível, o protetor da podridão recebe a habilidade de retirar vida nova da própria morte. Você pode lançar reviver os mortos sem preparar a magia, sem pagar PM, sem componente material e sem impor uma penalidade de -2 em Constituição para o personagem revivido, uma vez por semana — mas apenas uma vez em cada personagem. Contudo, lançar a magia desta forma é um ritual complexo e macabro, que dura uma noite inteira e envolve práticas tão sinistras e repugnantes que algumas pessoas prefeririam ter ficado nos Reinos dos Deuses."
+      }
+    ],
+    "pmInicial": "0"
+  },
+  {
+    "id": "renascido",
+    "nome": "Renascido",
+    "tipo": "Prestigio",
+    "pvInicial": 0,
+    "pvPorNivel": 6,
+    "pmPorNivel": 1,
+    "bba": "1 por nível (total)",
+    "preRequisitos": "BBA +6. Talentos: Vitalidade. Especial: habilidade de classe bênção da justiça, deve ter morrido em nome do deus e sido ressuscitado.",
+    "proficiencias": "",
+    "descricao": "",
+    "livroFonte": "Manual do Devoto",
+    "habilidades": [
+      {
+        "nivel": 1,
+        "nome": "Bênção da Justiça",
+        "descricao": "Níveis de renascido contam como níveis de paladino para determinar os efeitos da habilidade bênção da justiça (magias ou poderes de paladino)."
+      },
+      {
+        "nivel": 1,
+        "nome": "Rijeza Divina",
+        "descricao": "O renascido volta mais forte e resistente — mas não totalmente mortal. No 1º nível, o renascido perde seu valor de Constituição. Contudo, seus PV mudam retroativamente, para que ele receba 6 PV por nível (ou 24 PV no 1º nível). Ele torna-se imune a atordoamento, dano não letal, doenças, fadiga, paralisia, sono e venenos. Além disso, seu tipo muda para espírito."
+      },
+      {
+        "nivel": 2,
+        "nome": "Terror Sagrado",
+        "descricao": "Lutar contra um campeão divino que nem a morte pode deter é assustador. A partir do 2º nível, quando o renascido acerta um ataque pela primeira vez em um combate, todos os inimigos que puderem enxergá-lo devem fazer um teste de Vontade (CD igual ao dano causado). Todos aqueles que falharem ficam abalados durante o resto do combate."
+      },
+      {
+        "nivel": 3,
+        "nome": "Vingança (+2/+1d6)",
+        "descricao": "O renascido não perdoa aqueles que o mataram. No 3º nível, o renascido recebe um bônus de +2 em ataque e de +1d6 em dano contra a mesma raça de inimigos que o matou (por exemplo, hobgoblins, dragões negros, etc.). Com a permissão do mestre, este bônus pode se aplicar não a uma raça, mas a um grupo de pessoas de diferentes raças (por exemplo, todos os membros de um culto específico, todos os devotos de um deus específico ou todos os servos de um vilão específico). Estes bônus aumentam para +4/+1d8 no 6º nível e +6/+1d10 no 9º nível."
+      },
+      {
+        "nivel": 4,
+        "nome": "Duro de Matar",
+        "descricao": "No 4º nível, o renascido ganha o talento Duro de Matar, mesmo que não cumpra seus pré-requisitos."
+      },
+      {
+        "nivel": 5,
+        "nome": "Nunca Mais (não pode morrer)",
+        "descricao": "O renascido não voltou a Arton para morrer da mesma forma de novo. A partir do 5º nível, o renascido não pode cair por ataques do mesmo tipo de dano que o matou antes (corte, fogo, etc.). Qualquer dano desse tipo que fosse deixá-lo com 0 ou menos PV é ignorado. A partir do 8º nível, o renascido torna-se imune ao tipo de dano que o matou."
+      },
+      {
+        "nivel": 6,
+        "nome": "Vingança (+4/+1d8)",
+        "descricao": "Os bônus de Vingança aumentam para +4 em ataque e +1d8 em dano."
+      },
+      {
+        "nivel": 7,
+        "nome": "Lembranças do Outro Lado",
+        "descricao": "O renascido tem algumas memórias de como foi estar morto. No 7º nível, ele recebe treinamento e Foco em Perícia na perícia Conhecimento (os Planos)."
+      },
+      {
+        "nivel": 8,
+        "nome": "Nunca Mais (imunidade)",
+        "descricao": "A partir do 8º nível, o renascido torna-se imune ao tipo de dano que o matou."
+      },
+      {
+        "nivel": 9,
+        "nome": "Vingança (+6/+1d10)",
+        "descricao": "Os bônus de Vingança aumentam para +6 em ataque e +1d10 em dano."
+      },
+      {
+        "nivel": 10,
+        "nome": "Forma Guardiã",
+        "descricao": "No 10º nível, o renascido assume a forma de um servo divino. Escolha entre ser um fantasma santo ou um anjo vingador.\n• Fantasma santo: você recebe as habilidades ataque espectral, drenar energia e incorpóreo:\n  - Ataque espectral: você pode escolher atingir criaturas corpóreas como se você não fosse incorpóreo. Nesse caso, realize um ataque normal, não de toque.\n  - Drenar energia: sempre que você causar dano corpo-a-corpo em uma criatura viva, esta criatura sofre dois níveis negativos. Você recebe 5 PV temporários para cada nível negativo. Um dia depois, a criatura deve fazer um teste de Fortitude (CD 20 + mod. Car do renascido) para cada nível negativo. Um sucesso elimina o nível negativo. Uma falha transforma o nível negativo na perda de um nível permanente.\n  - Incorpóreo: você não tem mais corpo físico. Seu valor de Força se torna nulo, você atravessa objetos sólidos, não podendo mais manipulá-los e seus ataques são sempre de toque. Você só pode ser atingido por armas mágicas, magias ou outras criaturas incorpóreas. Mesmo quando atingido por uma arma mágica ou magia, tem 50% de chance de ignorar o ataque (exceto se for um ataque de essência, como mísseis mágicos). Você é imune a manobras de combate, como agarrar e empurrar.\n• Anjo vingador: você recebe as habilidades arma abrasadora, asas e pele de mármore:\n  - Arma abrasadora: como uma ação livre, você pode criar chamas em qualquer arma corpo-a-corpo que esteja empunhando. A arma passa a causar +2d6 pontos de dano de fogo, cumulativo com quaisquer outros efeitos de dano de fogo (por exemplo, uma arma abrasadora com o poder flamejante irá causar +3d6 pontos de dano de fogo).\n  - Asas: você recebe deslocamento de voo 18m.\n  - Pele de mármore: você recebe redução de dano 5."
+      }
+    ],
+    "pmInicial": "0"
+  },
+  {
+    "id": "tirano_do_terceiro",
+    "nome": "Tirano do Terceiro",
+    "tipo": "Prestigio",
+    "pvInicial": 0,
+    "pvPorNivel": 5,
+    "pmPorNivel": 2,
+    "bba": "1 por nível (total)",
+    "preRequisitos": "BBA +8. Perícias: treinado em Cavalgar e Intimidação. Talentos: Ataque Poderoso, Combate Montado, Trespassar, Vitalidade. Magias: capacidade de lançar magias divinas de 3º nível. Tendência: Leal e Maligno. Idiomas: dracônico. Especial: deve ter negociado com um dragão com sucesso.",
+    "proficiencias": "",
+    "descricao": "",
+    "livroFonte": "Manual do Devoto",
+    "habilidades": [
+      {
+        "nivel": 1,
+        "nome": "Aspecto de Kallyadranoch",
+        "descricao": "No 1º nível, o tirano do Terceiro deve escolher um tipo de dragão com o qual terá maior ligação e afinidade, adquirindo imunidade a esse elemento (que também define o elemento e a área de Baforada do Terceiro):\n• Azul: Eletricidade (Linha de 18m)\n• Branco: Frio (Cone de 9m)\n• Marinho: Ácido (Cone de 9m)\n• Negro: Energia Negativa (Linha de 18m)\n• Verde: Ácido (Cone de 9m)\n• Vermelho: Fogo (Cone de 9m)"
+      },
+      {
+        "nivel": 1,
+        "nome": "Magias",
+        "descricao": "Níveis ímpares de tirano do Terceiro acumulam-se com níveis numa classe conjuradora divina que o personagem já possua para propósitos de magias conhecidas e PM."
+      },
+      {
+        "nivel": 2,
+        "nome": "Ira Dracônica (1/dia)",
+        "descricao": "No 2º nível, o tirano do Terceiro passa a incorporar a terrível fúria e o assombroso poder dos dragões. Uma vez por dia, pode recobrir sua pele de escamas (da mesma cor que o dragão com o qual tem afinidade), inchar seus músculos e ferver seu sangue. O tirano recebe um bônus de +4 em jogadas de ataque e dano, redução de dano 5 e resistência a magia +4. Esta habilidade dura um minuto. A partir do 5º nível, o tirano pode usar esta habilidade duas vezes por dia."
+      },
+      {
+        "nivel": 4,
+        "nome": "Companheiro Dragão (Grande)",
+        "descricao": "Ao atingir o 4º nível, o tirano do Terceiro recebe sua mais poderosa habilidade — um aliado dragão. Embora seja orgulhoso como todos de sua raça, o dragão reconhece o tirano como enviado de Kallyadranoch e obedece a suas ordens dentro da medida do razoável, como se fosse um parceiro recebido pelo talento Liderança. O dragão pode servir de montaria para o tirano, sendo esta sua função mais comum. Sempre que o tirano sobe de nível, o dragão também sobe."
+      },
+      {
+        "nivel": 5,
+        "nome": "Ira Dracônica (2/dia)",
+        "descricao": "Você recebe um uso diário adicional de Ira Dracônica (2/dia)."
+      },
+      {
+        "nivel": 7,
+        "nome": "Empatia Dracônica",
+        "descricao": "No 7º nível, o tirano do Terceiro adquire um vínculo empático com seu aliado dragão, como se ele fosse um familiar."
+      },
+      {
+        "nivel": 8,
+        "nome": "Ira Dracônica Aprimorada",
+        "descricao": "A partir do 8º nível, os bônus que o tirano do Terceiro recebe pela habilidade Ira Dracônica aumentam para +6 em ataques e dano, redução de dano 10 e resistência a magia +6."
+      },
+      {
+        "nivel": 9,
+        "nome": "Baforada do Terceiro",
+        "descricao": "Ao atingir o 9º nível, o tirano do Terceiro adquire uma afinidade tão grande com seu aliado dragão que passa a compartilhar de sua baforada. O tirano pode usar uma ação padrão para desferir um ataque de sopro que causa 10d12 pontos de dano. Criaturas na área têm direito a um teste de Reflexos (CD 20 + mod. Con do tirano) para reduzir o dano à metade. A área do sopro e o tipo de energia dependem do tipo de dragão escolhido em Aspecto de Kallyadranoch.\nO tirano do Terceiro pode usar esta habilidade uma vez a cada 1d4 rodadas."
+      },
+      {
+        "nivel": 10,
+        "nome": "Companheiro Dragão (Enorme)",
+        "descricao": "No 10º nível, o aliado dragão torna-se Enorme. Ele recebe +4 na Força, o dano de suas garras e mordida aumentam para 2d6 e 3d6 e o dano de seu sopro aumenta para 10d12."
+      }
+    ],
+    "pmInicial": "0"
   }
 ]
