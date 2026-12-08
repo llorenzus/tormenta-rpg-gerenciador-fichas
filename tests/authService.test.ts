@@ -1,14 +1,19 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert';
+import fs from 'node:fs';
+import path from 'node:path';
+import type { User } from 'firebase/auth';
 import { firebaseConfig } from '../src/services/firebase';
 import {
   cadastrarComEmail,
   cancelarConfirmacaoPendente,
+  decidirTransicaoEstadoAuth,
   fazerLogout,
   loginComEmail,
   loginComGoogle,
   obterUsuarioAtual,
   obterUsuarioPendenteVerificacao,
+  podeAcessarAplicativo,
   redefinirSenha,
   reenviarEmailVerificacao,
   traduzirErroAuth,
@@ -185,6 +190,150 @@ describe('Serviço de Autenticação (Firebase Auth)', () => {
       await assert.doesNotReject(async () => {
         await cancelarConfirmacaoPendente();
       });
+    });
+  });
+
+  describe('Guarda de Login Obrigatório na Inicialização (Regressão)', () => {
+    const usuarioVerificado = {
+      uid: 'uid-verificado-123',
+      email: 'aventureiro@arton.com',
+      displayName: 'Tork',
+      emailVerified: true,
+    } as User;
+
+    const usuarioNaoVerificado = {
+      uid: 'uid-pendente-456',
+      email: 'pendente@arton.com',
+      displayName: 'Novato',
+      emailVerified: false,
+    } as User;
+
+    it('deve bloquear acesso quando não há usuário autenticado na inicialização', () => {
+      const decisao = decidirTransicaoEstadoAuth({
+        usuario: null,
+        ehRestauracaoInicial: true,
+        manterConectado: true,
+      });
+
+      assert.strictEqual(decisao.acao, 'deslogado');
+      assert.strictEqual(decisao.usuarioValido, null);
+      assert.strictEqual(decisao.deveIniciarApp, false);
+    });
+
+    it('deve bloquear acesso quando o usuário ainda não confirmou o e-mail', () => {
+      const decisao = decidirTransicaoEstadoAuth({
+        usuario: usuarioNaoVerificado,
+        ehRestauracaoInicial: true,
+        manterConectado: true,
+      });
+
+      assert.strictEqual(decisao.acao, 'deslogado');
+      assert.strictEqual(decisao.usuarioValido, null);
+      assert.strictEqual(decisao.deveIniciarApp, false);
+    });
+
+    it('deve encerrar sessão na restauração inicial se o usuário desmarcou "Permanecer conectado"', () => {
+      const decisao = decidirTransicaoEstadoAuth({
+        usuario: usuarioVerificado,
+        ehRestauracaoInicial: true,
+        manterConectado: false,
+      });
+
+      assert.strictEqual(decisao.acao, 'encerrar_sessao_nao_persistida');
+      assert.strictEqual(decisao.usuarioValido, null);
+      assert.strictEqual(decisao.deveIniciarApp, false);
+    });
+
+    it('deve permitir login ativo na sessão atual mesmo com "Permanecer conectado" desmarcado', () => {
+      const decisao = decidirTransicaoEstadoAuth({
+        usuario: usuarioVerificado,
+        ehRestauracaoInicial: false,
+        manterConectado: false,
+      });
+
+      assert.strictEqual(decisao.acao, 'autenticar');
+      assert.strictEqual(decisao.usuarioValido, usuarioVerificado);
+      assert.strictEqual(decisao.deveIniciarApp, true);
+    });
+
+    it('deve autenticar e liberar o app na restauração inicial quando o usuário está verificado e com persistência ativa', () => {
+      const decisao = decidirTransicaoEstadoAuth({
+        usuario: usuarioVerificado,
+        ehRestauracaoInicial: true,
+        manterConectado: true,
+      });
+
+      assert.strictEqual(decisao.acao, 'autenticar');
+      assert.strictEqual(decisao.usuarioValido, usuarioVerificado);
+      assert.strictEqual(decisao.deveIniciarApp, true);
+    });
+
+    it('podeAcessarAplicativo nunca deve liberar o app sem usuário verificado ou durante verificação inicial', () => {
+      // Cenário exato do bug: iniciado = true sem usuário autenticado
+      assert.strictEqual(
+        podeAcessarAplicativo({
+          verificandoAuth: false,
+          iniciado: true,
+          usuarioAtual: null,
+        }),
+        false
+      );
+
+      // Durante verificação inicial do Firebase Auth
+      assert.strictEqual(
+        podeAcessarAplicativo({
+          verificandoAuth: true,
+          iniciado: true,
+          usuarioAtual: usuarioVerificado,
+        }),
+        false
+      );
+
+      // Usuário sem e-mail verificado
+      assert.strictEqual(
+        podeAcessarAplicativo({
+          verificandoAuth: false,
+          iniciado: true,
+          usuarioAtual: usuarioNaoVerificado,
+        }),
+        false
+      );
+
+      // Tela inicial ainda não iniciada
+      assert.strictEqual(
+        podeAcessarAplicativo({
+          verificandoAuth: false,
+          iniciado: false,
+          usuarioAtual: usuarioVerificado,
+        }),
+        false
+      );
+
+      // Único caso válido: verificado, iniciado e com usuário com e-mail confirmado
+      assert.strictEqual(
+        podeAcessarAplicativo({
+          verificandoAuth: false,
+          iniciado: true,
+          usuarioAtual: usuarioVerificado,
+        }),
+        true
+      );
+    });
+
+    it('App.tsx não deve liberar acesso otimista via AsyncStorage antes do Firebase Auth', () => {
+      const appSource = fs.readFileSync(path.resolve(__dirname, '../App.tsx'), 'utf8');
+      assert.ok(
+        appSource.includes('podeAcessarAplicativo('),
+        'App.tsx deve usar a guarda podeAcessarAplicativo antes de renderizar telas autenticadas'
+      );
+      assert.ok(
+        appSource.includes('decidirTransicaoEstadoAuth('),
+        'App.tsx deve delegar a decisão de transição de sessão para decidirTransicaoEstadoAuth'
+      );
+      assert.ok(
+        !appSource.includes("AsyncStorage.getItem('@tormenta_rpg:usuario_conectado_uid')"),
+        'App.tsx não deve mais fazer leitura otimista de usuario_conectado_uid para pular login'
+      );
     });
   });
 });
