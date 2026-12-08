@@ -7297,331 +7297,546 @@
     "id": "amador_farsante",
     "nome": "Amador Farsante",
     "tipo": "Prestigio",
-    "pvInicial": 12,
+    "pvInicial": 0,
     "pvPorNivel": 3,
-    "pmPorNivel": 3,
+    "pmPorNivel": 0,
     "bba": "3/4 por nível (médio)",
-    "preRequisitos": "Enganação 8 graduações, Ladinagem 8 graduações, capacidade de lançar magias arcanas de 1º nível, talento Blefe Arcano ou Trapaça Ágil.",
-    "proficiencias": "Nenhuma proficiência adicional.",
-    "descricao": "Trapaceiro místico que finge poderes miraculosos, ilude testemunhas e ludibria até os conjuradores mais sábios com truques arcanos ousados.",
+    "preRequisitos": "Habilidades: Carisma 13. Perícias: treinado em Enganação. Talentos: Impostor. Magias: capacidade de lançar magias arcanas de 1º nível. Tendência: qualquer Caótica. Especial: não pode ser capaz de lançar magias arcanas de 2º nível ou superior.",
+    "proficiencias": "",
+    "descricao": "",
     "livroFonte": "Manual do Arcano",
     "habilidades": [
       {
         "nivel": 1,
-        "nome": "Farsa Mágica",
-        "descricao": "Ao usar Enganação para fingir conjurar magias que não possui, recebe +4 no teste e pode imitar efeitos visuais convincentes."
+        "nome": "Baboseira Arcana",
+        "descricao": "O amador farsante pode usar Enganação para fazer testes de Conhecimento (arcano)."
+      },
+      {
+        "nivel": 1,
+        "nome": "Maldição dos Tolos (-1)",
+        "descricao": "O amador faz um teste de Enganação oposto pelo teste de Vontade da vítima. Caso seja bem-sucedido, ele causa -1 de penalidade em uma habilidade básica da vítima por 24 horas. Esta penalidade aumenta para -2 no 3º nível, -3 no 5º nível, -4 no 7º nível e -5 no 9º nível. Usar esta habilidade é uma ação padrão, e pode ser usada um número de vezes por dia igual ao seu modificador de Carisma."
       },
       {
         "nivel": 2,
-        "nome": "Magia Roubada",
-        "descricao": "Ao observar um oponente conjurar magia até 3º nível, pode gastar PM correspondentes para conjurá-la no próximo turno."
+        "nome": "Ataque Furtivo (+1d6)",
+        "descricao": "Quando atinge um alvo desprevenido ou flanqueado com um ataque corpo-a-corpo (ou à distância a até 9m), o amador causa +1d6 pontos de dano adicional. Esse dano aumenta em +1d6 a cada dois níveis. Se o amador farsante já possuir esta habilidade por outra classe, o dano adicional se acumula.\nA partir do 4º nível, o amador farsante pode usar ataque furtivo com suas magias que causam dano, a até 9m, desde que os alvos estejam desprevenidos ou flanqueados."
       },
       {
         "nivel": 3,
-        "nome": "Fuga Dramática",
-        "descricao": "Ao sofrer dano letal, pode gastar 3 PM para se teleportar 9m deixando uma fumaça ilusória dramática no local."
+        "nome": "Magia Fajuta (lançar magias)",
+        "descricao": "Ao alcançar o 3º nível nesta classe de prestígio, o amador farsante adquire a verdadeira maestria da mentira. Ele faz truques de prestidigitação, mas seus alvos sentem os efeitos reais de magias! O amador deve fazer um teste de Enganação oposto pelo teste de Vontade do alvo com o maior modificador. Caso seja bem-sucedido, pode lançar uma magia arcana qualquer, com nível máximo igual a metade da diferença entre os dois testes. Por exemplo, o amador testa Enganação e obtém o resultado 20. Seu oponente rola 14 no seu teste de Vontade. O amador pode lançar qualquer magia arcana de até 3º nível sobre o alvo. O próprio amador não pode ser alvo da magia (ele conhece seus próprios truques...), e um aliado não pode falhar voluntariamente em seu teste de Vontade. O amador pode usar esta habilidade quantas vezes quiser. Contudo, uma vez que falhe em um teste de Enganação, não pode usá-la de novo até que durma por 8 horas. A habilidade-chave para estas magias é Carisma.\nUsar esta habilidade é uma ação padrão (mesmo para magias com tempo de execução diferente). Os alvos têm direito a testes de resistência contra essas magias, como normal.\nConjuradores arcanos têm direito a dois testes contra cada teste de Enganação do amador: um teste de Vontade e outro de Identificar Magia."
+      },
+      {
+        "nivel": 3,
+        "nome": "Maldição dos Tolos (-2)",
+        "descricao": "A penalidade de Maldição dos Tolos em uma habilidade básica da vítima aumenta para -2."
       },
       {
         "nivel": 4,
-        "nome": "Trapaça dos Sentidos",
-        "descricao": "Suas ilusões afetam o tato e o olfato dos alvos mesmo sem componentes avançados."
+        "nome": "Ataque Furtivo (+2d6)",
+        "descricao": "O dano adicional de Ataque Furtivo aumenta para +2d6. A partir do 4º nível, o amador farsante pode usar ataque furtivo com suas magias que causam dano, a até 9m, desde que os alvos estejam desprevenidos ou flanqueados."
       },
       {
         "nivel": 5,
-        "nome": "O Maior Espetáculo",
-        "descricao": "Pode iludir uma multidão inteira forçando teste de Vontade contra Enganação para deixá-los fascinados."
+        "nome": "Maldição dos Tolos (-3)",
+        "descricao": "A penalidade de Maldição dos Tolos em uma habilidade básica da vítima aumenta para -3."
+      },
+      {
+        "nivel": 5,
+        "nome": "Reputação",
+        "descricao": "No 5º nível, ele recebe o talento Torcida."
+      },
+      {
+        "nivel": 6,
+        "nome": "Ataque Furtivo (+3d6)",
+        "descricao": "O dano adicional de Ataque Furtivo aumenta para +3d6."
+      },
+      {
+        "nivel": 6,
+        "nome": "Magia Fajuta (talentos metamágicos)",
+        "descricao": "A partir do 6º nível, o amador farsante pode aplicar um talento metamágico à sua escolha às magias que lança com Magia Fajuta, desde que o nível da magia + o custo adicional do talento metamágico não excedam a metade da diferença entre os testes. Por exemplo, uma diferença de 12 pontos entre o teste de Enganação e o teste de Vontade permite que o amador lance uma magia de 2º nível com um talento metamágico com custo de +4 PM."
+      },
+      {
+        "nivel": 7,
+        "nome": "Maldição dos Tolos (-4)",
+        "descricao": "A penalidade de Maldição dos Tolos em uma habilidade básica da vítima aumenta para -4."
+      },
+      {
+        "nivel": 7,
+        "nome": "Nunca se Meta com um Mago",
+        "descricao": "No 7º nível, ele recebe o talento Mágico de Palco. Caso use o talento para testes de Intimidação, todos os bônus são dobrados."
+      },
+      {
+        "nivel": 8,
+        "nome": "Ataque Furtivo (+4d6)",
+        "descricao": "O dano adicional de Ataque Furtivo aumenta para +4d6."
+      },
+      {
+        "nivel": 8,
+        "nome": "Magia Retroativa",
+        "descricao": "Um belo truque é fingir que \"tudo estava planejado\" e que fenômenos aleatórios foram resultados de poderosas magias. Uma vez por dia, o amador pode afirmar que um evento qualquer (um sucesso ou falha em uma jogada ou teste, um fenômeno climático, o surgimento de uma pessoa...) foi causado por ele próprio. Pelas próximas 24 horas, o amador pode reproduzir o mesmo evento uma vez, no momento que quiser. Assim, pode ter automaticamente resultado 20 em um teste da mesma perícia, ou pode fazer com que um relâmpago caia do céu de modo imprevisível, ou que uma pessoa apareça, etc. Esta habilidade não pode reproduzir magias ou habilidades de classe, nem causar dano diretamente (mas pode garantir que a rolagem de dano seja igual à vista anteriormente, desde que a fonte seja a mesma). Usos desta habilidade que não sejam repetição de testes devem ser aprovados pelo mestre."
+      },
+      {
+        "nivel": 9,
+        "nome": "Magia Fajuta (duas magias)",
+        "descricao": "Ao atingir o 9º nível, o amador pode fazer seus alvos acreditarem em qualquer coisa. Ele pode lançar duas magias ao mesmo tempo com Magia Fajuta, desde que seus níveis combinados não excedam a metade da diferença entre os testes. Por exemplo, uma diferença de 20 pontos entre o teste de Enganação e o teste de Vontade permite que o amador lance duas magias de 5º nível."
+      },
+      {
+        "nivel": 9,
+        "nome": "Maldição dos Tolos (-5)",
+        "descricao": "A penalidade de Maldição dos Tolos em uma habilidade básica da vítima aumenta para -5."
+      },
+      {
+        "nivel": 10,
+        "nome": "Ataque Furtivo (+5d6)",
+        "descricao": "O dano adicional de Ataque Furtivo aumenta para +5d6."
+      },
+      {
+        "nivel": 10,
+        "nome": "Item Oportuno",
+        "descricao": "A partir do 10º nível, o amador conta com o amor do Caos para ter o equipamento certo na hora certa. Uma vez por semana, o amador pode fazer um teste de seu nível contra CD 20. Caso seja bem-sucedido, possuía o item mágico necessário para o momento. O bônus mágico total do item não pode exceder a margem pela qual o teste foi bem-sucedido. O item mágico dura por 24 horas, quando então é perdido — provavelmente seu dono de direito recupera-o, ou o amador não consegue manter a farsa de sua \"poderosa magia\"."
       }
     ],
-    "pmInicial": "Conforme classe conjuradora prévia (+3 PM/nível)"
+    "pmInicial": "0"
   },
   {
     "id": "arcano_da_torre",
     "nome": "Arcano da Torre",
     "tipo": "Prestigio",
-    "pvInicial": 10,
+    "pvInicial": 0,
     "pvPorNivel": 2,
-    "pmPorNivel": 4,
-    "bba": "1/2 por nível (médio/baixo)",
-    "preRequisitos": "Conhecimento (arcano) 10 graduações, Identificar Magia 10 graduações, capacidade de lançar magias arcanas de 3º nível, membro da Grande Academia Arcana.",
-    "proficiencias": "Nenhuma proficiência adicional.",
-    "descricao": "Mestre da alta erudição acadêmica de Wynlla, detentor dos tomos arcanos mais raros e das fórmulas de poder mais refinadas de Arton.",
+    "pmPorNivel": 3,
+    "bba": "1/2 por nível (baixo)",
+    "preRequisitos": "Perícias: treinado em Conhecimento (engenharia, geografia ou nobreza) e Ofício (administração ou castelão). Talentos: Terreno Familiar (terreno onde se localiza o domínio). Magias: capacidade de lançar magias arcanas de 4º nível.",
+    "proficiencias": "",
+    "descricao": "",
     "livroFonte": "Manual do Arcano",
     "habilidades": [
       {
         "nivel": 1,
-        "nome": "Acesso aos Tomos Supremos",
-        "descricao": "Adiciona 2 magias adicionais de qualquer nível que possa lançar ao seu grimório sem custo de tempo ou TO."
+        "nome": "Magias",
+        "descricao": "Níveis de arcano da torre se acumulam com níveis numa classe conjuradora arcana que o personagem já possua para propósitos de magias conhecidas e PM."
+      },
+      {
+        "nivel": 1,
+        "nome": "Fortaleza",
+        "descricao": "Ao adquirir o 1º nível nesta classe de prestígio, o arcano da torre recebe ou conquista sua fortaleza. Uma fortaleza pode ser uma torre, um castelo, uma mansão, uma masmorra, um complexo de cavernas ou estrutura à escolha do arcano, no valor de até 100.000 TO. A fortaleza vem equipada com alojamentos, uma biblioteca, um laboratório mágico e um punhado de servos. Estes servos não podem combater, nem possuem quaisquer perícias úteis para aventuras, mas cozinham, limpam a fortaleza, organizam os livros, etc. O arcano não precisa pagar os servos (seu sustento já está incluído na fortaleza que ele recebe). A fortaleza ou qualquer um de seus apetrechos não pode ser vendida — caso o arcano tente vendê-la, não há compradores ou ela apresenta danos irreparáveis. Dentro da fortaleza, o arcano pode descansar apenas 4 horas, e terá todos os benefícios de descansar 8 horas. O mestre deve aprovar qualquer fortaleza proposta pelo jogador."
       },
       {
         "nivel": 2,
-        "nome": "Economia de Mana Acadêmica",
-        "descricao": "Uma vez por dia para cada nível nesta classe, reduz o custo de uma magia lançada em 1 PM (mínimo 1)."
+        "nome": "Aprendiz de Domínio",
+        "descricao": "No 2º nível, o arcano da torre aprende uma magia de domínio à sua escolha. Ele pode lançar esta magia mesmo que ainda não tenha o nível necessário. Todas as demais regras da magia permanecem iguais. Lançando a magia de domínio sobre sua fortaleza, ela passa a ser conhecida como seu domínio, e conta com todos os benefícios de domínios arcanos."
       },
       {
         "nivel": 3,
-        "nome": "Teoria Mágica Avançada",
-        "descricao": "A CD de todas as suas magias arcanas aumenta em +1."
+        "nome": "Domínio Poderoso (+1)",
+        "descricao": "Todas as magias que o arcano lançar dentro de seu domínio têm CD +1 para resistir. Esta CD aumenta para +2 no 5º nível, +3 no 7º nível e +4 no 9º nível."
       },
       {
         "nivel": 4,
-        "nome": "Canalização de Torre",
-        "descricao": "Gasta 2 PM para aumentar o alcance de uma magia em uma categoria (Curto -> Médio -> Longo)."
+        "nome": "Armazenar Magias",
+        "descricao": "O arcano pode lançar magias dentro de seu domínio e deixá-las \"guardadas\" em cada aposento. Essas magias ficam \"em espera\" indefinidamente, até que o arcano esteja dentro do aposento e as ative como uma ação padrão. O arcano pode preparar até cinco magias desta maneira, e não sofre nenhuma penalidade em PM depois de armazenar a magia (recupera PM normalmente nos dias seguintes)."
       },
       {
         "nivel": 5,
-        "nome": "Cátedra Arcana",
-        "descricao": "Pode preparar ou memorizar uma magia extra do seu nível de magia mais alto disponível."
+        "nome": "Domínio Poderoso (+2)",
+        "descricao": "O bônus na CD de todas as magias que o arcano lançar dentro de seu domínio aumenta para +2."
+      },
+      {
+        "nivel": 6,
+        "nome": "Portas Particulares",
+        "descricao": "A partir do 6º nível, o arcano da torre pode usar porta dimensional em si mesmo à vontade, sem preparar a magia e sem gastar PM, desde que o local de origem e o destino estejam dentro de seu domínio."
+      },
+      {
+        "nivel": 7,
+        "nome": "Domínio Poderoso (+3)",
+        "descricao": "O bônus na CD de todas as magias que o arcano lançar dentro de seu domínio aumenta para +3."
+      },
+      {
+        "nivel": 8,
+        "nome": "Inexpugnável",
+        "descricao": "O arcano pode esconder ou proteger seu domínio de invasores. Ele pode escolher uma magia da seguinte lista: confusão, enfeitiçar monstro, invisibilidade maior, muralha de fogo, névoa sólida, padrão prismático, praga, rogar maldição, tempestade glacial ou terreno ilusório. A magia escolhida afeta permanentemente o domínio, ou age sobre todas as pessoas não autorizadas que tentem entrar nele, conforme for apropriado. Por exemplo, o domínio fica invisível ou é cercado por uma muralha em chamas; os intrusos são afetados por maldições ou confusão, etc. Testes de resistência se aplicam normalmente. O arcano e seus servos não são afetados pela magia. Além disso, o arcano pode escolher um número de pessoas adicionais igual ao seu nível nesta classe como \"pessoas autorizadas\". As pessoas autorizadas não são afetadas pela magia."
+      },
+      {
+        "nivel": 9,
+        "nome": "Domínio Poderoso (+4)",
+        "descricao": "O bônus na CD de todas as magias que o arcano lançar dentro de seu domínio aumenta para +4."
+      },
+      {
+        "nivel": 10,
+        "nome": "Domínio Errante",
+        "descricao": "Ao atingir o 10º nível, o arcano da torre adquire total maestria sobre seu domínio. Uma vez por semana, ele pode lançar uma versão de teletransporte maior que afeta seu domínio inteiro. Como em teletransporte maior, criaturas não voluntárias não são afetadas, permanecendo no espaço vazio onde antes estava o domínio. O arcano da torre não precisa preparar a magia, e não gasta PM para lançá-la."
       }
     ],
-    "pmInicial": "Conforme classe conjuradora prévia (+4 PM/nível)"
+    "pmInicial": "0"
   },
   {
     "id": "genio_do_mal",
     "nome": "Gênio do Mal",
     "tipo": "Prestigio",
-    "pvInicial": 10,
-    "pvPorNivel": 2,
-    "pmPorNivel": 4,
-    "bba": "1/2 por nível (médio/baixo)",
-    "preRequisitos": "Inteligência 15, Tendência Maligna ou Neutra, Conhecimento (engenharia ou arcano) 8 graduações, capacidade de lançar magias de 2º nível.",
-    "proficiencias": "Nenhuma proficiência adicional.",
-    "descricao": "Mente brilhante e implacável que arquiteta planos mirabolantes de conquista, armadilhas mortais e construtos mecânico-mágicos.",
+    "pvInicial": 0,
+    "pvPorNivel": 3,
+    "pmPorNivel": 3,
+    "bba": "1/2 por nível (baixo)",
+    "preRequisitos": "Perícias: treinado em Intimidação. Talentos: Duro de Matar. Magias: capacidade de lançar magias arcanas de 4º nível. Tendência: qualquer Maligna.",
+    "proficiencias": "",
+    "descricao": "",
     "livroFonte": "Manual do Arcano",
     "habilidades": [
       {
         "nivel": 1,
-        "nome": "Plano Maquiavélico",
-        "descricao": "Ao planejar com antecedência um encontro, concede +2 em jogadas de ataque e dano a todos os seus capangas e lacaios."
+        "nome": "Capanga",
+        "descricao": "Um gênio do mal não é nada sem um grupo interminável de subordinados cumprindo suas ordens. O gênio do mal recebe o talento Liderança (seguidores); além disso, seus níveis nesta classe contam em dobro para propósitos do talento Liderança. Por exemplo, um mago 7/gênio do mal 5 conta como um personagem de 17º nível para propósitos de quantos seguidores possui. Todos os seguidores devem pertencer a alguma raça humanoide Maligna (gnolls, kobolds, trogloditas...). Por mais que sejam maltratados e escorraçados pelo gênio do mal, os seguidores permanecem leais até a morte."
+      },
+      {
+        "nivel": 1,
+        "nome": "Magias",
+        "descricao": "Níveis de gênio do mal se acumulam com níveis numa classe conjuradora arcana que o personagem já possua para propósitos de magias conhecidas e PM."
       },
       {
         "nivel": 2,
-        "nome": "Armadilha Mirabolante",
-        "descricao": "Pode preparar armadilhas mágicas em metade do tempo com CD de percepção aumentada em +3."
+        "nome": "Plano Infalível",
+        "descricao": "Para o gênio do mal, arquitetar estratagemas malignos é a única forma de viver. A partir do 2º nível, o gênio do mal adquire a capacidade de fazer planos \"infalíveis\". Um plano infalível deve ter pelo menos três fases e culminar com algum objetivo grandioso. Bons exemplos são assassinar reis, criar uma área de realidade aberrante na praça principal de uma metrópole ou conquistar o mundo.\nCada fase do plano infalível deve ter um objetivo claro. A cada fase do plano infalível, o gênio do mal recebe um bônus cumulativo de +2 em testes de resistência e CA (por exemplo, +2 na primeira fase, +4 na segunda, +6 na terceira, etc.).\nQuando uma fase do plano falha, ou quando ele é concluído, os bônus voltam para +0, e o gênio do mal deve começar de novo, com um plano diferente. Apenas um plano pode estar em andamento de cada vez. O gênio do mal precisa de uma semana para arquitetar um plano, e o mestre deve aprovar qualquer plano infalível proposto por um jogador."
       },
       {
         "nivel": 3,
-        "nome": "Discurso Vilanesco",
-        "descricao": "Uma vez por combate, desfere um monólogo intimidante: oponentes que ouvem ficam abalados (Vontade anula)."
+        "nome": "Aprendiz Incompetente",
+        "descricao": "Mesmo que o gênio do mal se isole do mundo para não ter de lidar com idiotas, um deles segue-o constantemente, procurando agradá-lo e cumprindo suas ordens (ou tentando). No 3º nível, o gênio do mal recebe o talento Liderança (parceiro). Este parceiro pode ser ameaçado, torturado e humilhado, e continuará fiel até o fim. Geralmente, é um imbecil completo, falhando nas mais simples missões, mas isso fica a cargo do mestre."
       },
       {
         "nivel": 4,
-        "nome": "Fuga de Mestre",
-        "descricao": "Recebe bônus de +4 na CA e em testes de resistência quando estiver em retirada ou fugindo de um combate."
+        "nome": "Escudo Humano (bônus em agarrar)",
+        "descricao": "Gênios do mal são especialistas em usar inocentes para proteger-se enquanto fogem de heróis intrometidos. Uma vez por dia, um gênio do mal pode tentar uma manobra agarrar contra um personagem que não esteja envolvido em combate, com um bônus de +10. Caso seja bem-sucedido, o gênio do mal usa o inocente como um escudo humano (ou anão, ou élfico...). Enquanto mantiver o escudo humano agarrado, o gênio do mal não pode ser atingido por nenhum ataque ou magia — o escudo humano sofre todo o dano ou efeitos prejudiciais. Habilidades que não causem dano e não sejam mágicas podem afetar o gênio do mal normalmente."
       },
       {
-        "nivel": 5,
-        "nome": "Engenho da Destruição",
-        "descricao": "Cria um dispositivo mágico-mecânico mortal ou autômato lacaio sob seu controle inquestionável."
+        "nivel": 6,
+        "nome": "Risada Maligna",
+        "descricao": "Nada como um pouco de empáfia e arrogância para deixar os heróis desconcertados. Uma vez por combate, o gênio do mal pode usar uma ação de movimento para dar uma risada maligna e fazer um teste de Intimidação contra o personagem com o maior bônus entre seus inimigos. Se o gênio for bem-sucedido, sua demonstração de superioridade aumenta sua confiança. Ele recebe uma quantidade de PV igual à diferença entre seu teste e o teste de seu oponente."
+      },
+      {
+        "nivel": 7,
+        "nome": "Escudo Humano (magia preparada)",
+        "descricao": "A partir do 7º nível, o gênio do mal torna-se mais eficiente e cruel no uso de Escudo Humano. Enquanto estiver com um escudo humano, pode preparar uma magia como uma ação livre. Se fizer isso, pode lançar esta magia contra o escudo humano como uma reação."
+      },
+      {
+        "nivel": 8,
+        "nome": "Sozinho Contra a Turba",
+        "descricao": "O gênio do mal orgulha-se de lutar contra hordas de vermes insignificantes. Sempre que estiver em desvantagem numérica contra inimigos com nível menor do que ele próprio, o gênio do mal tem direito a uma ação padrão adicional por rodada."
+      },
+      {
+        "nivel": 10,
+        "nome": "Bravata Final",
+        "descricao": "Todo gênio do mal é orgulhoso e especialista em gabar-se para seus oponentes. No 10º nível, deve escolher uma bravata da lista a seguir. Fazer a bravata é uma ação livre, e ela pode ser usada uma vez por dia (exceto quando indicado o contrário):\n• \"Sou invencível\": por um minuto, a CD dos testes de resistência contra as magias do gênio do mal aumenta em +5.\n• \"Eu voltarei!\": mesmo que seu corpo tenha sido destruído, o gênio do mal ressuscita 1d4 dias depois, sem qualquer penalidade. Esta bravata só pode ser usada uma vez por mês.\n• \"Sou imortal!\": o gênio do mal recupera todos os seus pontos de vida.\n• \"Isto é só metade de meu poder!\": o gênio do mal recupera todos os seus PM e as magias preparadas que já utilizou. Fazer esta bravata é uma ação livre, e ela é utilizável uma vez por semana.\n• \"Levarei todos vocês comigo!\": quando o gênio do mal cai com PV negativos, todo o ambiente ao seu redor começa a desmoronar. Masmorras desabam, castelos implodem e até mesmo planícies são tomadas por terremotos gigantescos. Em termos de regras, isto é a magia terremoto, mas com duração de 2d10 rodadas (os efeitos da magia ocorrem a cada rodada) e área de 100m de raio, centrada no gênio do mal. Além disso, qualquer construção ou estrutura é completamente destruída na última rodada de duração."
       }
     ],
-    "pmInicial": "Conforme classe conjuradora prévia (+4 PM/nível)"
+    "pmInicial": "0"
   },
   {
     "id": "guerreiro_magico",
     "nome": "Guerreiro Mágico",
     "tipo": "Prestigio",
-    "pvInicial": 16,
+    "pvInicial": 0,
     "pvPorNivel": 4,
     "pmPorNivel": 2,
     "bba": "1 por nível (total)",
-    "preRequisitos": "BBA +4, capacidade de lançar magias arcanas de 1º nível, Usar Armas Marciais, Especialização em Combate ou Foco em Arma.",
-    "proficiencias": "Todas as armas simples e marciais, todas as armaduras e escudos.",
-    "descricao": "Guerreiro que fundiu o domínio da espada com fórmulas arcanas, desferindo golpes embebidos com chamas, relâmpagos e feitiços concentrados.",
+    "preRequisitos": "BBA +4. Talentos: Magias em Combate, Usar Armaduras Leves, Usar Armas Marciais. Magias: capacidade de lançar magias arcanas de 2º nível.",
+    "proficiencias": "",
+    "descricao": "",
     "livroFonte": "Manual do Arcano",
     "habilidades": [
       {
         "nivel": 1,
-        "nome": "Golpe Mágico",
-        "descricao": "Como ação padrão, pode desferir um ataque corpo a corpo e descarregar uma magia de toque através da arma caso acerte."
+        "nome": "Arma Arcana",
+        "descricao": "O guerreiro mágico pode lançar magias enquanto empunha uma arma de combate corpo-a-corpo, como se estivesse com a mão livre. Além disso, quando uma magia exigir um ataque de toque, o guerreiro mágico pode fazer este ataque com uma arma de combate corpo-a-corpo em vez de um ataque desarmado."
+      },
+      {
+        "nivel": 1,
+        "nome": "Magias",
+        "descricao": "Níveis ímpares de guerreiro mágico se acumulam com níveis numa classe conjuradora que o personagem já possua para propósitos de magias conhecidas e PM."
       },
       {
         "nivel": 2,
-        "nome": "Armadura Arcana Fluida",
-        "descricao": "A chance de falha de magia arcana por usar armaduras leves e médias é reduzida a 0%."
+        "nome": "Estilo de Combate Arcano (primeira habilidade)",
+        "descricao": "No 2º nível, o guerreiro mágico deve escolher seu estilo de combate, entre encouraçado e dançarino.\n• Encouraçado: recebe Usar Armaduras Médias, e pode lançar magias usando armaduras leves e médias, sem precisar fazer teste de Identificar Magia. No 5º nível, recebe Usar Armaduras Pesadas, e pode lançar magias usando qualquer tipo de armadura, sem precisar fazer testes de Identificar Magia. Por fim, no 8º nível, recebe Foco em Armadura com um tipo à sua escolha.\n• Dançarino: recebe +1 em CA e o talento Foco em Arma. No 5º nível, recebe +1 em CA adicional (para um total de +2) e o talento Especialização em Arma. Por fim, no 8º nível, recebe +1 em CA adicional (para um total de +3) e o talento Foco em Arma Aprimorado."
       },
       {
         "nivel": 3,
-        "nome": "Canalizar Poder Marcial",
-        "descricao": "Gasta 2 PM para imbuir sua arma com bônus de +2 no ataque e dano durante 1 minuto."
+        "nome": "Fogo e Aço",
+        "descricao": "A partir do 3º nível, sempre que o guerreiro mágico lançar uma magia arcana, recebe um bônus em sua próxima jogada de ataque igual ao nível da magia lançada."
       },
       {
         "nivel": 4,
-        "nome": "Defesa Protetora Reativa",
-        "descricao": "Ao receber um acerto, pode gastar 2 PM como reação para ganhar CA +3 contra aquele ataque."
+        "nome": "Ataque Arcano",
+        "descricao": "Como uma ação completa, o guerreiro mágico pode lançar uma magia de toque e descarregá-la através de um ataque corpo-a-corpo (normal, não de toque). Caso acerte, irá causar o efeito da magia e o dano do ataque."
       },
       {
         "nivel": 5,
-        "nome": "Tempestade de Lâmina e Feitiço",
-        "descricao": "Ao realizar uma ação de Ataque Total, pode conjurar uma magia de ação padrão como ação livre gastando 3 PM adicionais."
+        "nome": "Estilo de Combate Arcano (segunda habilidade)",
+        "descricao": "Recebe a segunda habilidade do estilo escolhido: Encouraçado recebe Usar Armaduras Pesadas e pode lançar magias usando qualquer tipo de armadura sem precisar fazer testes de Identificar Magia; Dançarino recebe +1 em CA adicional (para um total de +2) e o talento Especialização em Arma."
+      },
+      {
+        "nivel": 7,
+        "nome": "Ataque Arcano Superior",
+        "descricao": "Sempre que o guerreiro mágico conseguir um acerto crítico com a habilidade Ataque Arcano, também multiplica o dano da magia de toque que lançou. O multiplicador de dano é o mesmo da arma utilizada."
+      },
+      {
+        "nivel": 8,
+        "nome": "Estilo de Combate Arcano (terceira habilidade)",
+        "descricao": "Recebe a terceira habilidade do estilo escolhido: Encouraçado recebe Foco em Armadura com um tipo à sua escolha; Dançarino recebe +1 em CA adicional (para um total de +3) e o talento Foco em Arma Aprimorado."
+      },
+      {
+        "nivel": 10,
+        "nome": "Preparação Veloz",
+        "descricao": "Ao atingir o 10º nível, o guerreiro mágico está sempre preparado para o confronto. Em seu primeiro turno em cada combate, ele pode gastar uma ação completa para lançar duas magias que conheça e que sejam da lista a seguir: agilidade do gato, astúcia da raposa, deslocamento, escudo arcano, escudo de fogo, esplendor da águia, força do touro, pele rochosa, proteção contra flechas, velocidade e vitalidade ilusória. O próprio guerreiro mágico deve ser o alvo das magias."
       }
     ],
-    "pmInicial": "Conforme classe conjuradora prévia (+2 PM/nível)"
+    "pmInicial": "0"
   },
   {
     "id": "inquisidor_de_wynna",
     "nome": "Inquisidor de Wynna",
     "tipo": "Prestigio",
-    "pvInicial": 16,
-    "pvPorNivel": 4,
-    "pmPorNivel": 3,
-    "bba": "3/4 por nível (médio)",
-    "preRequisitos": "Devoto de Wynna, capacidade de lançar magias arcanas ou divinas de 2º nível, Conhecimento (religião ou arcano) 8 graduações, Identificar Magia 8 graduações.",
-    "proficiencias": "Armas marciais, armaduras leves e médias.",
-    "descricao": "Agente sagrado da Deusa da Magia encarregado de caçar magos corruptos, usuários da Tormenta e conjuradores que profanam o dom místico.",
+    "pvInicial": 0,
+    "pvPorNivel": 5,
+    "pmPorNivel": 1,
+    "bba": "1 por nível (total)",
+    "preRequisitos": "Perícias: treinado em Identificar Magia. Especial: habilidade de classe bênção da justiça (magias de paladino).",
+    "proficiencias": "",
+    "descricao": "",
     "livroFonte": "Manual do Arcano",
     "habilidades": [
       {
         "nivel": 1,
-        "nome": "Detecção da Profanação Arcana",
-        "descricao": "Detecta auras mágicas e corrupção lefeu constantemente como uma ação livre."
+        "nome": "Bênção Arcana",
+        "descricao": "Níveis nesta classe acumulam-se com níveis de paladino para propósitos de destruir o mal, cura pelas mãos e magias. Entretanto, os poderes do inquisidor são tocados pela Deusa da Magia. Quando ele lança detectar o mal, também lança detectar magia automaticamente. Além disso, sua habilidade-chave para lançar magias de paladino passa a ser Carisma, e ele pode aprender magias arcanas, além de divinas."
+      },
+      {
+        "nivel": 1,
+        "nome": "Padroeira Adotiva",
+        "descricao": "O inquisidor passa a ser um devoto da magia. Ele não pode mais adquirir poderes concedidos de seu antigo deus, mas não perde poderes concedidos que já possui."
       },
       {
         "nivel": 2,
-        "nome": "Julgamento do Conjurador",
-        "descricao": "Recebe +2 em jogadas de ataque, dano e testes de resistência contra qualquer criatura capaz de lançar magias arcanas."
+        "nome": "Sorriso de Wynna (+1)",
+        "descricao": "A Deusa da Magia é alegre e carismática, e seus devotos compartilham deste traço. O inquisidor recebe +1 de bônus permanente em Carisma no 2º nível, e +1 adicional no 4º, 6º, 8º e 10º níveis."
       },
       {
         "nivel": 3,
-        "nome": "Silêncio Purificador",
-        "descricao": "Gasta 2 PM ao atingir um alvo para forçá-lo a fazer teste de Vontade; falha impede o alvo de conjurar magias por 1 rodada."
+        "nome": "Golpes Purificadores",
+        "descricao": "Os ataques do inquisidor anulam as magias de seus inimigos. Quando ele usa destruir o mal e acerta seu inimigo, gera um efeito de dissipar magia maior no alvo. Considere que o nível de conjurador do inquisidor é seu nível nesta classe + seu nível de paladino."
       },
       {
         "nivel": 4,
-        "nome": "Dissipação Devastadora",
-        "descricao": "Ao dissipar uma magia com sucesso, causa 1d6 de dano de energia pura por nível da magia anulada no conjurador inimigo."
+        "nome": "Proteção de Wynna",
+        "descricao": "O inquisidor está preparado para lidar com arcanos malignos. Ele recebe um bônus de +4 em testes de resistência contra magias arcanas lançadas por conjuradores Malignos."
+      },
+      {
+        "nivel": 4,
+        "nome": "Sorriso de Wynna (+2)",
+        "descricao": "Recebe +1 de bônus permanente adicional em Carisma (total +2)."
       },
       {
         "nivel": 5,
-        "nome": "Veredito de Wynna",
-        "descricao": "Cria campo de 9m ao seu redor onde nenhuma magia de necromancia ou feitiço profano pode ser conjurado."
+        "nome": "Use Seu Poder para o Bem",
+        "descricao": "Quando confrontados com arcanos vilanescos, os inquisidores tentam fazer com que a bênção da Deusa da Magia seja usada para fins heroicos. Como uma ação padrão, o inquisidor pode fazer um teste de Vontade oposto contra um conjurador arcano Maligno a até 9m. Caso seja bem-sucedido, o inquisidor rola os mesmos dados que rolaria para a habilidade cura pelas mãos. O oponente perde PM (ou magias preparadas equivalentes, à escolha dele) iguais ao número rolado, e o inquisidor e seus aliados a até 9m recuperam PV perdidos também iguais ao número rolado. Usar esta habilidade gasta um uso diário da habilidade cura pelas mãos."
+      },
+      {
+        "nivel": 6,
+        "nome": "Sorriso de Wynna (+3)",
+        "descricao": "Recebe +1 de bônus permanente adicional em Carisma (total +3)."
+      },
+      {
+        "nivel": 7,
+        "nome": "Magia Sagrada",
+        "descricao": "O inquisidor pode usar a habilidade destruir o mal em suas magias que causam dano, mesmo que não exijam jogadas de ataque (neste caso, o inquisidor adiciona seu bônus de Carisma à CD do teste de resistência)."
+      },
+      {
+        "nivel": 8,
+        "nome": "Sorriso de Wynna (+4)",
+        "descricao": "Recebe +1 de bônus permanente adicional em Carisma (total +4)."
+      },
+      {
+        "nivel": 9,
+        "nome": "Rebater",
+        "descricao": "A Deusa da Magia concede uma bênção à arma do inquisidor. Qualquer arma de combate corpo-a-corpo que o inquisidor esteja usando recebe a habilidade reflexão (Tormenta RPG, página 248), como se fosse um escudo."
+      },
+      {
+        "nivel": 10,
+        "nome": "Pira da Inquisição",
+        "descricao": "A Deusa da Magia não nega seu dom a ninguém, e o inquisidor também não tem o direito de fazer isso. Contudo, pode fazer os malignos sentirem a dor que causam aos inocentes. Uma vez por dia, o inquisidor pode forçar um conjurador arcano Maligno a até 9m a fazer um teste de Vontade (CD 20 + mod. Carisma do inquisidor). Se o conjurador falhar, perde uma magia memorizada do nível mais alto que pode lançar (ou PM equivalentes ao nível mais alto que pode lançar) e sofre 1d6 pontos de dano por nível desta magia.\nPor exemplo, um mago de 15º nível perderia uma magia memorizada de 8º nível e sofreria 8d6 pontos de dano. Após isso, o conjurador faz outro teste de Vontade, contra a mesma CD. Se falhar, o processo é repetido, agora com uma magia do segundo nível mais alto. Esta habilidade termina quando o conjurador é bem-sucedido em um teste de resistência ou sofre dano por uma magia de 1º nível."
+      },
+      {
+        "nivel": 10,
+        "nome": "Sorriso de Wynna (+5)",
+        "descricao": "Recebe +1 de bônus permanente adicional em Carisma (total +5)."
       }
     ],
-    "pmInicial": "Conforme classe conjuradora prévia (+3 PM/nível)"
+    "pmInicial": "0"
   },
   {
     "id": "magi_ranger",
     "nome": "Magi-Ranger",
     "tipo": "Prestigio",
-    "pvInicial": 16,
+    "pvInicial": 0,
     "pvPorNivel": 4,
-    "pmPorNivel": 3,
+    "pmPorNivel": 2,
     "bba": "1 por nível (total)",
-    "preRequisitos": "BBA +5, Sobrevivência 8 graduações, Conhecimento (natureza) 8 graduações, capacidade de lançar magias de 1º nível, talento Rastrear.",
-    "proficiencias": "Armas marciais, armaduras leves e escudos.",
-    "descricao": "Rastreador selvagem que aprendeu a canalizar os fluxos arcanos da terra virgem, rastreando auras arcanas e imbuindo suas flechas com poder místico.",
+    "preRequisitos": "Perícias: treinado em Conhecimento (natureza), Identificar Magia e Sobrevivência. Magias: capacidade de lançar magias arcanas de 2º nível. Especial: habilidade de classe inimigo predileto.",
+    "proficiencias": "",
+    "descricao": "",
     "livroFonte": "Manual do Arcano",
     "habilidades": [
       {
         "nivel": 1,
-        "nome": "Disparo Feitiço",
-        "descricao": "Pode imbuir uma flecha ou projétil disparado com uma magia de toque ou área conhecida."
+        "nome": "Magias",
+        "descricao": "Níveis ímpares de magi-ranger se acumulam com níveis numa classe conjuradora arcana que o personagem já possua para propósitos de magias conhecidas e PM."
       },
       {
-        "nivel": 2,
-        "nome": "Rastreio Arcano",
-        "descricao": "Pode usar Sobrevivência para seguir rastros de resíduos arcanos e criaturas mágicas mesmo sobre rochas ou água."
+        "nivel": 1,
+        "nome": "Magia Inimiga (primeira habilidade)",
+        "descricao": "Unindo sua astúcia de caçador a seu poderio mágico, o magi-ranger aplica seu bônus de inimigo predileto à CD para resistir a suas magias. Por exemplo, um magi-ranger com inimigo predileto (humanoides) +2 lança uma bola de fogo. Para quaisquer humanoides na área, a CD para resistir aumenta em +2."
       },
       {
         "nivel": 3,
-        "nome": "Companheiro Místico",
-        "descricao": "Seu companheiro animal ganha resistência a magia +2 e ataques considerados mágicos para superar RD."
+        "nome": "Inimigo Predileto",
+        "descricao": "No 3º e no 8º níveis, o magi-ranger pode escolher um novo tipo de inimigo predileto, e seus bônus contra um tipo já escolhido (podendo ser este que acabou de escolher) aumentam em +2."
       },
       {
         "nivel": 4,
-        "nome": "Camuflagem Mística",
-        "descricao": "Gasta 2 PM para receber invisibilidade enquanto estiver em terreno natural por 10 minutos."
-      },
-      {
-        "nivel": 4,
-        "nome": "Magias Divinas",
-        "descricao": "A partir do 4º nível, você pode lançar magias divinas através de sua comunhão íntima com os ermos e animais.\n• Habilidade-Chave: Sabedoria (determina a CD: CD 10 + 1/2 nível + mod. Sab).\n• Pontos de Magia Iniciais: No 4º nível recebe 1 + mod. Sabedoria PM, e ganha 1 PM por nível seguinte.\n• Magias Conhecidas: Conhece 1 + mod. Sabedoria magias de 1º nível, e aprende 1 nova magia a cada nível seguinte.\n• Níveis de Magia: No 4º nível lança magias de 1º nível. No 8º nível lança magias de 2º nível; no 12º nível lança magias de 3º nível; e no 16º nível lança magias de 4º nível."
+        "nome": "Companheiro Familiar",
+        "descricao": "No 4º nível, o magi-ranger atrai um animal fiel, que complementa suas habilidades de caçador e conjurador. Em termos de regras, o magi-ranger recebe um companheiro animal, como se fosse um ranger de nível igual ao seu nível de personagem. Contudo, este companheiro animal também recebe as habilidades de um familiar à sua escolha. Caso o magi-ranger já possua um companheiro animal ou familiar, recebe em vez desta habilidade um talento de combate ou de magia qualquer, cujos pré-requisitos cumpra."
       },
       {
         "nivel": 5,
-        "nome": "Chuva de Feitiços",
-        "descricao": "Dispara uma saraivada mágica: um ataque à distância contra todos os inimigos em um cone de 9m com flechas energizadas."
+        "nome": "Magia Inimiga (segunda habilidade)",
+        "descricao": "No 5º nível, a eficácia de Magia Inimiga aumenta. Quando lança uma magia que cause dano, o magi-ranger causa dados de dano adicionais em número igual ao seu bônus de inimigo predileto. Por exemplo, um magi-ranger com inimigo predileto (monstros) +6 lança uma bola de fogo. Contra quaisquer monstros na área, a bola de fogo causa +6d6 pontos de dano (para um total de 12d6)."
+      },
+      {
+        "nivel": 8,
+        "nome": "Inimigo Predileto",
+        "descricao": "Pode escolher um novo tipo de inimigo predileto, e seus bônus contra um tipo já escolhido (podendo ser este que acabou de escolher) aumentam em +2."
+      },
+      {
+        "nivel": 10,
+        "nome": "Magia Inimiga (terceira habilidade)",
+        "descricao": "No 10º nível, o magi-ranger torna-se o algoz de seus inimigos prediletos. Quando lança uma magia contra um inimigo predileto, o magi-ranger ignora qualquer resistência ou imunidade."
       }
     ],
-    "pmInicial": "Conforme classe conjuradora prévia (+3 PM/nível)"
+    "pmInicial": "0"
   },
   {
     "id": "professor_de_magia",
     "nome": "Professor de Magia",
     "tipo": "Prestigio",
-    "pvInicial": 10,
+    "pvInicial": 0,
     "pvPorNivel": 2,
-    "pmPorNivel": 4,
-    "bba": "1/2 por nível (médio/baixo)",
-    "preRequisitos": "Conhecimento (arcano) 10 graduações, Diplomacia 8 graduações, capacidade de lançar magias arcanas de 3º nível, talento Mestre em Perícia (Conhecimento arcano).",
-    "proficiencias": "Nenhuma proficiência adicional.",
-    "descricao": "Mestre pedagógico que instrui novos aprendizes arcanos, capaz de amplificar os feitiços de seus aliados e desarmar erros em pleno combate.",
+    "pmPorNivel": 3,
+    "bba": "1/2 por nível (baixo)",
+    "preRequisitos": "Perícias: treinado em Conhecimento (arcano) e Identificar Magia. Talentos: Foco em Perícia (Conhecimento [arcano]), Tese Arcana de Graduação. Magias: capacidade de lançar magias arcanas de 4º nível.",
+    "proficiencias": "",
+    "descricao": "",
     "livroFonte": "Manual do Arcano",
     "habilidades": [
       {
         "nivel": 1,
-        "nome": "Instrução Tática",
-        "descricao": "Como ação de movimento, instrui um aliado conjurador; a próxima magia dele recebe +2 na CD ou +2 no teste de resistência."
+        "nome": "Ensino Básico",
+        "descricao": "O professor começa sua missão de espalhar conhecimento mágico pelo mundo a partir de seu próprio grupo. O professor pode ensinar uma magia de 1º nível que conheça para quantas pessoas quiser, gastando 1 PM por pessoa e 10 minutos. Os \"alunos\" podem lançar a magia uma vez cada, durante as próximas 24 horas, quando então \"esquecem-na\"."
       },
       {
-        "nivel": 2,
-        "nome": "Correção de Postura Arcana",
-        "descricao": "Quando um aliado a até 9m falha num teste de concentração ou resistir a magia, você pode permitir que ele rerrole o teste."
+        "nivel": 1,
+        "nome": "Magias",
+        "descricao": "Níveis de professor de magia se acumulam com níveis numa classe conjuradora arcana que o personagem já possua para propósitos de magias conhecidas e PM."
       },
       {
         "nivel": 3,
-        "nome": "Compartilhar Grimório",
-        "descricao": "Aliados preparados ao seu lado podem preparar 1 magia do seu grimório como se fizesse parte da lista deles."
-      },
-      {
-        "nivel": 4,
-        "nome": "Leitura de Campo",
-        "descricao": "Identifica instantaneamente qualquer magia lançada por inimigos sem necessidade de teste de perícia."
+        "nome": "Aprendiz",
+        "descricao": "No 3º nível, o professor recebe um aprendiz, que busca aprender com um verdadeiro mestre da magia. Isto é o mesmo que um parceiro (como pelo talento Liderança). O aprendiz pertence à mesma classe conjuradora do professor, mas tem 2 níveis a menos."
       },
       {
         "nivel": 5,
-        "nome": "Aula Magna",
-        "descricao": "Gasta 4 PM: todos os aliados conjuradores a até 9m recuperam 2 PM e recebem +2 em CD de magias por 1 minuto."
+        "nome": "Ensino Médio",
+        "descricao": "À medida que evolui, o professor de magia consegue enfiar mais conhecimento nas cabeças duras de seus companheiros. A partir do 5º nível, o professor pode ensinar magias de 2º nível, gastando 2 PM por pessoa. Exceto por isso, esta habilidade funciona como Ensino Básico."
+      },
+      {
+        "nivel": 7,
+        "nome": "Mentor Palpiteiro",
+        "descricao": "O professor de magia está sempre dando dicas a seus pupilos, reforçando seus acertos e corrigindo seus erros. Os companheiros do professor recebem +2 em todos os testes de perícias enquanto estiverem em sua presença, podendo vê-lo e ouvi-lo. O número máximo de pessoas afetadas por esta habilidade é igual ao modificador de Carisma do professor de magia."
+      },
+      {
+        "nivel": 9,
+        "nome": "Ensino Superior",
+        "descricao": "O professor é capaz de verdadeiros milagres da pedagogia, ensinando magias complexas para alunos menos talentosos. A partir do 9º nível, o professor pode ensinar magias de 3º nível, gastando 3 PM por pessoa. Exceto por isso, esta habilidade funciona como Ensino Básico."
+      },
+      {
+        "nivel": 10,
+        "nome": "Notório Saber Arcano",
+        "descricao": "O professor de magia conhece intimamente os meandros das artes arcanas, e é capaz de usar detalhes obscuros para obter resultados impressionantes. No início de cada dia, o professor pode escolher um talento de magia cujos pré-requisitos ele cumpra. Tem acesso a este talento até o início do dia seguinte, quando então pode escolher outro."
       }
     ],
-    "pmInicial": "Conforme classe conjuradora prévia (+4 PM/nível)"
+    "pmInicial": "0"
   },
   {
     "id": "racionalista",
     "nome": "Racionalista",
     "tipo": "Prestigio",
-    "pvInicial": 14,
-    "pvPorNivel": 3,
-    "pmPorNivel": 0,
+    "pvInicial": 0,
+    "pvPorNivel": 2,
+    "pmPorNivel": 3,
     "bba": "1/2 por nível (baixo)",
-    "preRequisitos": "Inteligência 15, Conhecimento (qualquer dois) 8 graduações, não possuir capacidade de lançar magias arcanas ou divinas espontâneas ou devotas.",
-    "proficiencias": "Armas simples, armaduras leves e médias.",
-    "descricao": "Cético intransigente que não aceita o misticismo e as mentiras mágicas, demonstrando que a razão, a ciência e a física anulam feitiços arcanos.",
+    "preRequisitos": "Perícias: treinado em Conhecimento (qualquer) e Identificar Magia. Talentos: Diligente. Magias: capacidade de lançar magias arcanas de 3º nível. Tendência: qualquer Leal. Especial: não pode ser devoto de nenhum deus.",
+    "proficiencias": "",
+    "descricao": "",
     "livroFonte": "Manual do Arcano",
     "habilidades": [
       {
         "nivel": 1,
-        "nome": "Desdém Científico",
-        "descricao": "Recebe bônus em testes de resistência contra magias igual ao seu modificador de Inteligência."
+        "nome": "Ceticismo (bônus contra efeitos divinos)",
+        "descricao": "A primeira coisa que o racionalista aprende a questionar são explicações fáceis, como milagres e intervenções divinas. No 1º nível, o racionalista recebe um bônus igual ao seu nível nesta classe de prestígio em todos os testes de resistência contra magias divinas ou habilidades provenientes de deuses (como talentos de poder concedido, destruir o mal, etc.)."
+      },
+      {
+        "nivel": 1,
+        "nome": "Magias",
+        "descricao": "Níveis de racionalista se acumulam com níveis numa classe conjuradora arcana que o personagem já possua para propósitos de magias conhecidas e PM."
       },
       {
         "nivel": 2,
-        "nome": "Análise Lógica de Feitiços",
-        "descricao": "Ao ver uma ilusão ou efeito mágico, faz teste de Intuição ou Conhecimento para dissipar a ilusão para todos os aliados."
-      },
-      {
-        "nivel": 3,
-        "nome": "Ruptura Racional",
-        "descricao": "Ao acertar um conjurador, força teste de Concentração com CD aumentada em +5 para não perder a magia em preparo."
+        "nome": "Lógica Fria",
+        "descricao": "O pensamento rigoroso do racionalista torna-o muito resistente a quaisquer formas de sugestão. Ele recebe um bônus igual ao seu nível nessa classe em todos os testes de resistência contra efeitos mentais."
       },
       {
         "nivel": 4,
-        "nome": "Zona Livre de Misticismo",
-        "descricao": "Gera campo de 3m ao seu redor com 25% de chance de anular qualquer magia que cruze a área."
+        "nome": "Ceticismo (anular magias divinas)",
+        "descricao": "No 4º nível, a mente do racionalista torna-se ainda mais forte. Sempre que uma magia divina for lançada em sua presença, ele pode fazer um teste de Conhecimento (qualquer) contra CD 20 + nível da magia. Em caso de sucesso, o racionalista pode gastar uma quantidade de PM igual à que o conjurador divino gastou (ou \"esquecer\" uma magia memorizada de mesmo nível) e anular completamente a magia divina. Isto é uma reação."
       },
       {
         "nivel": 5,
-        "nome": "Triunfo da Razão",
-        "descricao": "Ganha imunidade total a magias das escolas de Encantamento e Ilusão, e resistência a dano mágico 10."
+        "nome": "Advogado de Regras",
+        "descricao": "O racionalista tem uma visão muito clara de como o mundo deveria ser. Até ver provas concretas, ele se recusa a aceitar o contrário! A partir do 5º nível, o racionalista pode anular qualquer talento, habilidade de classe ou habilidade racial que ele mesmo não possua e esteja sendo usado a até 30m, por uma rodada. Esta habilidade pode ser usada um número de vezes por dia igual ao seu modificador de Carisma."
+      },
+      {
+        "nivel": 6,
+        "nome": "Resultados Previsíveis",
+        "descricao": "O inesperado e extravagante não têm lugar no mundo do racionalista. Sempre que ele mesmo ou um oponente a até 18m obtiverem um resultado \"1\" ou \"20\" em um 1d20, o racionalista pode fazer com que a rolagem seja repetida. Deve-se aceitar o novo resultado, mesmo que esse seja pior que o primeiro. Esta habilidade pode ser usada uma vez por dia."
+      },
+      {
+        "nivel": 7,
+        "nome": "Ceticismo (anular qualquer magia)",
+        "descricao": "No 7º nível, o racionalista questiona até mesmo a magia arcana — \"É mágica!\" parece-lhe uma explicação fácil demais para qualquer fenômeno. Ele pode anular qualquer magia com Ceticismo. A CD do teste de Conhecimento, os PM necessários e a ação continuam os mesmos."
+      },
+      {
+        "nivel": 8,
+        "nome": "Mediano",
+        "descricao": "O racionalista sabe que resultados medianos são mais frequentes do que quaisquer extremos. Depois que ele ou um oponente a até 18m rolarem dados para determinar fatores aleatórios em uma magia (dano, número de alvos, etc.), o racionalista pode descartar o resultado obtido nos dados e considerar que a média foi rolada. Por exemplo, um racionalista lança uma bola de fogo (dano 6d6). Obtendo apenas 6 pontos de dano (uma improbabilidade estatística), o racionalista descarta o resultado, ficando com a média, ou 21 pontos de dano. Esta habilidade pode ser usada uma vez por dia."
+      },
+      {
+        "nivel": 9,
+        "nome": "Isso Não Existe!",
+        "descricao": "Às vezes, a fama de chatos dos racionalistas é merecida. Esbravejando contra tudo que não se enquadre com sua forma de ver o mundo, o racionalista pode impor seu rigor científico à própria realidade. Ao se deparar com uma criatura ou personagem que pareça estar \"fora do lugar\" ou ser \"estranho demais\" (como um anão em um navio cheio de elfos, um dragão vermelho em um pântano ou um bravo gnoll paladino), o racionalista pode fazer um teste de Conhecimento (qualquer), resistido por um teste de Vontade da criatura. Em caso de sucesso, o racionalista pode causar 1d4 de dano na Constituição da criatura — ela mesma parece se convencer de que sua existência não faz sentido! Ele pode usar essa habilidade tantas vezes por dia quanto quiser. Contudo, uma vez que falhe em um teste, precisa reavaliar sua visão de mundo e não pode tentar de novo por 24 horas."
+      },
+      {
+        "nivel": 10,
+        "nome": "Ceticismo (só pode ser afetado por magias que ele mesmo conheça)",
+        "descricao": "No 10º nível desta classe de prestígio, o racionalista só acredita no que pode comprovar por si mesmo. Ele só pode ser afetado por magias que ele mesmo conheça e seja capaz de lançar."
       }
     ],
     "pmInicial": "0"
@@ -7630,42 +7845,42 @@
     "id": "renegado_tribal",
     "nome": "Renegado Tribal",
     "tipo": "Prestigio",
-    "pvInicial": 18,
-    "pvPorNivel": 5,
-    "pmPorNivel": 2,
+    "pvInicial": 0,
+    "pvPorNivel": 6,
+    "pmPorNivel": 3,
     "bba": "1 por nível (total)",
-    "preRequisitos": "BBA +5, Sobrevivência 8 graduações, Fúria ou Fúria Bárbara 1/dia, capacidade de lançar magias de 1º nível.",
-    "proficiencias": "Armas marciais, todas as armaduras e escudos.",
-    "descricao": "Guerreiro banido de tribos selvagens por sua herança arcana, que mistura a fúria sangrenta primitiva com feitiçarias ancestrais cruas.",
+    "preRequisitos": "Talentos: Vontade de Ferro. Tendência: qualquer Caótica. Especial: habilidade de classe fúria 2/dia, não pode ter a capacidade de lançar magias arcanas, deve ter sido criado numa comunidade primitiva.",
+    "proficiencias": "",
+    "descricao": "",
     "livroFonte": "Manual do Arcano",
     "habilidades": [
       {
         "nivel": 1,
-        "nome": "Fúria Arcana",
-        "descricao": "Ao entrar em Fúria, pode conjurar magias arcanas mesmo com a mente inflamada pela selvageria."
+        "nome": "Fúria",
+        "descricao": "Níveis de renegado tribal acumulam-se com níveis de bárbaro para determinar os efeitos da habilidade fúria."
       },
       {
-        "nivel": 2,
-        "nome": "Tatuagens Protetoras Ancestrais",
-        "descricao": "Recebe bônus de armadura natural de +2 na CA e RD 2/– que acumula com a redução de bárbaro."
+        "nivel": 1,
+        "nome": "Pontos de Magia",
+        "descricao": "O renegado tribal nunca aprendeu a lançar magias de verdade. Contudo, ao adquirir o 1º nível nesta classe de prestígio, seu potencial arcano vem à tona. Ele recebe retroativamente um número de pontos de magia igual a 3 + modificador de Carisma, e mais 3 PM a cada nível de personagem após o 1º. Sempre que avança de nível (nesta classe ou em qualquer outra), recebe mais 3 PM. Por exemplo: um bárbaro 5/renegado tribal 1 tem Carisma 14 (modificador +2). Ao atingir o 1º nível de renegado tribal, recebe 5 PM pelo 1º nível, mais 3 por nível adicional, para um total de 20 PM."
+      },
+      {
+        "nivel": 1,
+        "nome": "Talento Selvagem",
+        "descricao": "Mesmo sem estudo ou prática, o renegado tribal acaba usando seu poder mágico. Ele aprende uma magia arcana de nível máximo igual a metade de seu nível de personagem, e pode lançá-la como se fosse um feiticeiro. A magia está automaticamente sob efeito de um talento metamágico qualquer com custo de +1 PM, à escolha do renegado tribal. Ele não precisa possuir o talento nem pagar o custo adicional."
       },
       {
         "nivel": 3,
-        "nome": "Canalizar Fúria no Feitiço",
-        "descricao": "Enquanto em fúria, suas magias de dano causam dano adicional igual ao seu bônus de Fúria no ataque (+2 ou mais)."
-      },
-      {
-        "nivel": 4,
-        "nome": "Resistência Selvagem à Magia",
-        "descricao": "Ganha bônus de +3 em testes de Fortitude e Vontade contra efeitos de conjuradores civilizados."
+        "nome": "Fúria Arcana",
+        "descricao": "O renegado tribal pode usar seu poder para abastecer sua fúria guerreira. Ele pode gastar PM (até um número igual ao seu nível nesta classe) para aumentar as estatísticas afetadas pela fúria (jogadas de ataque e dano corpo-a-corpo e redução de dano), à taxa de 1 para +1. Por exemplo, gastando 3 PM, o renegado pode receber +3 em jogadas de ataque. O aumento dura uma rodada."
       },
       {
         "nivel": 5,
-        "nome": "Cataclismo Primitivo",
-        "descricao": "Pode encerrar a Fúria para liberar explosão mística centrada em si causando 6d8 de dano em área (Reflexos metade, aliados excluídos)."
+        "nome": "Explosão Destrutiva",
+        "descricao": "Consumido por ira e dor, o renegado tribal pode usar seu poder para causar destruição em grande escala. Ele pode gastar uma ação completa e 10 PM para causar 1d8 de dano de essência por nível de personagem em todas as criaturas (com exceção dele mesmo) em um raio de 9 metros. Criaturas afetadas por essa habilidade sofrem ferimentos terríveis: suas cabeças explodem, seus corpos são esmagados, etc."
       }
     ],
-    "pmInicial": "Conforme classe conjuradora prévia (+2 PM/nível)"
+    "pmInicial": "0"
   },
   {
     "id": "nobre",
