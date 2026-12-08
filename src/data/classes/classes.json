@@ -8936,114 +8936,114 @@
     "id": "cavaleiro_do_corvo",
     "nome": "Cavaleiro do Corvo",
     "tipo": "Prestigio",
-    "pvInicial": 20,
+    "pvInicial": 0,
     "pvPorNivel": 5,
     "pmPorNivel": 0,
     "bba": "1 por nível (total)",
-    "preRequisitos": "BBA +6, Tendência qualquer não Caótica e não Bondosa, treinado em Conhecimento (estratégia), Iniciativa e Furtividade, talentos Tolerância, Usar Armaduras Pesadas e Vontade de Ferro.",
-    "proficiencias": "Nenhuma proficiência adicional.",
-    "descricao": "Força de operações especiais de elite forjada por treinamento militar rigoroso para atuar em missões letais, invasão de áreas de Tormenta e infiltração silenciosa nas sombras sob o lema: 'Das trevas, trazemos a luz'.",
+    "preRequisitos": "BBA +6. Perícias: treinado em Conhecimento (estratégia), Iniciativa e Furtividade. Talentos: Tolerância, Usar Armaduras Pesadas, Vontade de Ferro. Tendência: qualquer não Caótica e não Bondosa.",
+    "proficiencias": "",
+    "descricao": "",
     "livroFonte": "Guia da Trilogia",
     "habilidades": [
       {
         "nivel": 1,
         "nome": "Ataque Furtivo (+1d6)",
-        "descricao": "Quando atinge um oponente desprevenido ou flanqueado com um ataque corpo a corpo ou à distância a até 9m, causa +1d6 pontos de dano (+2d6 no 3º nível, +3d6 no 5º, +4d6 no 7º e +5d6 no 9º nível). Criaturas imunes a acertos críticos são imunes a ataque furtivo."
+        "descricao": "Quando atinge um oponente desprevenido ou flanqueado com um ataque corpo-a-corpo ou à distância a até 9m, o Cavaleiro do Corvo causa +1d6 pontos de dano. No 3º nível, e a cada dois níveis subsequentes, o dano adicional aumenta em +1d6. Uma criatura imune a acertos críticos também é imune a ataques furtivos."
       },
       {
         "nivel": 1,
         "nome": "Língua dos Corvos",
-        "descricao": "Aprende um jargão composto de expressões e gestos que permite comunicar-se livremente com outros membros desta classe que possam vê-lo, como sob efeito de ligação telepática. Impossível de ser compreendido por não-membros."
+        "descricao": "Um Cavaleiro do Corvo pode se comunicar livremente com outros membros desta classe de prestígio que possam vê-lo, como se todos estivessem sob efeito da magia ligação telepática. É impossível para qualquer não Cavaleiro compreender completamente essa comunicação."
       },
       {
         "nivel": 1,
         "nome": "Reconhecimento e Infiltração",
-        "descricao": "Não sofre penalidades em perícias ou deslocamento por utilizar qualquer tipo de armadura."
+        "descricao": "Um cavaleiro do corvo não sofre penalidades em perícias ou deslocamento por utilizar qualquer tipo de armadura."
       },
       {
         "nivel": 1,
-        "nome": "Especial: Transição da Ordem da Luz",
+        "nome": "Especial: Troca de Níveis (Cavaleiro da Luz)",
         "descricao": "Níveis de cavaleiro da Luz podem ser trocados por níveis de Cavaleiro do Corvo imediatamente, assim que o personagem adquire o primeiro nível nesta classe de prestígio."
       },
       {
         "nivel": 2,
         "nome": "Estômago de Otyugh",
-        "descricao": "Pode usar a perícia Sobrevivência para se sustentar mesmo em terrenos onde isso normalmente seria impossível, como Planos infernais, áreas de Tormenta e tumbas de liches."
+        "descricao": "A partir do 2º nível, o Cavaleiro pode usar a perícia Sobrevivência para se sustentar mesmo em terrenos onde isso normalmente seria impossível, como Planos infernais, áreas de realidade aberrante e tumbas de liches."
       },
       {
         "nivel": 2,
         "nome": "Não Tenho Nome (Medo)",
-        "descricao": "Desprovido de vaidade ou hesitação, atende apenas por codinome militar. Torna-se imune a efeitos de medo."
+        "descricao": "No 2º nível o Cavaleiro do Corvo torna-se imune a efeitos de medo. No 8º nível torna-se imune a atordoamento, dano de habilidade, dano não-letal, doença, encantamento, fadiga, paralisia, necromancia, sono e veneno (as mesmas imunidades de um construto)."
       },
       {
         "nivel": 3,
         "nome": "Ataque Furtivo (+2d6)",
-        "descricao": "O dano adicional de ataque furtivo aumenta para +2d6."
+        "descricao": "O dano adicional do ataque furtivo aumenta para +2d6."
       },
       {
         "nivel": 3,
         "nome": "Missão Dada É Missão Cumprida (Inteligência)",
-        "descricao": "Pode declarar um objetivo como sua missão (exige 1 dia de preparo se não for ordem de superior). Recebe a habilidade de classe conhecimento de bardo para informações a respeito de sua missão."
+        "descricao": "A partir do 3º nível, o Cavaleiro do Corvo pode declarar que cumprir um determinado objetivo é sua \"missão\". Quando em uma missão o Cavaleiro recebe diversos benefícios.\nInteligência: o Cavaleiro recebe a habilidade de classe conhecimento de bardo, apenas para informações a respeito de sua missão.\nUm Cavaleiro do Corvo pode ter apenas uma missão de cada vez. Escolher uma nova missão exige um dia de preparação. Caso receba ordens de um superior, sua missão deve ser aquela designada pelo superior. Em uma situação com mais autonomia, o Corvo pode designar suas missões."
       },
       {
         "nivel": 4,
         "nome": "Atrás das Linhas Inimigas (Camuflagem)",
-        "descricao": "Pode usar Furtividade mesmo sem cobertura ou camuflagem, e a penalidade por usar a perícia na rodada em que atacou diminui para –5 (em vez de –20)."
+        "descricao": "A partir do 4º nível o Cavaleiro do Corvo pode usar Furtividade mesmo sem cobertura ou camuflagem, e a penalidade por usar a perícia numa rodada na qual tenha atacado diminui para -5. A partir do 7º nível, torna-se imune a habilidades que possam detectá-lo automaticamente, como faro, percepção às cegas, sentido sísmico e magias de adivinhação. Ele ainda pode ser detectado com um teste de Percepção oposto ao seu teste de Furtividade."
       },
       {
         "nivel": 4,
-        "nome": "Ferramenta de Morte (Ação Padrão)",
-        "descricao": "Pode coordenar um ataque com até 1 + mod. Int aliados gastando ação padrão e vencendo teste oposto de Conhecimento (estratégia) contra Intuição do alvo (sem teste se todos forem Corvos). Cada aliado abre mão da ação padrão e concede +4 cumulativo no ataque e o dano de sua arma somado ao dano do Corvo."
+        "nome": "Ferramentas da Morte (Ação Padrão)",
+        "descricao": "A partir do 4º nível, o Cavaleiro do Corvo pode realizar um ataque coordenado com um número de aliados igual a 1 + seu bônus de Inteligência. Para coordenar um ataque, o Cavaleiro deve gastar uma ação padrão e fazer um teste de Conhecimento (estratégia) oposto pelo teste de Intuição do alvo que deseja atingir. Caso esteja coordenando um ataque apenas com outros Cavaleiros do Corvo, o teste não é necessário. Num ataque coordenado, cada aliado abre mão de sua ação padrão, mas concede um bônus de +4 no ataque do Cavaleiro do Corvo, e um bônus cumulativo igual ao dano de sua arma (sem contar modificadores por nível ou de habilidade) no dano. Bônus mágicos são somados, assim como quaisquer habilidades especiais das armas de seus aliados. Caso o Cavaleiro possa fazer um ataque furtivo, esse bônus se aplica normalmente (se um ou mais aliados puderem realizar ataques furtivos contra o alvo, seu dano também é somado). A margem de ameaça de acerto crítico é a melhor dentre todas as armas usadas, assim como o multiplicador por acerto crítico (cada um pode vir de uma arma diferente). Em caso de acerto crítico, o dano total é multiplicado, como se apenas um personagem estivesse atacando. No 8º nível, os aliados do Cavaleiro não precisam abrir mão de sua ação padrão para participar de um ataque coordenado, apenas de sua ação de movimento (ou seja, podem ainda realizar um ataque normal em sua rodada)."
       },
       {
         "nivel": 5,
         "nome": "Ataque Furtivo (+3d6)",
-        "descricao": "O dano adicional de ataque furtivo aumenta para +3d6."
+        "descricao": "O dano adicional do ataque furtivo aumenta para +3d6."
       },
       {
         "nivel": 5,
         "nome": "Das Trevas",
-        "descricao": "Quando agarra criatura desprevenida (até uma categoria maior que você), ela não pode emitir som até se soltar. Ataques desarmados ou com armas leves contra ela até o fim do seu próximo turno causam dano triplicado."
+        "descricao": "No 5º nível, quando o Corvo agarra uma criatura desprevenida, a criatura não pode emitir qualquer som até se soltar. Além disso, se o Cavaleiro realizar um ataque desarmado corpo-a-corpo ou com uma arma leve contra a criatura até o fim de seu próximo turno, o ataque causa dano triplicado. Esta habilidade só pode ser usada contra criaturas até uma categoria de tamanho maior que o Corvo."
       },
       {
         "nivel": 6,
         "nome": "Missão Dada É Missão Cumprida (Guerra Não Convencional)",
-        "descricao": "Quando em missão, pode escolher uma perícia adicional, na qual passa a ser treinado enquanto a missão durar."
+        "descricao": "A partir do 6º nível, quando em missão, o Cavaleiro pode escolher uma perícia adicional, na qual passa a ser treinado enquanto a missão durar."
       },
       {
         "nivel": 7,
         "nome": "Ataque Furtivo (+4d6)",
-        "descricao": "O dano adicional de ataque furtivo aumenta para +4d6."
+        "descricao": "O dano adicional do ataque furtivo aumenta para +4d6."
       },
       {
         "nivel": 7,
         "nome": "Atrás das Linhas Inimigas (Indetectável)",
-        "descricao": "Torna-se imune a habilidades que possam detectá-lo automaticamente, como faro, percepção às cegas, sentido sísmico e magias de adivinhação (ainda pode ser detectado por teste oposto de Percepção contra Furtividade)."
+        "descricao": "A partir do 7º nível, torna-se imune a habilidades que possam detectá-lo automaticamente, como faro, percepção às cegas, sentido sísmico e magias de adivinhação. Ele ainda pode ser detectado com um teste de Percepção oposto ao seu teste de Furtividade."
       },
       {
         "nivel": 8,
-        "nome": "Não Tenho Nome (Imunidades de Construto)",
-        "descricao": "Torna-se imune a atordoamento, dano de habilidade, dano não-letal, doença, encantamento, fadiga, paralisia, necromancia, sono e veneno (as mesmas imunidades de um construto)."
+        "nome": "Não Tenho Nome (Construto)",
+        "descricao": "No 8º nível torna-se imune a atordoamento, dano de habilidade, dano não-letal, doença, encantamento, fadiga, paralisia, necromancia, sono e veneno (as mesmas imunidades de um construto)."
       },
       {
         "nivel": 8,
-        "nome": "Ferramenta de Morte (Ação de Movimento)",
-        "descricao": "Aliados do Cavaleiro precisam abrir mão apenas de sua ação de movimento (e não mais da ação padrão) para participar do ataque coordenado."
+        "nome": "Ferramentas da Morte (Ação de Movimento)",
+        "descricao": "No 8º nível, os aliados do Cavaleiro não precisam abrir mão de sua ação padrão para participar de um ataque coordenado, apenas de sua ação de movimento (ou seja, podem ainda realizar um ataque normal em sua rodada)."
       },
       {
         "nivel": 9,
         "nome": "Ataque Furtivo (+5d6)",
-        "descricao": "O dano adicional de ataque furtivo aumenta para +5d6."
+        "descricao": "O dano adicional do ataque furtivo aumenta para +5d6."
       },
       {
         "nivel": 9,
         "nome": "Missão Dada É Missão Cumprida (Busca e Destruição)",
-        "descricao": "Todas as armas do Cavaleiro são consideradas anticriatura contra quaisquer criaturas que enfrente durante o cumprimento da missão."
+        "descricao": "A partir do 9º nível, todas as armas do cavaleiro são consideradas anticriatura contra quaisquer criaturas que enfrentem-no durante o cumprimento da missão."
       },
       {
         "nivel": 10,
         "nome": "Trazemos a Luz",
-        "descricao": "Uma vez por combate, como ação livre, faz teste de Conhecimento (estratégia). Concede bônus cumulativos nos ataques até o fim do combate: 20 (+1 margem de crítico), 25 (+1 multiplicador de crítico), 30 (crítico e ataque furtivo afetam criaturas imunes), 35 (+2 margem de crítico), 40 (+2 multiplicador de crítico), 45 (ataque furtivo sem precisar flanquear ou alvo desprevenido), 50 (alvo atingido faz teste de Fortitude CD igual ao dano ou morre instantaneamente)."
+        "descricao": "No 10º nível, uma vez por combate, como uma ação livre, o Cavaleiro do Corvo pode fazer um teste de Conhecimento (estratégia). O resultado do teste determina os bônus que o Cavaleiro recebe em seus ataques até o fim do combate:\n• 19 ou menos: nenhum efeito (teste falho).\n• 20: a margem de ameaça de seus ataques aumenta em +1 (cumulativo com outros efeitos, mas aplicado por último).\n• 25: o multiplicador de crítico de seus ataques aumenta em +1.\n• 30: o ataque pode fazer acertos críticos e causar dano extra por ataque furtivo mesmo a criaturas normalmente imunes.\n• 35: a margem de ameaça de seus ataques aumenta em +2.\n• 40: o multiplicador de crítico de seus ataques aumenta em +2.\n• 45: o ataque causa dano adicional por ataque furtivo mesmo que a criatura não esteja desprevenida ou flanqueada.\n• 50: uma criatura atingida deve fazer um teste de Fortitude (CD igual ao dano do ataque). Em caso de falha, morre instantaneamente.\nTodos os efeitos são cumulativos, exceto aqueles referentes à margem de ameaça ou multiplicador por acerto crítico."
       }
     ],
     "pmInicial": "0"
@@ -9134,37 +9134,57 @@
     "id": "mago_de_combate",
     "nome": "Mago de Combate",
     "tipo": "Prestigio",
-    "pvInicial": 16,
+    "pvInicial": 0,
     "pvPorNivel": 4,
     "pmPorNivel": 3,
     "bba": "1 por nível (total)",
-    "preRequisitos": "BBA +4, capacidade de lançar magias arcanas de 2º nível, Usar Armas Marciais, Foco em Arma (qualquer).",
-    "proficiencias": "Todas as armas marciais, todas as armaduras leves e médias.",
-    "descricao": "Arcanista marcial treinado para lutar nas linhas de frente vestindo armaduras e disparando feitiços através de sua lâmina afiada.",
-    "livroFonte": "Manual Básico / TSRD",
+    "preRequisitos": "BBA +4. Perícias: treinado em Identificar Magia e Iniciativa. Magias: capacidade de lançar magias arcanas de 2º nível.",
+    "proficiencias": "",
+    "descricao": "",
+    "livroFonte": "Guia da Trilogia",
     "habilidades": [
       {
         "nivel": 1,
-        "nome": "Conjuração em Combate Aprimorada",
-        "descricao": "Recebe bônus de +4 em testes de Concentração para lançar magias corpo a corpo."
+        "nome": "Magias",
+        "descricao": "Níveis de mago de combate se acumulam com níveis numa classe conjuradora arcana que o personagem já possua para propósitos de magias conhecidas e PM."
+      },
+      {
+        "nivel": 1,
+        "nome": "Treinamento Híbrido",
+        "descricao": "Níveis de mago de combate contam como níveis de guerreiro para propósitos de pré-requisitos de talentos. Por exemplo, um guerreiro 5/mago 5/mago de combate 3 pode adquirir o talento Foco em Arma Aprimorado, como se fosse um guerreiro de 8º nível. Você ainda precisa cumprir todos os outros pré-requisitos dos talentos."
       },
       {
         "nivel": 2,
-        "nome": "Armadura Arcana Tática",
-        "descricao": "Reduz a chance de falha de magia arcana de armaduras em 15%."
+        "nome": "Golpes Arcanos (1 combinação)",
+        "descricao": "No 2º nível, você pode criar uma \"combinação\" entre uma magia e uma manobra de combate específica — desde ataques comuns com uma arma específica até usos de talentos de combate ou manobras como agarrar e empurrar. Por exemplo, é possível combinar ataque certeiro com um ataque com espada longa usando Ataque Poderoso; combinar portal com a manobra empurrar; combinar parar o tempo com a habilidade de classe rajada de golpes; combinar tentáculos negros com a manobra agarrar, etc. Todas as magias escolhidas devem ter tempo de conjuração de uma ação padrão ou menos, e todas as ações de combate devem exigir um teste oposto ou uma jogada de ataque contra um oponente.\nQuando usa uma combinação, você pode lançar a magia como uma ação livre. Por exemplo, um cavaleiro arcano combina montaria fantasmagórica com Investida Montada. Com sua arma na mão, ele lança a magia (uma ação livre), sobe na montaria (também uma ação livre, graças a um teste bem-sucedido de Cavalgar) e faz sua investida (uma ação completa) em apenas uma rodada.\nVocê recebe combinações adicionais no 5º e 8º níveis."
       },
       {
         "nivel": 3,
-        "nome": "Canalizar Magia na Arma",
-        "descricao": "Como ação padrão, ataca com a arma e descarrega uma magia de toque através do golpe."
+        "nome": "Concentração de Combate",
+        "descricao": "A partir do 3º nível, você pode gastar 3 PM e uma ação de movimento para entrar em concentração de combate. Neste estado, o seu bônus base de ataque torna-se igual ao seu nível de personagem. Este efeito dura por um minuto."
       },
       {
         "nivel": 5,
-        "nome": "Escudo Mágico Reativo",
-        "descricao": "Gasta 2 PM para receber bônus de escudo de +4 na CA como reação a um ataque."
+        "nome": "Golpes Arcanos (2 combinações)",
+        "descricao": "Você recebe uma combinação adicional de Golpes Arcanos (total de 2 combinações)."
+      },
+      {
+        "nivel": 6,
+        "nome": "Sempre Armado",
+        "descricao": "A partir do 6º nível, como uma ação padrão, você pode criar uma arma mágica que saiba usar, ao custo de 2 PM por +1 de bônus (mínimo de 2 PM por +1 de bônus e máximo de 20 PM por +10). Por exemplo, você pode criar uma espada longa +2 gastando 4 PM, um machado de batalha anárquico +3 gastando 10 PM e assim por diante. Armas de disparo surgem com vinte projéteis. A arma tem uma aparência óbvia fantasmagórica, sendo translúcida e irradiando um tênue brilho da cor de seu elemento. Ela desaparece após um minuto."
+      },
+      {
+        "nivel": 8,
+        "nome": "Golpes Arcanos (3 combinações)",
+        "descricao": "Você recebe uma combinação adicional de Golpes Arcanos (total de 3 combinações)."
+      },
+      {
+        "nivel": 10,
+        "nome": "Magia Crítica",
+        "descricao": "A partir do 10º nível, sempre que o mago de combate lançar uma magia que possa causar dano, ele deve rolar 1d20. Caso obtenha um resultado 20, o dano é duplicado — essencialmente, é como se todas as suas magias capazes de causar dano pudessem obter acertos críticos. Inimigos normalmente imunes a acertos críticos também são imunes a esse dano extra. Por exemplo, um mago de combate que lance uma bola de fogo deve rolar 1d20. Com um resultado de 1 a 19, nada de especial acontece. Mas com um resultado 20, o dano da bola de fogo é duplicado. Magias de área ou que afetem vários oponentes têm direito a apenas uma rolagem, que vale para todos os alvos. O mago de combate pode adquirir o talento Acerto Crítico Aprimorado (magia) para afetar esta habilidade."
       }
     ],
-    "pmInicial": "1 + mod. Inteligência"
+    "pmInicial": "0"
   },
   {
     "id": "teurgista_mistico",
@@ -9273,64 +9293,64 @@
     "id": "samurai_executor",
     "nome": "Samurai Executor",
     "tipo": "Prestigio",
-    "pvInicial": 20,
+    "pvInicial": 0,
     "pvPorNivel": 5,
     "pmPorNivel": 0,
     "bba": "1 por nível (total)",
-    "preRequisitos": "BBA +5, Treinado em Diplomacia e Intimidação 8 graduações, talentos Diligente, Foco em Arma (katana) e Trespassar.",
-    "proficiencias": "Nenhuma proficiência adicional.",
-    "descricao": "Mestre da arte de tirar a vida de condenados à morte com precisão absoluta e golpe único e certeiro em Tamu-ra, sem hesitação na hora crucial.",
+    "preRequisitos": "BBA +5. Perícias: treinado em Diplomacia, Intimidação 8 graduações. Talentos: Diligente, Foco em Arma (Katana), Trespassar.",
+    "proficiencias": "",
+    "descricao": "",
     "livroFonte": "Guia da Trilogia",
     "habilidades": [
       {
         "nivel": 1,
         "nome": "Espadas Ancestrais",
-        "descricao": "Níveis de samurai executor acumulam-se com níveis de samurai para a habilidade de classe espadas ancestrais."
+        "descricao": "Os níveis de samurai executor acumulam-se com os níveis de samurai para a habilidade de classe espadas ancestrais."
       },
       {
         "nivel": 1,
-        "nome": "Golpe de Execução",
-        "descricao": "Como ação padrão, desfere ataque corpo a corpo com +4 na jogada de ataque e bônus de dano igual ao seu nível nesta classe (não afeta criaturas imunes a acertos críticos)."
+        "nome": "Golpe de Execução (bônus de ataque e dano)",
+        "descricao": "Como uma ação padrão, o samurai executor pode fazer um ataque corpo-a-corpo com um bônus de +4 nas jogadas de ataque e um bônus de dano igual ao seu nível nessa classe. O golpe de execução não funciona em criaturas imunes a acertos críticos.\nA partir do 4º nível, quando o samurai executor usa esta habilidade sua margem de ameaça aumenta em 1 (este aumento se acumula com outros aumentos na margem de ameaça, como o talento acerto crítico aprimorado ou a magia lâmina afiada).\nA partir do 7º nível, quando o samurai executor usa esta habilidade, seu multiplicador de crítico aumenta em 1.\nNo 10º nível, o golpe de execução passa a ser considerado uma ação de movimento. Assim, o samurai executor pode realizar dois golpes de execução por rodada (sem nenhuma penalidade na sua jogada de ataque)."
       },
       {
         "nivel": 2,
-        "nome": "Sem Mente (Ação de Movimento)",
-        "descricao": "Como ação de movimento, atinge estado de mente vazia fazendo teste de Vontade: 15-19 (+1d6 dano), 20-24 (+2d6), 25-29 (+3d6), 30-34 (+4d6), 35+ (+5d6) nas jogadas de dano corpo a corpo da rodada."
+        "nome": "Sem Mente (ação de movimento)",
+        "descricao": "A partir do 2º nível, o samurai executor pode fazer um teste de Vontade como uma ação de movimento. De acordo com o resultado do teste, recebe um bônus nas jogadas de dano corpo-a-corpo realizadas na mesma rodada. No 8º nível, usar esta habilidade passa a ser uma ação livre (mas o samurai pode fazer apenas um teste por rodada). Se o samurai executor fizer qualquer coisa durante a rodada exceto mover-se e atacar, ocupa sua mente com futilidades, e perde o bônus:\n• 14 ou menos: Nenhum (teste falho)\n• 15 a 19: +1d6\n• 20 a 24: +2d6\n• 25 a 29: +3d6\n• 30 a 34: +4d6\n• 35 ou mais: +5d6"
       },
       {
         "nivel": 3,
-        "nome": "Aura de Morte (-1)",
-        "descricao": "Oponentes em um raio de 3m sofrem penalidade de -1 em jogadas de ataque."
+        "nome": "Aura da Morte (-1)",
+        "descricao": "A partir do 3º nível, todos os oponentes em um raio de 3m do samurai executor sofrem uma penalidade de -1 nas suas jogadas de ataque. No 6º nível, essa penalidade aumenta para -2, e no 9º nível, para -3."
       },
       {
         "nivel": 4,
-        "nome": "Golpe de Execução Aprimorado (Margem)",
-        "descricao": "Ao usar Golpe de Execução, sua margem de ameaça de acerto crítico aumenta em +1 (acumula com Acerto Crítico Aprimorado e lâmina afiada)."
+        "nome": "Golpe de Execução (margem)",
+        "descricao": "A partir do 4º nível, quando o samurai executor usa Golpe de Execução, sua margem de ameaça aumenta em 1 (cumulativo com outros aumentos na margem de ameaça, como o talento Acerto Crítico Aprimorado ou a magia lâmina afiada)."
       },
       {
         "nivel": 6,
-        "nome": "Aura de Morte (-2)",
-        "descricao": "A penalidade da aura de morte aumenta para -2 nas jogadas de ataque dos inimigos a até 3m."
+        "nome": "Aura da Morte (-2)",
+        "descricao": "A penalidade nas jogadas de ataque dos oponentes em um raio de 3m aumenta para -2."
       },
       {
         "nivel": 7,
-        "nome": "Golpe de Execução Letal (Multiplicador)",
-        "descricao": "Ao usar Golpe de Execução, seu multiplicador de acerto crítico aumenta em +1 (ex.: x2 passa a x3, x3 passa a x4)."
+        "nome": "Golpe de Execução (multiplicador)",
+        "descricao": "A partir do 7º nível, quando o samurai executor usa Golpe de Execução, seu multiplicador de crítico aumenta em 1."
       },
       {
         "nivel": 8,
-        "nome": "Sem Mente (Ação Livre)",
-        "descricao": "Atingir o estado de Sem Mente passa a ser uma ação livre (uma vez por rodada)."
+        "nome": "Sem Mente (ação livre)",
+        "descricao": "No 8º nível, usar a habilidade Sem Mente passa a ser uma ação livre (mas o samurai pode fazer apenas um teste por rodada)."
       },
       {
         "nivel": 9,
-        "nome": "Aura de Morte (-3)",
-        "descricao": "A penalidade da aura de morte aumenta para -3 nas jogadas de ataque dos inimigos a até 3m."
+        "nome": "Aura da Morte (-3)",
+        "descricao": "A penalidade nas jogadas de ataque dos oponentes em um raio de 3m aumenta para -3."
       },
       {
         "nivel": 10,
-        "nome": "Golpe de Execução de Movimento",
-        "descricao": "Golpe de Execução passa a ser uma ação de movimento, permitindo desferir dois golpes de execução na mesma rodada sem penalidades."
+        "nome": "Golpe de Execução (movimento)",
+        "descricao": "No 10º nível, o Golpe de Execução passa a ser considerado uma ação de movimento. Assim, o samurai executor pode realizar dois golpes de execução por rodada (sem nenhuma penalidade na sua jogada de ataque)."
       }
     ],
     "pmInicial": "0"
@@ -9339,140 +9359,180 @@
     "id": "bruxo_da_tormenta",
     "nome": "Bruxo da Tormenta",
     "tipo": "Prestigio",
-    "pvInicial": 10,
+    "pvInicial": 0,
     "pvPorNivel": 2,
-    "pmPorNivel": 4,
+    "pmPorNivel": 3,
     "bba": "1/2 por nível (baixo)",
-    "preRequisitos": "Treinado em Conhecimento (arcano) e Conhecimento (Tormenta), dois talentos da Tormenta, capacidade de lançar magias arcanas de 4º nível, contato direto com a corrupção da Tormenta.",
-    "proficiencias": "Nenhuma proficiência adicional.",
-    "descricao": "Conjurador que traiu sua própria realidade aliando-se aos invasores lefeu, distorcendo e corrompendo a magia arcana em paródias grotescas da Anticriação.",
+    "preRequisitos": "Perícias: treinado em Conhecimento (arcano) e Conhecimento (realidade aberrante). Talentos: pelo menos dois talentos aberrantes. Magias: capacidade de lançar magias arcanas de 4º nível. Especial: deve ter contato com uma criatura da realidade aberrante poderosa ou outro tipo de corrupção.",
+    "proficiencias": "",
+    "descricao": "",
     "livroFonte": "Guia da Trilogia",
     "habilidades": [
       {
         "nivel": 1,
-        "nome": "Conjurador Rubro: Magia Sem Gestos",
-        "descricao": "Lança Momento de Tormenta à vontade gastando apenas PMs normais. Sempre que lança esta magia, aplica o talento Magia sem Gestos sem custo adicional de PM."
+        "nome": "Magias",
+        "descricao": "Níveis de bruxo das aberrações se acumulam com níveis numa classe conjuradora arcana que o personagem já possua para propósitos de magias conhecidas e PM."
+      },
+      {
+        "nivel": 1,
+        "nome": "Conjurador Rubro (Magia sem Gestos)",
+        "descricao": "O bruxo das aberrações começa a dominar sua maior arma, a magia tempestade aberrante, sendo capaz de lançá-la à vontade, apenas gastando os PM necessários. Além disso, no 1º nível, sempre que lança esta magia, ela está sob efeito do talento Magia sem Gestos. No 3º nível, de Magia Silenciosa. No 5º nível, de Estender Magia. No 7º nível, de Ampliar Magia. No 9º nível, de Maximizar Magia. Por fim, no 10º nível, tempestade aberrante estará sob efeito de Acelerar Magia. Estes efeitos são cumulativos e não custam PM adicionais."
       },
       {
         "nivel": 1,
         "nome": "Convite à Corrupção",
-        "descricao": "Pode adquirir talentos da Tormenta perdendo apenas metade dos pontos de Carisma normais (1 ponto de Carisma para cada dois talentos)."
+        "descricao": "Os mestres do bruxo tornam a corrupção cada vez mais atraente. O bruxo das aberrações pode adquirir talentos aberrantes perdendo apenas metade dos pontos de Carisma (um ponto para cada dois talentos)."
       },
       {
         "nivel": 1,
         "nome": "Sacrifício",
-        "descricao": "Marca-se fisicamente com aura corrupta da Anticriação. Falha automaticamente em todos os testes de perícia baseados em Carisma contra criaturas artonianas normais."
+        "descricao": "O bruxo das aberrações deve entregar algo de si mesmo para os invasores. Ele é marcado como servo, adquirindo alguma deformidade física, algum tipo de loucura macabra ou mesmo uma aura corrupta ao seu redor. Passa a falhar automaticamente em todos os testes de Carisma, exceto quando trata com criaturas da realidade aberrante."
       },
       {
         "nivel": 2,
         "nome": "Involução",
-        "descricao": "Abandona sua raça de nascimento; perde habilidades raciais originais e ganha traços de lefeu, passando a ser considerado do tipo Monstro."
+        "descricao": "Ao ter contato tão íntimo com a realidade aberrante, o bruxo abandona sua própria raça. No 2º nível, se não for um meio-aberrante, perde todas as habilidades raciais, adquirindo em vez disso as habilidades raciais dos meio-aberrantes. Seu tipo passa a ser considerado Monstro."
       },
       {
         "nivel": 3,
         "nome": "Acostumado ao Horror",
-        "descricao": "Torna-se imune a todos os efeitos de insanidade da Tormenta e Conjurador Rubro passa a aplicar Magia Silenciosa automaticamente."
+        "descricao": "No 3º nível, o bruxo das aberrações aprende a conviver com seus mestres. Ele se torna imune a efeitos de insanidade."
+      },
+      {
+        "nivel": 3,
+        "nome": "Conjurador Rubro (Magia Silenciosa)",
+        "descricao": "Sempre que lança tempestade aberrante, ela também está sob efeito do talento Magia Silenciosa, cumulativamente e sem custo adicional em PM."
       },
       {
         "nivel": 4,
         "nome": "Presentes Sinistros",
-        "descricao": "Recebe um talento da Tormenta adicional à sua escolha sem perda de Carisma (recebe outro no 8º nível)."
+        "descricao": "No 4º nível, o bruxo recebe um talento aberrante. No 8º nível, recebe mais um. Estes talentos provocam, ao todo, a perda de apenas 1 ponto de Carisma (de acordo com a habilidade convite à corrupção)."
       },
       {
         "nivel": 5,
-        "nome": "Conjurador Rubro: Estender Magia",
-        "descricao": "Momento de Tormenta recebe os benefícios do talento Estender Magia sem custo adicional."
+        "nome": "Conjurador Rubro (Estender Magia)",
+        "descricao": "Sempre que lança tempestade aberrante, ela também está sob efeito do talento Estender Magia, cumulativamente e sem custo adicional em PM."
       },
       {
         "nivel": 6,
         "nome": "Autofagia",
-        "descricao": "Pode infligir a si mesmo penalidade de -1 em um atributo como ação livre para receber imediatamente 10 PM extras (regenera 1 ponto de penalidade por dia)."
+        "descricao": "O bruxo das aberrações destrói a si mesmo para servir a seus senhores. A partir do 6º nível, pode, como uma ação de movimento, sofrer -1 de penalidade temporária em qualquer habilidade. Esta penalidade se converte em 10 PM, que podem ser usados livremente, até o máximo de PM que o bruxo possui normalmente. O bruxo das aberrações pode fazer esse sacrifício quantas vezes quiser, mas apenas uma vez por rodada. As penalidades desaparecem à taxa de 1 ponto por dia. Quando uma penalidade desaparece, os PM vindos dela também se esvaem."
       },
       {
         "nivel": 7,
-        "nome": "Conjurador Rubro: Ampliar Magia",
-        "descricao": "Momento de Tormenta recebe os benefícios do talento Ampliar Magia sem custo adicional."
+        "nome": "Conjurador Rubro (Ampliar Magia)",
+        "descricao": "Sempre que lança tempestade aberrante, ela também está sob efeito do talento Ampliar Magia, cumulativamente e sem custo adicional em PM."
+      },
+      {
+        "nivel": 8,
+        "nome": "Presentes Sinistros",
+        "descricao": "Recebe mais um talento aberrante (os talentos recebidos no 4º e 8º níveis provocam, ao todo, a perda de apenas 1 ponto de Carisma, de acordo com a habilidade convite à corrupção)."
       },
       {
         "nivel": 9,
-        "nome": "Conjurador Rubro: Maximizar Magia",
-        "descricao": "Momento de Tormenta recebe os benefícios do talento Maximizar Magia sem custo adicional."
+        "nome": "Conjurador Rubro (Maximizar Magia)",
+        "descricao": "Sempre que lança tempestade aberrante, ela também está sob efeito do talento Maximizar Magia, cumulativamente e sem custo adicional em PM."
       },
       {
         "nivel": 10,
-        "nome": "Lar Rubro & Acelerar Magia",
-        "descricao": "Não sofre nenhuma penalidade por estar em área de Tormenta ou na Anticriação, torna-se imune ao dano de matéria vermelha e Momento de Tormenta recebe Acelerar Magia gratuitamente."
+        "nome": "Conjurador Rubro (Acelerar Magia)",
+        "descricao": "Sempre que lança tempestade aberrante, ela também está sob efeito do talento Acelerar Magia, cumulativamente e sem custo adicional em PM."
+      },
+      {
+        "nivel": 10,
+        "nome": "Lar Rubro",
+        "descricao": "Ao alcançar o 10º nível, o bruxo das aberrações não sofre nenhuma penalidade por estar em uma área de realidade aberrante. Torna-se imune a todo dano de matéria vermelha, e nenhum fenômeno em uma área de realidade aberrante pode prejudicá-lo. Em geral, bruxos das aberrações com este poder contam com um covil dentro de territórios de realidade aberrante ou com o modelo estrutura aberrante."
       }
     ],
-    "pmInicial": "Conforme classe conjuradora prévia (+4 PM/nível)"
+    "pmInicial": "0"
   },
   {
     "id": "cavaleiro_da_luz",
     "nome": "Cavaleiro da Luz",
     "tipo": "Prestigio",
-    "pvInicial": 20,
+    "pvInicial": 0,
     "pvPorNivel": 5,
     "pmPorNivel": 0,
     "bba": "1 por nível (total)",
-    "preRequisitos": "BBA +5, Treinado em Cavalgar, Conhecimento (nobreza) e Diplomacia, talentos Combate Montado e Foco em Armadura (pesada), Tendência Leal, seguir obrigações de Khalmyr (proibido usar itens arcanos).",
-    "proficiencias": "Todas as armas marciais, todas as armaduras e escudos.",
-    "descricao": "Membro da venerável Ordem da Luz em Bielefeld. Guerreiro nobre e honrado montado em corcel magnífico, dedicado à justiça de Khalmyr e à retidão absoluta.",
+    "preRequisitos": "BBA +5. Perícias: treinado em Cavalgar, Conhecimento (nobreza) e Diplomacia. Talentos: Combate Montado, Foco em Armadura (pesada). Tendência: qualquer Leal. Especial: deve integrar a Ordem da Luz e seguir as obrigações e restrições da Divindade da Justiça — jamais desobedecer às ordens de um superior, jamais ignorar um pedido de socorro e jamais possuir ou utilizar itens mágicos de natureza arcana.",
+    "proficiencias": "",
+    "descricao": "",
     "livroFonte": "Guia da Trilogia",
     "habilidades": [
       {
         "nivel": 1,
         "nome": "Ataque Subjugante (1/dia)",
-        "descricao": "Ao acertar ataque corpo a corpo, alvo faz teste de Vontade (CD 10 + nível na classe + mod. Car) ou fica subjugado (-4 CA, incapaz de realizar ações) por 1 rodada. Ganha novos usos nos níveis 3, 5, 7 e 9."
+        "descricao": "O poderio e tradição da Ordem da Luz são materializados na espada do cavaleiro. Uma vez por dia, você pode subjugar uma criatura através de um ataque corpo-a-corpo. Se você acertar o ataque, a criatura deve ser bem-sucedida em um teste de Vontade (CD 10 + seu nível de classe + mod. Car) ou ficará subjugada (incapaz de realizar ações, -4 na CA) por uma rodada. No 3º nível, e a cada dois níveis seguintes, você recebe um uso diário adicional."
       },
       {
         "nivel": 1,
         "nome": "Etiqueta",
-        "descricao": "Soma nível da classe em Conhecimento (nobreza) e pode rerrolar 1 teste de Diplomacia por dia ficando com o segundo resultado."
+        "descricao": "Nos últimos anos a política se tornou uma das forças motrizes da Ordem da Luz. Atualmente, alguns cavaleiros passam mais tempo nos salões de baile do que nos pátios de treinamento... Você soma seu nível de classe em seus testes de Conhecimento (nobreza). Além disso, uma vez por dia você pode repetir um teste de Diplomacia que tenha acabado de fazer. Você deve aceitar o novo resultado, mesmo que seja pior que o original."
       },
       {
         "nivel": 1,
         "nome": "Montaria Especial",
-        "descricao": "Recebe montaria de guerra especial com armadura pesada; níveis de cavaleiro da Luz acumulam-se com níveis de paladino para montaria sagrada."
+        "descricao": "Um cavaleiro não é nada sem seu corcel. No 1º nível, você recebe uma montaria especial, que funciona exatamente como a habilidade de classe montaria sagrada do paladino."
       },
       {
         "nivel": 2,
         "nome": "Alcunha",
-        "descricao": "Como ação padrão, apresenta-se com sua alcunha ou título célebre gerando efeito de hipnotismo, medo ou sugestão (CD 10 + nível + Car) 1/dia."
+        "descricao": "A maioria dos cavaleiros é conhecida por alguma alcunha ou apelido — como \"o Jovem Ciclone\", \"o Cavaleiro da Nuvem Negra\" ou \"o Paquiderme Galante\". A partir do 2º nível, você pode se apresentar com esta alcunha para gerar um efeito de hipnotismo, medo ou sugestão. Usar esta habilidade é uma ação padrão, e ela pode ser usada uma vez por dia. A CD é igual a 10 + seu nível de classe + mod. Car."
       },
       {
         "nivel": 3,
-        "nome": "Estandarte (Ponto de Ação)",
-        "descricao": "Ao empunhar estandarte com brasão, você e aliados a até 9m recebem 1 ponto de ação extra no início de cada combate."
+        "nome": "Ataque Subjugante (2/dia)",
+        "descricao": "Você recebe um uso diário adicional de Ataque Subjugante (2/dia)."
+      },
+      {
+        "nivel": 3,
+        "nome": "Estandarte (ponto de ação)",
+        "descricao": "Ao angariar renome e poder, um cavaleiro da Luz recebe o direito de usar um estandarte com um brasão. A partir do 3º nível, você e todos os aliados a até 9m recebem um ponto de ação no início de cada combate. Caso não seja usado até o final do combate, este ponto de ação é perdido. No 6º nível, o estandarte atrai devoção. Você recebe o talento Liderança. A partir do 9º nível, o estandarte é um ícone. Uma vez por dia, como uma ação livre, você pode gerar um efeito igual ao da magia heroísmo maior em você e todos os aliados a até 9m. O efeito dura até o fim do combate. Todas essas habilidades só funcionam se você estiver com seu estandarte, e se ele estiver sendo visto por seus aliados."
       },
       {
         "nivel": 4,
         "nome": "Força da Honra",
-        "descricao": "Como ação livre, ganha bônus de +2 nas jogadas de ataque e dano por um número de rodadas igual a 5 + mod. Carisma."
+        "descricao": "A partir do 4º nível, um cavaleiro da Luz tira força de seu estrito código de conduta. Uma vez por dia, como uma ação livre, ele pode ganhar um bônus de +2 nas jogadas de ataque e dano. Esta habilidade dura um número de rodadas igual a 5 + seu modificador de Carisma."
       },
       {
         "nivel": 5,
-        "nome": "Chamado às Armas",
-        "descricao": "Recebe bônus adicional de +2 nas jogadas de ataque e dano quando realiza uma investida (+4 total na investida)."
+        "nome": "Ataque Subjugante (3/dia)",
+        "descricao": "Você recebe um uso diário adicional de Ataque Subjugante (3/dia)."
       },
       {
         "nivel": 6,
-        "nome": "Estandarte da Liderança",
-        "descricao": "Recebe o talento Liderança como talento adicional sob a bandeira da Ordem da Luz."
+        "nome": "Chamado às Armas",
+        "descricao": "A partir do 6º nível, um cavaleiro da Luz recebe um bônus de +2 em ataque e dano quando faz uma investida (para um total de +4 nas jogadas de ataque e +2 nas jogadas de dano)."
+      },
+      {
+        "nivel": 6,
+        "nome": "Estandarte (Liderança)",
+        "descricao": "No 6º nível, o estandarte atrai devoção. Você recebe o talento Liderança (apenas enquanto estiver com seu estandarte e ele estiver sendo visto por seus aliados)."
+      },
+      {
+        "nivel": 7,
+        "nome": "Ataque Subjugante (4/dia)",
+        "descricao": "Você recebe um uso diário adicional de Ataque Subjugante (4/dia)."
       },
       {
         "nivel": 8,
         "nome": "Poder da Honra",
-        "descricao": "O bônus de Força da Honra aumenta para +4 nas jogadas de ataque e dano corpo a corpo."
+        "descricao": "A partir do 8º nível, os bônus que um cavaleiro da Luz recebe ao usar a habilidade força da honra dobram (+4 nas jogadas de ataque e dano corpo-a-corpo)."
       },
       {
         "nivel": 9,
-        "nome": "Estandarte do Heroísmo Maior",
-        "descricao": "Uma vez por dia como ação livre, gera efeito da magia Heroísmo Maior em você e em todos os aliados a até 9m até o fim do combate."
+        "nome": "Ataque Subjugante (5/dia)",
+        "descricao": "Você recebe um uso diário adicional de Ataque Subjugante (5/dia)."
+      },
+      {
+        "nivel": 9,
+        "nome": "Estandarte (heroísmo maior)",
+        "descricao": "A partir do 9º nível, o estandarte é um ícone. Uma vez por dia, como uma ação livre, você pode gerar um efeito igual ao da magia heroísmo maior em você e todos os aliados a até 9m. O efeito dura até o fim do combate (apenas enquanto estiver com seu estandarte e ele estiver sendo visto por seus aliados)."
       },
       {
         "nivel": 10,
         "nome": "Armadura da Integridade",
-        "descricao": "Vestindo armadura pesada, recebe bônus de +2 na CA e 50% de chance de ignorar completamente acertos críticos."
+        "descricao": "No 10º nível, um cavaleiro da Luz que esteja usando armadura pesada recebe um bônus de +2 na classe de armadura e tem 50% de chance de ignorar acertos críticos."
       }
     ],
     "pmInicial": "0"
@@ -9481,54 +9541,79 @@
     "id": "mestre_armeiro",
     "nome": "Mestre Armeiro",
     "tipo": "Prestigio",
-    "pvInicial": 16,
+    "pvInicial": 0,
     "pvPorNivel": 4,
     "pmPorNivel": 0,
     "bba": "3/4 por nível (médio)",
-    "preRequisitos": "BBA +4, Ofício (armeiro) 8 graduações, talentos Criar Obra-Prima e Foco em Arma (qualquer).",
-    "proficiencias": "Armas de fogo (pistola e mosquete) e proficiência com armas fabricadas.",
-    "descricao": "Artífice bélico e cientista de vanguarda que compreende a física e o metal por trás de cada lâmina e arma de fogo, aplicando inovações mecânicas revolucionárias.",
+    "preRequisitos": "BBA +4. Perícias: Ofício (armeiro) 8 graduações. Talentos: Criar Obra-Prima, Foco em Arma (qualquer).",
+    "proficiencias": "",
+    "descricao": "",
     "livroFonte": "Guia da Trilogia",
     "habilidades": [
       {
         "nivel": 1,
         "nome": "Prata da Casa",
-        "descricao": "Pode forjar qualquer arma que saiba usar em apenas um dia por 1/3 do preço; armas que você mesmo fabricou recebem +1 de bônus no ataque."
+        "descricao": "Ao adquirir esta classe de prestígio, você se livra das armas que já possui (\"Velharias malfeitas!\") e fabrica suas próprias. Com um dia de trabalho, pode fabricar qualquer arma que saiba usar, sem necessidade de teste de perícia, mas ainda pagando um terço do preço do item. Além disso, recebe um bônus de +1 nas jogadas de ataque com armas que tenha fabricado."
       },
       {
         "nivel": 2,
         "nome": "É Assim que se Faz",
-        "descricao": "Ganha um talento de combate adicional que pode ser utilizado exclusivamente com armas que tenha fabricado (ganha novo talento no 6º e 10º)."
+        "descricao": "Você sabe usar seus produtos melhor do que ninguém, recebendo um talento de combate no 2º nível (e novamente no 6º e 10º). Entretanto, só pode usar este talento com armas que tenha fabricado."
       },
       {
         "nivel": 3,
-        "nome": "Inovação Tecnológica (1 Melhoria)",
-        "descricao": "Pode aplicar melhorias avançadas em armas (Dano adicional, Leve, Precisa, Recarga rápida, Trava de segurança, Mira telescópica, Explosiva, Truque, Giratória ou Acessibilidade). Adiciona novas melhorias nos níveis 5, 7 e 9."
+        "nome": "Inovação Tecnológica (1 melhoria)",
+        "descricao": "Insatisfeito com suas próprias armas e as de seus companheiros, você passa a melhorá-las. Implementar uma melhoria exige um dia de trabalho, um teste de Ofício (armeiro) e um gasto em TO. Em caso de falha no teste, você não implementa a melhoria, mas perde os TO. No 3º nível, você pode implementar apenas uma melhoria por arma. A cada 2 níveis, pode implementar uma melhoria extra (duas melhorias no 5º nível, três no 7º e quatro no 9º):\n• Dano adicional: usando materiais mais pesados ou munição especial, a arma causa dano como uma categoria de tamanho acima. CD: 25. Custo: 1.000 TO.\n• Leve: a arma passa a ser considerada uma categoria de tamanho menor, embora continue causando o mesmo dano. CD: 25. Custo: 1.000 TO.\n• Precisa: a arma fornece um bônus de +2 nas jogadas de ataque. CD: 25. Custo: 1.000 TO.\n• Recarga rápida: apenas para armas de disparo. A ação necessária para recarregar a arma diminui em uma categoria — de ação completa para padrão, de ação padrão para movimento, de ação de movimento para livre. CD: 25. Custo: 1.000 TO.\n• Trava de segurança: a arma recusa-se a funcionar com qualquer um além do(s) usuário(s) designado(s). CD: 25. Custo: 1.000 TO.\n• Amigável ao usuário: a arma não exige qualquer talento para ser usada. CD: 30. Custo: 2.000 TO.\n• Mira telescópica: apenas para armas de ataque à distância. O alcance da arma dobra, e o usuário pode usar ataque furtivo a qualquer distância. CD: 30. Custo: 2.000 TO.\n• Explosiva: a arma causa dano em uma área de 3m de raio. Criaturas na área têm direito a um teste de Reflexos (CD 10 + metade do nível do usuário + mod. Int do mestre armeiro) para reduzir o dano à metade. Uma criatura atingida diretamente pela arma não tem direito a esse teste. Pode ser aplicado a armas de corpo-a-corpo — mas nesse caso o usuário também sofre o dano! CD: 35. Custo: 5.000 TO.\n• Truque: através de uma miríade de aparatos, você melhora o desempenho da arma. Usando a arma, o usuário tem acesso a um talento de combate com até um pré-requisito. Você pode adicionar mais talentos (através de novas aplicações desta melhoria), desde que a arma cumpra seus pré-requisitos. CD: 40. Custo: 10.000 TO.\n• Giratória: o usuário pode fazer dois ataques adicionais com a arma. Se fizer isso, todos seus ataques na rodada sofrem uma penalidade de -5. CD: 45. Custo: 20.000 TO.\n• Acessibilidade: os armeiros não toleram que certos efeitos estejam disponíveis apenas para quem se enche de itens mágicos. A arma recebe um efeito igual a um bônus mágico de +1 a +5 (um bônus numérico ou um efeito equivalente). A arma não é mágica, e não conta contra o limite de itens mágicos que um personagem pode usar. CD: 30 (bônus equivalente a +1), 35 (+2), 40 (+3), 45 (+4), 50 (+5). Custo: 2.000 TO (bônus equivalente a +1), 5.000 TO (+2), 10.000 TO (+3), 20.000 TO (+4) e 50.000 TO (+5)."
       },
       {
         "nivel": 4,
         "nome": "Profissional Completo",
-        "descricao": "Pode usar seu bônus de perícia em Ofício (armeiro) no lugar do bônus de ataque normal para atacar com armas criadas por você (1 + Int vezes/dia)."
+        "descricao": "Você não depende de treinamento de combate para lutar, contando com seu conhecimento e olho de artesão. A partir do 4º nível, pode usar seu bônus de Ofício (armeiro) no lugar de seu bônus de ataque para atacar com quaisquer armas que tenha criado ou alterado. Você pode usar esta habilidade um número de vezes por dia igual a 1 + mod. Int."
       },
       {
         "nivel": 5,
         "nome": "Arma de Estimação",
-        "descricao": "Pode conceder 1 nível de uma classe básica a uma de suas armas (ex: ataque furtivo de ladino, inimigo predileto de ranger ou fúria de bárbaro à arma)."
+        "descricao": "Ao chegar ao 5º nível, você passa a tratar suas armas como se elas fossem seus bichos de estimação ou seus filhos! Sempre que você subir de nível (incluindo aquele em que recebeu esta habilidade), pode conceder um nível de qualquer classe básica a uma de suas armas. A arma recebe todas as habilidades de classe correspondentes (mas não outras características, como pontos de vida, bônus base de ataque, etc.). Assim, você pode conferir a uma pistola níveis de ladino, dando à arma a habilidade ataque furtivo, ou a uma espada níveis de ranger, com a habilidade inimigo predileto. Você pode usar essas habilidades como se fossem suas enquanto estiver usando a arma. Use suas próprias habilidades básicas (For, Des, Con, Int, Sab, Car) para calcular PM e CD de resistência de habilidades de classe da arma. Quando sobe de nível, pode continuar a progressão da arma na mesma classe, mudar para uma classe diferente ou conceder um nível a outra arma. Caso você possua níveis na classe que concedeu à arma, os níveis se acumulam. Apenas você conhece os segredos da arma; ela não funciona com nenhum outro personagem."
+      },
+      {
+        "nivel": 5,
+        "nome": "Inovação Tecnológica (2 melhorias)",
+        "descricao": "Você passa a poder implementar até duas melhorias por arma com Inovação Tecnológica."
+      },
+      {
+        "nivel": 6,
+        "nome": "É Assim que se Faz",
+        "descricao": "Recebe um talento de combate adicional (que só pode ser usado com armas que você tenha fabricado)."
       },
       {
         "nivel": 7,
         "nome": "Improviso Versátil",
-        "descricao": "Pode aplicar uma inovação tecnológica como ação completa sem custo em TO com duração de 1 minuto."
+        "descricao": "No 7º nível, você aprende a fazer modificações rápidas para qualquer situação. Você pode usar a habilidade inovação tecnológica com uma ação completa e sem custo algum (mas ainda deve ser bem-sucedido no teste de perícia). Contudo, as modificações duram apenas um minuto."
+      },
+      {
+        "nivel": 7,
+        "nome": "Inovação Tecnológica (3 melhorias)",
+        "descricao": "Você passa a poder implementar até três melhorias por arma com Inovação Tecnológica."
       },
       {
         "nivel": 8,
         "nome": "Cinto de Utilidades",
-        "descricao": "Uma vez por dia, pode acionar um dispositivo que simula qualquer magia arcana ou divina de até 5º nível."
+        "descricao": "Você tem um arsenal aparentemente inesgotável. A partir do 8º nível, pode usar um efeito idêntico a qualquer magia arcana ou divina de até 5º nível, uma vez por dia."
+      },
+      {
+        "nivel": 9,
+        "nome": "Inovação Tecnológica (4 melhorias)",
+        "descricao": "Você passa a poder implementar até quatro melhorias por arma com Inovação Tecnológica."
+      },
+      {
+        "nivel": 10,
+        "nome": "É Assim que se Faz",
+        "descricao": "Recebe um talento de combate adicional (que só pode ser usado com armas que você tenha fabricado)."
       },
       {
         "nivel": 10,
         "nome": "Nada Detém o Progresso",
-        "descricao": "Recebe +10 em testes de Ofício (armeiro) e o custo de aplicação de inovações tecnológicas permanentes é reduzido pela metade."
+        "descricao": "Ao alcançar o 10º nível, você está entre os melhores do mundo. Você recebe um bônus de +10 em testes de Ofício (armeiro) e pode usar a habilidade inovação tecnológica pagando metade do custo."
       }
     ],
     "pmInicial": "0"
@@ -9537,59 +9622,94 @@
     "id": "algoz_da_tormenta",
     "nome": "Algoz da Tormenta",
     "tipo": "Prestigio",
-    "pvInicial": 20,
+    "pvInicial": 0,
     "pvPorNivel": 5,
     "pmPorNivel": 0,
     "bba": "1 por nível (total)",
-    "preRequisitos": "BBA +5, Conhecimento (Tormenta) treinado, qualquer talento da Tormenta, Tendência qualquer Maligna, contato pacífico com um Lorde da Tormenta ou lefeu de alta casta.",
-    "proficiencias": "Todas as armas marciais, todas as armaduras e escudos.",
-    "descricao": "Guerreiro vil que aceitou a corrupção da Tempestade Rubra, canalizando matéria vermelha e comandando hordas de horrores alienígenas contra o próprio mundo natal.",
+    "preRequisitos": "BBA +5. Perícias: treinado em Conhecimento (Área de Realidade Aberrante). Talentos: qualquer talento aberrante. Tendência: qualquer Maligna. Especial: deve fazer contato pacífico com um Lorde ou criatura de alto nível da Realidade Aberrante.",
+    "proficiencias": "",
+    "descricao": "",
     "livroFonte": "Guia da Trilogia",
     "habilidades": [
       {
         "nivel": 1,
         "nome": "Anticarisma",
-        "descricao": "Não perde mais pontos de Carisma por adquirir talentos da Tormenta, e recupera quaisquer pontos perdidos anteriormente por este motivo."
+        "descricao": "O algoz da Tormenta não perde pontos de Carisma por adquirir talentos aberrantes, e recupera quaisquer pontos perdidos por este motivo."
       },
       {
         "nivel": 1,
         "nome": "Ataque Corrupto (+1d8)",
-        "descricao": "Seus ataques corpo a corpo ou à distância a até 9m causam +1d8 de dano de matéria vermelha contra criaturas artonianas (aumenta para +2d8 no 4º, +3d8 no 7º e +4d8 no 10º)."
+        "descricao": "Um algoz da Tormenta imbui seus golpes com força profana. No 1º nível, seus ataques corpo a corpo e à distância de até 9m causam 1d8 pontos de dano adicional de matéria vermelha contra criaturas que não sejam da realidade aberrante. O dano aumenta em +1d8 a cada 3 níveis (4º, 7º e 10º níveis)."
       },
       {
         "nivel": 2,
         "nome": "Aspecto da Corrupção",
-        "descricao": "Recebe um talento da Tormenta adicional ou uma característica de criatura lefeu (coordenação perfeita, imortalidade, imunidades). Ganha novo aspecto nos níveis 4, 6, 8 e 10."
+        "descricao": "No 2º nível, recebe um talento aberrante ou uma característica racial das criaturas aberrantes (coordenação perfeita, imortalidade, uma imunidade, insanidade aberrante, etc.) à sua escolha. A cada dois níveis seguintes, recebe um talento ou característica adicional."
       },
       {
         "nivel": 2,
         "nome": "Bênção da Insanidade",
-        "descricao": "Pode escolher tornar-se imune à insanidade da Tormenta ou receber bônus de +2 em uma habilidade sempre que sua insanidade aumentar de categoria."
+        "descricao": "Aquilo que pode destruir a mente das pessoas comuns apenas fortalece o algoz. No 2º nível, ele pode escolher entre tornar-se imune à habilidade insanidade aberrante ou receber a \"bênção\" dessa loucura. Caso escolha a bênção, continua sofrendo os efeitos normais de insanidade devido a insanidade aberrante, mas recebe +2 em uma habilidade à sua escolha sempre que sua categoria de insanidade aumentar (de suave para moderada, de moderada para severa, etc.)."
       },
       {
         "nivel": 3,
-        "nome": "Terrorismo (Abalado)",
-        "descricao": "Criaturas artonianas que vejam o algoz devem fazer teste de Vontade (CD 10 + nível + mod. Car) ou ficam abaladas por 1 minuto."
+        "nome": "Terrorismo (abalado)",
+        "descricao": "A simples presença do algoz da Tormenta é capaz de encher de pavor os corações das pessoas. A partir do 3º nível, qualquer criatura que não seja da Realidade Aberrante que veja o algoz deve fazer um teste de Vontade (CD 10 + nível de classe do algoz + mod. Carisma). Se falhar, fica abalada por um minuto. Se for bem-sucedida, fica imune a esta habilidade por um dia. No 7º nível, sempre que o algoz reduzir uma criatura a 0 ou menos PV, todos os aliados da criatura que vejam isso devem fazer um teste de Vontade (CD 10 + nível de classe do algoz + mod. Carisma). Em caso de falha, ficam apavorados."
+      },
+      {
+        "nivel": 4,
+        "nome": "Aspecto da Corrupção",
+        "descricao": "Recebe um talento aberrante ou uma característica racial das criaturas aberrantes adicional."
+      },
+      {
+        "nivel": 4,
+        "nome": "Ataque Corrupto (+2d8)",
+        "descricao": "O dano adicional de matéria vermelha do Ataque Corrupto aumenta para +2d8."
       },
       {
         "nivel": 5,
         "nome": "Escravo e Senhor",
-        "descricao": "Passa a comandar lefeu menores e criaturas com o modelo criatura da Tormenta com ND total somado de até o dobro do seu nível."
+        "descricao": "No 5º nível, o algoz passa a ser respeitado e obedecido pelas criaturas da realidade aberrante mais fracas. Ele recebe um ou mais servos da realidade aberrante (ou criaturas com o modelo criatura da realidade aberrante) com ND total igual ao dobro de seu nível de personagem."
+      },
+      {
+        "nivel": 6,
+        "nome": "Aspecto da Corrupção",
+        "descricao": "Recebe um talento aberrante ou uma característica racial das criaturas aberrantes adicional."
       },
       {
         "nivel": 7,
-        "nome": "Terrorismo (Apavorado)",
-        "descricao": "Sempre que reduzir um inimigo a 0 PV, aliados do derrotado que falharem em Vontade ficam apavorados."
+        "nome": "Ataque Corrupto (+3d8)",
+        "descricao": "O dano adicional de matéria vermelha do Ataque Corrupto aumenta para +3d8."
+      },
+      {
+        "nivel": 7,
+        "nome": "Terrorismo (apavorado)",
+        "descricao": "No 7º nível, sempre que o algoz reduzir uma criatura a 0 ou menos PV, todos os aliados da criatura que vejam isso devem fazer um teste de Vontade (CD 10 + nível de classe do algoz + mod. Carisma). Em caso de falha, ficam apavorados."
+      },
+      {
+        "nivel": 8,
+        "nome": "Aspecto da Corrupção",
+        "descricao": "Recebe um talento aberrante ou uma característica racial das criaturas aberrantes adicional."
       },
       {
         "nivel": 9,
         "nome": "Desprezo Profano",
-        "descricao": "Pode usar dissipar magia divina (nível igual ao do personagem) 3/dia e ganha bônus de +8 em testes de resistência contra magias divinas."
+        "descricao": "O algoz da Tormenta ri dos poderes dos deuses. A partir do 9º nível, pode usar um efeito idêntico a dissipar magia sobre qualquer magia divina, usando seu nível de personagem como nível de conjurador. Esta habilidade pode ser usada três vezes por dia. Além disso, o algoz recebe um bônus de +8 nos testes de resistência contra magias divinas."
+      },
+      {
+        "nivel": 10,
+        "nome": "Aspecto da Corrupção",
+        "descricao": "Recebe um talento aberrante ou uma característica racial das criaturas aberrantes adicional."
+      },
+      {
+        "nivel": 10,
+        "nome": "Ataque Corrupto (+4d8)",
+        "descricao": "O dano adicional de matéria vermelha do Ataque Corrupto aumenta para +4d8."
       },
       {
         "nivel": 10,
         "nome": "General Rubro",
-        "descricao": "Torna-se líder entre os invasores da Tormenta. Qualquer lefeu ou corrupto de menor nível deve passar em teste de Vontade (CD 20 + Car) para desobedecer suas ordens."
+        "descricao": "No 10º nível, o algoz da Tormenta é um líder entre as criaturas da realidade aberrante. Qualquer criatura da realidade aberrante ou criatura corrompida (com o modelo criatura da realidade aberrante ou com qualquer nível de corrupção) que tenha menos níveis que o algoz deve fazer um teste de Vontade (CD 20 + mod. Carisma) para evitar obedecer a suas ordens."
       }
     ],
     "pmInicial": "0"
@@ -9598,39 +9718,39 @@
     "id": "sedutor",
     "nome": "Sedutor",
     "tipo": "Prestigio",
-    "pvInicial": 12,
+    "pvInicial": 0,
     "pvPorNivel": 3,
     "pmPorNivel": 0,
     "bba": "3/4 por nível (médio)",
-    "preRequisitos": "Tendência qualquer não Leal, treinado em Conhecimento (qualquer) e Enganação, 4 graduações em Diplomacia e Intuição.",
-    "proficiencias": "Nenhuma proficiência adicional.",
-    "descricao": "Especialista nas artes da dinâmica social e técnicas de conquista que supera a timidez ou falta de beleza através de padrões comportamentais estudados conhecidos como 'o Método'.",
+    "preRequisitos": "Perícias: treinado em Conhecimento (qualquer) e Enganação, 4 graduações em Diplomacia e Intuição. Tendência: qualquer não-leal.",
+    "proficiencias": "",
+    "descricao": "",
     "livroFonte": "Guia da Trilogia",
     "habilidades": [
       {
         "nivel": 1,
         "nome": "Abertura",
-        "descricao": "Com algumas palavras e uma ação livre, melhora em um passo a atitude de uma pessoa (por exemplo, de Indiferente para Amistoso) sem teste de Diplomacia. Não pode ser usada em combate; funciona apenas com criaturas inteligentes (Int 3+) capazes de entendê-lo."
+        "descricao": "O sedutor pode, com algumas palavras e uma ação livre, melhorar em um passo a atitude de uma pessoa (por exemplo, de indiferente para amistoso) sem a necessidade de um teste de Diplomacia. Esta habilidade não pode ser usada em combate, e funciona apenas em criaturas inteligentes (Int 3 ou mais) que possam entender o sedutor."
       },
       {
         "nivel": 1,
         "nome": "Demonstração de Valor",
-        "descricao": "Sempre que faz um teste de Diplomacia ou Enganação, pode fazer um teste de Conhecimento (qualquer, CD 20) como ação livre. Se for bem-sucedido, recebe +4 no teste de Diplomacia ou Enganação."
+        "descricao": "Sempre que faz um teste de Diplomacia ou Enganação, o sedutor pode fazer um teste de Conhecimento (qualquer) (CD 20), como uma ação livre. Se for bem-sucedido, recebe um bônus de +4 no teste de Diplomacia ou Enganação."
       },
       {
         "nivel": 2,
         "nome": "O Método",
-        "descricao": "Passa a fazer testes de Adestrar Animais, Diplomacia, Enganação, Intimidação e Obter Informação substituindo Carisma por outra habilidade à sua escolha."
+        "descricao": "Chegando ao 2º nível, o sedutor passa a fazer testes de Adestrar Animais, Diplomacia, Enganação, Intimidação e Obter Informação substituindo Carisma por outra habilidade à sua escolha."
       },
       {
         "nivel": 2,
-        "nome": "Neg",
-        "descricao": "Uma vez por dia, pode transformar em sucesso uma falha em qualquer teste de Diplomacia ou Enganação ao usar comentários negativos calculados como iscas de atração."
+        "nome": "Dar a Volta por Cima",
+        "descricao": "No 2º nível, graças à lábia, o sedutor pode corrigir equívocos em conversas e conseguir a afeição da vítima. Graças a essa habilidade o sedutor pode, uma vez por dia, transformar em sucesso uma falha em qualquer teste de Diplomacia ou Enganação."
       },
       {
         "nivel": 3,
         "nome": "Mestre do Método",
-        "descricao": "Pode substituir Carisma pela habilidade básica escolhida para O Método no 2º nível para qualquer efeito baseado em Carisma (ex.: classe de armadura de swashbuckler ou conjuração de feiticeiro)."
+        "descricao": "O personagem pode substituir qualquer atributo básico escolhido pela habilidade escolhida para o Método no 3º nível, para qualquer efeito que normalmente usaria esse atributo. Por exemplo, um swashbuckler pode somar seu modificador de Força à sua Classe de Armadura, enquanto um feiticeiro pode conjurar suas magias baseadas em Destreza."
       }
     ],
     "pmInicial": "0"
@@ -11284,6 +11404,321 @@
         "nivel": 5,
         "nome": "Vida Dupla (+3)",
         "descricao": "O bônus em Enganação e Furtividade aumenta para +3."
+      }
+    ],
+    "pmInicial": "0"
+  },
+  {
+    "id": "escapista",
+    "nome": "Escapista",
+    "tipo": "Prestigio",
+    "pvInicial": 0,
+    "pvPorNivel": 3,
+    "pmPorNivel": 0,
+    "bba": "1/2 por nível (baixo)",
+    "preRequisitos": "Perícias: Enganação e Furtividade 9 graduações. Talentos: Aparência Inofensiva. Tendência: qualquer não Leal.",
+    "proficiencias": "",
+    "descricao": "",
+    "livroFonte": "Guia da Trilogia",
+    "habilidades": [
+      {
+        "nivel": 1,
+        "nome": "Camuflagem",
+        "descricao": "Você pode usar a perícia Furtividade para se esconder mesmo sem cobertura disponível."
+      },
+      {
+        "nivel": 1,
+        "nome": "Vantagem Secreta",
+        "descricao": "Todo escapista precisa de algum \"defeito\" muito evidente. Isso pode ser um ferimento permanente, uma categoria de idade (como criança ou velho) ou apenas algo muito incômodo (como uma roupa com guizos). Ao adquirir o 1º nível nesta classe de prestígio o escapista desconsidera quaisquer penalidades advindas de seu defeito. Se o escapista livrar-se do defeito, perde todas as habilidades de classe."
+      },
+      {
+        "nivel": 2,
+        "nome": "Fujão (testes de resistência)",
+        "descricao": "A partir do 2º nível, você pode substituir um teste de resistência por um teste de Furtividade um número de vezes por dia igual ao seu nível nesta classe. No 5º nível também pode usar esta habilidade para substituir sua CA quando for atacado."
+      },
+      {
+        "nivel": 2,
+        "nome": "Mão Leve",
+        "descricao": "Como uma ação padrão você pode fazer um teste de Ladinagem contra o teste de Percepção de um adversário adjacente. Em caso de sucesso você rouba um item qualquer que ele esteja usando. Você pode usar esta habilidade um número de vezes por dia igual ao seu modificador de Destreza."
+      },
+      {
+        "nivel": 3,
+        "nome": "Mimetismo",
+        "descricao": "A partir do 3º nível você pode usar a perícia Furtividade para se esconder mesmo que esteja sendo observado."
+      },
+      {
+        "nivel": 4,
+        "nome": "Aparência Insignificante",
+        "descricao": "A partir do 4º nível você pode usar o talento Aparência Inofensiva uma vez por combate contra cada criatura inteligente que tente atacá-lo."
+      },
+      {
+        "nivel": 4,
+        "nome": "Peguei um Bobo",
+        "descricao": "A partir do 4º nível como uma ação padrão você pode fazer um teste de Ladinagem resistido pelo teste de Vontade de um oponente. Se for bem-sucedido, você lança sobre ele um efeito igual ao da magia confusão. O efeito dura uma rodada. Você pode usar esta habilidade um número de vezes por dia igual ao seu modificador de Carisma."
+      },
+      {
+        "nivel": 5,
+        "nome": "Fujão (CA)",
+        "descricao": "No 5º nível, você também pode usar a habilidade Fujão para substituir sua CA quando for atacado."
+      },
+      {
+        "nivel": 6,
+        "nome": "Discrição",
+        "descricao": "A partir do 6º nível você não sofre penalidades para fazer testes de Furtividade em rodadas nas quais tenha atacado ou corrido."
+      },
+      {
+        "nivel": 7,
+        "nome": "Esgueirar-se",
+        "descricao": "A partir do 7º nível você conta como duas categorias de tamanho menor para passar por aberturas e espaços ocupados por inimigos."
+      },
+      {
+        "nivel": 7,
+        "nome": "Marionete",
+        "descricao": "A partir do 7º nível, como uma ação padrão você pode fazer um teste de Enganação resistido pelo teste de Vontade de um inimigo. Se você for bem-sucedido, pode decidir o que o inimigo fará na próxima rodada. Você pode usar esta habilidade um número de vezes por dia igual ao seu modificador de Carisma."
+      },
+      {
+        "nivel": 8,
+        "nome": "Aparência Ordinária",
+        "descricao": "No 8º nível, nenhum efeito capaz de detectar pessoas ou revelar a verdade (sejam magias, itens ou mesmo habilidades de classe) revela qualquer coisa sobre você. Se você for alvo de localizar criatura, a magia localizará dez outros \"exatamente iguais\", e não haverá como saber qual o verdadeiro. Se sua tendência for examinada, você aparecerá como Neutro. Apenas artefatos conseguem superar esta habilidade."
+      },
+      {
+        "nivel": 9,
+        "nome": "Escorregadio",
+        "descricao": "A partir do 9º nível você está permanentemente sob um efeito idêntico ao da magia movimentação livre."
+      },
+      {
+        "nivel": 10,
+        "nome": "Titereiro Invisível",
+        "descricao": "Como uma reação você pode fazer um teste de Furtividade resistido pelo teste de Vontade do inimigo que tenha acabado de agir. Caso seja bem-sucedido, você pode decidir quais alvos serão afetados pela ação que o inimigo acabou de realizar. Quaisquer munições, usos de habilidade, magias, etc. são gastos pelo oponente. Como esta habilidade é uma reação você ainda pode agir normalmente durante a rodada. Você pode usar esta habilidade um número de vezes por dia igual ao seu modificador de Destreza."
+      }
+    ],
+    "pmInicial": "0"
+  },
+  {
+    "id": "ginete_do_reino_dos_cavalos",
+    "nome": "Ginete do Reino dos Cavalos",
+    "tipo": "Prestigio",
+    "pvInicial": 0,
+    "pvPorNivel": 5,
+    "pmPorNivel": 0,
+    "bba": "1 por nível (total)",
+    "preRequisitos": "BBA +4. Perícias: treinado em Adestrar Animais e Sobrevivência, Cavalgar 8 graduações. Talentos: Foco em Perícia (Cavalgar).",
+    "proficiencias": "",
+    "descricao": "",
+    "livroFonte": "Guia da Trilogia",
+    "habilidades": [
+      {
+        "nivel": 1,
+        "nome": "Irmão Campestre",
+        "descricao": "Um Ginete do Reino dos Cavalos não escolhe uma montaria — escolhe um irmão para toda a vida. Você recebe uma montaria sagrada, como se fosse um paladino de nível igual ao seu nível de personagem. Caso você já possua uma montaria sagrada, os níveis de ginete do Reino dos Cavalos se acumulam com os níveis de paladino para determinar as características da montaria."
+      },
+      {
+        "nivel": 1,
+        "nome": "Rápido como o Vento",
+        "descricao": "Quando estiver transportando-o, seu cavalo tem o dobro de seu deslocamento normal."
+      },
+      {
+        "nivel": 2,
+        "nome": "Caminho das Coxilhas",
+        "descricao": "A partir do 2º nível, você não precisa se deslocar em uma linha reta para fazer uma investida montada quando cavalga seu companheiro."
+      },
+      {
+        "nivel": 2,
+        "nome": "Eia!",
+        "descricao": "A partir do 2º nível, se estiver montado em seu companheiro, você pode substituir sua CA ou um teste de resistência pelo resultado em um teste de Cavalgar. Você pode usar esta habilidade um número de vezes por dia igual ao seu modificador de Sabedoria."
+      },
+      {
+        "nivel": 3,
+        "nome": "Morte Montada",
+        "descricao": "A partir do 3º nível, quando estiver cavalgando seu companheiro, você trata todas as armas de ataque corpo-a-corpo como se fossem lanças montadas quando fizer uma investida (ou seja, sempre dobra seu dano em uma investida montada)."
+      },
+      {
+        "nivel": 4,
+        "nome": "Couraça de Orgulho",
+        "descricao": "A partir do 4º nível, enquanto estiver montado em seu cavalo e usando armadura leve ou nenhuma armadura, vocês somam metade do nível de ambos em sua classe de armadura. Em outras palavras, você deve somar seu nível e o nível do cavalo, dividir o resultado por dois e somar esse valor à CA de ambos."
+      },
+      {
+        "nivel": 4,
+        "nome": "Inseparáveis",
+        "descricao": "A partir do 4º nível, quando você está montado, você e seu cavalo passam a contar como uma única criatura Média para efeitos de tamanhos de passagens e corredores. Isso significa que você pode entrar montado na maior parte das masmorras. Além disso seus pontos de vida são somados, e ambos caem apenas quando esse total chegar a zero. Por fim, você não pode ser derrubado de seu cavalo, apenas desmontar voluntariamente. Se vocês se separarem, cada um fica com metade dos pontos de dano sofridos."
+      },
+      {
+        "nivel": 5,
+        "nome": "Fúria Montada",
+        "descricao": "No 5º nível, enquanto estiver montado em seu cavalo, vocês dispõem de uma ação padrão a mais por rodada (que pode ser usada por qualquer um dos dois)."
+      }
+    ],
+    "pmInicial": "0"
+  },
+  {
+    "id": "medico_do_reino_sem_deuses",
+    "nome": "Médico do Reino sem Deuses",
+    "tipo": "Prestigio",
+    "pvInicial": 0,
+    "pvPorNivel": 4,
+    "pmPorNivel": 0,
+    "bba": "3/4 por nível (médio)",
+    "preRequisitos": "Perícias: treinado em Conhecimento (qualquer), Cura 6 graduações. Talentos: Diligente. Especial: não pode ser devoto de nenhum deus.",
+    "proficiencias": "",
+    "descricao": "",
+    "livroFonte": "Guia da Trilogia",
+    "habilidades": [
+      {
+        "nivel": 1,
+        "nome": "Maleta Médica",
+        "descricao": "Você recebe um conjunto de instrumentos cirúrgicos, remédios, seringas e até mesmo sanguessugas, sem custo algum. A maleta conta como um kit de medicamentos obra-prima (+2 em testes de cura). Sem a maleta, você não pode usar as habilidades medicina avançada e cirurgia."
+      },
+      {
+        "nivel": 1,
+        "nome": "Medicina Avançada",
+        "descricao": "Como uma ação completa, você pode fazer um teste de Cura (CD 15) em uma criatura. Se você for bem-sucedido, ela recupera 1d10 PV. Para cada 5 pontos pelos quais o resultado do teste exceder a CD, o alvo recupera 1d10 pontos de vida adicionais (2d10 com um resultado 20, 3d10 com um resultado 25 e assim por diante). Você só pode usar esta habilidade uma vez por dia numa mesma criatura. Você precisa de sua maleta médica para usar esta habilidade."
+      },
+      {
+        "nivel": 2,
+        "nome": "Conhecimento Anatômico",
+        "descricao": "Sua compreensão do corpo torna-o letal em combate. Você causa 1d8 pontos de dano adicional em ataques corpo a corpo contra animais, humanoides e monstros."
+      },
+      {
+        "nivel": 2,
+        "nome": "Remédios",
+        "descricao": "Com um dia de trabalho e o gasto de 20 TO, você pode criar um remédio que funciona como uma poção de curar ferimentos leves ou uma poção de restauração menor. O remédio não é mágico, e é imune a efeitos que dissipam magia."
+      },
+      {
+        "nivel": 3,
+        "nome": "Atenção Médica",
+        "descricao": "Você toma conta de seus companheiros mantendo-os saudáveis — mesmo que à força! Enquanto estiverem andando com você (dormindo no mesmo acampamento, viajando juntos, dentro da mesma masmorra) seus colegas (até um número máximo igual a seu modificador de Sabedoria + 1) recebem +2 em Fortitude e 10 PV adicionais, que podem ultrapassar seu máximo. Quando eles se separam de você, os bônus desaparecem após 24 horas. Você pode conceder estes bônus a si mesmo, mas conta no limite de pacientes."
+      },
+      {
+        "nivel": 4,
+        "nome": "Cirurgia",
+        "descricao": "Você pode consertar estragos que parecem irremediáveis. Se estiver usando as regras de ferimentos permanentes, pode fazer uma cirurgia em alguém que tenha sofrido um desses ferimentos. Uma cirurgia demora 1d6 horas, e exige um teste de Cura (CD 30). Se você for bem-sucedido, elimina todas as penalidades pelo ferimento permanente. Se falhar, não pode tentar de novo para o mesmo ferimento. Você precisa de sua maleta médica para usar esta habilidade."
+      },
+      {
+        "nivel": 4,
+        "nome": "Médico de Campo",
+        "descricao": "Você está acostumado a cuidar de ferimentos muito graves. Como uma ação completa, pode fazer um teste de Cura (CD 40) para ressuscitar um personagem que tenha morrido há 1 minuto ou menos."
+      },
+      {
+        "nivel": 5,
+        "nome": "Saúde Perfeita",
+        "descricao": "Um médico sabe cuidar de si mesmo. Você soma seu modificador de Sabedoria ao seu modificador de Constituição para calcular seus PV. Por exemplo, um médico com Con 13 (+1) e Sab 18 (+4) recebe 5 PV adicionais por nível, além dos PV pela classe. Isto funciona retroativamente (ou seja, recalcule seus PV ao adquirir esta habilidade)."
+      }
+    ],
+    "pmInicial": "0"
+  },
+  {
+    "id": "oficial_do_reino_do_exercito_com_nacao",
+    "nome": "Oficial do Reino do Exército com uma Nação",
+    "tipo": "Prestigio",
+    "pvInicial": 0,
+    "pvPorNivel": 4,
+    "pmPorNivel": 0,
+    "bba": "1 por nível (total)",
+    "preRequisitos": "Perícias: treinado em Conhecimento (estratégia) e Intuição. Talentos: Comandar, Liderança e Vontade de Ferro. Tendência: Leal e Neutro ou Leal e Maligno. Especial: deve ter participado de um combate em massa e vencido.",
+    "proficiencias": "",
+    "descricao": "",
+    "livroFonte": "Guia da Trilogia",
+    "habilidades": [
+      {
+        "nivel": 1,
+        "nome": "Comandar Aprimorado",
+        "descricao": "Quando usa o talento Comandar, o bônus que o oficial fornece aumenta para +2."
+      },
+      {
+        "nivel": 1,
+        "nome": "Liderança Aprimorada",
+        "descricao": "O oficial está acostumado a liderar grandes grupos de soldados. Níveis de oficial do Reino do Exército com Uma Nação contam em dobro para propósitos do talento Liderança."
+      },
+      {
+        "nivel": 2,
+        "nome": "Estrategista",
+        "descricao": "A partir do 2º nível, o bônus nas jogadas de ataque que ele recebe por flanquear o inimigo aumenta para +4."
+      },
+      {
+        "nivel": 2,
+        "nome": "Formação Invencível",
+        "descricao": "A partir do 2º nível, o oficial e quaisquer aliados a até 9m recebem +2 na CA."
+      },
+      {
+        "nivel": 3,
+        "nome": "Marcha Forçada",
+        "descricao": "A partir do 3º nível, ele pode percorrer 25% a mais de distância por dia de viagem. O oficial pode estender este benefício a todos os seus seguidores, e para uma criatura adicional por nível nesta classe."
+      },
+      {
+        "nivel": 4,
+        "nome": "Ordem Inquestionável",
+        "descricao": "A partir do 4º nível, uma vez por dia, como uma ação padrão, o oficial do Reino do Exército com Uma Nação pode gerar um efeito igual ao da magia comandar maior (CD 20 + mod. Car.). Note que esta não é uma habilidade mágica, e provém de sua autoridade militar."
+      },
+      {
+        "nivel": 4,
+        "nome": "Pelo Reino!",
+        "descricao": "No 4º nível, com um grito de guerra, o oficial do Reino do Exército com Uma Nação pode restabelecer a disciplina em seus comandados. Usando uma ação padrão, ele faz com que cada aliado a até 9m possa realizar um novo teste de resistência contra qualquer efeito de encantamento."
+      },
+      {
+        "nivel": 5,
+        "nome": "Manobra Esmagadora",
+        "descricao": "No 5º nível, o oficial aprende manobras militares exclusivas da alta cúpula do Reino do Exército com Uma Nação. Estas manobras podem ser usadas um número de vezes igual ao bônus de Inteligência do oficial. Quando usadas, fornecem um bônus de +10 em testes de Conhecimento (estratégia)."
+      },
+      {
+        "nivel": 5,
+        "nome": "Sem Trégua",
+        "descricao": "A partir do 5º nível, quando usa o talento Comandar, o oficial e os aliados afetados causam +1d8 pontos de dano com ataques bem-sucedidos."
+      }
+    ],
+    "pmInicial": "0"
+  },
+  {
+    "id": "pregador",
+    "nome": "Pregador",
+    "tipo": "Prestigio",
+    "pvInicial": 0,
+    "pvPorNivel": 3,
+    "pmPorNivel": 3,
+    "bba": "3/4 por nível (médio)",
+    "preRequisitos": "Perícias: treinado em Conhecimento (religião) e Enganação. Magias: capacidade de lançar magias divinas de 3º nível. Especial: devoto de um deus maior.",
+    "proficiencias": "",
+    "descricao": "",
+    "livroFonte": "Guia da Trilogia",
+    "habilidades": [
+      {
+        "nivel": 1,
+        "nome": "Magias",
+        "descricao": "Níveis de pregador se acumulam com níveis numa classe conjuradora divina que o personagem já possua para propósitos de magias conhecidas e PM."
+      },
+      {
+        "nivel": 1,
+        "nome": "Vista Grossa (1/dia)",
+        "descricao": "Uma vez por dia, o pregador pode ignorar as Obrigações e Restrições de sua divindade padroeira sem sofrer qualquer castigo, durante 1 minuto. Por exemplo, um pregador da Vida poderia usar violência, e a divindade fingiria não ver esse deslize.\nO pregador recebe novas utilizações diárias desta habilidade no 4º e 7º níveis."
+      },
+      {
+        "nivel": 2,
+        "nome": "Sincretismo",
+        "descricao": "A partir do 2º nível, o pregador pode adquirir Poderes Concedidos de outras divindades além da sua. O pregador ainda precisa cumprir quaisquer outros pré-requisitos para esses talentos."
+      },
+      {
+        "nivel": 4,
+        "nome": "Vista Grossa (2/dia)",
+        "descricao": "O pregador recebe uma nova utilização diária de Vista Grossa (2/dia)."
+      },
+      {
+        "nivel": 5,
+        "nome": "Abusar da Paciência (1/dia)",
+        "descricao": "No 5º nível, uma vez por dia, o pregador pode lançar uma magia por dia sem gastar pontos de magia. Chegando ao 8º nível, o pregador recebe uma nova utilização diária desta habilidade."
+      },
+      {
+        "nivel": 7,
+        "nome": "Vista Grossa (3/dia)",
+        "descricao": "O pregador recebe uma nova utilização diária de Vista Grossa (3/dia)."
+      },
+      {
+        "nivel": 8,
+        "nome": "Abusar da Paciência (2/dia)",
+        "descricao": "O pregador recebe uma nova utilização diária de Abusar da Paciência (2/dia)."
+      },
+      {
+        "nivel": 10,
+        "nome": "Incorrigível",
+        "descricao": "No 10º nível, o pregador não precisa mais seguir as Obrigações e Restrições de sua divindade padroeira e ainda assim recebe o talento adicional."
       }
     ],
     "pmInicial": "0"
