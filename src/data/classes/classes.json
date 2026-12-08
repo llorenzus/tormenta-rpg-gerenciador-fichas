@@ -12999,5 +12999,334 @@
       }
     ],
     "pmInicial": "0"
+  },
+  {
+    "id": "arauto_da_tormenta",
+    "nome": "Arauto da Tormenta",
+    "tipo": "Prestigio",
+    "pvInicial": 0,
+    "pvPorNivel": 3,
+    "pmPorNivel": 2,
+    "bba": "3/4 por nível (médio)",
+    "preRequisitos": "Tendência: qualquer Caótica. Perícias: Atuação 11 graduações, Conhecimento (Tormenta) 11 graduações e Intimidação 8 graduações. Especial: habilidade de classe Conhecimento de Bardo, e ter penetrado além das fronteiras de uma área de Tormenta.",
+    "proficiencias": "Nenhuma adicional.",
+    "descricao": "",
+    "livroFonte": "Conteúdo Adicional",
+    "habilidades": [
+      {
+        "nivel": 1,
+        "nome": "Conjuração",
+        "descricao": "Quando um personagem adquire novos níveis nesta classe, ele adquire mais magias diárias (e magias conhecidas), como se avançasse um nível em sua classe conjuradora arcana anterior. Entretanto, não recebe nenhum outro benefício daquela classe, apenas um nível de conjurador efetivo. Caso o personagem possua diferentes classes conjuradoras arcanas antes de adquirir um nível de Arauto da Tormenta, deverá escolher qual classe ele irá continuar avançando com seu nível de conjurador efetivo."
+      },
+      {
+        "nivel": 1,
+        "nome": "Arauto da Loucura",
+        "descricao": "Sempre que a vítima falhar em algum teste para resistir ao efeito de algum Conto da Tormenta, além de sofrer os efeitos normais adquire um número de pontos de insanidade igual ao modificador de Carisma do personagem."
+      },
+      {
+        "nivel": 1,
+        "nome": "Conhecimentos de Bardo",
+        "descricao": "Com seu acervo de histórias e lendas, o bardo é um arquivo vivo de assuntos ligados a aventuras. Você pode fazer testes de qualquer perícia de Conhecimento como se fosse treinado nela, com um bônus igual a seu nível de bardo + modificador de Inteligência."
+      },
+      {
+        "nivel": 1,
+        "nome": "Contos da Tormenta",
+        "descricao": "Um Arauto da Tormenta pode utilizar sua perícia Atuação (canto, dramaturgia ou oratória) para narrar os horrores que presenciou nas áreas de Tormenta ou entre os lefeu. Ele pode usar esta habilidade uma vez por dia por nível de Arauto da Tormenta. Iniciar um conto da Tormenta é uma ação padrão. Alguns efeitos demandam tempo e concentração, exigindo uma ação padrão do arauto para manter a habilidade ativa. Vítimas que não conseguem ouvir o arauto não são afetadas. Caso o Arauto possua música de bardo, pode gastar uma utilização desta habilidade como conto da Tormenta."
+      },
+      {
+        "nivel": 1,
+        "nome": "Contos da Tormenta (Conto do Horror)",
+        "descricao": "Um arauto com 11 graduações ou mais em Atuação pode aterrorizar seus oponentes com seus relatos. Este efeito é igual à magia medo, com CD 10 + nível de arauto + modificador de Carisma."
+      },
+      {
+        "nivel": 1,
+        "nome": "Contos da Tormenta (Inspirar Derrota)",
+        "descricao": "Um arauto pode, através de suas narrativas, fazer seus oponentes perceberem o quão fracos e inúteis são frente às atrocidades do mundo. Faça um teste de Atuação, e todos os oponentes a até 27m de distância devem fazer um teste de Vontade (com CD igual ao teste de Atuação do arauto). Em caso de falha, a vítima recebe uma penalidade de -2 em testes de ataque e dano com armas pelo tempo em que o arauto se mantiver concentrado. A penalidade aumenta para -4 no 5º nível."
+      },
+      {
+        "nivel": 3,
+        "nome": "Contos da Tormenta (Conto Desconcertante)",
+        "descricao": "O Arauto pode narrar histórias que distraem e perturbam suas vítimas, quebrando a sua concentração. Enquanto o arauto mantém ativa esta habilidade, os inimigos a até 9m devem fazer um teste de Concentração (CD igual ao resultado de Atuação do arauto) para conseguir conjurar magia; em caso de falha, a magia é perdida. Este conto pode durar até 10 rodadas."
+      },
+      {
+        "nivel": 5,
+        "nome": "Contos da Tormenta (Conto da Loucura)",
+        "descricao": "O Arauto pode narrar um conto tão terrível que enlouquece momentaneamente seus inimigos. Este efeito é igual à magia confusão, com nível de conjurador igual ao do arauto e CD 10 + nível de Arauto da Tormenta + modificador de Carisma."
+      },
+      {
+        "nivel": 5,
+        "nome": "Contos da Tormenta (Inspirar Derrota -4)",
+        "descricao": "A penalidade em testes de ataque e dano com armas causada por Inspirar Derrota aumenta para -4."
+      },
+      {
+        "nivel": 7,
+        "nome": "Contos da Tormenta (Definhar Magia)",
+        "descricao": "O Arauto pode fazer a própria realidade definhar diante dos horrores que descreve. O arauto pode dissipar os efeitos mágicos presentes a até 9m com um teste de Atuação (CD 11 + nível do efeito mágico mais forte presente)."
+      },
+      {
+        "nivel": 9,
+        "nome": "Contos da Tormenta (Conto da Morte)",
+        "descricao": "O arauto pode usar suas próprias narrativas para arrastar o oponente em direção à morte. Faça um teste de Atuação resistido pela Vontade. Em caso de falha, os oponentes numa área de 9m sofrem 1d6 níveis negativos enquanto o arauto se concentrar e por até 5 rodadas subsequentes."
+      },
+      {
+        "nivel": 10,
+        "nome": "Aspecto do Horror",
+        "descricao": "Ao atingir o 10º nível, o Arauto não precisa mais ser ouvido ou compreendido para utilizar sua habilidade de Contos da Tormenta. A loucura e o horror estão estampados em sua face e em seus gestos — basta um olhar ou um sorriso macabro para que suas vítimas vislumbrem o desespero. O Arauto ainda precisa de testes de Atuação, mas não é mais preciso ouvi-lo, apenas vê-lo."
+      }
+    ],
+    "pmInicial": "0"
+  },
+  {
+    "id": "berserker_insano",
+    "nome": "Berserker Insano",
+    "tipo": "Prestigio",
+    "pvInicial": 0,
+    "pvPorNivel": 6,
+    "pmPorNivel": 0,
+    "bba": "1 por nível (total)",
+    "preRequisitos": "BBA +10. Talentos: Ataque Poderoso, Fúria Insana. Tendência: Caótico e Neutro, ou Caótico e Maligno. Especial: habilidade de classe Fúria, insanidade Moderada.",
+    "proficiencias": "",
+    "descricao": "",
+    "livroFonte": "Conteúdo Adicional",
+    "habilidades": [
+      {
+        "nivel": 1,
+        "nome": "Fúria (1/dia)",
+        "descricao": "No 1º nível e a cada 2 níveis subsequentes, você recebe um uso diário adicional da habilidade Fúria."
+      },
+      {
+        "nivel": 2,
+        "nome": "Devorar a Mente 1",
+        "descricao": "A partir do 2º nível, você pode escolher receber 1 ponto de insanidade por rodada para manter sua fúria após sua duração ter expirado. No 6º nível, você também pode escolher receber 1 ponto de insanidade por rodada para manter-se consciente e agir normalmente caso fique com 0 PV ou menos."
+      },
+      {
+        "nivel": 3,
+        "nome": "Fúria (2/dia)",
+        "descricao": "Você recebe um uso diário adicional da habilidade Fúria."
+      },
+      {
+        "nivel": 4,
+        "nome": "Muralha da Loucura",
+        "descricao": "A partir do 4º nível, ao sofrer qualquer dano, você pode fazer um teste de Fortitude (CD igual ao dano sofrido). Você não sofre dano algum em caso de sucesso, mas recebe pontos de insanidade iguais à metade do dano que teria recebido ao invés disso (arredondado para cima)."
+      },
+      {
+        "nivel": 5,
+        "nome": "Fúria (3/dia)",
+        "descricao": "Você recebe um uso diário adicional da habilidade Fúria."
+      },
+      {
+        "nivel": 6,
+        "nome": "Devorar a Mente 2",
+        "descricao": "No 6º nível, você também pode escolher receber 1 ponto de insanidade por rodada para manter-se consciente e agir normalmente caso fique com 0 PV ou menos."
+      },
+      {
+        "nivel": 7,
+        "nome": "Fúria (4/dia)",
+        "descricao": "Você recebe um uso diário adicional da habilidade Fúria."
+      },
+      {
+        "nivel": 8,
+        "nome": "Golpe da Loucura",
+        "descricao": "No 8º nível, você pode escolher receber uma quantidade de pontos de insanidade igual ou inferior ao seu nível nesta classe de prestígio. Este valor será então adicionado ao dano de um ataque como um bônus. Você pode anunciar o uso desta habilidade após fazer sua jogada de ataque (mas deve fazê-lo antes de rolar o dano)."
+      },
+      {
+        "nivel": 9,
+        "nome": "Fúria (5/dia)",
+        "descricao": "Você recebe um uso diário adicional da habilidade Fúria."
+      },
+      {
+        "nivel": 10,
+        "nome": "Golpe da Loucura Total",
+        "descricao": "No 10º nível, ao utilizar a habilidade Golpe da Loucura, você recebe +2 de bônus em sua jogada de dano para cada ponto de insanidade adquirido."
+      }
+    ],
+    "pmInicial": "0"
+  },
+  {
+    "id": "explorador_da_tormenta",
+    "nome": "Explorador da Tormenta",
+    "tipo": "Prestigio",
+    "pvInicial": 0,
+    "pvPorNivel": 5,
+    "pmPorNivel": 0,
+    "bba": "1 por nível (total)",
+    "preRequisitos": "Perícias: Conhecimento (Tormenta) 8 graduações, Sobrevivência 8 graduações. Talentos: Desafiador da Tormenta, Rastrear, Terreno Familiar (áreas de Tormenta). Tendência: qualquer Caótica. Especial: insanidade Suave; deve ter visitado uma área de Tormenta.",
+    "proficiencias": "",
+    "descricao": "",
+    "livroFonte": "Conteúdo Adicional",
+    "habilidades": [
+      {
+        "nivel": 1,
+        "nome": "Insanidade Controlada",
+        "descricao": "Você adiciona seus níveis nesta classe de prestígio como um bônus em seus testes de Vontade para evitar pontos de insanidade."
+      },
+      {
+        "nivel": 1,
+        "nome": "Resistência à Tormenta (+1)",
+        "descricao": "A partir do 1º nível, você recebe um bônus de +1 nos seus testes de resistência contra efeitos nocivos provocados pela Tormenta e seus habitantes. Esse bônus aumenta em +1 adicional a cada 2 níveis subsequentes."
+      },
+      {
+        "nivel": 2,
+        "nome": "Flagelo de Aberrações (+2)",
+        "descricao": "No 2º nível e a cada 2 níveis subsequentes, você recebe +2 nas jogadas de dano e testes de Intuição, Percepção e Sobrevivência contra lefeus, criaturas que tenham o modelo Criatura da Tormenta ou dois ou mais talentos da Tormenta. Esta habilidade é idêntica e não-acumulativa com Inimigo Predileto."
+      },
+      {
+        "nivel": 2,
+        "nome": "Preservação da Vida 1",
+        "descricao": "No 2º nível e a cada 2 níveis subsequentes, você evita um nível negativo causado pela Tormenta ou seus habitantes. No 10º nível, você se torna imune a níveis negativos recebidos desta forma. Você ainda pode receber níveis negativos de outras formas."
+      },
+      {
+        "nivel": 3,
+        "nome": "Resistência à Tormenta (+2)",
+        "descricao": "Seu bônus em testes de resistência contra efeitos nocivos provocados pela Tormenta e seus habitantes aumenta para +2."
+      },
+      {
+        "nivel": 4,
+        "nome": "Flagelo de Aberrações (+4)",
+        "descricao": "Seu bônus em jogadas de dano e testes de Intuição, Percepção e Sobrevivência contra aberrações aumenta para +4."
+      },
+      {
+        "nivel": 4,
+        "nome": "Preservação da Vida 2",
+        "descricao": "Você evita até 2 níveis negativos causados pela Tormenta ou seus habitantes."
+      },
+      {
+        "nivel": 5,
+        "nome": "Resistência à Tormenta (+3)",
+        "descricao": "Seu bônus em testes de resistência contra efeitos nocivos provocados pela Tormenta e seus habitantes aumenta para +3."
+      },
+      {
+        "nivel": 5,
+        "nome": "Resistência Partilhada (+2)",
+        "descricao": "A partir do 5º nível, todos os aliados a até 9m de você recebem +2 de bônus em testes de resistência contra efeitos nocivos provocados pela Tormenta e seus habitantes. Esse bônus aumenta para +3 no 10º nível."
+      },
+      {
+        "nivel": 6,
+        "nome": "Flagelo de Aberrações (+6)",
+        "descricao": "Seu bônus em jogadas de dano e testes de Intuição, Percepção e Sobrevivência contra aberrações aumenta para +6."
+      },
+      {
+        "nivel": 6,
+        "nome": "Preservação da Vida 3",
+        "descricao": "Você evita até 3 níveis negativos causados pela Tormenta ou seus habitantes."
+      },
+      {
+        "nivel": 7,
+        "nome": "Resistência à Tormenta (+4)",
+        "descricao": "Seu bônus em testes de resistência contra efeitos nocivos provocados pela Tormenta e seus habitantes aumenta para +4."
+      },
+      {
+        "nivel": 8,
+        "nome": "Flagelo de Aberrações (+8)",
+        "descricao": "Seu bônus em jogadas de dano e testes de Intuição, Percepção e Sobrevivência contra aberrações aumenta para +8."
+      },
+      {
+        "nivel": 8,
+        "nome": "Preservação da Vida 4",
+        "descricao": "Você evita até 4 níveis negativos causados pela Tormenta ou seus habitantes."
+      },
+      {
+        "nivel": 9,
+        "nome": "Resistência à Tormenta (+5)",
+        "descricao": "Seu bônus em testes de resistência contra efeitos nocivos provocados pela Tormenta e seus habitantes aumenta para +5."
+      },
+      {
+        "nivel": 10,
+        "nome": "Flagelo de Aberrações (+10)",
+        "descricao": "Seu bônus em jogadas de dano e testes de Intuição, Percepção e Sobrevivência contra aberrações aumenta para +10."
+      },
+      {
+        "nivel": 10,
+        "nome": "Preservação da Vida Total",
+        "descricao": "No 10º nível, você se torna imune a níveis negativos causados pela Tormenta ou seus habitantes. Você ainda pode receber níveis negativos de outras formas."
+      },
+      {
+        "nivel": 10,
+        "nome": "Resistência Partilhada (+3)",
+        "descricao": "O bônus em testes de resistência concedido aos aliados a até 9m contra efeitos nocivos provocados pela Tormenta e seus habitantes aumenta para +3."
+      }
+    ],
+    "pmInicial": "0"
+  },
+  {
+    "id": "senhor_do_gigante_rubro",
+    "nome": "Senhor do Gigante Rubro",
+    "tipo": "Prestigio",
+    "pvInicial": 0,
+    "pvPorNivel": 5,
+    "pmPorNivel": 0,
+    "bba": "3/4 por nível (médio)",
+    "preRequisitos": "BBA +5. Perícias: treinado em Conhecimento (Área de Realidade Aberrante). Talentos: Fortitude Maior, Tolerância. Especial: deve adquirir um Gigante Rubro e fazer simbiose com ele.",
+    "proficiencias": "",
+    "descricao": "O gigante rubro é o mais poderoso simbionte conhecido, capaz de transformar seu hospedeiro em uma máquina de combate quase imbatível — mas, diferente de outros simbiontes, seu poder total requer experiência e convivência para ser acessado. O hospedeiro deve criar harmonia total com a criatura, deixar-se absorver, trilhando unicamente o caminho que leva à simbiose completa.",
+    "livroFonte": "Conteúdo Adicional",
+    "habilidades": [
+      {
+        "nivel": 1,
+        "nome": "União Forçada",
+        "descricao": "A cada novo nível nesta classe de prestígio, a separação entre o hospedeiro e o simbionte fica mais difícil e dolorosa. Ao final de cada hora que passa separado de seu gigante rubro, você recebe um dano em sua Constituição igual a 1 + seu nível nesta classe de prestígio. Atingindo o 10º nível, você não conseguirá mais separar-se de seu simbionte."
+      },
+      {
+        "nivel": 1,
+        "nome": "Evolução Rubra",
+        "descricao": "A cada nível nesta classe de prestígio, você recebe uma das seguintes habilidades à sua escolha. Todas elas funcionam apenas quando o personagem estiver no interior do gigante:\n• Ataque de Matéria Vermelha: quando você realiza um ataque corpo-a-corpo, pingos de matéria vermelha escorrem para os ferimentos do inimigo, corrompendo seu corpo. Seus ataques corpo-a-corpo ignoram qualquer Redução de Dano (exceto aquela que não pode ser vencida por nenhum material) e causam 1 ponto de dano temporário de Constituição (em adição a seu dano normal).\n• Carapaça: o bônus de armadura natural fornecido pelo gigante aumenta em +3. Esta habilidade pode ser selecionada várias vezes, e seus efeitos se acumulam.\n• Crescimento: o gigante aumenta uma categoria de tamanho. Como consequência, você recebe os seguintes efeitos: penalidades de -1 em jogadas de ataque e classe de armadura, e -4 em testes de Furtividade; alcance natural aumenta em 1,5m. Esta habilidade pode ser selecionada várias vezes, e seus efeitos se acumulam. No entanto, o tamanho máximo que um personagem pode atingir com essa habilidade é Descomunal (alto).\n• Distorção Temporal: uma vez por dia, você pode agir como se estivesse sob efeito da magia velocidade. Ativar esta habilidade é uma ação livre, e ela dura por um número de rodadas igual a 3 + seu modificador de Constituição.\n• Forma Insana: o gigante adquire uma aparência perturbadora, que afeta a mente de todos que olharem para ele. Você adquire a qualidade especial Insanidade da Tormenta. Qualquer criatura inteligente (Int 3 ou mais) que o veja deve fazer um teste de Vontade (CD 10 + nível nesta classe de prestígio). Em caso de falha, a vítima adquire pontos de insanidade em quantidade igual ao seu nível nesta classe de prestígio. Em caso de sucesso, a vítima fica imune a esta habilidade por um dia. Você também se torna imune à Insanidade da Tormenta causada por qualquer criatura de ND igual ou inferior ao seu.\n• Garras Viscosas: você recebe deslocamento de escalada igual a seu deslocamento normal, e um bônus de +8 em testes de Atletismo referente a escalar. Além disso, você sempre pode escolher 10 nesses testes.\n• Instinto de Lutador: você recebe um talento de combate adicional à sua escolha. O personagem ainda deve cumprir todos os pré-requisitos para o talento. Esta habilidade pode ser selecionada várias vezes, cada vez para um talento diferente.\n• Morte vem dos Céus: você recebe um bônus de +20 em seus testes de Atletismo referente a saltar. Além disso, se você realizar um ataque corpo-a-corpo imediatamente após percorrer pelo menos 9m com um salto, seu ataque causará dano dobrado.\n• Nutrientes: você adquire cura acelerada 2. Esta habilidade pode ser selecionada várias vezes, e seus efeitos se acumulam.\n• Rapidez: o seu deslocamento aumenta em +9m.\n• Resistência: você adquire redução de dano 2/—. Esta habilidade pode ser selecionada várias vezes, e seus efeitos se acumulam.\n• Superioridade Inata: você recebe um bônus de +2 em Força, Destreza ou Constituição, à sua escolha. Esta habilidade pode ser selecionada várias vezes, para a mesma habilidade ou habilidades diferentes, e seus efeitos se acumulam.\n• Tentáculos: tentáculos surgem a partir das costas do gigante. Você recebe duas armas naturais na forma de tentáculos. O dano de cada tentáculo varia de acordo com o seu tamanho: 1d4 para Médio, 1d6 para Grande, 1d8 para Enorme e 2d6 para Descomunal. Além disso, como uma ação completa, você pode fazer seu ataque normal e mais um ataque com cada tentáculo. No entanto, você sofre uma penalidade de -4 em todas as suas jogadas de ataque."
+      },
+      {
+        "nivel": 2,
+        "nome": "Evolução Rubra",
+        "descricao": "Você escolhe uma habilidade adicional da lista de Evolução Rubra."
+      },
+      {
+        "nivel": 3,
+        "nome": "Evolução Rubra",
+        "descricao": "Você escolhe uma habilidade adicional da lista de Evolução Rubra."
+      },
+      {
+        "nivel": 4,
+        "nome": "Evolução Rubra",
+        "descricao": "Você escolhe uma habilidade adicional da lista de Evolução Rubra."
+      },
+      {
+        "nivel": 5,
+        "nome": "Evolução Rubra",
+        "descricao": "Você escolhe uma habilidade adicional da lista de Evolução Rubra."
+      },
+      {
+        "nivel": 5,
+        "nome": "Visão Ampla",
+        "descricao": "No 5º nível, os olhos do gigante se tornam múltiplos, como os de uma mosca. Enquanto estiver no gigante, você recebe um bônus de +4 em testes de Percepção e não pode ser flanqueado."
+      },
+      {
+        "nivel": 6,
+        "nome": "Evolução Rubra",
+        "descricao": "Você escolhe uma habilidade adicional da lista de Evolução Rubra."
+      },
+      {
+        "nivel": 7,
+        "nome": "Evolução Rubra",
+        "descricao": "Você escolhe uma habilidade adicional da lista de Evolução Rubra."
+      },
+      {
+        "nivel": 8,
+        "nome": "Evolução Rubra",
+        "descricao": "Você escolhe uma habilidade adicional da lista de Evolução Rubra."
+      },
+      {
+        "nivel": 9,
+        "nome": "Evolução Rubra",
+        "descricao": "Você escolhe uma habilidade adicional da lista de Evolução Rubra."
+      },
+      {
+        "nivel": 10,
+        "nome": "Evolução Rubra",
+        "descricao": "Você escolhe uma habilidade adicional da lista de Evolução Rubra."
+      },
+      {
+        "nivel": 10,
+        "nome": "Mente Alienígena",
+        "descricao": "No 10º nível, a mente do hospedeiro se funde com o próprio gigante. Tentar ler ou estudar a sua mente exige um teste de Vontade (CD 10 + metade de seu nível de personagem). Em caso de falha, a vítima sofre o mesmo efeito da magia confusão."
+      }
+    ],
+    "pmInicial": "0"
   }
 ]

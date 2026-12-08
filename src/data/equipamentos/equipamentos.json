@@ -3596,5 +3596,18 @@
     "peso": "0kg",
     "descricao": "Simbionte semelhante a uma mão com grandes olhos vermelhos que se fixa ao rosto do hospedeiro substituindo seus olhos. Fornece visão no escuro 18m e +4 em Percepção. Permite lançar a magia vidência sem limite de utilizações diárias, causando 1 ponto de dano temporário de Destreza a cada uso.",
     "livroFonte": "Guia da Trilogia"
+  },
+  {
+    "id": "simbionte_gigante_rubro",
+    "nome": "Simbionte: Gigante Rubro",
+    "tipo": "Armadura",
+    "categoria": "Simbionte",
+    "preco": "82.000 TO",
+    "bonusCa": 8,
+    "destrezaMaxima": "Ilimitada",
+    "penalidadeArmadura": 0,
+    "peso": "0kg",
+    "descricao": "Simbionte que, em sua forma natural, lembra uma aranha com um grande olho central metálico e longas patas-tentáculos que abraçam o torso do hospedeiro, metamorfoseando-se em um exoesqueleto monstruoso cor-de-sangue. Suas habilidades básicas estão sempre ativas, enquanto seu poder total é liberado com níveis na classe de prestígio Senhor do Gigante Rubro. O hospedeiro pode abandonar o exoesqueleto por curtos períodos (1 rodada completa para sair ou retornar), sofrendo 1 ponto de dano de Constituição + 1 ponto por hora de afastamento, curável apenas retornando ao gigante (recupera 1 ponto de Constituição por hora). Efeitos da simbiose: aumenta o hospedeiro em uma categoria de tamanho (Pequeno para Médio, Médio para Grande, Grande para Enorme; não aceita hospedeiros menores que Pequeno ou maiores que Grande), ajustando ataque, CA, alcance natural, dano desarmado, Esconder-se e manobras; concede +4 em Força e Constituição e +8 de bônus de armadura natural na CA; concede dois ataques de garras (1d6 para Médio, 1d8 para Grande e 2d6 para Enorme); o hospedeiro não precisa comer, beber, dormir ou respirar, mas também não pode ingerir poções; fica estável automaticamente caso reduzido a menos de 0 PV; não pode usar armaduras de qualquer tipo nem itens mágicos que precisem ser vestidos.",
+    "livroFonte": "Conteúdo Adicional"
   }
 ]
