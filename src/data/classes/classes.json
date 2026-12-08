@@ -5021,74 +5021,74 @@
     "id": "amazona",
     "nome": "Amazona",
     "tipo": "Prestigio",
-    "pvInicial": 20,
+    "pvInicial": 0,
     "pvPorNivel": 5,
     "pmPorNivel": 0,
     "bba": "1 por nível (total)",
-    "preRequisitos": "BBA +5, Sobrevivência treinado, talento Devoto (qualquer divindade feminina), sexo feminino.",
-    "proficiencias": "Nenhuma adicional.",
-    "descricao": "Guerreira tribal feroz de sociedades matriarcais isoladas que caça opressores com velocidade e precisão.",
+    "preRequisitos": "BBA +5. Perícias: treinado em Sobrevivência. Talentos: Devoto (qualquer divindade feminina). Especial: sexo feminino.",
+    "proficiencias": "",
+    "descricao": "",
     "livroFonte": "Manual do Combate",
     "habilidades": [
       {
         "nivel": 1,
         "nome": "Armadura Amazona",
-        "descricao": "Quando usando armadura leve ou sem armadura, aplica todo o nível de personagem como bônus na CA em vez de apenas metade."
+        "descricao": "Em geral, as amazonas usam armaduras leves, ou nenhuma armadura. Embora alguns acreditem que isto é porque usam sua beleza para distrair seus oponentes, na verdade muitas vezes não há meios de produzir armaduras pesadas nas aldeias secretas. Além disso, amazonas precisam ser furtivas e rápidas para sobreviver. Quando está usando armadura leve ou nenhuma armadura, a amazona aplica todo o seu nível de personagem como um bônus em CA, em vez de apenas metade."
       },
       {
         "nivel": 2,
         "nome": "Rancor Ancestral (+2)",
-        "descricao": "Recebe Inimigo Predileto (+2) contra criaturas inteligentes do sexo masculino."
+        "descricao": "Todas as guerreiras das tribos são treinadas para perseguir e destruir pretensos opressores. No 2º nível, a amazona recebe a habilidade Inimigo Predileto, como se fosse um ranger, contra criaturas inteligentes do sexo masculino. Isto significa que a amazona recebe um bônus de +2 em jogadas de dano e testes de Percepção, Intuição e Sobrevivência contra todos os oponentes do sexo masculino, desde que tenham Inteligência 3 ou mais. Os bônus aumentam para +4 no 6º nível, e +6 no 10º nível."
       },
       {
         "nivel": 3,
         "nome": "Técnica de Luta",
-        "descricao": "Recebe um talento de combate adicional no 3º nível."
+        "descricao": "Amazonas são reconhecidas como grandes guerreiras. No 3º e no 7º níveis, a amazona recebe um talento de combate."
       },
       {
         "nivel": 4,
-        "nome": "Provar Seu Valor",
-        "descricao": "Pode realizar testes de Força e resistências com bônus de bravura diante de adversários poderosos."
+        "nome": "Provar seu Valor",
+        "descricao": "Amazonas são muito orgulhosas. No mundo dos homens, não admitem ser tratadas como incapazes ou inferiores. A partir do 4º nível, uma vez por dia, a amazona recebe o talento Treino em Perícia em uma perícia qualquer à sua escolha. Este efeito dura por uma cena."
       },
       {
         "nivel": 5,
         "nome": "Divindade Materna",
-        "descricao": "Recebe um poder concedido ou bônus divino de sua deusa protetora."
+        "descricao": "Todas as amazonas cultuam alguma das deusas femininas. No 5º nível, a amazona recebe um talento de poder concedido de sua divindade padroeira, desde que você cumpra seus pré-requisitos. A amazona recebe mais um poder concedido no 9º nível."
       },
       {
         "nivel": 6,
         "nome": "Nunca Ceder",
-        "descricao": "Imune a fadiga, exaustão e penalidades de ferimentos graves em combate."
+        "descricao": "Amazonas não se entregam a tentativas de intimidação e controle — ferramentas dos opressores. A partir do 6º nível, a amazona pode rolar novamente qualquer teste de resistência feito contra encantamentos ou usos da perícia Intimidação. Ela deve aceitar a segunda rolagem, mesmo que seja pior que a primeira."
       },
       {
         "nivel": 6,
         "nome": "Rancor Ancestral (+4)",
-        "descricao": "O bônus de Rancor Ancestral contra homens inteligentes aumenta para +4."
+        "descricao": "O bônus de Rancor Ancestral em jogadas de dano e testes de Percepção, Intuição e Sobrevivência contra criaturas inteligentes do sexo masculino aumenta para +4."
       },
       {
         "nivel": 7,
         "nome": "Técnica de Luta",
-        "descricao": "Recebe um talento de combate adicional no 7º nível."
+        "descricao": "A amazona recebe mais um talento de combate."
       },
       {
         "nivel": 8,
         "nome": "Vingança Amazona",
-        "descricao": "Seus ataques causam crítico multiplicado e sangramento contra oponentes marcados."
+        "descricao": "Tentar intimidar ou controlar uma amazona é um erro grave. A partir do 8º nível, todos os ataques da amazona recebem um bônus de +1 na margem de ameaça e multiplicador de acerto crítico contra qualquer oponente que tenha tentado usar um efeito de encantamento contra ela, ou que tenha tentado influenciá-la através da perícia Intimidação."
       },
       {
         "nivel": 9,
-        "nome": "Divindade Materna Superior",
-        "descricao": "Ampliação das bênçãos divinas da deusa mãe tribal."
+        "nome": "Divindade Materna",
+        "descricao": "A amazona recebe mais um talento de poder concedido de sua divindade padroeira, desde que cumpra seus pré-requisitos."
       },
       {
         "nivel": 10,
         "nome": "Rainha Amazona",
-        "descricao": "Líder soberana da tribo; comanda guerreiras e recebe RD 10 e bônus de combate inabalável."
+        "descricao": "No 10º nível, a amazona se torna uma campeã de sua causa — uma inspiração para mulheres e uma inimiga terrível de homens opressores. Ela recebe um bônus de +4 em testes de Carisma contra criaturas inteligentes do sexo feminino e redução de dano 10 contra criaturas inteligentes do sexo masculino."
       },
       {
         "nivel": 10,
         "nome": "Rancor Ancestral (+6)",
-        "descricao": "O bônus de Rancor Ancestral contra homens inteligentes atinge +6."
+        "descricao": "O bônus de Rancor Ancestral em jogadas de dano e testes de Percepção, Intuição e Sobrevivência contra criaturas inteligentes do sexo masculino aumenta para +6."
       }
     ],
     "pmInicial": "0"
@@ -5183,64 +5183,64 @@
     "id": "franco_atirador",
     "nome": "Franco-Atirador",
     "tipo": "Prestigio",
-    "pvInicial": 16,
+    "pvInicial": 0,
     "pvPorNivel": 4,
     "pmPorNivel": 0,
     "bba": "1 por nível (total)",
-    "preRequisitos": "BBA +5, Furtividade e Percepção treinados, talentos Foco em Arma (arma de disparo), Tiro Certeiro, Tiro Preciso.",
-    "proficiencias": "Armas de fogo, arcos, bestas.",
-    "descricao": "Atirador cirúrgico de elite que elimina sentinelas e alvos estratégicos a distâncias extremas antes de ser visto.",
+    "preRequisitos": "BBA +5. Perícias: treinamento em Furtividade e Percepção. Talentos: Foco em Arma (qualquer arma de ataque à distância), Mira Apurada, Tiro Certeiro, Tiro Longo.",
+    "proficiencias": "",
+    "descricao": "",
     "livroFonte": "Manual do Combate",
     "habilidades": [
       {
         "nivel": 1,
         "nome": "Um Tiro, Uma Morte",
-        "descricao": "Ao mirar por uma rodada completa, soma seu nível nesta classe na rolagem de dano do disparo."
+        "descricao": "Usando o talento Mira Apurada, você recebe um bônus na jogada de dano igual a seu nível nesta classe."
       },
       {
         "nivel": 2,
-        "nome": "O Olho",
-        "descricao": "Ignora cobertura parcial e camuflagem leve ao disparar contra alvos distantes."
+        "nome": "\"O Olho\"",
+        "descricao": "Você pode utilizar talentos e habilidades de classe que dependem de curta distância (como Tiro Certeiro ou ataque furtivo) a qualquer distância."
       },
       {
         "nivel": 3,
         "nome": "Tiro na Cabeça",
-        "descricao": "Aumenta o multiplicador de crítico de armas de disparo em +1."
+        "descricao": "Você pode subtrair um valor de sua jogada de ataque (até o limite de seu bônus base de ataque) e somar esse mesmo valor ao dano, apenas com armas de ataque à distância."
       },
       {
         "nivel": 4,
         "nome": "Ataque Furtivo (+1d6)",
-        "descricao": "Causa +1d6 de dano furtivo à distância até o alcance máximo da arma (não apenas 9m)."
+        "descricao": "Você sabe aproveitar a distração do inimigo para atingi-lo em pontos vitais. Quando atinge um alvo desprevenido ou flanqueado com um ataque corpo-a-corpo (ou à distância a até 9m), você causa 1d6 pontos de dano adicional. O dano adicional aumenta para +2d6 no nível 7.\nUma criatura imune a acertos críticos também é imune a ataques furtivos."
       },
       {
         "nivel": 5,
         "nome": "Fura-Couraça",
-        "descricao": "Seus disparos ignoram 5 pontos de Redução de Dano e armaduras pesadas."
+        "descricao": "Você pode fazer um ataque de toque à distância com qualquer arma em que tenha Foco em Arma. Esta habilidade pode ser usada três vezes por dia."
       },
       {
         "nivel": 6,
         "nome": "Mira Rápida",
-        "descricao": "Pode realizar a mira de precisão como ação de movimento em vez de rodada completa."
+        "descricao": "Você pode usar Mira Apurada como uma ação livre."
       },
       {
         "nivel": 7,
         "nome": "Ataque Furtivo (+2d6)",
-        "descricao": "O dano de ataque furtivo à distância aumenta para +2d6."
+        "descricao": "O dano adicional de Ataque Furtivo aumenta para +2d6."
       },
       {
         "nivel": 8,
         "nome": "Bala Dum-Dum",
-        "descricao": "Causa ferimentos horríveis que sangram 1d8 por rodada e reduzem a velocidade da vítima."
+        "descricao": "Seu multiplicador de acerto crítico com armas de ataque à distância aumenta em um (por exemplo, um multiplicador x3 torna-se x4)."
       },
       {
         "nivel": 9,
         "nome": "Um Tiro, Duas Mortes",
-        "descricao": "Se abater um inimigo com um tiro mirado, a bala atravessa e atinge outro inimigo alinhado."
+        "descricao": "Caso consiga abater um alvo (reduzindo-o para 0 PV ou menos), você tem direito a um novo ataque contra um alvo que esteja atrás do primeiro, em linha reta. Todos os modificadores de ataque e dano válidos para o primeiro tiro também valem para o segundo."
       },
       {
         "nivel": 10,
         "nome": "Tiro Infalível",
-        "descricao": "Seu disparo nunca erra (trate qualquer rolagem natural menor que 10 como 10) e mata alvos fracos instantaneamente."
+        "descricao": "Você pode gastar uma ação completa para mirar; seu próximo ataque à distância (desde que feito em seu turno) terá margem de ameaça total. Ou seja, se acertar, será um acerto crítico, independentemente do valor rolado."
       }
     ],
     "pmInicial": "0"
@@ -5249,94 +5249,104 @@
     "id": "guerreiro_pobre",
     "nome": "Guerreiro Pobre",
     "tipo": "Prestigio",
-    "pvInicial": 24,
+    "pvInicial": 0,
     "pvPorNivel": 6,
     "pmPorNivel": 0,
     "bba": "1 por nível (total)",
-    "preRequisitos": "BBA +4, Ofício (qualquer) 8 graduações, talentos Ao Sabor do Destino e Autossuficiente.",
-    "proficiencias": "Nenhuma adicional.",
-    "descricao": "Herói do povo simples que rejeita armas e armaduras mágicas caras, transformando humildade e disciplina em poder titânico.",
+    "preRequisitos": "BBA +4. Perícias: 8 graduações em Ofício (qualquer). Talentos: Ao Sabor do Destino, Autossuficiente.",
+    "proficiencias": "",
+    "descricao": "",
     "livroFonte": "Manual do Combate",
     "habilidades": [
       {
         "nivel": 1,
         "nome": "Voto de Pobreza",
-        "descricao": "Abre mão de itens mágicos caros, recebendo bônus extraordinários de sobrevivência pura."
+        "descricao": "O guerreiro pobre abre mão de quase todos os seus bens materiais — ou então apenas permanece na humildade, quando nunca teve bens materiais dos quais abrir mão. Você pode escolher uma arma ou armadura com valor máximo de 100 PO. Esta será sua única posse de nota. De resto, você pode ter roupas simples, uma mochila, um cantil e rações para alguns dias, mas nada mais do que isso. Você deve receber sua parte do tesouro em quaisquer aventuras, e doar toda ela para igrejas, instituições de caridade ou alguma aldeia pobre. Você não pode aceitar itens \"emprestados\", nem mesmo poções (sejam de cura ou de qualquer outro tipo). Você pode aceitar que colegas ajudem-no ou curem-no com magias. Se seus companheiros reclamarem de sua teimosia, você deve permanecer estoico e continuar recusando poções e itens, arcando com as consequências.\nCaso viole seu voto de pobreza, você perde todas as suas habilidades de classe imediatamente, e continua sem elas durante um mês após ter se desfeito dos itens excessivos."
       },
       {
         "nivel": 1,
         "nome": "Poder Plebeu (+2)",
-        "descricao": "Recebe +2 na CA e jogadas de ataque enquanto empunhar armas e armaduras baratas."
+        "descricao": "Você extrai força de seu próprio orgulho, não precisando depender de objetos. Você recebe um bônus de +2 em uma habilidade básica à sua escolha. A cada dois níveis, você recebe outro bônus de +2 que pode aplicar na mesma habilidade (os bônus se acumulam) ou em outra."
       },
       {
         "nivel": 2,
         "nome": "Poder da Simplicidade (+1)",
-        "descricao": "Recebe +1 nos testes de resistência e dano corporal."
+        "descricao": "Sua arma ou armadura recebe habilidades especiais à medida que você sobe de nível. No 2º nível, escolha entre um bônus mágico de +1 ou um poder especial equivalente, tirado da lista encontrada em Itens Mágicos. A cada dois níveis, você recebe outro bônus de +1 ou poder especial equivalente. Você pode \"economizar\" estes poderes, para obter poderes equivalentes a bônus de +2, +3, etc."
       },
       {
         "nivel": 2,
-        "nome": "Resoluto",
-        "descricao": "Pode somar seu mod. Constituição na CA ou nas jogadas de dano."
+        "nome": "Resoluto (CA ou dano)",
+        "descricao": "Sua força de vontade (ou teimosia...) é mais poderosa que qualquer bugiganga. A partir do 2º nível, na primeira rodada de qualquer combate, faça um teste de Vontade contra CD 15. Se você for bem-sucedido, recebe um bônus em CA ou jogadas de dano (à sua escolha) igual à margem pela qual teve sucesso no teste. Por exemplo, se obteve um resultado 22, recebe +7 em CA ou dano. A partir do 9º nível, este bônus se aplica a CA e dano."
       },
       {
         "nivel": 3,
-        "nome": "Poder Plebeu (+4)",
-        "descricao": "Seu bônus plebeu sobe para +4."
+        "nome": "Poder Plebeu (+2)",
+        "descricao": "Você recebe outro bônus de +2 que pode aplicar na mesma habilidade básica (os bônus se acumulam) ou em outra."
       },
       {
         "nivel": 3,
         "nome": "Empatia com o Povo",
-        "descricao": "Recebe +5 em testes sociais com aldeões e plebeus que o acolhem e fornecem abrigo seguro."
+        "descricao": "A partir do 3º nível, você começa a ser reconhecido como um verdadeiro campeão das pessoas comuns, alguém que enfrenta as adversidades sem recorrer a privilégios. Você recebe um bônus de +5 em todos testes de perícias baseadas em Carisma quando interage com pessoas comuns (aldeões, plebeus, pequenos comerciantes, etc)."
       },
       {
         "nivel": 4,
         "nome": "Poder da Simplicidade (+2)",
-        "descricao": "Bônus de simplicidade sobe para +2."
+        "descricao": "Sua arma ou armadura recebe outro bônus mágico de +1 ou poder especial equivalente (total +2)."
       },
       {
         "nivel": 4,
         "nome": "Recursos de Plebeu",
-        "descricao": "Encontra comida, abrigo e conserto para seus pertences sem gastar nenhuma moeda."
+        "descricao": "Aldeões sabem tratar dos próprios animais, consertar as próprias roupas e fazer a própria comida, pois não podem contratar outros para fazer isso por eles. Você recebe Treino em Perícia (qualquer) no 4º e 8º níveis."
       },
       {
         "nivel": 5,
-        "nome": "Poder Plebeu (+6)",
-        "descricao": "Seu bônus plebeu sobe para +6."
+        "nome": "Poder Plebeu (+2)",
+        "descricao": "Você recebe outro bônus de +2 que pode aplicar na mesma habilidade básica (os bônus se acumulam) ou em outra."
       },
       {
         "nivel": 5,
         "nome": "Virar-se Sozinho",
-        "descricao": "Imune a venenos e doenças mundanas por causa de seu organismo calejado."
+        "descricao": "O guerreiro pobre não precisa de esmolas, e insiste que qualquer ajuda deve ser destinada aos menos favorecidos — nunca ele mesmo. Você recebe um bônus de +5 em testes de Cura para curar a si mesmo e em testes de Sobrevivência para encontrar comida ou abrigo para si mesmo. Além disso, nunca sofre penalidades por não ter um kit de ferramentas para qualquer perícia."
       },
       {
         "nivel": 6,
         "nome": "Poder da Simplicidade (+3)",
-        "descricao": "Bônus de simplicidade sobe para +3."
+        "descricao": "Sua arma ou armadura recebe outro bônus mágico de +1 ou poder especial equivalente (total +3)."
       },
       {
         "nivel": 7,
-        "nome": "Poder Plebeu (+8)",
-        "descricao": "Seu bônus plebeu sobe para +8."
+        "nome": "Poder Plebeu (+2)",
+        "descricao": "Você recebe outro bônus de +2 que pode aplicar na mesma habilidade básica (os bônus se acumulam) ou em outra."
       },
       {
         "nivel": 8,
         "nome": "Poder da Simplicidade (+4)",
-        "descricao": "Bônus de simplicidade sobe para +4."
+        "descricao": "Sua arma ou armadura recebe outro bônus mágico de +1 ou poder especial equivalente (total +4)."
+      },
+      {
+        "nivel": 8,
+        "nome": "Recursos de Plebeu",
+        "descricao": "Você recebe Treino em Perícia (qualquer) novamente no 8º nível."
       },
       {
         "nivel": 9,
-        "nome": "Poder Plebeu (+10)",
-        "descricao": "Seu bônus plebeu sobe para espantosos +10."
+        "nome": "Poder Plebeu (+2)",
+        "descricao": "Você recebe outro bônus de +2 que pode aplicar na mesma habilidade básica (os bônus se acumulam) ou em outra."
+      },
+      {
+        "nivel": 9,
+        "nome": "Resoluto (CA e dano)",
+        "descricao": "A partir do 9º nível, o bônus da habilidade Resoluto se aplica a CA e dano simultaneamente."
       },
       {
         "nivel": 10,
         "nome": "Corpo Duro, Coração Mole",
-        "descricao": "Ganha Redução de Dano 15 e pode canalizar a força da plebe em um golpe cataclísmico."
+        "descricao": "O guerreiro pobre tolera muitos golpes, mas não consegue tolerar atos de maldade ou injustiças. No 10º nível, sempre que você testemunhar inocentes (de preferência plebeus) ameaçados ou prejudicados de forma injusta, você recebe um bônus de +10 em iniciativa para entrar em combate e corrigir a situação."
       },
       {
         "nivel": 10,
         "nome": "Poder da Simplicidade (+5)",
-        "descricao": "Bônus de simplicidade atinge +5 absoluto."
+        "descricao": "Sua arma ou armadura recebe outro bônus mágico de +1 ou poder especial equivalente (total +5)."
       }
     ],
     "pmInicial": "0"
@@ -5345,54 +5355,54 @@
     "id": "gigante_furioso",
     "nome": "Gigante Furioso",
     "tipo": "Prestigio",
-    "pvInicial": 28,
-    "pvPorNivel": 7,
+    "pvInicial": 0,
+    "pvPorNivel": 6,
     "pmPorNivel": 0,
     "bba": "1 por nível (total)",
-    "preRequisitos": "Constituição 17, BBA +6, habilidade de classe Fúria.",
-    "proficiencias": "Nenhuma adicional.",
-    "descricao": "Monstro de destruição que expande sua fúria a proporções titânicas, aumentando de tamanho e quebrando o chão com passos tectônicos.",
+    "preRequisitos": "Habilidades: Con 17. BBA +6. Especial: habilidade de classe fúria.",
+    "proficiencias": "",
+    "descricao": "",
     "livroFonte": "Manual do Combate",
     "habilidades": [
       {
         "nivel": 1,
         "nome": "Fúria dos Gigantes",
-        "descricao": "Ao entrar em fúria, você cresce uma categoria de tamanho (recebendo bônus de Força +4 e alcance aumentado)."
+        "descricao": "Sempre que você usa fúria, aumenta uma categoria de tamanho (de Médio para Grande, de Grande para Enorme e assim por diante). Seu equipamento aumenta junto com você. O aumento de tamanho fornece +4 de Força, aumento no dano das armas e alcance natural, mas impõe -1 nas jogadas de ataque e classe de armadura e -4 em testes de Furtividade. Você ainda ganha os modificadores normais de fúria. Você volta ao tamanho normal quando sua fúria acaba."
       },
       {
         "nivel": 2,
         "nome": "Golpes Pesados",
-        "descricao": "Seus ataques corpo-a-corpo empurram oponentes 3m para trás além do dano normal."
+        "descricao": "A partir do 2º nível, enquanto estiver em fúria, você pode iniciar uma manobra empurrar como uma ação livre sempre que acertar um ataque corpo-a-corpo em um oponente. Contudo, você não se desloca durante a manobra, apenas o oponente se move."
       },
       {
         "nivel": 4,
         "nome": "Intimidar a Morte",
-        "descricao": "Não morre ao atingir 0 ou menos PVs enquanto estiver em fúria."
+        "descricao": "Enquanto estiver em fúria, você recebe os efeitos do talento Duro de Matar. Caso já o possua, você recebe um uso adicional."
       },
       {
         "nivel": 5,
         "nome": "Fúria dos Titãs",
-        "descricao": "Sua fúria agora o faz crescer duas categorias de tamanho (de Médio para Enorme, Força +8)."
+        "descricao": "Sempre que você usa fúria, aumenta duas categorias de tamanho. Este aumento de tamanho fornece +8 de Força, além de todos os outros modificadores relacionados a aumento de tamanho e -8 em testes de Furtividade."
       },
       {
         "nivel": 6,
         "nome": "Terremoto da Fúria",
-        "descricao": "Com uma ação de movimento, pisoteia o solo e derruba todas as criaturas a até 6m."
+        "descricao": "Quando estiver em fúria, você pode usar uma ação de movimento para pisotear o chão. Ao fazer isso, você inicia uma manobra de derrubar contra todas as criaturas que estejam pisando no chão num raio de 6m."
       },
       {
         "nivel": 7,
         "nome": "Revide",
-        "descricao": "Sempre que sofre dano corpo-a-corpo, ganha um ataque de oportunidade imediato contra o agressor."
+        "descricao": "Enquanto estiver em fúria, sempre que você sofrer um acerto crítico, recebe um bônus cumulativo de +2 em jogadas de ataque e dano. Esse bônus dura até sua fúria acabar."
       },
       {
         "nivel": 9,
         "nome": "Fúria Assassina",
-        "descricao": "Margem de ameaça de suas armas dobra durante a fúria e o multiplicador de crítico sobe em +1."
+        "descricao": "Você aumenta a margem de ameaça de todos seus ataques em um ponto enquanto estiver em fúria. Além disso, sempre que você fizer um acerto crítico, prolonga a duração da sua fúria por duas rodadas."
       },
       {
         "nivel": 10,
         "nome": "Fúria dos Colossos",
-        "descricao": "Torna-se tamanho Descomunal; seus passos esmagam construções e seus golpes causam terremotos com dano colossal."
+        "descricao": "Sempre que você usa fúria, aumenta três categorias de tamanho. Este aumento de tamanho fornece +12 de Força, além de todos os outros modificadores relacionados a aumento de tamanho e -12 em testes de Furtividade."
       }
     ],
     "pmInicial": "0"
@@ -5401,69 +5411,69 @@
     "id": "mestre_bebado",
     "nome": "Mestre Bêbado",
     "tipo": "Prestigio",
-    "pvInicial": 20,
-    "pvPorNivel": 5,
+    "pvInicial": 0,
+    "pvPorNivel": 4,
     "pmPorNivel": 0,
     "bba": "1 por nível (total)",
-    "preRequisitos": "BBA +5, Ataque Desarmado Aprimorado, Grande Fortitude.",
-    "proficiencias": "Armas improvisadas (canecas, garrafas, bancos).",
-    "descricao": "Praticante de estilo marcial imprevisível regado a álcool, tropeções calculados e sopros etílicos incendiários.",
+    "preRequisitos": "BBA +4. Perícias: Acrobacia 8 graduações, treinamento em Enganação. Talentos: Tolerância. Especial: habilidade de classe dano desarmado.",
+    "proficiencias": "",
+    "descricao": "",
     "livroFonte": "Manual do Combate",
     "habilidades": [
       {
         "nivel": 1,
-        "nome": "Combustível Alcoólico",
-        "descricao": "Beber canecas de cerveja ou doses de aguardente recarrega sua reserva de energia bêbada."
+        "nome": "Combustível",
+        "descricao": "Você deve carregar sempre consigo um recipiente cheio de bebida forte. Deste você toma os \"goles\" necessários para certas habilidades dessa classe. Um recipiente comporta 5 goles. Você pode levar consigo no máximo um recipiente. Se levar mais do que isso, o volume irá prejudicar seus movimentos (conta como usar armadura)."
       },
       {
         "nivel": 1,
         "nome": "Dano Desarmado",
-        "descricao": "Dano desarmado continua progredindo como monge ou lutador."
+        "descricao": "Níveis de mestre bêbado acumulam-se com níveis de monge para determinar a habilidade dano desarmado."
       },
       {
         "nivel": 1,
         "nome": "Lógica Alcoólica",
-        "descricao": "Soma modificador de Constituição em jogadas de ataque, manobras ou CA enquanto embriagado."
+        "descricao": "No início de cada rodada, role 1d6 para determinar o bônus que você terá durante a rodada:\n1. Nenhum bônus.\n2. +2 em jogadas de ataque.\n3. +2 em jogadas de dano.\n4. 10 PV temporários.\n5. +2 em CA.\n6. +3 em testes de resistência.\nNo 5º nível, os bônus por esta habilidade são dobrados. No 10º nível, você pode rolar duas vezes a cada rodada, recebendo os dois bônus."
       },
       {
         "nivel": 1,
         "nome": "Movimento Ágil",
-        "descricao": "Levanta-se do chão tropeçando como ação livre."
+        "descricao": "Níveis de mestre bêbado acumulam-se com níveis de monge para determinar a habilidade movimento ágil."
       },
       {
         "nivel": 2,
         "nome": "Bafo de Troll",
-        "descricao": "Exala hálito etílico tóxico em cone de 4,5m nauseando adversários que falharem em Fortitude."
+        "descricao": "Com uma ação padrão, você toma um gole de seu recipiente e obriga um oponente adjacente a fazer um teste de Fortitude (CD 10 + metade do nível + mod. Con). Se falhar, fica enjoado por duas rodadas. Esta habilidade não afeta criaturas sem um valor de Constituição."
       },
       {
         "nivel": 3,
         "nome": "Bebida Revigorante",
-        "descricao": "Beber um trago forte cura PVs e recupera o fôlego imediatamente."
+        "descricao": "Você pode tomar um gole como uma ação padrão e recuperar uma quantidade de PV igual ao seu nível. Como alternativa, você pode anular uma condição abalado, confuso, enjoado, exausto (reduza para fatigado), fadigado ou lento."
       },
       {
         "nivel": 5,
-        "nome": "Lógica Alcoólica (Bônus Dobrado)",
-        "descricao": "Seus bônus da Lógica Alcoólica dobram de potência."
+        "nome": "Lógica Alcoólica (bônus dobrado)",
+        "descricao": "No 5º nível, os bônus concedidos pela habilidade Lógica Alcoólica são dobrados."
       },
       {
         "nivel": 6,
         "nome": "Bafo de Dragão",
-        "descricao": "Cuspir bebida através de uma tocha gera um cone devastador de chamas ardentes."
+        "descricao": "A partir do 6º nível, na rodada seguinte a ter bebido um gole (mesmo que tenha usado este gole para outra habilidade), você pode cuspir chamas em uma criatura a até 6m, como uma ação livre. A criatura sofre 6d6 pontos de dano de fogo, com direito a um teste de Reflexos (CD 10 + metade do seu nível + mod. Con) para reduzir o dano à metade."
       },
       {
         "nivel": 7,
         "nome": "Luta Ridícula",
-        "descricao": "Finta inimigos automaticamente com movimentos cambaleantes cômicos."
+        "descricao": "No início de cada turno, você pode escolher um inimigo e fazer um teste de Enganação (oposto pela Intuição dele) como uma reação. Caso você seja bem-sucedido, ele o subestima, achando que está bêbado demais para oferecer grande perigo. Este inimigo então só pode usar ataques comuns contra você durante a rodada. Não pode usar nenhuma habilidade de raça ou de classe, talento, magia, carga de item mágico, etc. Você pode usar esta habilidade uma vez por combate por oponente. Ela só funciona com criaturas inteligentes (Int 5 ou mais)."
       },
       {
         "nivel": 9,
         "nome": "Pausa para o Trago",
-        "descricao": "Pode beber um barril ou garrafa no meio da saraivada de golpes sem sofrer ataques de oportunidade."
+        "descricao": "Com uma ação completa, tome um gole do seu recipiente. Depois disso você pode escolher o efeito da habilidade lógica alcoólica por 4 rodadas. Além disso, você aumenta em +4 a CD das habilidades bafo de troll e bafo de dragão pelas mesmas 4 rodadas."
       },
       {
         "nivel": 10,
-        "nome": "Lógica Alcoólica Plena",
-        "descricao": "Aplica os bônus alcoólicos em duas estatísticas simultaneamente; imune a atordoamento, sono e dor."
+        "nome": "Lógica Alcoólica (dois bônus)",
+        "descricao": "No 10º nível, você pode rolar duas vezes na tabela de Lógica Alcoólica a cada rodada, recebendo os dois bônus."
       }
     ],
     "pmInicial": "0"
@@ -5538,69 +5548,69 @@
     "id": "samurai_do_vulcao",
     "nome": "Samurai do Vulcão",
     "tipo": "Prestigio",
-    "pvInicial": 20,
+    "pvInicial": 0,
     "pvPorNivel": 5,
     "pmPorNivel": 0,
     "bba": "1 por nível (total)",
-    "preRequisitos": "BBA +5, habilidade Espadas Ancestrais, Foco em Arma (katana).",
-    "proficiencias": "Nenhuma adicional.",
-    "descricao": "Guerreiro do fogo que forjou sua honra e sua lâmina na lava viva das montanhas de Tamu-ra.",
+    "preRequisitos": "BBA +7. Tendência: não Bondosa. Especial: habilidade de classe Espadas Ancestrais.",
+    "proficiencias": "",
+    "descricao": "",
     "livroFonte": "Manual do Combate",
     "habilidades": [
       {
         "nivel": 1,
-        "nome": "Pupilo do Vulcão",
-        "descricao": "Recebe resistência a fogo 10."
+        "nome": "Espadas Ancestrais",
+        "descricao": "Os níveis de samurai do vulcão acumulam-se com os níveis de samurai para determinar a habilidade de classe espadas ancestrais."
       },
       {
         "nivel": 1,
-        "nome": "Espadas Ancestrais Acumuladas",
-        "descricao": "Níveis de samurai do vulcão acumulam-se com níveis de samurai para efeitos de Espadas Ancestrais."
+        "nome": "Pupilo do Vulcão",
+        "descricao": "Seu treinamento deixou-o resistente às chamas. Você recebe Resistência a Fogo 10."
       },
       {
         "nivel": 2,
         "nome": "Empunhadura Flamejante (+1d6)",
-        "descricao": "Sua katana incendeia-se ao ser desembainhada, causando +1d6 de dano de fogo adicional."
+        "descricao": "No 2º nível, seus ataques causam +1d6 de dano de fogo. O dano adicional aumenta para +2d6 no 5º nível e para +3d6 no 8º nível."
       },
       {
         "nivel": 3,
         "nome": "Olhar de Fogo",
-        "descricao": "Pode cegar e queimar oponentes apenas fixando seu olhar incandescente de guerreiro."
+        "descricao": "A partir do 3º nível, quando você usa a habilidade olhar assustador e é bem-sucedido no teste de Intimidação, seu alvo sofre dano não letal igual ao seu nível de personagem (além de ficar abalado)."
       },
       {
         "nivel": 4,
         "nome": "Invocar as Chamas",
-        "descricao": "Cria barreiras e erupções de magma ardente sob os pés dos inimigos."
+        "descricao": "A partir do 4º nível, como uma ação padrão, você pode ficar coberto de chamas. Você adquire imunidade a fogo. Além disso, qualquer criatura que o ataque em corpo-a-corpo sofre 2d6+3 pontos de dano de fogo. Você pode usar essa habilidade uma vez por dia, e ela dura um minuto."
       },
       {
         "nivel": 5,
         "nome": "Empunhadura Flamejante (+2d6)",
-        "descricao": "O dano de fogo de sua lâmina aumenta para +2d6."
+        "descricao": "O dano adicional de fogo de Empunhadura Flamejante aumenta para +2d6."
       },
       {
         "nivel": 6,
         "nome": "Rosto de Fogo",
-        "descricao": "Aterroriza inimigos com uma máscara etérea de lava derretida recebendo +4 em Intimidação."
+        "descricao": "A partir do 6º nível, você pode usar seu olhar de fogo como uma ação livre, mas apenas uma vez por rodada."
       },
       {
         "nivel": 7,
         "nome": "Cauterizar",
-        "descricao": "Suas lâminas incandescentes cauterizam os ferimentos dos inimigos impedindo qualquer forma de regeneração ou cura."
+        "descricao": "A partir do 7º nível, você pode usar uma ação padrão para \"queimar\" um ferimento, recuperando 3d8+3 PV. Quando fizer isso, todas as criaturas inteligentes a até 9m devem fazer um teste de Vontade contra CD 15. Em caso de falha, ficam pasmas por uma rodada. Você pode utilizar essa habilidade um número de vezes por dia igual ao seu modificador de Sabedoria."
       },
       {
         "nivel": 8,
         "nome": "Empunhadura Flamejante (+3d6)",
-        "descricao": "O dano de fogo de sua lâmina atinge +3d6."
+        "descricao": "O dano adicional de fogo de Empunhadura Flamejante aumenta para +3d6."
       },
       {
         "nivel": 9,
         "nome": "Abraço do Vulcão",
-        "descricao": "Alvos atingidos continuam queimando rodada após rodada sofrendo 2d6 de dano de fogo contínuo."
+        "descricao": "A partir do 9º nível, sempre que você causar dano de fogo em um inimigo, ele continua queimando, sofrendo 2d6 pontos de dano por rodada. Seu inimigo pode gastar uma ação completa e fazer um teste de Reflexos CD 15 para apagar as chamas."
       },
       {
         "nivel": 10,
         "nome": "Mestre do Vulcão",
-        "descricao": "Imunidade total a fogo; transforma o campo de batalha em um mar de lava ardente em cada golpe com a katana ancestral."
+        "descricao": "No 10º nível, quando acerta um ataque corpo-a-corpo, você pode causar uma explosão centrada no oponente que acabou de sofrer o ataque. A explosão causa 14d6 de dano de fogo em todas as criaturas a até 9m (incluindo o oponente que sofreu o ataque e você). Um teste de Reflexos contra CD 20 + seu modificador de Sabedoria reduz o dano à metade.\nEla pode ser usada um número de vezes por dia igual a 1 + o modificador de Sabedoria do samurai do vulcão."
       }
     ],
     "pmInicial": "0"
@@ -5675,74 +5685,74 @@
     "id": "soldado_veterano",
     "nome": "Soldado Veterano",
     "tipo": "Prestigio",
-    "pvInicial": 24,
-    "pvPorNivel": 6,
+    "pvInicial": 0,
+    "pvPorNivel": 5,
     "pmPorNivel": 0,
     "bba": "1 por nível (total)",
-    "preRequisitos": "BBA +6, Fortitude Maior, Foco em Armadura.",
-    "proficiencias": "Todas as armas simples e marciais, todas as armaduras e escudos.",
-    "descricao": "Combatente calejado pela lama das trincheiras que sobreviveu a dezenas de guerras graças à camaradagem e lealdade cega.",
+    "preRequisitos": "BBA +5. Talentos: Foco em Arma (qualquer). Tendência: qualquer Leal. Especial: não pode ter os talentos Comandar e Liderança, não pode ser oficial ou nobre.",
+    "proficiencias": "",
+    "descricao": "",
     "livroFonte": "Manual do Combate",
     "habilidades": [
       {
         "nivel": 1,
         "nome": "Lealdade",
-        "descricao": "Escolha um líder ou companheiro jurado; recebe bônus ao lutar em sua defesa."
+        "descricao": "Todo soldado veterano entrega sua vida a algo maior que ele mesmo. Pode ser uma pessoa (um oficial, um nobre, um cliente), uma instituição (um exército, uma milícia) ou uma causa (como a lei em uma determinada cidade). Decida quem ou o quê é o foco da sua lealdade. Você não pode escolher focos vagos, como \"fazer o bem\", muito menos declarar lealdade a si mesmo! Certas habilidades de classe funcionam apenas quando você está combatendo para proteger o foco de sua lealdade, ou em nome dele. Caso haja dúvida, o mestre tem a palavra final sobre estas situações."
       },
       {
         "nivel": 1,
         "nome": "Acima da Própria Vida",
-        "descricao": "Ganha 1 ponto de ação extra e +4 em manobras ao defender seu alvo de lealdade."
+        "descricao": "Você preza o foco de sua lealdade mais do que sua sobrevivência. Sempre que entrar em combate para defender o foco de sua lealdade, você recebe 1 ponto de ação adicional, que deve ser gasto até o final do combate, ou é perdido. Além disso, você recebe um bônus de +4 em manobras de combate contra oponentes que estejam tentando prejudicar o foco de sua lealdade (por exemplo, atacando um cliente se você for um guarda-costas, ou tentando fugir da lei se você for um miliciano). Você recebe um bônus de +2 nas jogadas de ataque contra estes inimigos, mas sofre uma penalidade de -2 nas jogadas de ataque contra quaisquer outros inimigos enquanto o foco de sua lealdade estiver em risco."
       },
       {
         "nivel": 1,
         "nome": "Guerreiro Até o Fim",
-        "descricao": "Não desiste do combate por fadiga ou dor enquanto houver aliados em pé."
+        "descricao": "Níveis de soldado veterano contam como níveis de guerreiro para satisfazer pré-requisitos de talentos e outras habilidades."
       },
       {
         "nivel": 2,
         "nome": "Técnica de Luta",
-        "descricao": "Recebe um talento de combate adicional no 2º nível."
+        "descricao": "No 2º, 5º e 8º níveis, você recebe um talento de combate adicional, desde que cumpra seus pré-requisitos."
       },
       {
         "nivel": 3,
         "nome": "Irmão das Armas",
-        "descricao": "Concede bônus de cobertura e escudo mútuo para companheiros adjacentes."
+        "descricao": "A partir do 3º nível, você adquire uma familiaridade tremenda com vários tipos de armas. Todos os seus talentos que se aplicam a apenas uma arma (Foco em Arma, Especialização em Arma, etc.) passam a se aplicar a uma categoria de armas. Por exemplo, se você tem Foco em Arma (espada longa), passa a ter Foco em Arma (todas as espadas)."
       },
       {
         "nivel": 4,
         "nome": "Lealdade Inquestionável",
-        "descricao": "Imune a qualquer feitiço de controle que o force a trair seus juramentos."
+        "descricao": "Você não deve jamais trair o foco de sua lealdade, nem mesmo quando é forçado a isso. Você recebe um bônus de +8 em testes de Vontade contra efeitos ou magias que façam você prejudicar o foco de sua lealdade."
       },
       {
         "nivel": 5,
         "nome": "Técnica de Luta",
-        "descricao": "Recebe um talento de combate adicional no 5º nível."
+        "descricao": "Você recebe um talento de combate adicional, desde que cumpra seus pré-requisitos."
       },
       {
         "nivel": 6,
         "nome": "Lealdade Paranoica",
-        "descricao": "Detecta aproximação de assassinos e traidores antes que alcancem seus protegidos."
+        "descricao": "Dormir com um olho aberto, vasculhar todos os cantos e ficar em um estado de prontidão permanente são atividades que fazem parte do seu estilo de vida, para garantir que seus irmãos, batalhão ou cliente estejam em segurança. Você recebe um bônus de +8 em testes de Percepção e Iniciativa quando houver qualquer risco ao foco de sua lealdade."
       },
       {
         "nivel": 7,
-        "nome": "Mais Uma Vez",
-        "descricao": "Pode se reerguer com metade de seus PV totais após cair a zero uma vez ao dia."
+        "nome": "Mais uma Vez",
+        "descricao": "O soldado veterano não deixa algo tão trivial quanto sangramento em profusão ou membros dilacerados ficar em seu caminho. Uma vez por combate, quando estiver defendendo o foco de sua lealdade e cair com 0 ou menos PV, você recebe cura acelerada 5 por um minuto. A partir do 7º nível, você pode usar esta habilidade duas vezes por combate."
       },
       {
         "nivel": 8,
         "nome": "Técnica de Luta",
-        "descricao": "Recebe um talento de combate adicional no 8º nível."
+        "descricao": "Você recebe um talento de combate adicional, desde que cumpra seus pré-requisitos."
       },
       {
         "nivel": 9,
         "nome": "Ainda Não",
-        "descricao": "Ignora dano fatal durante 1 rodada inteira continuando a atacar ferrenhamente."
+        "descricao": "Em defesa de seus ideais, o soldado veterano é capaz de feitos que desafiam a compreensão. Quando você morrer defendendo o foco de sua lealdade, pode ressurgir 1d4 dias depois, tendo \"escapado miraculosamente\" da morte. Você recebe um bônus permanente de +2 em uma habilidade básica ao fazer isto. Contudo, só pode usar esta habilidade uma vez em toda a sua vida."
       },
       {
         "nivel": 10,
         "nome": "Soldado Perfeito",
-        "descricao": "Ganha RD 10 em formação e torna seus irmãos de armas imunes a medo e pânico."
+        "descricao": "Ao atingir o 10º nível, você torna-se o exemplo perfeito do que todo soldado deve ser — não fraqueja, não se abate, não desiste. Você pode rolar novamente qualquer teste de resistência recém realizado, desde que esteja a serviço do foco de sua lealdade. Se fizer isso você deve aceitar a segunda rolagem, mesmo que seja pior que a primeira."
       }
     ],
     "pmInicial": "0"
