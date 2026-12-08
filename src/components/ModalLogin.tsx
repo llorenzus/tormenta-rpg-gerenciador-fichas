@@ -18,6 +18,8 @@ import { User } from 'firebase/auth';
 import {
   cadastrarComEmail,
   cancelarConfirmacaoPendente,
+  CHAVE_MANTER_CONECTADO,
+  CHAVE_USUARIO_CONECTADO_UID,
   fazerLogout,
   loginComEmail,
   loginComGoogle,
@@ -77,7 +79,7 @@ export const ModalLogin: React.FC<Props> = ({
 
   // Carrega a preferência de manter conectado
   useEffect(() => {
-    AsyncStorage.getItem('@tormenta_rpg:manter_conectado')
+    AsyncStorage.getItem(CHAVE_MANTER_CONECTADO)
       .then((valor) => {
         if (valor !== null) {
           setManterConectado(valor === 'true');
@@ -162,7 +164,7 @@ export const ModalLogin: React.FC<Props> = ({
     try {
       // Salva a preferência de persistência
       await AsyncStorage.setItem(
-        '@tormenta_rpg:manter_conectado',
+        CHAVE_MANTER_CONECTADO,
         manterConectado ? 'true' : 'false'
       );
 
@@ -283,7 +285,7 @@ export const ModalLogin: React.FC<Props> = ({
     setCarregando(true);
     try {
       await AsyncStorage.setItem(
-        '@tormenta_rpg:manter_conectado',
+        CHAVE_MANTER_CONECTADO,
         manterConectado ? 'true' : 'false'
       );
       const res = await loginComGoogle();
@@ -303,7 +305,7 @@ export const ModalLogin: React.FC<Props> = ({
   const handleLogout = async () => {
     setCarregando(true);
     try {
-      await AsyncStorage.setItem('@tormenta_rpg:manter_conectado', 'false');
+      await AsyncStorage.removeItem(CHAVE_USUARIO_CONECTADO_UID);
       await fazerLogout();
       if (onLogoutSucesso) onLogoutSucesso();
       handleFechar();

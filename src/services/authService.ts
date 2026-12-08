@@ -28,11 +28,70 @@ function isWebEnvironment(): boolean {
   return typeof window !== 'undefined';
 }
 
+export const CHAVE_MANTER_CONECTADO = '@tormenta_rpg:manter_conectado';
+export const CHAVE_USUARIO_CONECTADO_UID = '@tormenta_rpg:usuario_conectado_uid';
+
 export interface RespostaAuth {
   sucesso: boolean;
   usuario?: User | null;
   erro?: string;
   precisaConfirmarEmail?: boolean;
+}
+
+export type AcaoEstadoAuth = 'autenticar' | 'encerrar_sessao_nao_persistida' | 'deslogado';
+
+export interface DecisaoEstadoAuth {
+  acao: AcaoEstadoAuth;
+  usuarioValido: User | null;
+  deveIniciarApp: boolean;
+}
+
+/**
+ * Decide a transição de estado do app a partir do evento de autenticação do Firebase.
+ * Garante que o app nunca libere acesso sem um usuário autenticado com e-mail verificado,
+ * e aplica o logout por `manterConectado = false` apenas na restauração inicial ao reabrir o app.
+ */
+export function decidirTransicaoEstadoAuth(params: {
+  usuario: User | null;
+  ehRestauracaoInicial: boolean;
+  manterConectado: boolean;
+}): DecisaoEstadoAuth {
+  const { usuario, ehRestauracaoInicial, manterConectado } = params;
+
+  if (!usuario || !usuario.emailVerified) {
+    return {
+      acao: 'deslogado',
+      usuarioValido: null,
+      deveIniciarApp: false,
+    };
+  }
+
+  if (ehRestauracaoInicial && !manterConectado) {
+    return {
+      acao: 'encerrar_sessao_nao_persistida',
+      usuarioValido: null,
+      deveIniciarApp: false,
+    };
+  }
+
+  return {
+    acao: 'autenticar',
+    usuarioValido: usuario,
+    deveIniciarApp: true,
+  };
+}
+
+/**
+ * Invariante de segurança da UI: o app só pode sair da tela inicial / login
+ * após a verificação inicial do Firebase Auth e com um usuário verificado ativo.
+ */
+export function podeAcessarAplicativo(params: {
+  verificandoAuth: boolean;
+  iniciado: boolean;
+  usuarioAtual: User | null;
+}): boolean {
+  const { verificandoAuth, iniciado, usuarioAtual } = params;
+  return !verificandoAuth && iniciado && Boolean(usuarioAtual && usuarioAtual.emailVerified);
 }
 
 /**

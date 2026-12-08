@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
+  ActivityIndicator,
   Alert,
   AppState,
   BackHandler,
@@ -8,6 +9,7 @@ import {
   SafeAreaView,
   StatusBar,
   StyleSheet,
+  Text,
   View,
 } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -76,9 +78,13 @@ import { COLORS } from './src/theme/colors';
 import { checarAtualizacaoOnline, InfoAtualizacao } from './src/utils/updateChecker';
 import { User } from 'firebase/auth';
 import {
+  CHAVE_MANTER_CONECTADO,
+  CHAVE_USUARIO_CONECTADO_UID,
+  decidirTransicaoEstadoAuth,
   fazerLogout,
   observarEstadoAuth,
   obterUsuarioAtual,
+  podeAcessarAplicativo,
 } from './src/services/authService';
 import {
   sincronizarPrimeiroLogin,
@@ -97,6 +103,7 @@ const obterNomeJogadorAtual = (user: User | null): string => {
 
 export default function App() {
   const [iniciado, setIniciado] = useState(false);
+  const [verificandoAuth, setVerificandoAuth] = useState(true);
   const [fichas, setFichas] = useState<FichaPersonagem[]>([]);
   const [fichasCompartilhadas, setFichasCompartilhadas] = useState<FichaPersonagem[]>([]);
   const [fichaAberta, setFichaAberta] = useState<FichaPersonagem | null>(null);
@@ -126,6 +133,12 @@ export default function App() {
   const salvarNuvemDebounceRef = useRef<NodeJS.Timeout | null>(null);
   const fichaPendenteNuvemRef = useRef<FichaPersonagem | null>(null);
   const ultimoHashSalvoNuvemRef = useRef<Map<string, string>>(new Map());
+
+  // Refs de controle de ciclo de vida de autenticação (evitam race conditions e stale closures)
+  const ultimoUsuarioUidRef = useRef<string | null>(null);
+  const primeiraRespostaAuthRef = useRef(false);
+  const authEventSeqRef = useRef(0);
+  const ultimoUidSincronizadoRef = useRef<string | null>(null);
 
   // Limpa timers se desmontar
   useEffect(() => {
@@ -179,23 +192,29 @@ export default function App() {
   }, [usuarioAtual]);
 
   useEffect(() => {
-    carregarFichasLocais().then(setFichas);
+    let ativo = true;
+
     carregarPreferenciaAnimacaoDados(AsyncStorage).then(setPreferenciaAnimacao);
     carregarPreferenciaSomDados(AsyncStorage).then(setSomDadosAtivo);
 
     // Checa discretamente se há uma nova versão online ao iniciar (intervalo de 24h)
     checarAtualizacaoOnline(false)
       .then((info) => {
-        if (info && info.temAtualizacao) {
+        if (ativo && info && info.temAtualizacao) {
           setInfoAtualizacao(info);
           setModalAtualizacaoVisivel(true);
         }
       })
       .catch(() => {});
 
-    // Sincroniza fichas entre janelas no Windows/Web (Electron e browser)
+    // Sincroniza fichas entre janelas no Windows/Web (Electron e browser) apenas com usuário autenticado
     const sincronizarFichas = () => {
+      const uidAtivo = ultimoUsuarioUidRef.current || obterUsuarioAtual()?.uid;
+      if (!uidAtivo) return;
       carregarFichasLocais().then((lista) => {
+        if (!ativo) return;
+        const uidAtual = ultimoUsuarioUidRef.current || obterUsuarioAtual()?.uid;
+        if (!uidAtual || uidAtual !== uidAtivo) return;
         setFichas(lista);
         setFichaAberta((atual) => {
           if (!atual) return atual;
@@ -217,49 +236,73 @@ export default function App() {
       window.addEventListener('focus', sincronizarFichas);
     }
 
-    // Checagem imediata de sessão anterior persistida para evitar tela inicial piscar
-    AsyncStorage.getItem('@tormenta_rpg:usuario_conectado_uid')
-      .then((uid) => {
-        if (uid) {
-          AsyncStorage.getItem('@tormenta_rpg:manter_conectado').then((pref) => {
-            if (pref !== 'false') {
-              setIniciado(true);
-            }
-          });
-        }
-      })
-      .catch(() => {});
+    // Fallback defensivo: caso o Firebase Auth demore excessivamente na inicialização,
+    // libera a TelaInicialScreen (mantendo usuarioAtual = null e iniciado = false, exigindo login).
+    const timeoutVerificacaoAuth = setTimeout(() => {
+      if (ativo && !primeiraRespostaAuthRef.current) {
+        primeiraRespostaAuthRef.current = true;
+        setVerificandoAuth(false);
+      }
+    }, 5000);
 
     // Observa o estado de autenticação do usuário (login/logout e restauração de sessão)
+    // Nunca libera acesso otimista antes da confirmação real do Firebase Auth.
     const unsubAuth = observarEstadoAuth(async (user) => {
-      setUsuarioAtual(user);
-      if (user) {
-        AsyncStorage.setItem('@tormenta_rpg:usuario_conectado_uid', user.uid).catch(() => {});
+      const seq = ++authEventSeqRef.current;
+      const ehRestauracaoInicial = !primeiraRespostaAuthRef.current;
+      primeiraRespostaAuthRef.current = true;
+      clearTimeout(timeoutVerificacaoAuth);
 
-        // Verifica a preferência do usuário de persistir o login
-        let manterConectado = true;
+      let manterConectado = true;
+      if (user && ehRestauracaoInicial) {
         try {
-          const pref = await AsyncStorage.getItem('@tormenta_rpg:manter_conectado');
+          const pref = await AsyncStorage.getItem(CHAVE_MANTER_CONECTADO);
           if (pref === 'false') {
             manterConectado = false;
           }
         } catch {}
+      }
 
-        if (!manterConectado) {
-          // Se o usuário desmarcou "Permanecer conectado", efetua logout ao reabrir
-          await AsyncStorage.removeItem('@tormenta_rpg:usuario_conectado_uid');
-          await fazerLogout();
-          return;
-        }
+      if (!ativo || seq !== authEventSeqRef.current) return;
 
-        // Se está conectado e com persistência ativa, entra direto na tela de fichas
-        setIniciado(true);
+      const decisao = decidirTransicaoEstadoAuth({
+        usuario: user,
+        ehRestauracaoInicial,
+        manterConectado,
+      });
 
-        const nomeJogador = obterNomeJogadorAtual(user);
+      if (decisao.acao === 'encerrar_sessao_nao_persistida') {
+        // Usuário desmarcou "Permanecer conectado": encerra a sessão ao reabrir sem liberar o app
+        const uidAnterior = ultimoUsuarioUidRef.current || user?.uid || undefined;
+        ultimoUsuarioUidRef.current = null;
+        ultimoUidSincronizadoRef.current = null;
+        setUsuarioAtual(null);
+        setIniciado(false);
+        setFichaAberta(null);
+        setFichas([]);
+        setPainelMesaStandaloneAberto(false);
+        setVerificandoAuth(false);
+        await AsyncStorage.removeItem(CHAVE_USUARIO_CONECTADO_UID).catch(() => {});
+        await limparFichasAtivasAoDeslogar(uidAnterior).catch(() => {});
+        await fazerLogout().catch(() => {});
+        return;
+      }
+
+      if (decisao.acao === 'autenticar' && decisao.usuarioValido) {
+        const userValido = decisao.usuarioValido;
+        ultimoUsuarioUidRef.current = userValido.uid;
+        ultimoUidSincronizadoRef.current = userValido.uid;
+        setUsuarioAtual(userValido);
+        setIniciado(decisao.deveIniciarApp);
+        setVerificandoAuth(false);
+        AsyncStorage.setItem(CHAVE_USUARIO_CONECTADO_UID, userValido.uid).catch(() => {});
+
+        const nomeJogador = obterNomeJogadorAtual(userValido);
 
         // Ao abrir a aplicação, se logado ou ao logar, busca os dados do usuário e carrega para o app
-        sincronizarPrimeiroLogin(user.uid)
+        sincronizarPrimeiroLogin(userValido.uid)
           .then((listaConsolidada) => {
+            if (!ativo || ultimoUsuarioUidRef.current !== userValido.uid) return;
             const listaComJogador = nomeJogador
               ? listaConsolidada.map((f) => ({ ...f, jogador: nomeJogador }))
               : listaConsolidada;
@@ -273,20 +316,26 @@ export default function App() {
           .catch((err) => {
             console.warn('Erro ao mesclar dados com a nuvem:', err);
           });
-      } else {
-        // Se deslogou, cancela qualquer gravação pendente em nuvem e volta para a tela inicial
-        if (salvarNuvemDebounceRef.current) {
-          clearTimeout(salvarNuvemDebounceRef.current);
-          salvarNuvemDebounceRef.current = null;
-        }
-        fichaPendenteNuvemRef.current = null;
-        setIniciado(false);
-        setFichaAberta(null);
-        setFichas([]); // Limpa as fichas da tela imediatamente para evitar vazamento entre usuários
-        AsyncStorage.removeItem('@tormenta_rpg:usuario_conectado_uid').catch(() => {});
-        const userAnterior = usuarioAtual || obterUsuarioAtual();
-        limparFichasAtivasAoDeslogar(userAnterior?.uid).catch(() => {});
+        return;
       }
+
+      // Se deslogou ou e-mail não está confirmado, cancela gravações pendentes e volta para a tela inicial
+      if (salvarNuvemDebounceRef.current) {
+        clearTimeout(salvarNuvemDebounceRef.current);
+        salvarNuvemDebounceRef.current = null;
+      }
+      fichaPendenteNuvemRef.current = null;
+      const uidAnterior = ultimoUsuarioUidRef.current || undefined;
+      ultimoUsuarioUidRef.current = null;
+      ultimoUidSincronizadoRef.current = null;
+      setUsuarioAtual(null);
+      setIniciado(false);
+      setFichaAberta(null);
+      setFichas([]); // Limpa as fichas da tela imediatamente para evitar vazamento entre usuários
+      setPainelMesaStandaloneAberto(false);
+      setVerificandoAuth(false);
+      AsyncStorage.removeItem(CHAVE_USUARIO_CONECTADO_UID).catch(() => {});
+      limparFichasAtivasAoDeslogar(uidAnterior).catch(() => {});
     });
 
     // No Windows Desktop (Electron) e Web, garante o cursor de mãozinha (pointer) em abas e botões
@@ -305,6 +354,8 @@ export default function App() {
     }
 
     return () => {
+      ativo = false;
+      clearTimeout(timeoutVerificacaoAuth);
       unsubAuth();
       if (Platform.OS === 'web' && typeof window !== 'undefined') {
         window.removeEventListener('storage', sincronizarFichas);
@@ -758,9 +809,13 @@ export default function App() {
 
   const handleIniciar = () => {
     const user = usuarioAtual || obterUsuarioAtual();
-    if (!user) {
+    if (!user || !user.emailVerified) {
       setModalContaVisivel(true);
     } else {
+      if (!usuarioAtual) {
+        ultimoUsuarioUidRef.current = user.uid;
+        setUsuarioAtual(user);
+      }
       setIniciado(true);
     }
   };
@@ -1083,6 +1138,12 @@ export default function App() {
     );
   }
 
+  const appLiberado = podeAcessarAplicativo({
+    verificandoAuth,
+    iniciado,
+    usuarioAtual,
+  });
+
   return (
     <SafeAreaView style={styles.safeArea}>
       <StatusBar barStyle="light-content" />
@@ -1091,7 +1152,7 @@ export default function App() {
         onTouchStart={handleRegistrarInteracaoSessao}
       >
         {/* Banner global de travas de cota (inatividade, segundo plano ou sessão encerrada pelo Mestre) */}
-        {iniciado && (
+        {appLiberado && (
           <BannerEstadoConexaoSessao
             mesaAtiva={sessaoAtiva.mesaAtiva}
             estadoConexao={sessaoAtiva.estadoConexao}
@@ -1103,7 +1164,13 @@ export default function App() {
           />
         )}
 
-        {!iniciado ? (
+        {verificandoAuth ? (
+          <View style={styles.authLoadingContainer}>
+            <Text style={styles.authLoadingTitle}>TORMENTA RPG</Text>
+            <ActivityIndicator size="large" color={COLORS.primary} style={styles.authLoadingSpinner} />
+            <Text style={styles.authLoadingText}>Verificando sessão...</Text>
+          </View>
+        ) : !appLiberado ? (
           <TelaInicialScreen
             onIniciar={handleIniciar}
             usuarioAtual={usuarioAtual}
@@ -1205,6 +1272,7 @@ export default function App() {
         {/* Visão dedicada da Mesa Online em modal apenas para espectador (jogador sem ficha aberta) */}
         <Modal
           visible={
+            appLiberado &&
             painelMesaStandaloneAberto &&
             !!sessaoAtiva.mesaAtiva &&
             sessaoAtiva.papelNaMesa !== 'mestre'
@@ -1299,17 +1367,40 @@ export default function App() {
           usuarioAtual={usuarioAtual}
           onFechar={() => setModalContaVisivel(false)}
           onLoginSucesso={(user) => {
+            if (!user || !user.emailVerified) return;
+            primeiraRespostaAuthRef.current = true;
+            ultimoUsuarioUidRef.current = user.uid;
             setUsuarioAtual(user);
             setIniciado(true);
+            setVerificandoAuth(false);
             setModalContaVisivel(false);
+            AsyncStorage.setItem(CHAVE_USUARIO_CONECTADO_UID, user.uid).catch(() => {});
+
+            if (ultimoUidSincronizadoRef.current !== user.uid) {
+              ultimoUidSincronizadoRef.current = user.uid;
+              const nomeJogador = obterNomeJogadorAtual(user);
+              sincronizarPrimeiroLogin(user.uid)
+                .then((listaConsolidada) => {
+                  if (ultimoUsuarioUidRef.current !== user.uid) return;
+                  const listaComJogador = nomeJogador
+                    ? listaConsolidada.map((f) => ({ ...f, jogador: nomeJogador }))
+                    : listaConsolidada;
+                  setFichas(listaComJogador);
+                })
+                .catch((err) => {
+                  console.warn('Erro ao mesclar dados com a nuvem:', err);
+                });
+            }
           }}
           onLogoutSucesso={() => {
             setPainelMesaStandaloneAberto(false);
             setAbaHomeInicial('meus');
             sessaoAtiva.sairDaSessao().catch(() => {});
+            ultimoUidSincronizadoRef.current = null;
             setUsuarioAtual(null);
             setIniciado(false);
             setFichaAberta(null);
+            setFichas([]);
             if (salvarNuvemDebounceRef.current) {
               clearTimeout(salvarNuvemDebounceRef.current);
               salvarNuvemDebounceRef.current = null;
@@ -1331,5 +1422,26 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: COLORS.background,
+  },
+  authLoadingContainer: {
+    flex: 1,
+    backgroundColor: COLORS.background,
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 24,
+  },
+  authLoadingTitle: {
+    fontSize: 28,
+    fontWeight: 'bold',
+    color: COLORS.primary,
+    letterSpacing: 1.5,
+    marginBottom: 20,
+  },
+  authLoadingSpinner: {
+    marginBottom: 14,
+  },
+  authLoadingText: {
+    fontSize: 14,
+    color: COLORS.textSecondary,
   },
 });

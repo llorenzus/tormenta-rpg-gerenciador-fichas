@@ -153,8 +153,8 @@ describe('talentosIniciaisClasse - Sincronização Automática da 1ª Classe', (
   });
 });
 
-describe('Ajustes de UX e Layout (Menu Hambúrguer, Borda Branca, Mestre, PE e Compêndio)', () => {
-  it('deve validar menu hambúrguer mobile, borda branca nas abas da Home, título Mestre, remoção de PE e filtros com wrap', () => {
+describe('Ajustes de UX e Layout (Menu Hambúrguer, Abas Nítidas, Mestre, PE e Compêndio)', () => {
+  it('deve validar menu hambúrguer mobile, abas da Home sem texto borrado, título Mestre, remoção de PE e filtros com wrap', () => {
     const homeSrc = fs.readFileSync(
       path.resolve(__dirname, '../src/screens/ListaFichasScreen.tsx'),
       'utf8'
@@ -177,7 +177,15 @@ describe('Ajustes de UX e Layout (Menu Hambúrguer, Borda Branca, Mestre, PE e C
     );
 
     assert.ok(homeSrc.includes('btnMenuHamburger'), 'ListaFichasScreen deve ter menu hambúrguer no mobile');
-    assert.ok(homeSrc.includes("textShadowColor: '#FFFFFF'"), 'Abas iniciais da Home devem ter borda branca nas letras');
+    assert.strictEqual(
+      homeSrc.includes("textShadowColor: '#FFFFFF'"),
+      false,
+      'Abas iniciais da Home não devem usar sombra branca desfocada no texto'
+    );
+    assert.ok(
+      homeSrc.includes("color: '#FFEAA7'"),
+      'Aba ativa da Home deve usar alto contraste nítido no texto'
+    );
     assert.ok(fichaSrc.includes('btnMenuHamburgerFicha'), 'FichaDetalheScreen deve ter menu hambúrguer no mobile');
     assert.ok(painelSrc.includes("item.autorUid === mesaAtiva.mestreUid"), 'Log de rolagens deve exibir Mestre quando autor for o Mestre');
     assert.strictEqual(
