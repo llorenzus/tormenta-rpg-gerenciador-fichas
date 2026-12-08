@@ -11226,5 +11226,66 @@
       }
     ],
     "pmInicial": "0"
+  },
+  {
+    "id": "cultista_do_mal",
+    "nome": "Cultista do Mal",
+    "tipo": "Prestigio",
+    "pvInicial": 0,
+    "pvPorNivel": 3,
+    "pmPorNivel": 3,
+    "bba": "1/2 por nível (baixo)",
+    "preRequisitos": "Perícias: Enganação 8 graduações, treinado em Conhecimento (Religião). Magias: capacidade de lançar magias divinas. Tendência: qualquer Maligna.",
+    "proficiencias": "",
+    "descricao": "",
+    "livroFonte": "Bestiário de Arton",
+    "habilidades": [
+      {
+        "nivel": 1,
+        "nome": "Magias",
+        "descricao": "Níveis de cultista do mal se acumulam com níveis numa classe conjuradora divina que o personagem já possua para propósitos de magias conhecidas e PM."
+      },
+      {
+        "nivel": 1,
+        "nome": "Falsa Inocência",
+        "descricao": "(M) Um cultista pode lançar dissimular tendência uma vez por dia, sem gastar PM."
+      },
+      {
+        "nivel": 1,
+        "nome": "Vida Dupla (+1)",
+        "descricao": "A fim de ocultar melhor suas atividades, um cultista recebe um bônus de +1 em Enganação e Furtividade. Este bônus aumenta para +2 no 3º nível, e +3 no 5º nível."
+      },
+      {
+        "nivel": 2,
+        "nome": "Mestre de Cerimônia",
+        "descricao": "No 2º nível, o cultista recebe um bônus de +4 em testes de sacrifícios."
+      },
+      {
+        "nivel": 3,
+        "nome": "Sedução",
+        "descricao": "(M) A partir do 3º nível, um cultista pode lançar dominar pessoa uma vez por dia, sem gastar PM. A CD do teste de resistência é 10 + o nível do cultista + modificador de Carisma."
+      },
+      {
+        "nivel": 3,
+        "nome": "Vida Dupla (+2)",
+        "descricao": "O bônus em Enganação e Furtividade aumenta para +2."
+      },
+      {
+        "nivel": 4,
+        "nome": "Servo do Mal",
+        "descricao": "Através de seu simples olhar ou aura, seres maléficos reconhecem o cultista como servo de um grande poder das trevas, mesmo sem saber exatamente qual. A partir do 4º nível, o cultista recebe +2 de bônus em testes de Diplomacia e Intimidação ao lidar com criaturas de tendência Maligna."
+      },
+      {
+        "nivel": 5,
+        "nome": "Bênção das Trevas",
+        "descricao": "No 5º nível, uma vez por dia, o cultista pode invocar o nome de seu patrono Maligno (devendo fazê-lo em voz alta), o que lhe concede um bônus de +4 em sua próxima jogada de ataque ou teste de habilidade, perícia ou resistência."
+      },
+      {
+        "nivel": 5,
+        "nome": "Vida Dupla (+3)",
+        "descricao": "O bônus em Enganação e Furtividade aumenta para +3."
+      }
+    ],
+    "pmInicial": "0"
   }
 ]
