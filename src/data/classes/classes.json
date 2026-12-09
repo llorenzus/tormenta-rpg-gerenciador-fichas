@@ -10249,110 +10249,110 @@
     "id": "bufao_de_hyninn",
     "nome": "Bufão de Hyninn",
     "tipo": "Prestigio",
-    "pvInicial": 12,
+    "pvInicial": 0,
     "pvPorNivel": 3,
-    "pmPorNivel": 3,
+    "pmPorNivel": 2,
     "bba": "3/4 por nível (médio)",
-    "preRequisitos": "Tendência qualquer não Leal, Acrobacia 8 graduações, treinado em Atuação (dramaturgia); Especial: música de bardo (canção apavorante) e ser devoto de Hyninn.",
-    "proficiencias": "Nenhuma proficiência adicional.",
-    "descricao": "Bobo da corte divino e servo caótico de Hyninn e Nimb, capaz de rir da própria morte e transformar perigos mortais em espetáculos hilariantes de sátira, confusão e troça.",
+    "preRequisitos": "Perícias: Acrobacia 8 graduações, treinado em Atuação (dramaturgia). Tendência: qualquer não Leal. Especial: deve possuir a habilidade de classe música de bardo (canção apavorante) e ser devoto de Hyninn.",
+    "proficiencias": "",
+    "descricao": "O bufão de Hyninn espalha o caos por Arton, assim como seu patrono espalha-o nos Reinos dos Deuses. Apesar de ser devoto do Deus dos Ladrões, também presta lealdade a Nimb, e dele também retira poder. A própria realidade é uma piada para o bufão de Hyninn.",
     "livroFonte": "Manual do Malandro",
     "habilidades": [
       {
         "nivel": 1,
         "nome": "Cabriolas de Bobo",
-        "descricao": "Usa cambalhotas, sátiras e comédia para gerar efeitos mágicos gastando usos diários de música de bardo (alcance 9m, duração 1 min, exige Atuação: dramaturgia). Começa com dois efeitos e aprende novos nos níveis 3, 5, 7 e 9 (Cabriola Desajeitada, Cabriola Hilariante, etc.)."
+        "descricao": "Você pode usar cabriolas (cambalhotas, pequenos atos de comédia, bobagens em geral) para gerar vários efeitos mágicos. Você começa com dois efeitos da lista a seguir. No 3º nível, e a cada dois níveis seguintes (5º, 7º e 9º), aprende um novo efeito. Todos os efeitos têm alcance de 9m e duração de 1 minuto, a menos que sua descrição diga o contrário. À sua escolha, você pode aprender um efeito da lista de músicas de bardo no lugar de um efeito da lista a seguir.\nUsar esta habilidade é uma ação padrão e conta como um uso de música de bardo (você pode usar música de bardo e/ou cabriolas de bobo um número de vezes por dia igual a seu nível de bardo + seu nível de bufão de Hyninn + seu modificador de Carisma). Exige treinamento em Atuação (dramaturgia) e só afeta criaturas inteligentes (Int 3 ou mais) que possam vê-lo. Conta como música de bardo para todos os efeitos.\n• Cabriola Desajeitada: todas as criaturas que você escolher dentro do alcance precisam fazer testes de Acrobacia contra CD 20 no início de cada um de seus turnos, durante a duração do efeito, para ficarem de pé. Em caso de falha, caem no chão.\n• Cabriola Hilariante: escolha uma criatura dentro do alcance e faça um teste de Atuação (dramaturgia). Pela duração do efeito, a criatura escolhida gasta todas as suas ações padrão rindo descontroladamente (mantém sua ação de movimento). No início de cada um de seus turnos, tem direito a um teste de Vontade (CD igual ao resultado do seu teste de Atuação, com bônus cumulativo de +1 por teste já realizado) para escapar do efeito.\n• Cabriola Hilariante em Massa: como cabriola hilariante, mas afeta todas as criaturas que você escolher dentro do alcance. Pré-requisito: cabriola hilariante.\n• Humor Negro: escolha um inimigo dentro do alcance. Se, durante a duração do efeito, este inimigo for ferido em combate, você aponta para ele e ri (como uma reação) e um aliado à sua escolha em posição válida pode fazer um ataque corpo-a-corpo imediato contra o inimigo, como uma reação.\n• Humor Negro Aprimorado: como humor negro, mas todos os seus aliados dentro do alcance de um ataque corpo-a-corpo do inimigo recebem um ataque corpo-a-corpo imediato. Pré-requisito: humor negro.\n• Magia Maluca: aponte para uma criatura dentro do alcance e faça um teste de Atuação (dramaturgia). Durante a duração do efeito, se este inimigo lançar qualquer magia, precisa fazer um teste de Identificar Magia (CD igual ao resultado do seu teste de Atuação + o nível da magia); se falhar, a magia é anulada (mas os PM ainda são gastos).\n• Magia Maluca em Massa: como magia maluca, mas afeta todas as criaturas dentro do alcance à sua escolha. Pré-requisito: magia maluca.\n• Rir da Desgraça Alheia: escolha um inimigo dentro do alcance. Se, durante a duração do efeito, este inimigo falhar em uma ação qualquer (ataque, teste de perícia, teste de resistência, etc.), sofre uma penalidade de -1 em todas as tentativas de realizar esta mesma ação; cada nova falha aumenta a penalidade cumulativamente (-2, -3, etc.) até o fim da cabriola."
       },
       {
         "nivel": 1,
         "nome": "Magias",
-        "descricao": "Níveis de bufão de Hyninn acumulam-se com níveis de uma classe conjuradora prévia para propósitos de magias conhecidas e PMs."
+        "descricao": "Níveis de bufão de Hyninn acumulam-se com níveis de uma classe conjuradora que o personagem já possua para propósitos de magias conhecidas e PM."
       },
       {
         "nivel": 1,
         "nome": "Música de Bardo",
-        "descricao": "Níveis de bufão de Hyninn acumulam-se com níveis de bardo para determinar os usos diários de música de bardo."
+        "descricao": "Níveis de bufão de Hyninn acumulam-se com níveis de bardo para determinar quantos usos diários de música de bardo o personagem possui."
       },
       {
         "nivel": 3,
-        "nome": "Cabriolas de Bobo (Novo Efeito)",
-        "descricao": "Aprende um novo efeito de cabriola ou uma nova música de bardo da lista de músicas permitidas."
+        "nome": "Cabriolas de Bobo",
+        "descricao": "Você aprende um novo efeito da lista de Cabriolas de Bobo (ou um efeito da lista de músicas de bardo)."
       },
       {
         "nivel": 4,
         "nome": "Arremedar",
-        "descricao": "Quando um inimigo a até 9m realizar ataque ou teste, você pode imitá-lo de forma ridícula fazendo teste idêntico; se o resultado do seu teste for maior, a ação do oponente falha automaticamente."
+        "descricao": "No 4º nível, quando um inimigo a até 9m que você possa ver realizar um ataque, teste de perícia ou teste de resistência, você pode imitá-lo da forma mais ridícula possível e fazer o mesmo tipo de teste que seu inimigo está fazendo, com os seus próprios modificadores. O seu inimigo usa o resultado do seu teste como se fosse o teste dele. Usar esta habilidade é uma reação e você pode usá-la um número de vezes por dia igual a seu modificador de Carisma (mínimo 1)."
       },
       {
         "nivel": 5,
-        "nome": "Cabriolas de Bobo (Novo Efeito)",
-        "descricao": "Aprende mais uma cabriola de bobo ou música de bardo."
+        "nome": "Cabriolas de Bobo",
+        "descricao": "Você aprende um novo efeito da lista de Cabriolas de Bobo (ou um efeito da lista de músicas de bardo)."
       },
       {
         "nivel": 7,
-        "nome": "Cabriolas de Bobo (Novo Efeito)",
-        "descricao": "Aprende mais uma cabriola de bobo ou música de bardo."
+        "nome": "Cabriolas de Bobo",
+        "descricao": "Você aprende um novo efeito da lista de Cabriolas de Bobo (ou um efeito da lista de músicas de bardo)."
       },
       {
         "nivel": 8,
         "nome": "Rir de Tudo",
-        "descricao": "A realidade é uma piada absoluta para o bufão. Torna-se completamente imune a efeitos de medo, encantamento e ilusão."
+        "descricao": "A partir do 8º nível, sempre que você for alvo de um ataque ou efeito que imponha uma penalidade numérica, pode fazer um teste de Atuação (dramaturgia) contra CD 20 + o nível da criatura que gerou o efeito (ou ND, caso o efeito não possua nível, como uma armadilha). Se for bem-sucedido, você reverte o efeito, recebendo pontos de vida temporários se fosse sofrer dano, ou um bônus equivalente à penalidade que sofreria (por exemplo, +4 de Força em vez de -4). A duração do bônus é de um minuto, independentemente da duração do efeito original. Usar esta habilidade é uma reação, e ela pode ser usada uma vez por dia."
       },
       {
         "nivel": 9,
-        "nome": "Cabriolas de Bobo (Novo Efeito)",
-        "descricao": "Aprende mais uma cabriola de bobo ou música de bardo."
+        "nome": "Cabriolas de Bobo",
+        "descricao": "Você aprende um novo efeito da lista de Cabriolas de Bobo (ou um efeito da lista de músicas de bardo)."
       },
       {
         "nivel": 10,
         "nome": "Piada Mortal",
-        "descricao": "Como ação completa e gastando dois usos de música de bardo, conta a piada definitiva: uma criatura inteligente a até 9m faz teste de Vontade (CD 20 + mod. Carisma) ou morre imediatamente de tanto rir."
+        "descricao": "No 10º nível, como uma ação completa, você conta uma piada para um inimigo (que deve ter Inteligência 3 ou mais e ser capaz de ouvi-lo e compreendê-lo). Faça um teste de Atuação (dramaturgia) resistido pelo teste de Vontade do inimigo. Caso você vença, ele entra em desespero e, no próximo turno dele, gasta toda sua ação para fazer um ataque contra si mesmo usando o melhor ataque que possui — este ataque é um crítico automático. Você pode usar esta habilidade uma vez por dia."
       }
     ],
-    "pmInicial": "Conforme classe conjuradora prévia (+3 PM/nível)"
+    "pmInicial": "0"
   },
   {
     "id": "carteador",
     "nome": "Carteador",
     "tipo": "Prestigio",
-    "pvInicial": 12,
+    "pvInicial": 0,
     "pvPorNivel": 3,
     "pmPorNivel": 0,
     "bba": "3/4 por nível (médio)",
-    "preRequisitos": "Carisma 13, Tendência qualquer Caótica, Jogatina 10 graduações, treinado em Enganação, Ladinagem e Intuição, talento Foco em Perícia (Jogatina).",
-    "proficiencias": "Nenhuma proficiência adicional.",
-    "descricao": "Artista dos jogos de azar e trapaceiro profissional querido por Nimb, que aposta o próprio destino com blefes, cartas na manga e sorte descarada.",
+    "preRequisitos": "Habilidades: Carisma 13. Tendência: qualquer Caótica. Perícias: Jogatina 10 graduações, treinado em Enganação, Ladinagem e Intuição. Talentos: Foco em Perícia (Jogatina).",
+    "proficiencias": "",
+    "descricao": "Artista dos jogos de azar, do Wyrt dos nobres ahlenienses aos jogos de dados das tavernas. Sabe jogar, trapacear e blefar com a mesma facilidade, colocando o próprio destino nas mãos do acaso e recebendo favores de Nimb sobre a sorte.",
     "livroFonte": "Manual do Malandro",
     "habilidades": [
       {
         "nivel": 1,
         "nome": "Sorte de Principiante",
-        "descricao": "Como ação de movimento, pode rolar novamente qualquer teste de d20 recém-realizado um número de vezes por dia igual a 1 + mod. Carisma, ficando com o melhor resultado."
+        "descricao": "Ele pode não ser hábil como seus colegas, mas com certeza é sortudo! O carteador recebe um bônus de +4 em todos os testes de perícia sem treinamento."
       },
       {
         "nivel": 1,
         "nome": "Tudo ou Nada",
-        "descricao": "Ao rolar 1 natural em qualquer d20, pode jogar uma moeda: cara transforma o resultado em 20 natural imediato; coroa confirma falha crítica com –10 em todos os testes por 1 hora."
+        "descricao": "Quando o carteador rola 1d20 para um teste de ataque, perícia ou resistência, ele pode rolar também 1d6. Caso o resultado deste 1d6 seja par, será somado como bônus ao teste anterior. Caso seja ímpar, será reduzido como uma penalidade."
       },
       {
         "nivel": 2,
         "nome": "Segunda Chance",
-        "descricao": "Ao sofrer um ataque ou falhar em teste de resistência, pode gastar 1 ponto de ação como reação para forçar o atacante a rerrolar o ataque ou conceder a si mesmo uma nova jogada de resistência."
+        "descricao": "A partir do 2º nível, o carteador pode repetir um teste de ataque, perícia ou resistência. Ele deve manter o segundo resultado, mesmo sendo pior que o primeiro. O carteador pode usar esta habilidade um número de vezes por dia igual a seu modificador de Carisma (mínimo 1 vez por dia), mas nunca mais de uma vez por rodada."
       },
       {
         "nivel": 3,
         "nome": "Seduzir a Sorte",
-        "descricao": "Soma seu modificador de Carisma na classe de armadura e em todos os testes de resistência contra armadilhas, magias e ataques de criaturas de tendência Caótica."
+        "descricao": "A partir do 3º nível, quando uma criatura em seu campo de visão faz um teste de ataque, perícia ou resistência, o carteador pode — como uma ação livre — rolar 1d4. A vítima sofre uma penalidade igual ao resultado desta rolagem em seu teste. O carteador pode usar esta habilidade um número de vezes por dia igual a seu modificador de Carisma (mínimo 1 vez por dia), mas nunca mais de uma vez por rodada."
       },
       {
         "nivel": 4,
         "nome": "Trapacear",
-        "descricao": "Pode substituir qualquer teste de resistência exigido por outro tipo (Fortitude por Reflexos ou Vontade, e vice-versa) um número de vezes por dia igual ao seu mod. Carisma."
+        "descricao": "A partir do 4º nível, o carteador pode substituir uma de suas resistências por outra (por exemplo, substituir um teste de Fortitude por um teste de Reflexos ou Vontade, à sua escolha). O carteador pode usar esta habilidade um número de vezes por dia igual a seu modificador de Carisma (mínimo 1 vez por dia)."
       },
       {
         "nivel": 5,
         "nome": "Ás na Manga",
-        "descricao": "Uma vez por dia, pode trapacear o próprio destino: lança uma magia ou manifesta uma habilidade de classe de qualquer outra classe como se pertencesse a ela com nível igual ao seu nível total de personagem."
+        "descricao": "Chegando ao 5º nível, uma vez por dia, o carteador pode lançar uma magia ou manifestar uma habilidade de classe como se fosse um personagem pertencente àquela classe, de nível igual a seu nível total de personagem (por exemplo, um ladino 8/carteador 5 poderia lançar uma magia como um mago de 13º nível, ou destruir o mal como um paladino de 13º nível)."
       }
     ],
     "pmInicial": "0"
@@ -10361,74 +10361,74 @@
     "id": "chapeu_preto",
     "nome": "Chapéu-Preto",
     "tipo": "Prestigio",
-    "pvInicial": 20,
+    "pvInicial": 0,
     "pvPorNivel": 5,
     "pmPorNivel": 0,
     "bba": "1 por nível (total)",
-    "preRequisitos": "BBA +5, Tendência qualquer não Leal e não Bondosa, treinado em Intimidação, talentos Foco em Perícia (Intimidação) e Iniciativa Aprimorada.",
-    "proficiencias": "Armas de fogo (pistola e mosquete).",
-    "descricao": "Pistoleiro vil, assassino e saqueador dos ermos sem lei que dispara primeiro, faz as vítimas dançarem sob tiros no chão e não deixa testemunhas vivas para contar a história.",
+    "preRequisitos": "Bônus Base de Ataque: +5. Tendência: qualquer não Leal e não Bondosa. Perícias: treinado em Intimidação. Talentos: Foco em Perícia (Intimidação), Iniciativa Aprimorada.",
+    "proficiencias": "",
+    "descricao": "Duelista, pistoleiro, bandido ou justiceiro implacável que renega a lei juntamente com a civilização e abandona ilusões de camaradagem ou piedade. Mais que a perícia em matar, o que caracteriza o chapéu-preto é a alma endurecida e a presença aterradora.",
     "livroFonte": "Manual do Malandro",
     "habilidades": [
       {
         "nivel": 1,
         "nome": "“Dance!”",
-        "descricao": "Com uma ação padrão, faz ataque que não causa dano mas assusta o alvo, permitindo teste de Intimidação com +4 como ação livre; se bem-sucedido, o alvo fica abalado por 1 minuto."
+        "descricao": "Usando uma ação padrão, o chapéu-preto pode fazer um ataque contra um inimigo. Se o ataque acertar, não causa dano — apenas um susto —, mas permite que faça um teste de Intimidação como uma ação livre e com um bônus de +4 contra o inimigo atingido. Se o teste for bem-sucedido, o alvo fica abalado (-2 de penalidade em testes de ataque, habilidade, perícia e resistência) por 1 minuto."
       },
       {
         "nivel": 1,
         "nome": "Tiro à Traição (+1d6)",
-        "descricao": "Ao atacar oponentes desprevenidos, causa +1d6 de dano extra (+2d6 no 3º, +3d6 no 5º, +4d6 no 7º e +5d6 no 9º nível). Acumula com ataque furtivo."
+        "descricao": "Sempre que o chapéu-preto ataca um inimigo desprevenido, causa +1d6 pontos de dano. Esse dano aumenta em +1d6 a cada dois níveis subsequentes (3º, 5º, 7º e 9º). Tiro à traição acumula com ataque furtivo, e pode ser afetada por talentos que afetam essa habilidade."
       },
       {
         "nivel": 2,
         "nome": "Rápido ou Morto",
-        "descricao": "Soma modificador de Carisma na Iniciativa (além de Destreza) e sempre pode agir normalmente durante a rodada surpresa."
+        "descricao": "A partir do 2º nível, o chapéu-preto adiciona metade de seu nível nesta classe (arredondado para baixo) como um bônus em testes de Iniciativa."
       },
       {
         "nivel": 3,
         "nome": "Tiro à Traição (+2d6)",
-        "descricao": "O dano de tiro à traição aumenta para +2d6."
+        "descricao": "O dano adicional de Tiro à Traição aumenta para +2d6."
       },
       {
         "nivel": 4,
         "nome": "Coração Duro",
-        "descricao": "Torna-se completamente imune a efeitos de medo e recebe +4 em testes de resistência contra magias de encantamento e ilusão."
+        "descricao": "No 4º nível, o chapéu-preto se torna imune a medo."
       },
       {
         "nivel": 5,
         "nome": "Fazer de Exemplo",
-        "descricao": "Ao derrubar um oponente a 0 PV com tiro à traição, todos os inimigos a até 9m devem vencer teste de Vontade contra sua Intimidação ou ficam apavorados por 1 minuto."
+        "descricao": "No 5º nível, uma vez por dia, quando o chapéu-preto derrubar uma criatura (reduzindo seus PV a 0 ou menos), pode fazer um teste de Intimidação como uma ação livre contra todos os inimigos a até 9m. Todos os inimigos que falharem em seus testes de Vontade ficam abalados por um dia."
       },
       {
         "nivel": 5,
         "nome": "Tiro à Traição (+3d6)",
-        "descricao": "O dano de tiro à traição aumenta para +3d6."
+        "descricao": "O dano adicional de Tiro à Traição aumenta para +3d6."
       },
       {
         "nivel": 6,
         "nome": "Reputação Temível",
-        "descricao": "Soma seu BBA em todos os testes de Intimidação e anula quaisquer penalidades por tentar intimidar criaturas de tamanho superior ao seu."
+        "descricao": "A partir do 6º nível, qualquer inimigo a até 9m do chapéu-preto sofre uma penalidade de -1 em suas jogadas de ataque e CA. Esta penalidade dura até que a vítima se afaste, ou caso o chapéu-preto fique inconsciente ou morto. Este é um efeito de medo."
       },
       {
         "nivel": 7,
         "nome": "Tiro à Traição (+4d6)",
-        "descricao": "O dano de tiro à traição aumenta para +4d6."
+        "descricao": "O dano adicional de Tiro à Traição aumenta para +4d6."
       },
       {
         "nivel": 8,
         "nome": "Congelar o Inferno",
-        "descricao": "Quando qualquer inimigo tenta atacá-lo na rodada surpresa, o chapéu-preto pode sacar e atirar com uma arma de fogo como reação imediata antes do golpe inimigo."
+        "descricao": "A partir do 8º nível, o chapéu-preto pode usar habilidades de medo (como “Dance!” e Reputação Temível) contra criaturas normalmente imunes a medo (como criaturas sem valor de Inteligência, certos construtos e mortos-vivos, e paladinos)."
       },
       {
         "nivel": 9,
         "nome": "Tiro à Traição (+5d6)",
-        "descricao": "O dano de tiro à traição aumenta para +5d6."
+        "descricao": "O dano adicional de Tiro à Traição aumenta para +5d6."
       },
       {
         "nivel": 10,
         "nome": "Bala nas Costas",
-        "descricao": "Ao confirmar um acerto crítico com tiro à traição, o oponente deve ser bem-sucedido em um teste de Fortitude (CD igual ao dano sofrido) ou morre instantaneamente."
+        "descricao": "No 10º nível, o primeiro ataque de um chapéu-preto contra um oponente, em caso de acerto, será um acerto crítico automático."
       }
     ],
     "pmInicial": "0"
@@ -10437,59 +10437,104 @@
     "id": "doutor_de_thyatis",
     "nome": "Doutor de Thyatis",
     "tipo": "Prestigio",
-    "pvInicial": 16,
+    "pvInicial": 0,
     "pvPorNivel": 4,
     "pmPorNivel": 0,
     "bba": "1/2 por nível (baixo)",
-    "preRequisitos": "Inteligência 13, Carisma 13, Tendência Bondosa, treinado em Conhecimento (história), Cura, Diplomacia e Iniciativa, talento Tolerância, ser devoto de Thyatis.",
-    "proficiencias": "Nenhuma proficiência adicional. Proibido de usar armas cortantes ou perfurantes contra seres vivos.",
-    "descricao": "Andarilho temporal e curador do destino de Arton convocado por Thyatis para corrigir desvios na história do mundo através de inteligência, diplomacia, tecnologia improvisada e bom humor excêntrico.",
+    "preRequisitos": "Tendência: Neutro e Bondoso ou Caótico e Bondoso. Perícias: Diplomacia 8 graduações, treinado em Conhecimento (história), Cura e Percepção. Especial: devoto de Thyatis.",
+    "proficiencias": "",
+    "descricao": "Convocado ao serviço do Deus da Ressurreição e da Profecia para cuidar da saúde do destino do mundo, encontrando pontos nos quais Arton se desviaria de seu rumo certo e corrigindo a linha do tempo com esperteza, bom humor e entusiasmo, sem recorrer à violência letal.",
     "livroFonte": "Manual do Malandro",
     "habilidades": [
       {
         "nivel": 1,
         "nome": "Simpatia pelos Mortais",
-        "descricao": "Ama os povos artonianos e nunca causa dano letal em seres vivos. Violar esse preceito anula suas habilidades de classe por uma semana inteira."
+        "descricao": "Um doutor de Thyatis nunca causa dano letal em seres vivos. Se fizer isso, perde suas habilidades de classe por uma semana."
       },
       {
         "nivel": 1,
         "nome": "Tempo Maleável",
-        "descricao": "Enxerga linhas temporais alternativas. Possui reserva de d6s diários igual a mod. Int + Car; pode gastar como ação livre para adicionar +1d6 em jogadas de ataque, perícia ou resistência próprias ou de aliados a até 9m."
+        "descricao": "Como uma ação livre, você pode aplicar 1d6 como um bônus em qualquer jogada de ataque ou teste de perícia ou de resistência que você ou qualquer aliado a até 9m realizar (você deve ser capaz de se comunicar com o aliado). Você possui um montante de dados igual ao seu bônus de Inteligência, mas só pode aplicar um dado por teste; o montante é renovado no início de cada dia.\nNo 5º nível, seu montante de dados se torna a soma de seus bônus de Inteligência e Sabedoria, e você passa a poder aplicar até dois dados por teste.\nNo 9º nível, seu montante de dados se torna a soma de seus bônus de Int, Sab e Car, e você passa a poder aplicar até três dados por teste.\nPor fim, sempre que o mestre decidir (em geral, uma vez por semana), você recebe visões de como a linha de tempo artoniana deveria ser, e de como ela será caso alguma ameaça não seja detida."
       },
       {
         "nivel": 2,
         "nome": "Renovação",
-        "descricao": "Ao morrer, ressurge em 1d4 rodadas com o corpo completamente regenerado, nova aparência e oportunidade de reorganizar perícias e valores de atributos."
+        "descricao": "No 2º nível, mesmo que tenha morrido, você pode voltar com uma nova aparência e uma personalidade diferente. Você pode trocar dois valores de habilidades e até dois níveis de classe, duas perícias e dois talentos (não pode mudar seus níveis de doutor de Thyatis e deve manter os pré-requisitos para esta classe). Você tem direito a uma renovação no 2º nível, mais uma a cada dois níveis seguintes (4º, 6º, 8º e 10º). Uma vez que você morra e volte da morte, “gasta” uma renovação."
       },
       {
         "nivel": 2,
         "nome": "Solução Engenhosa",
-        "descricao": "Utilizando uma ferramenta improvisada e teste de perícia CD 15/20/25, simula magias utilitárias (arrombar, idiomas, invisibilidade, velocidade, restauração maior, etc.) sem gastar PM."
+        "descricao": "No 2º nível, escolha uma perícia entre Acrobacia, Cura, Diplomacia, Ladinagem e Percepção na qual seja treinado. Como uma ação padrão, faça um teste desta perícia para obter um efeito idêntico ao de uma magia conforme o resultado (você pode escolher um efeito de resultado abaixo do seu teste). Se permitir resistência, a CD é 10 + seu nível de classe + mod. Int, Sab ou Car (à escolha). Usos por dia iguais à soma de seus bônus de Int, Sab e Car. No 4º, 6º, 8º e 10º níveis, escolhe uma nova perícia.\n• Acrobacia: 15 deslocamento | 20 velocidade | 25 porta dimensional | 30 parar o tempo\n• Cura: 15 curar ferimentos críticos | 20 restauração maior | 25 cura completa | 30 cura completa em massa\n• Diplomacia: 15 sugestão | 20 dominar pessoa | 25 sugestão em massa | 30 palavra de poder: atordoar\n• Ladinagem: 15 arrombar | 20 invisibilidade maior | 25 criar passagens | 30 sombras\n• Percepção: 15 idiomas | 20 discernir mentiras | 25 visão da verdade | 30 sexto sentido"
       },
       {
         "nivel": 3,
         "nome": "Solução Pacífica",
-        "descricao": "Como ação padrão, faz teste de Diplomacia oposto à Vontade de um inimigo para convencê-lo pacificamente a cessar hostilidades na cena."
+        "descricao": "A partir do 3º nível, como uma ação padrão, você pode fazer um teste de Ladinagem oposto pelo teste de Vontade de um inimigo a até 9m. Se for bem-sucedido, qualquer arma que o inimigo esteja empunhando para de funcionar (não é capaz de causar qualquer tipo de dano por 24 horas). Armas naturais em vez disso sofrem uma penalidade de -4."
+      },
+      {
+        "nivel": 4,
+        "nome": "Renovação",
+        "descricao": "Você recebe mais uma carga de Renovação."
+      },
+      {
+        "nivel": 4,
+        "nome": "Solução Engenhosa",
+        "descricao": "Você escolhe uma nova perícia (entre Acrobacia, Cura, Diplomacia, Ladinagem e Percepção) para suas Soluções Engenhosas."
       },
       {
         "nivel": 5,
         "nome": "Companheiro",
-        "descricao": "Atrai um companheiro leal para viajar ao seu lado pelo tempo e espaço, recebendo bônus mútuos de suporte em aventuras."
+        "descricao": "No 5º nível, o doutor de Thyatis adquire um companheiro que o segue em suas aventuras. Esta habilidade funciona como o talento Liderança (parceiro). Você pode ter um parceiro pelo talento e também por esta habilidade."
+      },
+      {
+        "nivel": 5,
+        "nome": "Tempo Maleável",
+        "descricao": "Seu montante diário de dados de Tempo Maleável passa a ser a soma de seus bônus de Inteligência e Sabedoria, e você pode aplicar até dois dados por teste."
+      },
+      {
+        "nivel": 6,
+        "nome": "Renovação",
+        "descricao": "Você recebe mais uma carga de Renovação."
+      },
+      {
+        "nivel": 6,
+        "nome": "Solução Engenhosa",
+        "descricao": "Você escolhe uma nova perícia para suas Soluções Engenhosas."
       },
       {
         "nivel": 7,
         "nome": "Planejamento Passado",
-        "descricao": "Uma vez por dia, pode declarar que já viajou ao passado para se preparar para este momento exato, sacando dos bolsos a chave, documento ou item mundano perfeito para a situação."
+        "descricao": "A partir do 7º nível, uma vez por dia, como uma ação livre, você pode fazer um item à sua escolha surgir em um ponto qualquer a até 9m (enviado por você mesmo do futuro). Faça um teste de Inteligência para determinar o valor máximo do item (que pode inclusive ser mágico); o item dura até o fim do dia:\n• 10: 1.000 TO\n• 14: 5.000 TO\n• 17: 10.000 TO\n• 20: 50.000 TO\n• 25: 100.000 TO"
+      },
+      {
+        "nivel": 8,
+        "nome": "Renovação",
+        "descricao": "Você recebe mais uma carga de Renovação."
+      },
+      {
+        "nivel": 8,
+        "nome": "Solução Engenhosa",
+        "descricao": "Você escolhe uma nova perícia para suas Soluções Engenhosas."
       },
       {
         "nivel": 9,
         "nome": "Amigo Confiável",
-        "descricao": "O companheiro do doutor recebe bônus defensivos ampliados e pode absorver dano pelo doutor como reação."
+        "descricao": "No 9º nível, uma vez por semana, desde que já tenha morrido e se renovado pelo menos uma vez, você pode chamar uma versão sua do passado. Sua versão surge com a ficha que você possuía na época da renovação e fica ajudando-o por uma cena. Se você não tiver suas fichas antigas (ou se o mestre julgar muito complicado), use sua ficha atual com 2 níveis negativos."
+      },
+      {
+        "nivel": 9,
+        "nome": "Tempo Maleável",
+        "descricao": "Seu montante diário de dados de Tempo Maleável passa a ser a soma de seus bônus de Inteligência, Sabedoria e Carisma, e você pode aplicar até três dados por teste."
       },
       {
         "nivel": 10,
-        "nome": "Senhor do Tempo",
-        "descricao": "Sua reserva de dados de Tempo Maleável é duplicada e ele pode paralisar o fluxo temporal local como a magia Parar o Tempo 1/dia."
+        "nome": "Renovação",
+        "descricao": "Você recebe mais uma carga de Renovação."
+      },
+      {
+        "nivel": 10,
+        "nome": "Solução Engenhosa",
+        "descricao": "Você escolhe a última perícia restante para suas Soluções Engenhosas."
       }
     ],
     "pmInicial": "0"
@@ -10498,59 +10543,84 @@
     "id": "espiao_de_elite",
     "nome": "Espião de Elite",
     "tipo": "Prestigio",
-    "pvInicial": 16,
+    "pvInicial": 0,
     "pvPorNivel": 4,
     "pmPorNivel": 0,
     "bba": "1 por nível (total)",
-    "preRequisitos": "BBA +5, treinado em Conhecimento (local), Diplomacia, Enganação e Furtividade, talentos Atraente e Foco em Perícia (Enganação).",
-    "proficiencias": "Armas de fogo (pistola e mosquete) e todas as armas marciais.",
-    "descricao": "Agente secreto refinado de governos e guildas de inteligência, mestre de infiltração na nobreza, sedução calculada, alta tecnologia mundana e licença para matar.",
+    "preRequisitos": "Bônus Base de Ataque: +6. Perícias: treinado em Diplomacia, Enganação e Ladinagem. Talento: Atraente. Especial: deve ter como patrono um reino, uma coalizão (o Reinado, o Império de Tauron ou a Liga Independente) ou uma organização muito poderosa (como a Academia Arcana).",
+    "proficiencias": "",
+    "descricao": "Agente especialmente treinado por um reino ou organização poderosa de Arton para lidar com ameaças em escala continental, especialista em infiltração em bailes da corte, sedução, engenhocas mirabolantes e combate sem desarrumar o traje de gala.",
     "livroFonte": "Manual do Malandro",
     "habilidades": [
       {
         "nivel": 1,
         "nome": "Bem Vestido (+4)",
-        "descricao": "Quando veste trajes de gala e roupas de alta classe, recebe +4 na CA e em todos os testes baseados em Carisma (+7 no 5º nível, +10 no 9º nível)."
+        "descricao": "Se estiver usando um traje de gala, o espião de elite recebe um bônus de +4 na CA. O traje de gala não conta como uma armadura (não impõe penalidade em perícias, bônus máximo de Destreza ou redução de deslocamento, nem interfere em habilidades ou talentos que não possam ser usados com armaduras), mas não pode ser usado em conjunto com uma armadura. No 5º nível, o bônus aumenta para +7, e no 9º nível para +10."
       },
       {
         "nivel": 1,
         "nome": "Equipamento de Espionagem",
-        "descricao": "Recebe dispositivos secretos disfarçados em itens cotidianos (abotoaduras explosivas, caneta maçarico, relógio de arpéu) que simulam efeitos mágicos."
+        "descricao": "Todo espião de elite recebe periodicamente equipamentos de seu patrono (apenas espiões de elite sabem usá-los). Deve sacá-lo (normalmente ação de movimento) e ativá-lo como ação padrão para gerar o efeito de uma magia arcana ou divina. No 1º nível, recebe dois itens de até 4º nível de magia à sua escolha (CD de resistência 10 + nível da magia + mod. Int). Sempre que ativar um item, faça um teste de Inteligência contra CD 10 + nível da magia + número de vezes que já o ativou nesta semana; em falha, não funciona e estraga até ser renovado. Uma vez por semana (ou por aventura, a critério do mestre), pode renovar seu equipamento, zerando a CD ou trocando as magias. No 4º nível recebe três itens de até 6º nível; no 8º nível, quatro itens de até 8º nível."
       },
       {
         "nivel": 2,
-        "nome": "Sedução de Espião (Sugestão)",
-        "descricao": "Ao usar sedução em alguém atraído por você, gera efeito idêntico à magia Sugestão sem componentes ou suspeitas."
+        "nome": "Sedução de Espião",
+        "descricao": "No 2º nível, você pode fazer um teste de Enganação oposto pelo teste de Vontade de uma pessoa que se sinta atraída por você. Se for bem-sucedido, gera o efeito da magia enfeitiçar pessoa sobre o alvo. Usar esta habilidade leva 1 minuto."
       },
       {
         "nivel": 3,
-        "nome": "Arma Elegante (1 Categoria)",
-        "descricao": "Uma arma leve ou de uma mão à sua escolha passa a causar dano como se pertencesse a uma categoria de tamanho maior."
+        "nome": "Arma Elegante (Uma Categoria)",
+        "descricao": "No 3º nível, escolha uma arma que você saiba usar e que seja leve ou usada com uma mão (no caso de uma arma de ataque à distância). Usando uma arma desse tipo, você causa dano como se ela fosse uma categoria de tamanho maior e recebe um bônus de +1 na margem de ameaça."
       },
       {
         "nivel": 4,
         "nome": "Cara de Pau",
-        "descricao": "Sua compostura é inabalável. Suas mentiras tornam-se indetectáveis mesmo perante magias como discernir mentiras e soma o nível nesta classe em Enganação."
+        "descricao": "A partir do 4º nível, você pode substituir testes de Furtividade por testes de Diplomacia ou Enganação."
+      },
+      {
+        "nivel": 4,
+        "nome": "Equipamento de Espionagem (3 itens, até 6º nível)",
+        "descricao": "Você passa a receber três itens por semana, que podem gerar o efeito de magias de até 6º nível."
+      },
+      {
+        "nivel": 5,
+        "nome": "Bem Vestido (+7)",
+        "descricao": "O bônus na CA usando traje de gala aumenta para +7."
       },
       {
         "nivel": 5,
         "nome": "Charme Invencível",
-        "descricao": "Soma seu modificador de Carisma na classe de armadura e em todos os testes de Reflexos."
+        "descricao": "A partir do 5º nível, sempre que você acertar um capanga (em geral inimigos com metade do seu nível, a critério do mestre), o acerto é um crítico automático."
       },
       {
         "nivel": 6,
-        "nome": "Sedução de Espião (Dominar Pessoa)",
-        "descricao": "A sedução torna-se tão irresistível que funciona com o poder da magia Dominar Pessoa em vítimas encantadas."
+        "nome": "Sedução de Espião (Aprimorada)",
+        "descricao": "No 6º nível, você aprimora seu charme: a vítima se torna prestativa para com você (podendo mudar de lado, entregar informações, deixá-lo entrar no covil do vilão, etc.). Para esse uso aprimorado, você precisa de 1d4 horas e deve realmente levar o inimigo para a cama."
       },
       {
         "nivel": 7,
-        "nome": "Arma Elegante (2 Categorias)",
-        "descricao": "O dano de sua arma elegante passa a causar dano equivalente a duas categorias de tamanho acima do padrão."
+        "nome": "Arma Elegante (Duas Categorias)",
+        "descricao": "A partir do 7º nível, com sua Arma Elegante você causa dano como se ela fosse duas categorias de tamanho maior e recebe um bônus total de +2 na margem de ameaça."
+      },
+      {
+        "nivel": 8,
+        "nome": "Cara de Pau (Ignorar Capanga)",
+        "descricao": "A partir do 8º nível, uma vez por combate, você pode ignorar qualquer ataque ou efeito nocivo gerado por uma criatura com menos níveis do que você."
+      },
+      {
+        "nivel": 8,
+        "nome": "Equipamento de Espionagem (4 itens, até 8º nível)",
+        "descricao": "Você passa a receber quatro itens por semana, que podem gerar o efeito de magias de até 8º nível."
+      },
+      {
+        "nivel": 9,
+        "nome": "Bem Vestido (+10)",
+        "descricao": "O bônus na CA usando traje de gala aumenta para +10."
       },
       {
         "nivel": 10,
-        "nome": "Arsenal de Espião & Licença para Matar",
-        "descricao": "Acesso supremo a inventos e suporte secreto. No primeiro ataque contra um alvo que não o tenha identificado como inimigo, o golpe é um crítico automático."
+        "nome": "Arsenal de Espião",
+        "descricao": "No 10º nível, você pode usar até oito itens mágicos, ao contrário de personagens normais, que só podem usar até quatro itens mágicos (sem contar armas)."
       }
     ],
     "pmInicial": "0"
@@ -10559,74 +10629,109 @@
     "id": "lobo_do_mar",
     "nome": "Lobo do Mar",
     "tipo": "Prestigio",
-    "pvInicial": 20,
-    "pvPorNivel": 5,
+    "pvInicial": 0,
+    "pvPorNivel": 4,
     "pmPorNivel": 0,
     "bba": "1 por nível (total)",
-    "preRequisitos": "BBA +5, treinado em Atletismo, Natação ou Ofício (marinheiro) e Percepção, talentos Acuidade com Arma e Combater com Duas Armas.",
-    "proficiencias": "Todas as armas marciais, armaduras leves e escudos.",
-    "descricao": "Capitão corsário e pirata dos oceanos de Arton que comanda tripulações temíveis e luta com agilidade feroz entre o convés e os cordames de naus de guerra.",
+    "preRequisitos": "Bônus Base de Ataque: +5. Perícias: treinado em Acrobacia, Atletismo e Ofício (marinheiro). Talentos: Esquiva, Liderança (seguidores). Especial: deve possuir e comandar um navio no valor de pelo menos 10.000 TO.",
+    "proficiencias": "",
+    "descricao": "O soberano das ondas e conveses, capaz de lutas furiosas e fugas espetaculares a bordo de navios. Seja pirata sanguinário ou combatente honrado, seu nome viaja à frente de seu navio, desbravando rotas e fazendo tremer corações.",
     "livroFonte": "Manual do Malandro",
     "habilidades": [
       {
         "nivel": 1,
         "nome": "Combater com Duas Armas",
-        "descricao": "Recebe o talento Combater com Duas Armas. Se já o possuir, as penalidades por lutar com duas armas são reduzidas a 0."
+        "descricao": "Você recebe Combater com Duas Armas como um talento adicional. Caso já possua este talento, recebe Combater com Duas Armas Aprimorado ou outro talento de combate qualquer à sua escolha (neste caso, deve preencher os pré-requisitos do talento)."
       },
       {
         "nivel": 1,
         "nome": "Defesa Sagaz",
-        "descricao": "Quando usa armadura leve ou nenhuma e empunha duas armas ou arma de uma mão e mão livre, soma Inteligência na CA."
+        "descricao": "Quando luta sem armadura ou com armadura leve, e sem escudo, você recebe +1 de bônus por nível nesta classe em sua classe de armadura, até igualar seu modificador de Inteligência."
       },
       {
         "nivel": 2,
         "nome": "Pernas do Mar",
-        "descricao": "Ignora terreno difícil em convés e embarcações e recebe +4 em testes de Acrobacia e Atletismo a bordo de navios."
+        "descricao": "A partir do 2º nível, você sempre pode escolher 10 em testes de Acrobacia e Atletismo. Além disso, não fica desprevenido quando está se equilibrando ou escalando."
       },
       {
         "nivel": 2,
         "nome": "Tripulação Fiel (+1)",
-        "descricao": "Recebe uma tripulação de marujos leais dispostos a navegar e lutar sob sua bandeira (bônus sobe para +2 no 4º, +3 no 6º, +4 no 8º e +5 no 10º)."
+        "descricao": "No 2º nível, você recebe um bônus de +1 em seu Carisma para calcular quantos níveis de seguidores você recebe pelo talento Liderança. A cada dois níveis seguintes (4º, 6º, 8º e 10º), este bônus aumenta em +1."
       },
       {
         "nivel": 3,
         "nome": "Balançar com Corda",
-        "descricao": "Pode se balançar em cordames ou lustres para desferir investidas aéreas devastadoras com bônus de +4 nas jogadas de ataque e dano."
+        "descricao": "A partir do 3º nível, como parte de uma investida ou ação de movimento, você pode agarrar uma corda (ou lustre, candelabro ou item similar) suspensa acima de sua cabeça e usá-la para saltar. Faça um teste de Acrobacia ou Atletismo: com resultado 15 ou mais, aumenta seu deslocamento em +3m, e +3m adicionais para cada 10 pontos no resultado (+6m para 25+, +9m para 35+, etc.)."
       },
       {
         "nivel": 4,
         "nome": "Ataque Furtivo (+1d6)",
-        "descricao": "Causa +1d6 de dano contra oponentes flanqueados ou desprevenidos (+2d6 no 7º nível)."
+        "descricao": "No 4º nível, ao atingir um oponente desprevenido ou flanqueado com um ataque corpo-a-corpo ou à distância a até 9m, você causa +1d6 pontos de dano adicional. Criaturas imunes a acertos críticos também são imunes a ataques furtivos. No 7º nível, o dano adicional aumenta para +2d6."
+      },
+      {
+        "nivel": 4,
+        "nome": "Tripulação Fiel (+2)",
+        "descricao": "Seu bônus de Carisma para calcular níveis de seguidores pelo talento Liderança aumenta para +2."
       },
       {
         "nivel": 5,
-        "nome": "Olho de Vidro, Perna de Pau & Reputação Temível",
-        "descricao": "Ganha próteses e cicatrizes marinhas com imunidade a ofuscação e soma nível nesta classe em Intimidação perante marujos e inimigos."
+        "nome": "Olho de Vidro, Perna de Pau",
+        "descricao": "No 5º nível, você perde permanentemente 1 ponto em uma habilidade à sua escolha (Força, Destreza, Constituição, Inteligência ou Carisma; nenhum efeito ou magia pode recuperá-lo). Em compensação, recebe +2 em Intimidação e 25% de chance de ignorar acertos críticos ou ataques furtivos (se ignorar, não sofre nenhum dano, nem mesmo o dano básico do ataque). No 9º nível, perde mais 1 ponto em uma habilidade à escolha, mas recebe o talento Duro de Matar, seu bônus em Intimidação aumenta para +4 e a chance de ignorar acertos críticos e ataques furtivos aumenta para 50%."
+      },
+      {
+        "nivel": 5,
+        "nome": "Reputação Temível",
+        "descricao": "A partir do 5º nível, todos os inimigos a até 9m de você sofrem uma penalidade de -1 em suas jogadas de ataque e CA. Esta penalidade dura até que a vítima se afaste, ou caso você fique inconsciente ou morra. Este é um efeito de medo."
       },
       {
         "nivel": 6,
         "nome": "Navegador Experiente",
-        "descricao": "Recebe +2 em testes de Ofício (marinheiro) e a embarcação sob seu comando ganha +50% de deslocamento em viagens."
+        "descricao": "No 6º nível, você recebe +2 em testes de Ofício (marinheiro). Além disso, qualquer embarcação que esteja pilotando recebe +2 na CA e +1,5m de bônus no deslocamento."
+      },
+      {
+        "nivel": 6,
+        "nome": "Tripulação Fiel (+3)",
+        "descricao": "Seu bônus de Carisma para calcular níveis de seguidores pelo talento Liderança aumenta para +3."
       },
       {
         "nivel": 7,
         "nome": "Ataque Furtivo (+2d6)",
-        "descricao": "O dano de seu ataque furtivo aumenta para +2d6."
+        "descricao": "O dano adicional de Ataque Furtivo aumenta para +2d6."
       },
       {
         "nivel": 8,
         "nome": "Ataque Acrobático",
-        "descricao": "Ao saltar ou manobrar com Acrobacia durante um golpe corpo a corpo, soma seu modificador de Acrobacia no dano do ataque."
+        "descricao": "A partir do 8º nível, quando você se aproxima de um inimigo usando Acrobacia ou Atletismo para mover-se pelo menos 3m e ataca na mesma rodada, recebe +4 em sua jogada de ataque. Se usado em conjunto com Balançar com Corda (movendo-se pelo menos 3m balançando), causa dano dobrado além do bônus no ataque."
+      },
+      {
+        "nivel": 8,
+        "nome": "Tripulação Fiel (+4)",
+        "descricao": "Seu bônus de Carisma para calcular níveis de seguidores pelo talento Liderança aumenta para +4."
       },
       {
         "nivel": 9,
-        "nome": "Flagelo dos Mares & Golpe Sanguinolento",
-        "descricao": "Seus ataques com lâminas causam ferimentos cruéis que sangram 1d6 de dano contínuo a cada rodada até receberem cura."
+        "nome": "Flagelo dos Mares",
+        "descricao": "A partir do 9º nível, durante um combate naval, todos os navios e criaturas inimigas avistando seu navio sofrem uma penalidade de -1 em suas jogadas de ataque e CA."
+      },
+      {
+        "nivel": 9,
+        "nome": "Golpe Sanguinolento",
+        "descricao": "A partir do 9º nível, seu primeiro ataque contra cada oponente em cada rodada causa 1 ponto de dano de Constituição, além de qualquer dano normal."
+      },
+      {
+        "nivel": 9,
+        "nome": "Olho de Vidro, Perna de Pau (Aprimorado)",
+        "descricao": "No 9º nível, você perde mais 1 ponto em uma habilidade à sua escolha, recebe o talento Duro de Matar, seu bônus em Intimidação aumenta para +4 e sua chance de ignorar acertos críticos e ataques furtivos aumenta para 50%."
       },
       {
         "nivel": 10,
         "nome": "Navegador Mestre",
-        "descricao": "O navio que você comanda viaja com velocidade dobrada, ignora tempestades ordinárias e seus marujos operam armas de cerco e canhões com letalidade militar."
+        "descricao": "No 10º nível, você recebe +4 em testes de Ofício (marinheiro) e qualquer embarcação que esteja pilotando recebe +4 na CA e +3m de bônus no deslocamento (não cumulativo com Navegador Experiente)."
+      },
+      {
+        "nivel": 10,
+        "nome": "Tripulação Fiel (+5)",
+        "descricao": "Seu bônus de Carisma para calcular níveis de seguidores pelo talento Liderança aumenta para +5."
       }
     ],
     "pmInicial": "0"
@@ -10635,54 +10740,79 @@
     "id": "mestre_dos_disfarces",
     "nome": "Mestre dos Disfarces",
     "tipo": "Prestigio",
-    "pvInicial": 16,
-    "pvPorNivel": 4,
+    "pvInicial": 0,
+    "pvPorNivel": 3,
     "pmPorNivel": 0,
     "bba": "3/4 por nível (médio)",
-    "preRequisitos": "Treinado em Atuação, Diplomacia, Enganação, Furtividade e Obter Informação, talentos Cosmopolita e Foco em Perícia (Enganação).",
-    "proficiencias": "Nenhuma proficiência adicional.",
-    "descricao": "Camaleão social supremo capaz de reproduzir qualquer sotaque, fisionomia, trejeito e histórico social a ponto de enganar até os parentes e aliados mais próximos da pessoa copiada.",
+    "preRequisitos": "Perícias: Enganação 8 graduações. Talentos: Foco em Perícia (Enganação), Impostor. Tendência: qualquer não Leal.",
+    "proficiencias": "",
+    "descricao": "Alguém que não se contenta com uma só vida e é capaz de assumir outras identidades completas — outras vidas, documentos, contatos e aptidões. O mestre dos disfarces não é ninguém, e é todos.",
     "livroFonte": "Manual do Malandro",
     "habilidades": [
       {
         "nivel": 1,
         "nome": "Ferramentas Perfeitas",
-        "descricao": "Nunca sofre penalidades por falta de kit de disfarces e recebe +4 permanente em testes de Enganação voltados para disfarce."
+        "descricao": "No 1º nível, você recebe um kit de disfarces magistral (superior a um kit obra-prima; apenas membros desta classe podem usá-lo). Com ele, pode se disfarçar em metade do tempo normal e recebe +10 em todos os testes de Enganação para se disfarçar e disfarçar outras pessoas."
       },
       {
         "nivel": 2,
-        "nome": "Mil Faces (1 Identidade, 1 Hora)",
-        "descricao": "Pode construir uma identidade falsa detalhada (com papéis, documentos e trejeitos) em 1 hora de preparação sem falhar perante escrutínio casual."
+        "nome": "Mil Faces (1 identidade, 1 hora)",
+        "descricao": "A partir do 2º nível, você recebe uma segunda identidade (de qualquer sexo e raça até uma categoria de tamanho menor ou maior que a sua). Precisa de uma hora e de seu kit magistral para trocar de identidade. Uma vez assumida, nenhuma magia de leitura da mente, habilidade de classe ou teste direto de perícia (como Intuição ou Intimidação) revela que as identidades pertencem à mesma pessoa — apenas confissão ou dedução lógica por investigação profunda. Você pode substituir uma identidade por outra com um mês de trabalho.\nCada identidade secundária possui uma aptidão especial escolhida da lista (ou outra com permissão do mestre):\n• Acadêmico: treinamento em três perícias baseadas em habilidades mentais à escolha.\n• Aristocrata: +4 em Diplomacia e acesso a pequenos favores da nobreza.\n• Assassino serial: ataque furtivo +3d6 (apenas tendência Neutra ou Maligna).\n• Colecionador: uma vez por aventura (ou sessão), recebe por empréstimo um item mundano ou mágico de até 10.000 TO (25.000 TO no 5º nível; 50.000 TO no 10º nível), devolvido ao fim da aventura.\n• Inocente: +4 em Obter Informação e o talento Aparência Inofensiva.\n• Mercador: uma vez por aventura (ou sessão), faz teste de Ofício e recebe resultado x 100 TO.\n• Oficial Militar: talento Liderança (seguidores), acesso amplo a recursos/fortificações e acesso limitado a informações confidenciais.\n• Soldado: aprende a usar todas as armas marciais e recebe +2 em jogadas de ataque.\n• Selvagem: treinamento em Sobrevivência e os talentos Vitalidade e Duro de Matar."
       },
       {
         "nivel": 3,
         "nome": "Ilusionista",
-        "descricao": "Pode alterar sua aparência física como a magia Disfarce Ilusório à vontade, sem custo em PM."
+        "descricao": "No 3º nível, escolha uma magia de ilusão que você poderia lançar se fosse um feiticeiro com nível de classe igual ao seu nível total de personagem. Você pode lançar esta magia uma vez por dia, como se realmente fosse um feiticeiro deste nível. A cada dois níveis (5º, 7º e 9º), você pode escolher uma magia de ilusão diferente."
       },
       {
         "nivel": 4,
-        "nome": "Mil Faces (2 Identidades)",
-        "descricao": "Consegue manter duas identidades ativas simultaneamente com conexões em diferentes reinos."
+        "nome": "Mil Faces (2 identidades, 1 hora)",
+        "descricao": "No 4º nível, você recebe uma segunda identidade secundária adicional (com sua própria aptidão)."
       },
       {
         "nivel": 5,
         "nome": "Golpe de Confiança (Acerto Crítico)",
-        "descricao": "Qualquer ataque desferido contra uma criatura que o considere amigo ou aliado leal é automaticamente um acerto crítico confirmado."
+        "descricao": "A partir do 5º nível, quando estiver com uma de suas identidades secundárias, adjacente a uma pessoa que confie nessa identidade, você pode fazer um ataque corpo-a-corpo contra essa pessoa: a vítima é considerada desprevenida e, se o ataque acertar, é um crítico automático."
+      },
+      {
+        "nivel": 5,
+        "nome": "Ilusionista",
+        "descricao": "Você escolhe uma nova magia de ilusão (lançável 1/dia como feiticeiro de nível igual ao seu nível total de personagem)."
       },
       {
         "nivel": 6,
-        "nome": "Mil Faces (10 Minutos)",
-        "descricao": "O tempo necessário para assumir uma nova identidade complexa cai para apenas 10 minutos."
+        "nome": "Mil Faces (2 identidades, 1 minuto)",
+        "descricao": "A partir do 6º nível, você pode trocar de identidade em um minuto (consta como 10 minutos na tabela do manual)."
+      },
+      {
+        "nivel": 7,
+        "nome": "Ilusionista",
+        "descricao": "Você escolhe uma nova magia de ilusão (lançável 1/dia como feiticeiro de nível igual ao seu nível total de personagem)."
       },
       {
         "nivel": 8,
-        "nome": "Mil Faces (3 Identidades)",
-        "descricao": "Pode manter três identidades completas e permanentes sem confusão mental ou risco de exposição."
+        "nome": "Mil Faces (3 identidades)",
+        "descricao": "No 8º nível, você recebe uma terceira identidade secundária adicional (além de sua identidade verdadeira)."
+      },
+      {
+        "nivel": 9,
+        "nome": "Ilusionista",
+        "descricao": "Você escolhe uma nova magia de ilusão (lançável 1/dia como feiticeiro de nível igual ao seu nível total de personagem)."
       },
       {
         "nivel": 10,
-        "nome": "Dupla Verdade & Golpe de Misericórdia",
-        "descricao": "Troca de identidade e disfarce como ação completa em pleno combate. O primeiro ataque contra alguém iludido por você funciona como um Golpe de Misericórdia instantâneo."
+        "nome": "Dupla Verdade",
+        "descricao": "No 10º nível, escolha uma de suas identidades falsas adquiridas por Mil Faces. Você pode fazer uma ficha completa para esta outra identidade, totalmente diferente de sua ficha verdadeira — mantendo apenas os níveis de mestre dos disfarces que você tem e os pré-requisitos da classe (tudo mais pode mudar: habilidades básicas, raça, classes, etc.). Essa segunda ficha ainda recebe os benefícios da aptidão da identidade secundária."
+      },
+      {
+        "nivel": 10,
+        "nome": "Golpe de Confiança (Golpe de Misericórdia)",
+        "descricao": "No 10º nível, se o ataque de Golpe de Confiança acertar, é um golpe de misericórdia automático."
+      },
+      {
+        "nivel": 10,
+        "nome": "Mil Faces (3 identidades, Ação Completa)",
+        "descricao": "A partir do 10º nível, você pode trocar de identidade com uma ação completa."
       }
     ],
     "pmInicial": "0"
@@ -10691,69 +10821,79 @@
     "id": "mosqueteiro_imperial",
     "nome": "Mosqueteiro Imperial",
     "tipo": "Prestigio",
-    "pvInicial": 20,
+    "pvInicial": 0,
     "pvPorNivel": 5,
     "pmPorNivel": 0,
     "bba": "1 por nível (total)",
-    "preRequisitos": "BBA +5, treinado em Acrobacia, Cavalgar e Diplomacia, talentos Acuidade com Arma, Usar Armas de Fogo e Especialização em Combate, seguir juramento de honra à Rainha-Imperatriz Shivara Sharpblade.",
-    "proficiencias": "Armas de fogo (pistola e mosquete), todas as armas marciais.",
-    "descricao": "Guarda de elite de Deheon, duelista e espadachim romântico armado com rapieira e pistola de pederneira, jurado até a morte na defesa da Rainha-Imperatriz e da justiça.",
+    "preRequisitos": "Bônus Base de Ataque: +7. Perícias: treinado em Acrobacia, Diplomacia e Iniciativa. Talentos: Iniciativa Aprimorada e Torcida. Tendência: qualquer Leal. Especial: deve possuir a habilidade evasão, e ter sido aceito pelos Mosqueteiros Imperiais de Deheon.",
+    "proficiencias": "",
+    "descricao": "Espadachins galantes e orgulhosos da guarda de elite de Deheon, defensores da honra da Família Imperial, dos inocentes e das donzelas e damas de Valkaria. Consideram um insulto tão grave quanto um ataque e a covardia tão detestável quanto a vilania.",
     "livroFonte": "Manual do Malandro",
     "habilidades": [
       {
         "nivel": 1,
         "nome": "Duelo (+1)",
-        "descricao": "Recebe +1 no ataque e CA ao empunhar arma leve ou de perfuração em uma mão e arma de fogo na outra (+2 no 4º, +3 no 7º e +4 no 10º nível)."
+        "descricao": "Como uma ação livre, você pode escolher um inimigo que consiga ver e desafiá-lo para um duelo; contra este inimigo, recebe +1 em suas jogadas de ataque e dano. O bônus dura até o fim do combate, mas é cancelado caso você ataque outro inimigo. Pode ser usada um número de vezes por dia igual ao seu modificador de Carisma (mínimo 1/dia). O bônus aumenta para +2 no 4º nível, +3 no 7º e +4 no 10º nível."
       },
       {
         "nivel": 1,
         "nome": "Galanteria",
-        "descricao": "Soma modificador de Carisma na classe de armadura e em testes de Diplomacia com a nobreza e personalidades artonianas."
+        "descricao": "Enquanto houver mulheres — ou homens, segundo a preferência do(a) mosqueteiro(a) — observando, o bônus oferecido pelo talento Torcida para CA, jogadas de ataque e testes de resistência aumenta para +2."
       },
       {
         "nivel": 2,
         "nome": "Valentia (1/dia)",
-        "descricao": "Pode rerrolar um ataque ou teste com +4 uma vez por dia (2/dia no nível 5 e 3/dia no nível 9)."
+        "descricao": "A partir do 2º nível, uma vez por dia, como uma ação de movimento, você pode recuperar pontos de vida em número igual a seu nível nesta classe multiplicado pelo seu modificador de Carisma. Você recebe novas utilizações diárias desta habilidade no 5º e 9º níveis."
       },
       {
         "nivel": 3,
         "nome": "Ataque Acrobático",
-        "descricao": "Ao usar Acrobacia para se aproximar de um adversário em investida, adiciona seu modificador de Acrobacia no dano do golpe."
+        "descricao": "A partir do 3º nível, quando você se aproxima de um inimigo com uma pirueta ou pulo (usando a perícia Acrobacia ou Atletismo para mover-se pelo menos 3m) e ataca na mesma rodada, recebe um bônus de +4 em sua jogada de ataque."
       },
       {
         "nivel": 4,
         "nome": "Duelo (+2)",
-        "descricao": "O bônus de duelo aumenta para +2 no ataque e na CA."
+        "descricao": "O bônus em jogadas de ataque e dano de Duelo aumenta para +2."
       },
       {
         "nivel": 5,
         "nome": "Valentia (2/dia)",
-        "descricao": "Ganha um uso adicional por dia da habilidade Valentia."
+        "descricao": "Você recebe uma utilização diária adicional de Valentia (2/dia)."
       },
       {
         "nivel": 6,
         "nome": "Memento",
-        "descricao": "Carrega uma lembrança ou broche da rainha que concede imunidade a efeitos de encantamento e +2 em testes de Vontade."
+        "descricao": "A partir do 6º nível, ao custo de 100 PO, você pode manter um item de valor sentimental sempre consigo. Este item mágico (o memento) funciona apenas com você, não conta no limite de itens mágicos e oferece um bônus de +2 em sua classe de armadura e testes de Vontade. Se perder o item, perde 100 XP por nível nesta classe; pode recuperá-lo (recuperando os XP perdidos) ou obter outro item um mês após a perda (por mais 100 PO)."
       },
       {
         "nivel": 7,
         "nome": "Duelo (+3)",
-        "descricao": "O bônus de duelo aumenta para +3 no ataque e na CA."
+        "descricao": "O bônus em jogadas de ataque e dano de Duelo aumenta para +3."
       },
       {
         "nivel": 8,
         "nome": "Audácia",
-        "descricao": "Recarrega armas de fogo como ação de movimento e pode sacar e disparar sem provocar ataques de oportunidade."
+        "descricao": "A partir do 8º nível, uma vez por dia, você pode lançar velocidade como uma ação livre, apenas em você."
       },
       {
         "nivel": 9,
-        "nome": "Heroísmo & Valentia (3/dia)",
-        "descricao": "Quando seus PVs caem abaixo da metade, recebe +2 no ataque, dano e CA até o fim da cena."
+        "nome": "Heroísmo",
+        "descricao": "A partir do 9º nível, se uma criatura a até 1,5m for alvo de uma jogada de ataque, você pode escolher sofrer esse ataque em seu lugar. Usar esta habilidade é uma reação, deve ser declarada antes da jogada de ataque ser feita e só pode ser usada uma vez por rodada."
+      },
+      {
+        "nivel": 9,
+        "nome": "Valentia (3/dia)",
+        "descricao": "Você recebe uma utilização diária adicional de Valentia (3/dia)."
       },
       {
         "nivel": 10,
-        "nome": "Até a Morte & Duelo (+4)",
-        "descricao": "Continua consciente e lutando mesmo com PVs negativos até atingir –10 – mod. Con. Duelo aumenta para +4 e margem de crítico de suas armas aumenta em +1."
+        "nome": "Até a Morte",
+        "descricao": "No 10º nível, se você for reduzido a menos de 0 pontos de vida, pode manter-se consciente e agir normalmente. Você continua sangrando, mas só morre se atingir uma quantidade de pontos de vida negativos igual aos seus PV totais."
+      },
+      {
+        "nivel": 10,
+        "nome": "Duelo (+4)",
+        "descricao": "O bônus em jogadas de ataque e dano de Duelo aumenta para +4."
       }
     ],
     "pmInicial": "0"
@@ -10762,39 +10902,39 @@
     "id": "ninja_infiltrado",
     "nome": "Ninja Infiltrado",
     "tipo": "Prestigio",
-    "pvInicial": 12,
+    "pvInicial": 0,
     "pvPorNivel": 3,
     "pmPorNivel": 0,
     "bba": "3/4 por nível (médio)",
-    "preRequisitos": "Treinado em Atuação, Enganação, Furtividade e Ladinagem, habilidades truque ninja e passo das sombras (classe Ninja), tendência qualquer não Leal.",
-    "proficiencias": "Nenhuma proficiência adicional.",
-    "descricao": "Agente tamuraniano invisível aos olhos do Reinado, mestre em assumir a vida de guerreiro, monge, ranger ou ladino comum para cumprir missões de clã a longo prazo.",
+    "preRequisitos": "Bônus Base de Ataque: +5. Perícias: treinado em Enganação. Talentos: Diligente, Foco em Perícia (Enganação), Fraudulento, Impostor, um talento da lista de talentos adicionais da classe simulada. Especial: 5º nível de ninja, não pode ser um humano tamuraniano; ao adquirir o 1º nível desta classe, deve se estabelecer em um local novo, onde ninguém (exceto o círculo de confiança) conheça sua identidade.",
+    "proficiencias": "",
+    "descricao": "Membro de clãs ninja especialmente treinado para se fazer passar por um aventureiro de outra cultura em missões longas, assumindo uma nova identidade completa com habilidades, poderes e equipamento de outra classe.",
     "livroFonte": "Manual do Malandro",
     "habilidades": [
       {
         "nivel": 1,
         "nome": "Círculo de Confiança",
-        "descricao": "Recebe +4 em testes de Enganação e Diplomacia para convencer outros de sua identidade pública."
+        "descricao": "Escolha um número de pessoas igual a 1 + seu modificador de Carisma (mínimo 1). Essas pessoas podem saber seu segredo. Se qualquer outra pessoa descobri-lo, você deve matá-la em uma semana; caso não o faça, perde todas as habilidades da classe simulada. Caso a pessoa que descobriu o segredo divulgue-o para inimigos, você não pode mais adquirir níveis de ninja nem de ninja infiltrado."
       },
       {
         "nivel": 1,
         "nome": "Classe Simulada",
-        "descricao": "Escolhe uma classe básica padrão (Bárbaro, Guerreiro, Ladino, Monge ou Ranger); recebe características e habilidades marcantes dela para tornar seu disfarce 100% autêntico."
+        "descricao": "Escolha uma classe básica. No 1º nível, você adquire duas habilidades dessa classe, uma de 1º nível e outra de até 5º nível. Se escolher qualquer tipo de magia, lançará magias apenas referentes ao nível da habilidade que gastou para elas; e para escolher magia como uma habilidade de maior nível, precisa escolhê-la como uma habilidade de menor nível antes (ex.: para lançar magias como conjurador de 5º nível, precisa escolher magias como sua habilidade de 1º nível e de 5º nível). A cada dois níveis de ninja infiltrado (3º e 5º), você recebe mais uma habilidade da classe simulada, cujo nível máximo é igual ao seu nível de personagem -1."
       },
       {
         "nivel": 1,
         "nome": "Sempre um Ninja",
-        "descricao": "Níveis de ninja infiltrado acumulam-se com níveis de ninja para truques ninjas, passos das sombras e dano do golpe desarmado."
+        "descricao": "A cada nível que você adquire de ninja infiltrado, recebe todas as habilidades que normalmente receberia se adquirisse um nível de ninja. Níveis de ninja infiltrado contam como níveis de ninja para fins de todas as habilidades de classe."
       },
       {
         "nivel": 3,
-        "nome": "Classe Simulada Aprimorada",
-        "descricao": "Adquire novas habilidades e poderes adicionais pertencentes à classe simulada escolhida."
+        "nome": "Classe Simulada",
+        "descricao": "Você recebe mais uma habilidade da classe simulada, de nível máximo igual ao seu nível de personagem -1."
       },
       {
         "nivel": 5,
-        "nome": "Mimetismo Espiritual",
-        "descricao": "Sua aura, tendência e ressonância mágica passam a ser lidas como sendo exatamente as da identidade falsa perante quaisquer magias de adivinhação."
+        "nome": "Classe Simulada",
+        "descricao": "Você recebe mais uma habilidade da classe simulada, de nível máximo igual ao seu nível de personagem -1."
       }
     ],
     "pmInicial": "0"
@@ -10803,49 +10943,49 @@
     "id": "vigarista",
     "nome": "Vigarista",
     "tipo": "Prestigio",
-    "pvInicial": 12,
+    "pvInicial": 0,
     "pvPorNivel": 3,
     "pmPorNivel": 0,
     "bba": "3/4 por nível (médio)",
-    "preRequisitos": "Treinado em Diplomacia, Enganação, Intuição e Obter Informação, talentos Atraente e Foco em Perícia (Enganação).",
-    "proficiencias": "Nenhuma proficiência adicional.",
-    "descricao": "Vendedor de elixires milagrosos falsos, charlatão de aldeias e negociador charmoso que faz qualquer comprador implorar para comprar relíquias fajutas por fortunas.",
+    "preRequisitos": "Perícias: Enganação 8 graduações, treinado em Ladinagem e Ofício (alquimia). Talentos: Fraudulento, Impostor. Tendência: qualquer não Leal.",
+    "proficiencias": "",
+    "descricao": "Empreendedor de moral flexível que negocia produtos de utilidade duvidosa, espetáculos de maravilhas fajutas e “milagres” baratos, capaz de extrair riqueza da miséria e convencer qualquer um no poder de seus elixires feitos com água e açúcar.",
     "livroFonte": "Manual do Malandro",
     "habilidades": [
       {
         "nivel": 1,
         "nome": "Impostor Adicional",
-        "descricao": "Pode substituir testes de Cura, Identificar Magia e Ofício por testes de Enganação com impressionante lábia e terminologia pomposa."
+        "descricao": "Você recebe um uso diário adicional do talento Impostor."
       },
       {
         "nivel": 1,
         "nome": "Tirar Leite de Pedra",
-        "descricao": "Consegue vender itens comuns, bugigangas e falsificações por até dez vezes o preço tabelado com teste de Enganação bem-sucedido."
+        "descricao": "Em qualquer lugar povoado, uma vez por dia, você pode realizar um teste de Enganação (CD 20). Em caso de sucesso, obtém dinheiro e/ou itens em valor igual a 1d6x10 TO por nível nesta classe. Cada tentativa leva um dia de trabalho. Falhar no teste significa que o vigarista não pode tentar de novo na mesma comunidade durante um mês; um resultado 1 no dado resulta em uma multidão enfurecida."
       },
       {
         "nivel": 2,
         "nome": "Conhecimento de Vigarista",
-        "descricao": "Possui vasto repertório de boatos e crendices populares, funcionando como a habilidade Conhecimento de Bardo."
+        "descricao": "No 2º nível, você adquire a habilidade de classe conhecimento de bardo, como um bardo de nível igual ao seu nível nesta classe de prestígio. Caso já possua essa habilidade, soma seus níveis de vigarista para calcular o bônus total."
       },
       {
         "nivel": 2,
         "nome": "“Não Responda Ainda!”",
-        "descricao": "Durante negociação, faz teste de Enganação oposto à Intuição do cliente como ação livre; se vencer, a vítima fecha o acordo no ato sem pechinchar."
+        "descricao": "A partir do 2º nível, você não sofre a penalidade de -10 por fazer um teste de Diplomacia para mudar atitude como uma ação completa."
       },
       {
         "nivel": 3,
         "nome": "Efeito Placebo",
-        "descricao": "Fabrica poções falsas e pós coloridos que, pela fé do alvo, realmente curam 3d8+5 PVs ou anulam temporariamente fadiga e enjoo."
+        "descricao": "No 3º nível, com um teste bem-sucedido de Enganação (CD 20 + nível de conjurador da poção a ser emulada), você pode fazer com que uma pessoa receba os benefícios normais de uma poção ou óleo à sua escolha. Pode ser usada um número de vezes por dia igual a seu modificador de Carisma (mínimo 1/dia)."
       },
       {
         "nivel": 4,
-        "nome": "“Não Me Mate Ainda!”",
-        "descricao": "Se for encurralado por quem descobriu o golpe, faz teste de Enganação para convencê-lo de que assassiná-lo trará maldição ou perda do ouro, impedindo o ataque."
+        "nome": "“Não me Mate Ainda!”",
+        "descricao": "A partir do 4º nível, você sempre tem direito a um teste de Diplomacia, como uma ação livre, quando um combate em que esteja envolvido começar, antes de qualquer combatente agir."
       },
       {
         "nivel": 5,
         "nome": "Relíquias Sagradas",
-        "descricao": "Vende quinquilharias dizendo serem relíquias abençoadas; quem a empunha recebe efeito de Bênção e Oração por 24 horas, e o vigarista ganha riqueza extrema."
+        "descricao": "No 5º nível, uma vez por dia, como uma ação completa, você pode transformar temporariamente um item comum em um item mágico à sua escolha. Precisa gastar uma quantidade de Tibares de ouro embelezando o item igual a 1/100 do preço do item. Os poderes do item duram 1 hora."
       }
     ],
     "pmInicial": "0"
