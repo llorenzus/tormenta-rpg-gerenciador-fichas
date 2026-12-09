@@ -37,6 +37,18 @@ describe('talentosIniciaisClasse - Sincronização Automática da 1ª Classe', (
       'Vontade de Ferro',
     ]);
 
+    const xama = getClassePorNome('Xamã')!;
+    assert.ok(xama, 'Classe Xamã deve ser encontrada por nome');
+    assert.deepStrictEqual(extrairNomesTalentosIniciaisDaClasse(xama), [
+      'Usar Armaduras Leves',
+      'Usar Armaduras Médias',
+      'Usar Armas Simples',
+      'Usar Escudos',
+      'Fortitude Maior',
+      'Vontade de Ferro',
+      'Senso da Natureza',
+    ]);
+
     // Guerreiro Escolástico: "Não recebe Usar Armaduras (pesadas)"
     const talentosEsc = extrairNomesTalentosIniciaisDaClasse(guerreiroEscolastico);
     assert.strictEqual(talentosEsc.includes('Usar Armaduras Leves'), true);

@@ -10070,5 +10070,213 @@
       }
     ],
     "pmInicial": "1 + mod. Inteligência"
+  },
+  {
+    "id": "xama",
+    "nome": "Xamã",
+    "tipo": "Basica",
+    "pvInicial": 16,
+    "pvPorNivel": 4,
+    "pmInicial": "5 + mod. Sabedoria",
+    "pmPorNivel": 3,
+    "periciasIniciais": "4 + mod. Inteligência",
+    "periciasDeClasse": [
+      "Atletismo (For)",
+      "Cavalgar (Des)",
+      "Conhecimento (Int)",
+      "Cura (Sab)",
+      "Diplomacia (Car)",
+      "Iniciativa (Des)",
+      "Intuição (Sab)",
+      "Percepção (Sab)"
+    ],
+    "bba": "3/4 por nível",
+    "preRequisitos": "Nenhum.",
+    "proficiencias": "Armas simples, armaduras (leves e médias) e escudos. Talentos adicionais: Fortitude Maior, Vontade de Ferro e Senso da Natureza.",
+    "descricao": "As forças da natureza são poderosas e implacáveis. Muitos aventureiros buscam maneiras de controlar os elementos, seja através dos estudos arcanos ou da devoção aos deuses. Contudo, os únicos realmente capazes de compreender e manipular as energias do fogo, da água, da terra e do ar são os xamãs.",
+    "livroFonte": "Conteúdo Adicional: Dragão Brasil 138",
+    "habilidades": [
+      {
+        "nivel": 1,
+        "nome": "Mestre dos Elementos",
+        "descricao": "Você soma seu modificador de Sabedoria no seu total de pontos de magia. Além disso, aprende aquan, auran, ignan e terran como idiomas adicionais."
+      },
+      {
+        "nivel": 1,
+        "nome": "Totem Xamânico",
+        "descricao": "Você pode invocar totens espirituais. Usando uma ação padrão e pagando 1 PM, você invoca um totem de tamanho Pequeno que finca-se no chão em um espaço vazio à sua escolha a até 9m de distância. O efeito do totem é ativado imediatamente, tem duração de um minuto e só pode ser usado em combate, a menos que sua descrição diga o contrário.\nNo 1º nível, você recebe seu primeiro totem, escolhido da lista a seguir. A cada nível ímpar pode adicionar um novo totem à lista, contanto que cumpra seus pré-requisitos. Você só pode ter um totem de cada elemento ativo por vez, até um máximo de quatro totens ativos. Totens podem ser atacados e destruídos: eles têm CA 6, PV iguais ao seu mod. de Sabedoria, e são imunes a dano mágico. O efeito do totem termina automaticamente se ele for destruído.\n\n• Calcinante (fogo): uma vez por rodada, o totem dispara um dardo de fogo em um alvo a até 18m à sua escolha. Faça um ataque à distância usando seu BBA + mod. Sab. Se acertar, causa 1d6 de dano de fogo para cada quatro níveis de xamã, até um máximo de 5d6 no 20º nível.\n• Elemental do Fogo (fogo): invoca dois elementais do fogo Pequenos, que surgem adjacentes ao totem. Os elementais agem imediatamente após seu turno e você pode dar ordens aos elementais como uma ação livre. A partir do 10º nível, pode invocar um elemental do fogo Enorme. Veja o Capítulo 11: Bestiário do Tormenta RPG para as estatísticas dos elementais. Pré-requisito: 5º nível de xamã.\n• Labareda (fogo): você e todos os aliados a até 9m do totem têm sua margem de ameaça de ataques corpo-a-corpo aumentada em +2. Pré-requisito: 5º nível de xamã.\n• Magma Líquido (fogo): uma vez por rodada, o totem expele uma explosão de magma que causa 5d8 de dano em todas as criaturas a até 9m de distância. Um teste bem-sucedido de Reflexos (CD 10 + mod. de Sabedoria) reduz o dano pela metade. Pré-requisito: 11º nível de xamã.\n• Aterramento (ar): se você estiver a até 9m do totem e for o alvo direto de uma magia, o totem se torna automaticamente alvo da magia em vez de você. Caso a magia não possa afetar objetos, ela é simplesmente dissipada. O totem desaparece imediatamente depois de ser ativado. Pré-requisito: 11º nível de xamã.\n• Capacitor (ar): uma rodada depois de invocado, o totem emite uma explosão elétrica de 9m de raio. Criaturas afetadas pela explosão devem ser bem-sucedidas num teste de Fortitude (CD 10 + mod. de Sabedoria) ou ficarão atordoadas por 1d4+1 rodadas. O totem desaparece depois da explosão.\n• Elemental da Tempestade (ar): invoca dois elementais do ar Pequenos, que surgem adjacentes ao totem. Os elementais agem imediatamente após seu turno e você pode dar ordens aos elementais como uma ação livre. A partir do 10º nível, pode invocar um elemental do ar Enorme. Veja o Capítulo 11: Bestiário do módulo básico Tormenta RPG para as estatísticas dos elementais. Pré-requisito: 5º nível de xamã.\n• Rajada de Vento (ar): você e seus aliados que estiverem a até 18m do totem têm seu deslocamento em terra ou voando aumentado em +9m e recebem CA +2.\n• Maré de Magia (água): no início de cada rodada, você e quaisquer aliados adjacentes ao totem recuperam 1 PM. Pré-requisito: 11º nível de xamã.\n• Ressonância (água): você e seus aliados que estiverem a até 3m do totem recebem um bônus em testes de resistência igual a 1/5 do seu nível de xamã. Pré-requisito: 5º nível de xamã.\n• Torrente Curativa (água): no início de cada rodada, você e quaisquer aliados a até 9m do totem recuperam 1d6+1 PV. Essa cura aumenta em 1d6+1 para cada quatro níveis de xamã, até um máximo de 5d6+5 no 20º nível.\n• Vínculo Espiritual (água): escolha duas criaturas voluntárias a até 9m do totem no momento da ativação. Sempre que uma delas receber dano, divida-o igualmente entre as duas criaturas. A cada cinco níveis de xamã, você pode vincular uma criatura adicional, dividindo o dano proporcionalmente, arredondando para baixo, até um máximo de cinco criaturas no 20º nível. Pré-requisito: 5º nível de xamã.\n• Elemental da Terra (terra): invoca um elemental da terra Médio que surge adjacente ao totem. O elemental age imediatamente após seu turno e você pode dar ordens ao elemental como uma ação livre. A partir do 10º nível, pode invocar um elemental da terra Enorme. Veja o Capítulo 11: Bestiário do Tormenta RPG para as estatísticas dos elementais. Pré-requisito: 5º nível de xamã.\n• Prisão Terrena (terra): inimigos a até 9m do totem têm seu deslocamento terrestre reduzido em –9m (no mínimo 1,5m).\n• Muralha Terrana (terra): esse totem tem PV igual a 1/2 nível de xamã x mod. de Sab. Sempre que você ou um aliado a até 9m do totem receber dano físico, subtraia o dano dos PV do totem em vez da criatura. Pré-requisito: 11º nível de xamã.\n• Sísmico (terra): uma rodada depois de invocado, o totem emite vibrações sísmicas que cancelam efeitos de medo ou encantamento ativos em você e qualquer aliado a até 6m. O totem desaparece em seguida."
+      },
+      {
+        "nivel": 2,
+        "nome": "Xamanismo (Lobo Espiritual)",
+        "descricao": "Você aprende diversas habilidades espirituais graças ao seu treinamento xamânico. A partir do 2º nível, pode usar uma ação livre e 1 PM para assumir a forma de um lobo espectral. Nessa forma seu deslocamento terrestre aumenta em +9m e você pode somar seu mod. Sab em todos os testes de Atletismo, mas não pode atacar nem usar suas habilidades. Você pode retornar à sua forma normal como uma ação livre, ou automaticamente caso sofra dano."
+      },
+      {
+        "nivel": 3,
+        "nome": "Totem Xamânico (3º nível)",
+        "descricao": "Você adiciona um novo totem espiritual à sua lista de totens conhecidos, contanto que cumpra seus pré-requisitos."
+      },
+      {
+        "nivel": 4,
+        "nome": "Caminho dos Elementos",
+        "descricao": "No 4º nível, você deve escolher qual caminho dos elementos quer trilhar como um xamã. Essa escolha não pode ser mudada.\n• Caminho do Aperfeiçoamento: você aprende a desferir um golpe elemental. Como uma ação livre, gaste 2 PM antes de fazer um ataque corpo-a-corpo. Você soma seu mod. Sab. no ataque e +1d8 de dano mágico (elétrico, fogo ou frio, à sua escolha) no dano. A cada quatro níveis, você pode gastar +1 PM para aumentar o dano causado em +1d8. A partir do 16º nível, pode gastar +2 PM para seu golpe elemental afetar todos os inimigos a até 3m do alvo principal, usando a mesma jogada de ataque. Você também recebe os talentos Combater com Duas Armas no 4º nível, Combater Com Duas Armas Aprimorado no 8º nível e Combater Com Duas Armas Maior no 12º nível (sem precisar cumprir pré-requisitos).\n• Caminho do Elementalista: você pode lançar feitiços arcanos e divinos de 1º círculo, que tenham os descritores fogo, frio, eletricidade ou terra. A cada quatro níveis, você passa a poder lançar feitiços de um círculo maior (2º círculo no 8º nível, 3º círculo no 12º nível e assim por diante). Você começa com dois feitiços de 1º círculo e a cada dois níveis aprende outro feitiço de qualquer círculo que possa lançar.\n• Caminho da Restauração: você pode lançar feitiços arcanos e divinos de 1º círculo, que tenham os descritores água, ar, adivinhação ou cura. A cada quatro níveis, você passa a poder lançar feitiços de um círculo maior (2º círculo no 8º nível, 3º círculo no 12º nível e assim por diante). Você começa com dois feitiços de 1º círculo e a cada dois níveis aprende outro feitiço de qualquer círculo que possa lançar."
+      },
+      {
+        "nivel": 5,
+        "nome": "Totem Xamânico (5º nível)",
+        "descricao": "Você adiciona um novo totem espiritual à sua lista de totens conhecidos, contanto que cumpra seus pré-requisitos. A partir do 5º nível, tornam-se disponíveis os totens Elemental do Fogo (fogo), Labareda (fogo), Elemental da Tempestade (ar), Ressonância (água), Vínculo Espiritual (água) e Elemental da Terra (terra)."
+      },
+      {
+        "nivel": 6,
+        "nome": "Xamanismo (Caminhar sobre a Água)",
+        "descricao": "A partir do 6º nível, você pode lançar a magia Caminhar na Água pelo custo normal em PM, mas apenas em si mesmo."
+      },
+      {
+        "nivel": 7,
+        "nome": "Totem Xamânico (7º nível)",
+        "descricao": "Você adiciona um novo totem espiritual à sua lista de totens conhecidos, contanto que cumpra seus pré-requisitos."
+      },
+      {
+        "nivel": 8,
+        "nome": "Caminho dos Elementos (8º nível)",
+        "descricao": "Seu caminho escolhido evolui:\n• Caminho do Aperfeiçoamento: recebe o talento Combater Com Duas Armas Aprimorado (sem precisar cumprir pré-requisitos) e passa a poder gastar +1 PM adicional no golpe elemental para aumentar o dano em +1d8 (até 3 PM para +2d8).\n• Caminho do Elementalista: passa a poder lançar feitiços arcanos e divinos de 2º círculo com descritores fogo, frio, eletricidade ou terra.\n• Caminho da Restauração: passa a poder lançar feitiços arcanos e divinos de 2º círculo com descritores água, ar, adivinhação ou cura."
+      },
+      {
+        "nivel": 9,
+        "nome": "Totem Xamânico (9º nível)",
+        "descricao": "Você adiciona um novo totem espiritual à sua lista de totens conhecidos, contanto que cumpra seus pré-requisitos."
+      },
+      {
+        "nivel": 10,
+        "nome": "Xamanismo (Visão Distante)",
+        "descricao": "A partir do 10º nível, você pode lançar a magia Clarividência/Clariaudiência pelo custo normal em PM. (A partir deste nível, seus totens Elemental do Fogo, Elemental da Tempestade e Elemental da Terra também passam a poder invocar um elemental Enorme do respectivo elemento.)"
+      },
+      {
+        "nivel": 11,
+        "nome": "Totem Xamânico (11º nível)",
+        "descricao": "Você adiciona um novo totem espiritual à sua lista de totens conhecidos, contanto que cumpra seus pré-requisitos. A partir do 11º nível, tornam-se disponíveis os totens Magma Líquido (fogo), Aterramento (ar), Maré de Magia (água) e Muralha Terrana (terra)."
+      },
+      {
+        "nivel": 12,
+        "nome": "Caminho dos Elementos (12º nível)",
+        "descricao": "Seu caminho escolhido evolui:\n• Caminho do Aperfeiçoamento: recebe o talento Combater Com Duas Armas Maior (sem precisar cumprir pré-requisitos) e passa a poder gastar mais +1 PM adicional no golpe elemental para aumentar o dano em +1d8 (até 4 PM para +3d8).\n• Caminho do Elementalista: passa a poder lançar feitiços arcanos e divinos de 3º círculo com descritores fogo, frio, eletricidade ou terra.\n• Caminho da Restauração: passa a poder lançar feitiços arcanos e divinos de 3º círculo com descritores água, ar, adivinhação ou cura."
+      },
+      {
+        "nivel": 13,
+        "nome": "Totem Xamânico (13º nível)",
+        "descricao": "Você adiciona um novo totem espiritual à sua lista de totens conhecidos, contanto que cumpra seus pré-requisitos."
+      },
+      {
+        "nivel": 14,
+        "nome": "Xamanismo (Revocação Astral)",
+        "descricao": "A partir do 14º nível, você pode lançar a magia Teletransporte pelo custo normal em PM, mas tendo somente você como alvo."
+      },
+      {
+        "nivel": 15,
+        "nome": "Totem Xamânico (15º nível)",
+        "descricao": "Você adiciona um novo totem espiritual à sua lista de totens conhecidos, contanto que cumpra seus pré-requisitos."
+      },
+      {
+        "nivel": 16,
+        "nome": "Caminho dos Elementos (16º nível)",
+        "descricao": "Seu caminho escolhido evolui:\n• Caminho do Aperfeiçoamento: passa a poder gastar +2 PM para que seu golpe elemental afete todos os inimigos a até 3m do alvo principal, usando a mesma jogada de ataque, além de poder gastar mais +1 PM adicional para +1d8 de dano (até 5 PM para +4d8).\n• Caminho do Elementalista: passa a poder lançar feitiços arcanos e divinos de 4º círculo com descritores fogo, frio, eletricidade ou terra.\n• Caminho da Restauração: passa a poder lançar feitiços arcanos e divinos de 4º círculo com descritores água, ar, adivinhação ou cura."
+      },
+      {
+        "nivel": 17,
+        "nome": "Totem Xamânico (17º nível)",
+        "descricao": "Você adiciona um novo totem espiritual à sua lista de totens conhecidos, contanto que cumpra seus pré-requisitos."
+      },
+      {
+        "nivel": 18,
+        "nome": "Xamanismo (Reencarnação)",
+        "descricao": "A partir do 18º nível, uma vez por mês, sempre que seus pontos de vida chegarem a um número negativo igual à metade de seus PV totais, a magia Ressurreição será automaticamente lançada em seu corpo na rodada seguinte."
+      },
+      {
+        "nivel": 19,
+        "nome": "Totem Xamânico (19º nível)",
+        "descricao": "Você adiciona um novo totem espiritual à sua lista de totens conhecidos, contanto que cumpra seus pré-requisitos."
+      },
+      {
+        "nivel": 20,
+        "nome": "Caminho dos Elementos (20º nível)",
+        "descricao": "Seu caminho escolhido atinge o ápice:\n• Caminho do Aperfeiçoamento: passa a poder gastar mais +1 PM adicional no golpe elemental para aumentar o dano em +1d8 (até 6 PM para +5d8).\n• Caminho do Elementalista: passa a poder lançar feitiços arcanos e divinos de 5º círculo com descritores fogo, frio, eletricidade ou terra.\n• Caminho da Restauração: passa a poder lançar feitiços arcanos e divinos de 5º círculo com descritores água, ar, adivinhação ou cura."
+      }
+    ]
+  },
+  {
+    "id": "cavaleiro_da_morte",
+    "nome": "Cavaleiro da Morte",
+    "tipo": "Prestigio",
+    "pvInicial": 12,
+    "pvPorNivel": 3,
+    "pmInicial": "4",
+    "pmPorNivel": 2,
+    "bba": "1 por nível (total)",
+    "preRequisitos": "Bônus Base de Ataque +5. Talentos: Fortitude Maior, Usar Armas Marciais, Usar Armaduras Pesadas. Especial: deve ter morrido e ser reerguido por Mzzileyn, o Rei dos Dragões Negros.",
+    "proficiencias": "Nenhuma adicional.",
+    "descricao": "Após uma vida inteira de batalhas, dezenas de guerreiros valorosos conquistaram uma morte honrada em combate, tendo suas almas acolhidas nos Mundos dos Deuses, onde deveriam permanecer por toda a eternidade. Porém, em seu caminho estava Mzzileyn, o Rei dos Dragões Negros.",
+    "livroFonte": "Conteúdo Adicional: Dragão Brasil 138",
+    "habilidades": [
+      {
+        "nivel": 1,
+        "nome": "Magia da Alma",
+        "descricao": "Sua alma foi magicamente modificada e retornada a seu corpo pelo poder do dragão-rei, concedendo a você capacidades mágicas. Você recebe 4 PM no primeiro nível e 2 PM por nível seguinte dessa classe. Sua habilidade-chave para CD de magias é Carisma."
+      },
+      {
+        "nivel": 1,
+        "nome": "Golpe da Morte",
+        "descricao": "Você pode desferir um golpe de energia negativa. Você pode gastar 1 PM como uma ação livre antes de rolar um ataque corpo-a-corpo. Caso acerte, causa +2d6 de dano de energia negativa, e recupera metade desse dano em PV. A cada dois níveis, você pode gastar +1 PM para aumentar o dano em +1d6."
+      },
+      {
+        "nivel": 1,
+        "nome": "Reerguido",
+        "descricao": "Você é um tipo especial de morto-vivo, animado pela magia do dragão-rei. É imune a dano não-letal, doenças e necromancia, mas retém seu valor de Constituição, ainda precisa respirar, se alimentar, dormir, e recupera pontos de vida normalmente. Você também é afetado normalmente pelas magias reviver os mortos e ressurreição. De acordo com o mestre, pode ser reerguido novamente pela maldição de Mzzileyn mesmo depois de morto, caso seu corpo não tenha sido totalmente destruído."
+      },
+      {
+        "nivel": 2,
+        "nome": "Disciplina da Necrópole",
+        "descricao": "No 2º nível você deve escolher uma das disciplinas da necrópole entre Gelo, Sangue e Profano. Uma vez feita, essa escolha não pode ser mudada. No 2º nível, e a cada nível par, você recebe uma habilidade referente à disciplina escolhida. Habilidades que permitem lançar uma magia seguem as regras normais da magia, assim como seu custo em PM, a menos que a habilidade diga o contrário.\n• Gelo — Golpe Gélido: a partir do 2º nível, você pode gastar 1 PM como uma ação livre para conceder o poder especial congelante para uma arma que esteja empunhando durante um minuto. A cada dois níveis, você pode gastar 1 PM adicional para aumentar o dano de frio em +1d6.\n• Sangue — Peste Sanguínea: a partir do 2º nível, sempre que você usar um golpe da morte, pode gastar +1 PM para tentar infectar o alvo com a peste sanguínea. Caso falhe em um teste de resistência de Fortitude (CD 10 + 1/2 do nível de cavaleiro da morte + mod. de Car) o alvo sofre 1d6 pontos de dano por rodada durante um minuto. Você recupera PV equivalentes a metade do dano causado pela peste sanguínea. O alvo pode refazer o teste de Fortitude uma vez por rodada. Criaturas imunes a doenças não são afetadas.\n• Profano — Reviver Morto: a partir do 2º nível você pode lançar a magia criar mortos-vivos menor sem pagar por componentes materiais. A partir do 6º nível você também pode lançar a magia criar mortos-vivos, e a partir do 10º nível também pode lançar a magia criar mortos-vivos maior, ambas sem pagar componentes materiais."
+      },
+      {
+        "nivel": 3,
+        "nome": "Garra da Morte",
+        "descricao": "A partir do 3º nível você pode gastar 2 PM como uma ação padrão para projetar uma garra de sombras que agarra e puxa até um espaço adjacente a você um inimigo a até 9m. Você deve ser bem-sucedido em um teste de manobra, além de ter linha de efeito para que a habilidade funcione."
+      },
+      {
+        "nivel": 4,
+        "nome": "Disciplina da Necrópole (4º nível)",
+        "descricao": "Você recebe o poder de 4º nível da disciplina escolhida:\n• Gelo — Impacto Uivante: a partir do 4º nível você pode lançar a magia cone glacial.\n• Sangue — Sangue Fervente: a partir do 4º nível, você pode gastar 3 PM como uma ação padrão para tentar infectar todos os inimigos a até 3m com a peste sanguínea.\n• Profano — Ataque Supurante: a partir do 4º nível você pode lançar a magia envenenamento usando um ataque corpo-a-corpo com uma arma (causando dano normalmente) ao invés de um ataque de toque."
+      },
+      {
+        "nivel": 5,
+        "nome": "Corcel da Morte",
+        "descricao": "A partir do 5º nível você pode lançar a magia montaria fantasmagórica pelo custo normal em PM."
+      },
+      {
+        "nivel": 6,
+        "nome": "Disciplina da Necrópole (6º nível)",
+        "descricao": "Você recebe o poder de 6º nível da disciplina escolhida:\n• Gelo — Inverno Impiedoso: a partir do 6º nível você pode lançar a magia escudo de fogo, mas o descritor, resistência elemental e tipo de dano da magia mudam de fogo para frio.\n• Sangue — Sorvessangue: a partir do 6º nível você pode lançar a magia toque vampírico.\n• Profano — Morte e Decomposição / Reviver Morto: a partir do 6º nível você pode lançar a magia névoa mortal, e passa a poder lançar criar mortos-vivos sem pagar por componentes materiais."
+      },
+      {
+        "nivel": 7,
+        "nome": "Andar do Espectro",
+        "descricao": "A partir do 7º nível você pode lançar a magia passeio etéreo pelo custo normal em PM."
+      },
+      {
+        "nivel": 8,
+        "nome": "Disciplina da Necrópole (8º nível)",
+        "descricao": "Você recebe o poder de 8º nível da disciplina escolhida:\n• Gelo — Fortitude Gélida: a partir do 8º nível você pode lançar a magia pele rochosa, sem a necessidade de componentes materiais.\n• Sangue — Escudo de Sangue: a partir do 8º nível, toda vez que você recuperar PV através de golpe da morte ou peste sanguínea e a cura superar seu total de pontos de vida, você recebe o valor da cura como PV temporários que duram um minuto.\n• Profano — Fortitude Gélida: a partir do 8º nível você pode lançar a magia pele rochosa, sem a necessidade de componentes materiais."
+      },
+      {
+        "nivel": 9,
+        "nome": "Zona Antimagia",
+        "descricao": "A partir do 9º nível você pode lançar a magia campo antimagia pelo custo normal em PM."
+      },
+      {
+        "nivel": 10,
+        "nome": "Disciplina da Necrópole (10º nível)",
+        "descricao": "Você recebe o poder de 10º nível da disciplina escolhida:\n• Gelo — Sopro da Serpe Gélida: no 10º nível, ao lançar cone glacial, você pode lançar a magia novamente como uma ação livre, sem custo em PM, uma vez por rodada, por até um minuto.\n• Sangue — Purgatório: no 10º nível, uma vez por dia, quando você sofrer dano que poderia levá-lo a 0 ou menos pontos de vida, você pode ignorar completamente esse dano e recuperar PV iguais ao dano que teria sofrido.\n• Profano — Eclosão / Reviver Morto: no 10º nível você pode lançar a magia doença plena, e passa a poder lançar criar mortos-vivos maior sem pagar por componentes materiais."
+      }
+    ]
   }
 ]
