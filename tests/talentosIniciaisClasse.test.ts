@@ -206,5 +206,16 @@ describe('Ajustes de UX e Layout (Menu Hambúrguer, Abas Nítidas, Mestre, PE e 
       'AbaHabilidadesClasse não deve mais exibir Pontos de Energia (PE)'
     );
     assert.ok(compendioSrc.includes('styles.chipsWrap'), 'CompendioModal deve usar chipsWrap com flexWrap para não cortar filtros');
+    assert.strictEqual(
+      compendioSrc.includes('Todos os Níveis'),
+      false,
+      'CompendioModal não deve exibir o filtro Todos os Níveis em Magias'
+    );
+    assert.ok(
+      compendioSrc.includes('CATEGORIAS_TALENTO_COMPENDIO') &&
+        compendioSrc.includes('TIPOS_EQUIPAMENTO_COMPENDIO') &&
+        compendioSrc.includes('TIPOS_REGRA_COMPENDIO'),
+      'CompendioModal deve obrigar filtros específicos em Talentos, Equipamentos e Regras'
+    );
   });
 });

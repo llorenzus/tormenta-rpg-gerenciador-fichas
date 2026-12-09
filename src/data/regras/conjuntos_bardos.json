@@ -1,0 +1,56 @@
+[
+  {
+    "id": "conjuntos_bardos_regras_gerais",
+    "nome": "Conjuntos de Bardos (Regras Gerais)",
+    "tipo": "Conjuntos de Bardos",
+    "subtipo": "Regra Geral",
+    "descricao": "Em situações nas quais um grupo de bardos toca ao mesmo tempo, com determinados instrumentos, efeitos adicionais incríveis acontecem.",
+    "detalhes": "• Todos os instrumentos listados para o conjunto precisam estar presentes e produzindo música de bardo ao mesmo tempo.\n• Primeiro, todos os efeitos normais de música de bardo (com seus respectivos bônus por instrumentos) têm efeito.\n• Além disso, o tipo de conjunto determina o efeito adicional concedido a todos os aliados afetados pelas músicas de bardo.",
+    "livroFonte": "Manual do Malandro"
+  },
+  {
+    "id": "conjunto_bardo_agressivo",
+    "nome": "Conjunto Agressivo",
+    "tipo": "Conjuntos de Bardos",
+    "subtipo": "Alaúde, violoncelo, tambor, pratos",
+    "descricao": "Um tipo de som muito apreciado pelos mais jovens, presta-se para músicas curtas e rápidas. Imbui o público com o vigor da juventude.",
+    "detalhes": "• Instrumentos necessários: Alaúde, violoncelo, tambor e pratos.\n• Efeito adicional: Todos os aliados afetados pelas músicas de bardo recebem 1 ponto de ação que dura até o final da cena.",
+    "livroFonte": "Manual do Malandro"
+  },
+  {
+    "id": "conjunto_bardo_marcial",
+    "nome": "Conjunto Marcial",
+    "tipo": "Conjuntos de Bardos",
+    "subtipo": "Trombeta, tamborete, gaita de foles, clarim",
+    "descricao": "Produz marchas marciais, que deixam todos em ritmo de disciplina e cooperação em batalha.",
+    "detalhes": "• Instrumentos necessários: Trombeta, tamborete, gaita de foles e clarim.\n• Efeito adicional: Todos os aliados afetados pelas músicas de bardo recebem RD 3/—.",
+    "livroFonte": "Manual do Malandro"
+  },
+  {
+    "id": "conjunto_bardo_erudito",
+    "nome": "Conjunto Erudito",
+    "tipo": "Conjuntos de Bardos",
+    "subtipo": "Flauta, violino, piano, harpa/lira",
+    "descricao": "Música sofisticada, que estimula o intelecto. Pode até mesmo ser incompreensível para pessoas menos cultas.",
+    "detalhes": "• Instrumentos necessários: Flauta, violino, piano e harpa/lira.\n• Efeito adicional: Todos os aliados afetados pelas músicas de bardo recebem um bônus de +5 em testes de perícias até o final da cena.",
+    "livroFonte": "Manual do Malandro"
+  },
+  {
+    "id": "conjunto_bardo_dancante",
+    "nome": "Conjunto Dançante",
+    "tipo": "Conjuntos de Bardos",
+    "subtipo": "Tamborete, piano, trompete, violoncelo",
+    "descricao": "Produz músicas complexas, mas que parecem simples. De qualquer forma, são muito alegres, deixando o público extremamente ativo.",
+    "detalhes": "• Instrumentos necessários: Tamborete, piano, trompete e violoncelo.\n• Efeito adicional: Todos os aliados afetados pelas músicas de bardo recebem um bônus de +3m no deslocamento e um bônus de +1 na CA.",
+    "livroFonte": "Manual do Malandro"
+  },
+  {
+    "id": "conjunto_bardo_esoterico",
+    "nome": "Conjunto Esotérico",
+    "tipo": "Conjuntos de Bardos",
+    "subtipo": "Flauta sar-allan, cítara, órgão, harpa/lira",
+    "descricao": "Estes instrumentos misteriosos e exóticos produzem um som envolvente, que faz o público se sentir fora do Plano Material, nos próprios Reinos dos Deuses.",
+    "detalhes": "• Instrumentos necessários: Flauta sar-allan, cítara, órgão e harpa/lira.\n• Efeito adicional: Todos os aliados afetados pelas músicas de bardo recuperam uma magia que já tenham lançado hoje, ou um número de pontos de magia equivalente à magia de maior nível que possam lançar.",
+    "livroFonte": "Manual do Malandro"
+  }
+]

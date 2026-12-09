@@ -1,0 +1,29 @@
+[
+  {
+    "id": "riqueza_moedas_tibar",
+    "nome": "Riqueza, Moedas e Conversão do Tibar",
+    "tipo": "Riqueza e Comércio",
+    "subtipo": "Moedas de Arton",
+    "descricao": "O Tibar (T$) é a moeda padrão do Reinado (peça redonda de cobre). Uma moeda de qualquer tipo mede 2cm e pesa 10 gramas.",
+    "detalhes": "• Tibar (T$): 1 T$ = 1/10 TP = 1/100 TO = 1/1.000 TL.\n• Tibar de Prata (TP): 10 T$ = 1 TP = 1/10 TO = 1/100 TL.\n• Tibar de Ouro (TO): 100 T$ = 10 TP = 1 TO = 1/10 TL (mais utilizado por aristocratas e aventureiros).\n• Tibar de Platina (TL): 1.000 T$ = 100 TP = 10 TO = 1 TL (usado por regentes, arquimagos e donos de grandes fortunas).\n• Curiosidade: As moedas trazem de um lado o rosto de Tibar com coroa e do outro o mesmo rosto sem coroa — em Arton joga-se \"coroa ou não coroa\".",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "dinheiro_inicial_niveis",
+    "nome": "Dinheiro Inicial dos Personagens (1º ao 20º Nível)",
+    "tipo": "Riqueza e Comércio",
+    "subtipo": "Criação de Personagem",
+    "descricao": "Um personagem de 1º nível começa o jogo com 100 TO. Para personagens criados em níveis elevados, utilize a tabela abaixo (valores em Tibares de Ouro).",
+    "detalhes": "• 1º nível: 100 TO | 11º nível: 19.000 TO\n• 2º nível: 300 TO | 12º nível: 27.000 TO\n• 3º nível: 600 TO | 13º nível: 36.000 TO\n• 4º nível: 1.000 TO | 14º nível: 49.000 TO\n• 5º nível: 2.000 TO | 15º nível: 66.000 TO\n• 6º nível: 3.000 TO | 16º nível: 88.000 TO\n• 7º nível: 5.000 TO | 17º nível: 110.000 TO\n• 8º nível: 7.000 TO | 18º nível: 150.000 TO\n• 9º nível: 10.000 TO | 19º nível: 200.000 TO\n• 10º nível: 13.000 TO | 20º nível: 260.000 TO",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "troca_comercio_mercadorias",
+    "nome": "Troca, Comércio e Tabela de Mercadorias",
+    "tipo": "Riqueza e Comércio",
+    "subtipo": "Comércio e Escambo",
+    "descricao": "Personagens jogadores podem, em geral, vender seus próprios itens pela metade do preço normal (valor que pode ser melhorado através de barganha com Diplomacia). Em regiões afastadas, o escambo de mercadorias é comum.",
+    "detalhes": "• 2 T$: 1kg de trigo.\n• 4 T$: 1kg de farinha ou 1 galinha.\n• 2 TP: 1kg de ferro ou 0,5kg de tabaco.\n• 1 TO: 1kg de cobre, 0,5kg de canela ou 1 bode.\n• 2 TO: 0,5kg de gengibre ou pimenta, ou 1 ovelha.\n• 3 TO: 0,5kg de gorad (chocolate) ou 1 porco.\n• 4 TO: 1m² de linho.\n• 5 TO: 0,5kg de sal ou prata.\n• 10 TO: 1m² de seda ou 1 vaca.\n• 15 TO: 0,5kg de açafrão ou alho, ou 1 boi.\n• 20 TO: 1 trobo (pássaro-touro).\n• 50 TO: 0,5kg de ouro.\n• 500 TO: 0,5kg de platina.",
+    "livroFonte": "Manual Básico"
+  }
+]

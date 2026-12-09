@@ -1,0 +1,65 @@
+[
+  {
+    "id": "armas_proficiencia_grupos",
+    "nome": "Armas: Simples, Marciais e Exóticas",
+    "tipo": "Regras de Equipamento",
+    "subtipo": "Armas — Proficiência",
+    "descricao": "Quanto à facilidade de uso, as armas dividem-se em simples, marciais e exóticas. Atacar com uma arma que você não sabe usar impõe penalidade de -4 na jogada de ataque.",
+    "detalhes": "• Armas Simples: De fácil manejo (adagas, clavas, lanças). Todos os personagens sabem usar todas as armas simples.\n• Armas Marciais: Mais familiares aos adeptos do combate (arcos, espadas, machados). Bárbaros, bardos, guerreiros, ladinos, paladinos, rangers, samurais e swashbucklers sabem usar todas as armas marciais.\n• Armas Exóticas: Difíceis de dominar por serem pouco conhecidas ou exigirem treinamento específico (katana, mosquete).\n• Sem Proficiência: -4 nas jogadas de ataque.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "armas_corpo_a_corpo_e_distancia",
+    "nome": "Armas: Corpo-a-Corpo, Haste, Duplas e Distância",
+    "tipo": "Regras de Equipamento",
+    "subtipo": "Armas — Empunhadura e Alcance",
+    "descricao": "Regras de empunhadura, alcance e aplicação de modificadores de Força e Destreza para ataques corpo-a-corpo e à distância.",
+    "detalhes": "• Corpo-a-Corpo (Força no ataque e no dano): Subdivididas em Leve (uma mão, aceita Acuidade com Arma; ataques desarmados e armas naturais são sempre leves), Uma Mão (permite escudo ou segunda arma com Combater com Duas Armas) e Duas Mãos (exige ambas as mãos).\n• Armas de Haste: Dobram o alcance natural do atacante (3m para Pequenos e Médios; 4,5m ou 6m para Grandes), mas não permitem atacar alvos adjacentes (nem a 3m ou menos para Grandes).\n• Armas Duplas: Funcionam como uma arma de uma mão + uma arma leve (para Combater com Duas Armas), mas podem ser usadas como arma normal atacando com apenas uma extremidade.\n• Arremesso (Destreza no ataque, Força no dano): A própria arma é atirada. Arremessar uma arma sem incremento de distância listado impõe -4 no ataque e tem incremento de 3m.\n• Disparo (Destreza no ataque, nenhum modificador no dano): A arma atira um projétil (arco, besta, pistola).",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "armas_tamanho_e_improvisadas",
+    "nome": "Armas: Tamanho e Armas Improvisadas",
+    "tipo": "Regras de Equipamento",
+    "subtipo": "Armas — Tamanho e Improviso",
+    "descricao": "Penalidades ao utilizar armas feitas para criaturas de outro tamanho ou objetos improvisados em combate.",
+    "detalhes": "• Tamanho da Arma: Cada arma é feita para uma categoria de tamanho (ex.: Média para humanos). Usar uma arma 1 categoria menor ou maior que a sua impõe penalidade de -4 nas jogadas de ataque. Não é possível usar armas 2 ou mais categorias diferentes da sua.\n• Armas Improvisadas: Atacar com objetos não feitos para luta (cadeiras, garrafas quebradas) provoca penalidade de -4 na jogada de ataque. Dano e crítico ficam a cargo do mestre conforme o tamanho e material (ex.: perna de cadeira = clava 1d6/x2; garrafa quebrada = adaga 1d4/19-20).",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "armas_qualidades_critico_distancia",
+    "nome": "Armas: Preço, Dano, Crítico, Distância, Peso e Tipo",
+    "tipo": "Regras de Equipamento",
+    "subtipo": "Armas — Qualidades",
+    "descricao": "Como interpretar os campos de preço, dano, acerto crítico, incremento de distância, peso e tipo de dano nas tabelas de armas.",
+    "detalhes": "• Preço: Inclui acessórios básicos (bainhas, aljavas).\n• Dano: Valores nas tabelas referem-se a armas de tamanho Médio.\n• Crítico: Um 20 natural causa acerto crítico (dano ×2 por padrão). Margem 19-20 ameaça crítico com 19 ou 20; 18-20 com 18, 19 ou 20. Multiplicadores x2, x3 ou x4 dobram, triplicam ou quadruplicam o dano.\n• Incremento de Distância: Até 1× o incremento: sem penalidade (ex.: 18m). Até 2× o incremento: -2 no ataque (ex.: 36m). Até 4× o incremento: -4 no ataque (ex.: 72m). Além de 4× o incremento: não é possível atacar.\n• Peso: Pode afetar a capacidade de carga do personagem. Itens marcados com “—” têm peso desprezível, exceto quando carregados em grandes quantidades.\n• Tipo: Uma arma causa dano por corte, perfuração ou esmagamento. Certas criaturas (como zumbis e esqueletos) são resistentes a certos tipos de dano.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "armaduras_e_escudos_proficiencia",
+    "nome": "Armaduras e Escudos: Tipos, Tempo de Vestir e Proficiência",
+    "tipo": "Regras de Equipamento",
+    "subtipo": "Armaduras e Escudos — Proficiência",
+    "descricao": "Divisão entre armaduras leves, médias, pesadas e escudos, tempo para vestir/remover, redução de deslocamento e penalidade por falta de proficiência.",
+    "detalhes": "• Armaduras Leves: Normalmente de couro; vestir ou remover demora uma ação completa. Todos os personagens (exceto feiticeiros, magos e monges) ganham Usar Armaduras Leves.\n• Armaduras Médias: Em geral cota de malha ou placas de reforço; reduzem o deslocamento em 3m (exceto para anões); vestir ou remover demora 1 minuto. Bárbaros, clérigos, druidas, guerreiros, paladinos, rangers e samurais ganham Usar Armaduras Médias.\n• Armaduras Pesadas: Escamas e placas rígidas; reduzem o deslocamento em 3m (exceto para anões); vestir ou remover demora 5 minutos. Apenas clérigos, guerreiros, paladinos e samurais ganham Usar Armaduras Pesadas.\n• Escudos: Leves ou pesados; Usar Escudo permite usar ambos; colocar ou tirar exige uma ação de movimento. Todos os personagens (exceto feiticeiros, magos, monges, samurais e swashbucklers) ganham Usar Escudo.\n• Sem Proficiência: Aplica a penalidade de armadura não apenas em perícias, mas também em jogadas de ataque e testes de perícias baseadas em Força e Destreza. Qualquer personagem pode escolher os talentos Usar Armadura como talentos normais.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "armaduras_qualidades",
+    "nome": "Armaduras e Escudos: CA, Destreza Máxima, Penalidade e Peso",
+    "tipo": "Regras de Equipamento",
+    "subtipo": "Armaduras e Escudos — Qualidades",
+    "descricao": "Como interpretar preço, bônus na CA, bônus máximo de Destreza, penalidade de armadura e peso de armaduras e escudos.",
+    "detalhes": "• Preço: Refere-se a armaduras completas (“partes” avulsas não oferecem proteção). Uma armadura completa precisa ser feita sob medida (um ferreiro cobra 500 TO para adaptá-la a um novo usuário).\n• Bônus na CA: Acumula-se com metade do nível do personagem e com o bônus de escudo. Não é possível vestir uma armadura sobre outra nem usar dois escudos ao mesmo tempo.\n• Bônus Máximo de Destreza: Limita o modificador de Destreza máximo que o usuário pode aproveitar enquanto veste a armadura (modificadores menores não sofrem alteração).\n• Penalidade de Armadura: Aplica-se em testes de Acrobacia, Atletismo, Furtividade e Ladinagem. Penalidades de armaduras e escudos se acumulam.\n• Peso: Pode afetar a capacidade de carga do personagem ou como a armadura é afetada por algumas magias.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "pecas_obra_prima",
+    "nome": "Peças Obra-Prima",
+    "tipo": "Regras de Equipamento",
+    "subtipo": "Equipamentos — Obra-Prima",
+    "descricao": "Personagens com o talento Criar Obra-Prima podem construir armas, armaduras, escudos e kits de ferramentas de qualidade e desempenho superior, por um custo mais elevado.",
+    "detalhes": "• Armas: Fornecem bônus de +1 nas jogadas de ataque. Custam +300 TO além da versão normal (ex.: espada longa obra-prima custa 315 TO). Katana e wakizashi existem apenas em versões obra-prima.\n• Armaduras e Escudos: Feitos sob medida com os melhores materiais; sua penalidade de armadura diminui em 1 (ex.: cota de malha obra-prima tem penalidade -2). Custam +300 TO além da versão normal.\n• Kits de Ferramentas (artesão, disfarces, ladrão ou medicamentos): Incluem instrumentos perfeitos, oferecendo +2 em testes da perícia apropriada. Custam +50 TO além da versão normal.",
+    "livroFonte": "Manual Básico"
+  }
+]

@@ -105,10 +105,12 @@ export const converterArmaParaItem = (equip: EquipamentoData): ArmaItem => {
 };
 
 export const converterArmaduraParaItem = (equip: EquipamentoData): ArmaduraEquipamento => {
+  const ehEscudo =
+    equip.tipo === 'Escudo' || normalizarTexto(equip.nome).includes('escudo');
   return {
     id: gerarId(),
     nome: equip.nome,
-    tipo: equip.tipo === 'Escudo' ? 'ESCUDO' : 'ARMADURA',
+    tipo: ehEscudo ? 'ESCUDO' : 'ARMADURA',
     bonusCa: equip.bonusCa || 1,
     equipada: true,
   };
@@ -366,7 +368,13 @@ export const filtrarEquipamentos = (
       const nomeNorm = normalizarTexto(e.nome);
       const descNorm = normalizarTexto(e.descricao);
       const catNorm = normalizarTexto(e.categoria);
-      return nomeNorm.includes(normTermo) || descNorm.includes(normTermo) || catNorm.includes(normTermo);
+      const reqNorm = normalizarTexto(e.preRequisitos || '');
+      return (
+        nomeNorm.includes(normTermo) ||
+        descNorm.includes(normTermo) ||
+        catNorm.includes(normTermo) ||
+        reqNorm.includes(normTermo)
+      );
     })
     .sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
 };
@@ -400,6 +408,12 @@ export const TIPOS_EQUIPAMENTO: Array<'Todos' | TipoEquipamento> = [
   'Armadura',
   'Escudo',
   'Item Geral',
+  'Item Alquímico',
+  'Item Mágico',
+  'Objeto Litúrgico',
+  'Simbionte',
+  'Artefato',
+  'Implante',
 ];
 
 export const MANUAIS_CLASSES = [
@@ -437,6 +451,16 @@ export const TIPOS_REGRA = [
   'Condições',
   'Pontos de Ação',
   'Armas Mágicas',
+  'Aprimoramentos',
+  'Itens Monstruosos',
+  'Criação de Itens Mágicos',
+  'Pesquisa de Magias',
+  'Conjuntos de Bardos',
+  'Riqueza e Comércio',
+  'Regras de Equipamento',
+  'Materiais Especiais',
+  'Regras de Magias',
+  'Regras de Itens Mágicos',
 ] as const;
 
 export type TipoRegraFiltro = (typeof TIPOS_REGRA)[number];
@@ -453,6 +477,16 @@ export const filtrarRegras = (
       if (categoria === 'Condições' && r.tipo !== 'Condição') return false;
       if (categoria === 'Pontos de Ação' && r.tipo !== 'Pontos de Ação') return false;
       if (categoria === 'Armas Mágicas' && r.tipo !== 'Armas Mágicas') return false;
+      if (categoria === 'Aprimoramentos' && r.tipo !== 'Aprimoramentos') return false;
+      if (categoria === 'Itens Monstruosos' && r.tipo !== 'Itens Monstruosos') return false;
+      if (categoria === 'Criação de Itens Mágicos' && r.tipo !== 'Criação de Itens Mágicos') return false;
+      if (categoria === 'Pesquisa de Magias' && r.tipo !== 'Pesquisa de Magias') return false;
+      if (categoria === 'Conjuntos de Bardos' && r.tipo !== 'Conjuntos de Bardos') return false;
+      if (categoria === 'Riqueza e Comércio' && r.tipo !== 'Riqueza e Comércio') return false;
+      if (categoria === 'Regras de Equipamento' && r.tipo !== 'Regras de Equipamento') return false;
+      if (categoria === 'Materiais Especiais' && r.tipo !== 'Materiais Especiais') return false;
+      if (categoria === 'Regras de Magias' && r.tipo !== 'Regras de Magias') return false;
+      if (categoria === 'Regras de Itens Mágicos' && r.tipo !== 'Regras de Itens Mágicos') return false;
 
       if (categoria === 'Armas Mágicas' && bonusArma !== 'Todos') {
         const bonus = r.bonusEquivalente || '';

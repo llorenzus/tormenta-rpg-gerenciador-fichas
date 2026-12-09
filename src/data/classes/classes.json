@@ -10278,5 +10278,122 @@
         "descricao": "Você recebe o poder de 10º nível da disciplina escolhida:\n• Gelo — Sopro da Serpe Gélida: no 10º nível, ao lançar cone glacial, você pode lançar a magia novamente como uma ação livre, sem custo em PM, uma vez por rodada, por até um minuto.\n• Sangue — Purgatório: no 10º nível, uma vez por dia, quando você sofrer dano que poderia levá-lo a 0 ou menos pontos de vida, você pode ignorar completamente esse dano e recuperar PV iguais ao dano que teria sofrido.\n• Profano — Eclosão / Reviver Morto: no 10º nível você pode lançar a magia doença plena, e passa a poder lançar criar mortos-vivos maior sem pagar por componentes materiais."
       }
     ]
+  },
+  {
+    "id": "pregador",
+    "nome": "Pregador",
+    "tipo": "Prestigio",
+    "pvInicial": 12,
+    "pvPorNivel": 3,
+    "pmInicial": "Conforme classe conjuradora prévia (+3 PM/nível)",
+    "pmPorNivel": 3,
+    "bba": "3/4 por nível (médio)",
+    "preRequisitos": "Treinado em Conhecimento (religião) e Enganação; capacidade de lançar magias divinas de 3º nível; devoto de um deus maior do Panteão.",
+    "proficiencias": "Nenhuma proficiência adicional.",
+    "descricao": "Um guia espiritual pouco ortodoxo que atua em cidades remotas, refúgios piratas, caravanas, povoados bárbaros e grupos de aventureiros. Nem sempre obedece a todos os desígnios de seu deus patrono — mas, no fundo, faz o que pode para aumentar seu rebanho.",
+    "livroFonte": "Guia da Trilogia",
+    "habilidades": [
+      {
+        "nivel": 1,
+        "nome": "Magias",
+        "descricao": "Níveis de pregador acumulam-se com níveis numa classe conjuradora divina que o personagem já possua para propósitos de magias conhecidas e PM."
+      },
+      {
+        "nivel": 1,
+        "nome": "Vista Grossa (1/dia)",
+        "descricao": "Uma vez por dia, o pregador pode ignorar as Obrigações e Restrições de sua divindade padroeira sem sofrer qualquer castigo, durante 1 minuto. Por exemplo, um pregador devoto de Lena poderia usar de violência, e a Deusa da Vida fingiria não ver esse deslize. Conforme sua divindade padroeira perde a paciência, recebe novas utilizações diárias desta habilidade no 4º e 7º níveis."
+      },
+      {
+        "nivel": 2,
+        "nome": "Sincretismo",
+        "descricao": "A partir do 2º nível, o pregador pode adquirir Poderes Concedidos de outras divindades além da sua. O pregador ainda precisa cumprir quaisquer outros pré-requisitos para esses talentos."
+      },
+      {
+        "nivel": 4,
+        "nome": "Vista Grossa (2/dia)",
+        "descricao": "O pregador recebe uma nova utilização diária de Vista Grossa (total 2/dia)."
+      },
+      {
+        "nivel": 5,
+        "nome": "Abusar da Paciência (1/dia)",
+        "descricao": "Uma vez por dia, o pregador pode lançar uma magia sem gastar pontos de magia. No 8º nível recebe uma nova utilização diária desta habilidade."
+      },
+      {
+        "nivel": 7,
+        "nome": "Vista Grossa (3/dia)",
+        "descricao": "O pregador recebe uma nova utilização diária de Vista Grossa (total 3/dia)."
+      },
+      {
+        "nivel": 8,
+        "nome": "Abusar da Paciência (2/dia)",
+        "descricao": "O pregador recebe uma nova utilização diária de Abusar da Paciência (total 2/dia)."
+      },
+      {
+        "nivel": 10,
+        "nome": "Incorrigível",
+        "descricao": "Todos os deuses já desistiram de tentar manter o pregador na linha. Ele não precisa mais seguir as Obrigações e Restrições de sua divindade padroeira."
+      }
+    ]
+  },
+  {
+    "id": "oficial_de_yuden",
+    "nome": "Oficial de Yuden",
+    "tipo": "Prestigio",
+    "pvInicial": 16,
+    "pvPorNivel": 4,
+    "pmInicial": "0",
+    "pmPorNivel": 0,
+    "bba": "1 por nível (total)",
+    "preRequisitos": "Treinado em Conhecimento (estratégia) e Intuição; talentos Comandar, Liderança e Vontade de Ferro; tendência Leal e Neutro ou Leal e Maligno; especial: deve ter participado de um combate em massa e vencido.",
+    "proficiencias": "Nenhuma proficiência adicional.",
+    "descricao": "Treinado nas melhores escolas militares de Arton, o oficial de Yuden domina a estratégia e a preparação da batalha, movendo tropas como peças de um jogo e sabendo motivar seus comandados para fazer valer cada sacrifício.",
+    "livroFonte": "Guia da Trilogia",
+    "habilidades": [
+      {
+        "nivel": 1,
+        "nome": "Comandar Aprimorado",
+        "descricao": "Quando usa o talento Comandar, o bônus que o oficial fornece aumenta para +2."
+      },
+      {
+        "nivel": 1,
+        "nome": "Liderança Aprimorada",
+        "descricao": "O oficial está acostumado a liderar grandes grupos de soldados. Níveis de oficial de Yuden contam em dobro para propósitos do talento Liderança."
+      },
+      {
+        "nivel": 2,
+        "nome": "Estrategista",
+        "descricao": "O oficial sabe se aproveitar dos pontos fracos de seu inimigo. A partir do 2º nível, o bônus nas jogadas de ataque que ele recebe por flanquear um inimigo aumenta para +4."
+      },
+      {
+        "nivel": 2,
+        "nome": "Formação Invencível",
+        "descricao": "As ordens do oficial tornam a formação de seus subordinados muito mais eficaz. A partir do 2º nível, o oficial e quaisquer aliados a até 9m recebem +2 na CA."
+      },
+      {
+        "nivel": 3,
+        "nome": "Marcha Forçada",
+        "descricao": "O oficial conhece profundamente a logística necessária para mover um exército. A partir do 3º nível, ele pode percorrer 25% a mais de distância por dia de viagem. O oficial pode estender este benefício a todos os seus seguidores, e para uma criatura adicional por nível nesta classe."
+      },
+      {
+        "nivel": 4,
+        "nome": "Ordem Inquestionável",
+        "descricao": "A partir do 4º nível, uma vez por dia, como uma ação padrão, o oficial de Yuden pode gerar um efeito igual ao da magia comandar maior (CD 20 + mod. Car). Note que esta não é uma habilidade mágica, e provém de sua autoridade militar."
+      },
+      {
+        "nivel": 4,
+        "nome": "Por Yuden!",
+        "descricao": "No 4º nível, com um grito de guerra, o oficial de Yuden pode restabelecer a disciplina em seus comandados. Usando uma ação padrão, ele faz com que cada aliado a até 9m possa realizar um novo teste de resistência contra qualquer efeito de encantamento."
+      },
+      {
+        "nivel": 5,
+        "nome": "Manobra Esmagadora",
+        "descricao": "No 5º nível, o oficial aprende manobras militares exclusivas da alta cúpula yudeniana. Estas manobras podem ser usadas um número de vezes por dia igual ao bônus de Inteligência do oficial. Quando usadas, fornecem um bônus de +10 num teste de Conhecimento (estratégia)."
+      },
+      {
+        "nivel": 5,
+        "nome": "Sem Trégua",
+        "descricao": "A ordem que um oficial de Yuden mais gosta de proferir é \"não tenham piedade!\". A partir do 5º nível, quando usa o talento Comandar, o oficial e os aliados afetados causam +1d8 pontos de dano com ataques bem-sucedidos."
+      }
+    ]
   }
 ]

@@ -1,0 +1,110 @@
+[
+  {
+    "id": "magias_conhecidas",
+    "nome": "Magias Conhecidas",
+    "tipo": "Regras de Magias",
+    "subtipo": "Conjuradores — Aprendizado",
+    "descricao": "Quantidade de magias iniciais, aprendizado por nível, talento Conhecimento Mágico e limite de nível de magia.",
+    "detalhes": "• Magias Iniciais: Quase todos os conjuradores (exceto paladinos e rangers) começam conhecendo 4 magias de nível 0 e 1 + modificador da habilidade-chave em magias de 1º nível. Magos conhecem 3 + modificador de Inteligência em magias de 1º nível.\n• Magias por Nível: Após o 1º nível (ou após o 5º nível, para paladinos e rangers), todo conjurador aprende 1 nova magia por nível. Magos aprendem 2 novas magias por nível.\n• Conhecimento Mágico: Qualquer personagem pode escolher o talento Conhecimento Mágico para aprender +2 magias conhecidas.\n• Limite de Nível: Um personagem só pode aprender magias de um nível que já consiga lançar (incluindo o novo círculo liberado no mesmo nível em que aprende a magia).",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "pontos_de_magia_conjuracao",
+    "nome": "Pontos de Magia (PM) e Recuperação",
+    "tipo": "Regras de Magias",
+    "subtipo": "Conjuradores — PM",
+    "descricao": "Custo em PM das magias, quantidade de PM recebida por classe e regras de descanso para recuperar pontos de magia.",
+    "detalhes": "• Custo: Lançar ou preparar uma magia custa 1 PM por nível da magia (ex.: 3º nível = 3 PM). Magias de nível 0 custam 0 PM e podem ser lançadas à vontade.\n• Uso: Bardos e feiticeiros gastam PM para lançar magias; clérigos, druidas, magos, paladinos e rangers gastam PM para prepará-las.\n• Bardo: 1º nível = 1 + mod. Car; +2 PM por nível.\n• Clérigo / Druida: 1º nível = 1 + mod. Sab; +3 PM por nível.\n• Feiticeiro: 1º nível = 3 + mod. Car; +3 PM por nível.\n• Mago: 1º nível = 1 + mod. Int; +3 PM por nível.\n• Paladino / Ranger: 5º nível (se escolher a habilidade) = 1 + mod. Sab; +1 PM por nível.\n• Poder Mágico: Talento disponível para ganhar mais PM.\n• Recuperação: Um conjurador recupera todos os seus PM após descansar por 8 horas (apenas 1 vez por dia). Interrupções ligeiras não atrapalham, mas situações de perigo ou interrupções prolongadas (mais de 30 minutos) impedem a recuperação.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "preparar_ou_lancar_magias",
+    "nome": "Preparar ou Lançar Magias (Preparadas vs. Espontâneas)",
+    "tipo": "Regras de Magias",
+    "subtipo": "Conjuradores — Execução",
+    "descricao": "Diferença entre conjuradores que preparam magias antecipadamente e conjuradores espontâneos.",
+    "detalhes": "• Magias Preparadas (Clérigos, Druidas, Magos, Paladinos e Rangers): Escolhem com antecedência as magias disponíveis durante o dia (magos estudam; conjuradores divinos rezam). A preparação exige 1 hora e gasta todos os PM disponíveis — não é possível “guardar” PM para mais tarde. Magias preparadas e não lançadas podem ser mantidas ou trocadas na preparação seguinte.\n• Magias Espontâneas (Bardos e Feiticeiros): Não precisam preparar magias. Podem lançar qualquer magia que conheçam, gastando PM diretamente no momento do uso, limitados apenas pelos PM disponíveis.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "condicoes_para_lancar_magia",
+    "nome": "Condições para Lançar uma Magia e Concentração",
+    "tipo": "Regras de Magias",
+    "subtipo": "Conjuração — Concentração",
+    "descricao": "Requisitos verbais e gestuais, testes de Vontade em situações difíceis, vulnerabilidade ao conjurar e talentos que mitigam essas restrições.",
+    "detalhes": "• Requisitos: Lançar uma magia exige pronunciar palavras mágicas e gesticular com pelo menos uma mão (um conjurador amordaçado ou com as mãos amarradas não pode conjurar). Lançar uma magia é um ato chamativo e visível.\n• Desprevenido: Um personagem que lança uma magia fica desprevenido até o início de seu próximo turno.\n• Testes de Vontade (Concentração): Em situações difíceis, o conjurador deve passar em Vontade; se falhar, a magia é perdida, mas os PM são gastos mesmo assim:\n  - Ser ferido durante a execução: CD 10 + dano sofrido + nível da magia (para ação padrão ou menos, ocorre em dano na mesma iniciativa, ataque como reação/ataque de oportunidade ou dano contínuo).\n  - Movimento vigoroso ou clima ruim: CD 15 + nível da magia (ex.: montado a galope, preso em armadilha com uma mão livre, tempestade).\n  - Movimento violento ou clima terrível: CD 20 + nível da magia (ex.: carroça desgovernada, sacudido por um gigante, terremoto).\n• Talentos: Magia Silenciosa (dispensa fala), Magia sem Gestos (dispensa mover a mão) e Magias em Combate (evita ficar desprevenido ao conjurar).",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "acumulando_e_anulando_magias",
+    "nome": "Acumulando Efeitos e Anulando Magias (Contramágica)",
+    "tipo": "Regras de Magias",
+    "subtipo": "Conjuração — Interações",
+    "descricao": "Regra de não cumulatividade de bônus de magias e como executar contramágicas ou usar Dissipar Magia para anular conjurações inimigas.",
+    "detalhes": "• Acumulando Efeitos: Magias que fornecem bônus para características não se acumulam — vale apenas o maior bônus (ex.: Força do Touro + Força dos Justos concede +4 na Força; Escudo Arcano + Sexto Sentido concede +8 na CA).\n• Contramágica: Use a ação Preparar para agir no exato momento em que o adversário lança uma magia, conjurando outra capaz de anulá-la. Normalmente exige magia idêntica (ex.: Bola de Fogo anula Bola de Fogo), mas algumas magias de efeito oposto também se anulam (Acelerar vs. Lentidão, Luz do Dia vs. Escuridão, Curar Ferimentos Leves vs. Infligir Ferimentos Leves). Como regra geral, uma magia nunca anula outra de nível superior.\n• Dissipar Magia: Pode anular qualquer magia com um teste oposto de Vontade contra o conjurador original.\n• Resultado: Tanto a magia anulada quanto a contramágica se dissipam automaticamente sem efeito.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "descritores_de_magias",
+    "nome": "Descritores de Magias",
+    "tipo": "Regras de Magias",
+    "subtipo": "Características — Descritores",
+    "descricao": "Palavras-chave que indicam a escola, energia ou natureza da magia e sua interação com resistências, imunidades e anulações.",
+    "detalhes": "• Abjuração: Proteção, anulação de magias ou expulsão de criaturas invocadas a seus planos nativos.\n• Ácido, Água, Ar, Eletricidade, Essência, Fogo, Frio, Sônico, Terra: Manipulam ou criam essas energias (“Essência” é energia mágica pura, como Mísseis Mágicos e Muralha de Energia).\n• Adivinhação: Detecção ou visão do passado/futuro. Sensores mágicos (como Vidência) podem ser percebidos com teste de Intuição (CD 20).\n• Bem, Mal, Ordem, Caos: Ligadas às forças primordiais de tendência.\n• Cura: Canaliza energia positiva, curando criaturas vivas ou causando dano a mortos-vivos.\n• Encantamento: Afeta a mente; não afeta criaturas com Int 0 (como alguns mortos-vivos e construtos).\n• Escuridão, Luz: Qualquer magia de escuridão anula uma magia de luz de nível igual ou menor, e vice-versa.\n• Ilusão: Não afeta criaturas sem mente (exceto a parte real de ilusões semi-reais, como Conjuração de Sombras). Criaturas que interagem de perto (examinando ou tocando) têm direito a um teste de Intuição para perceber a ilusão.\n• Invocação: Transporta matéria pelo Plano Astral (efeitos que bloqueiam viagens astrais impedem invocações). Criaturas invocadas desaparecem e retornam a seus planos ao morrer.\n• Medo: Assusta alvos; criaturas imunes a encantamento são imunes a medo.\n• Necromancia: Canaliza energia negativa, drenando força vital e criando mortos-vivos.\n• Tempo: Acelera, retarda ou para o fluxo do tempo.\n• Transmutação: Altera propriedades físicas de criaturas ou objetos.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "tempo_execucao_e_alcance_magias",
+    "nome": "Tempo de Execução e Alcance",
+    "tipo": "Regras de Magias",
+    "subtipo": "Características — Execução e Alcance",
+    "descricao": "Ações exigidas para lançar magias e categorias de alcance (Pessoal, Toque, Metros e Ilimitado).",
+    "detalhes": "• Tempo de Execução: A maioria exige 1 ação padrão. Para magias de ação livre, apenas 1 pode ser lançada por rodada. Magias que exigem 1 rodada ou mais consomem 1 ação completa por rodada durante toda a execução; se o conjurador sofrer dano, deve passar em Vontade (CD 10 + dano sofrido + nível da magia) ou perde a magia e os PM.\n• Alcance: Distância máxima de efeito e de ponto de origem (qualquer parte da área além do alcance máximo não é afetada).\n  - Pessoal: Afeta somente o conjurador.\n  - Toque: Tocar o alvo faz parte da ação da magia (não gasta ação extra). Tocar a si mesmo ou alvo voluntário não exige teste; tocar um inimigo exige ataque de toque desarmado.\n  - Alcance em metros: Distância a partir do conjurador.\n  - Ilimitado: Qualquer ponto dentro do mesmo plano de existência.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "magia_e_armaduras_falha_arcana",
+    "nome": "Magia e Armaduras (Chance de Falha Arcana)",
+    "tipo": "Regras de Magias",
+    "subtipo": "Regra Opcional — Armaduras",
+    "descricao": "Restrições de armaduras para conjuradores arcanos e a regra alternativa D20 de Chance de Falha de Magia Arcana.",
+    "detalhes": "• Regra Padrão TRPG: Conjuradores arcanos usando armadura seguem as restrições descritas na perícia Identificar Magia.\n• Regra Alternativa (Chance de Falha de Magia Arcana): Armaduras e escudos interferem nos gestos arcanos mesmo com proficiência. Antes de conjurar, role 1d100; resultado igual ou menor à porcentagem faz a magia falhar (gastando os PM mesmo assim):\n  - 5%: Armadura acolchoada, escudo leve.\n  - 10%: Corselete de couro.\n  - 15%: Armadura celestial*, couro batido, escudo pesado.\n  - 20%: Camisa de cota de malha, cota de malha élfica*, gibão de peles.\n  - 25%: Brunea, couraça.\n  - 30%: Cota de malha.\n  - 35%: Loriga segmentada, armadura completa.\n  - 40%: Meia armadura, cota de talas.\n  (*Itens Mágicos)\n• Exceções: Vale apenas para magias arcanas — magias divinas podem ser lançadas sem restrição em armaduras ou escudos. Bardos podem conjurar magias arcanas em armaduras leves sem chance de falha.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "efeito_area_linha_e_dano_magias",
+    "nome": "Alvo, Área, Efeito, Linha de Efeito e Bônus de Dano",
+    "tipo": "Regras de Magias",
+    "subtipo": "Características — Área e Dano",
+    "descricao": "Regras sobre alvos, formatos de área, efeitos invocados, linha de efeito, redirecionamento e bônus de dano por nível.",
+    "detalhes": "• Alvo: O conjurador deve ver ou tocar o alvo. Lançar magia em tipo errado de alvo faz a magia falhar automaticamente.\n• Área: Afeta tudo dentro do formato escolhido:\n  - Cilindro, Cone, Esfera ou Linha: Um cone tem largura final igual ao alcance (ex.: cone de 9m tem 9m de largura no final). Uma linha tem 1,5m de largura e avança reta até o alcance ou barreira.\n  - Explosão: Expande a partir do ponto de origem e não contorna obstáculos (curvas/esquinas).\n  - Dispersão: Como explosão, mas contorna obstáculos.\n  - Emanação: Como explosão, mas o efeito continua emanando do ponto de origem pela duração.\n  - Raio: Disparado com ataque de toque à distância; a duração refere-se ao efeito do raio.\n• Efeito: Cria ou invoca algo em um local com linha de efeito; depois de criado/invocado, o efeito pode mover-se para fora da linha de efeito.\n• Linha de Efeito: Caminho direto e sem obstruções até o alvo, área ou ponto de criação; qualquer barreira sólida (visível ou não) anula a linha de efeito.\n• Redirecionando Efeitos: Quando a magia permite redirecionar para novos alvos ou áreas, isso exige uma ação padrão.\n• Magias e Bônus de Dano: Magias que causam dano variável por rolagem (ex.: 2d6) somam um bônus igual a metade do nível do conjurador (ex.: mago de 6º nível com Bola de Fogo causa 6d6+3). Não se aplica a danos fixos sem rolagens.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "duracao_de_magias",
+    "nome": "Duração de Magias",
+    "tipo": "Regras de Magias",
+    "subtipo": "Características — Duração",
+    "descricao": "Tipos de duração (Instantânea, Concentração, Permanente, Descarregar), permanência em alvos/áreas e magias dissipáveis (D).",
+    "detalhes": "• Instantânea: A energia mágica surge e se dissipa no momento da conjuração, mas suas consequências permanecem (ex.: ferimentos continuam curados).\n• Concentração: Dura enquanto o conjurador gastar 1 ação padrão por rodada mantendo-a (até a duração máxima). Se sofrer dano, deve passar em Vontade (CD 10 + dano sofrido + nível da magia) ou a magia acaba.\n• Permanente: Fica ativa indefinidamente, mas ainda pode ser dissipada.\n• Alvos, Efeitos e Áreas: Efeitos em criaturas acompanham o alvo; efeitos criados podem mover-se ou ficar imóveis e podem ser destruídos antes do fim; magias de área permanecem no local e afetam criaturas apenas enquanto estiverem dentro.\n• Descarregar: Permanece “guardada” até que o evento gatilho aconteça ou até a duração máxima expirar sem efeito.\n• (D) Dissipável: O conjurador pode dissipá-la voluntariamente dentro do alcance com uma ação padrão. Magias de concentração podem ser encerradas instantaneamente, sem gastar ação.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "testes_de_resistencia_magias",
+    "nome": "Testes de Resistência contra Magias",
+    "tipo": "Regras de Magias",
+    "subtipo": "Características — Resistência",
+    "descricao": "Tipos de resistência, cálculo da CD, percepção de sucesso, falha voluntária, gasto de PM e resistência de itens.",
+    "detalhes": "• Resultados: Anula (nenhum efeito), Parcial (efeito menor), Metade (dano reduzido à metade), Nenhum (sem teste), (Objeto: só testa se mágico ou se estiver sendo usado/segurado por alguém, usando o bônus do portador).\n• Classe de Dificuldade (CD): 10 + nível da magia + modificador da habilidade-chave do conjurador (Int, Sab ou Car).\n• Sucesso em Testes: Uma criatura bem-sucedida sente uma força hostil ou formigamento (sem deduzir a natureza exata). O conjurador percebe que a magia falhou contra alvos diretos (não se pode fingir ser enfeitiçado), mas não sabe se alvos passaram contra magias de área ou efeito.\n• Falha Voluntária: Qualquer criatura pode optar por falhar voluntariamente.\n• Custo em PM: Os PM são gastos mesmo se o alvo passar no teste.\n• Itens: Salvo indicação contrária, itens carregados e usados por uma vítima resistem sem danos. Itens que não estão sendo carregados ou usados só fazem teste se forem mágicos; caso contrário, falham automaticamente.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "ingredientes_especiais_magias",
+    "nome": "Ingredientes Especiais (Componente Material e Custo em XP)",
+    "tipo": "Regras de Magias",
+    "subtipo": "Características — Custos Especiais",
+    "descricao": "Regras para magias que exigem componentes materiais raros ou consumo de pontos de experiência (XP).",
+    "detalhes": "• Componente Material: Substâncias específicas que devem estar na mão do conjurador ao lançar a magia e são totalmente consumidas pelas energias mágicas (mesmo que a magia falhe).\n• Custo em XP: Deve ser pago pelo conjurador ao lançar a magia, mesmo que ela falhe ou seja anulada. Nenhuma magia pode recuperar XP gasto dessa maneira.",
+    "livroFonte": "Manual Básico"
+  }
+]

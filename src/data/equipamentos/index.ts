@@ -1,14 +1,29 @@
 import equipamentosRaw from './equipamentos.json';
 
-export type TipoEquipamento = 'Arma' | 'Armadura' | 'Escudo' | 'Item Geral';
+export type TipoEquipamento =
+  | 'Arma'
+  | 'Armadura'
+  | 'Escudo'
+  | 'Item Geral'
+  | 'Item Alquímico'
+  | 'Item Mágico'
+  | 'Objeto Litúrgico'
+  | 'Simbionte'
+  | 'Artefato'
+  | 'Implante';
 
 export interface EquipamentoData {
   id: string;
   nome: string;
   tipo: TipoEquipamento;
   categoria: string;
-  preco: string;
+  preco?: string;
   peso: string;
+  preRequisitos?: string;
+  // Campos de Item Alquímico (fabricação)
+  custoMateriaPrima?: string;
+  tempoFabricacao?: string;
+  cdOficio?: number;
   // Campos de Arma
   dano?: string;
   critico?: string;
@@ -47,6 +62,51 @@ export const getArmadurasEEscudos = (): EquipamentoData[] => {
 
 export const getItensGerais = (): EquipamentoData[] => {
   return equipamentos.filter((e) => e.tipo === 'Item Geral');
+};
+
+export const getItensAlquimicos = (): EquipamentoData[] => {
+  return equipamentos.filter((e) => e.tipo === 'Item Alquímico');
+};
+
+export const getItensMagicos = (): EquipamentoData[] => {
+  return equipamentos.filter((e) => e.tipo === 'Item Mágico');
+};
+
+export const getSimbiontes = (): EquipamentoData[] => {
+  return equipamentos.filter((e) => e.tipo === 'Simbionte');
+};
+
+export const getArtefatos = (): EquipamentoData[] => {
+  return equipamentos.filter((e) => e.tipo === 'Artefato');
+};
+
+export const getImplantes = (): EquipamentoData[] => {
+  return equipamentos.filter((e) => e.tipo === 'Implante');
+};
+
+export const getObjetosLiturgicos = (): EquipamentoData[] => {
+  return equipamentos.filter((e) => e.tipo === 'Objeto Litúrgico');
+};
+
+export const isEquipamentoArma = (equip: EquipamentoData): boolean => {
+  return (
+    equip.tipo === 'Arma' ||
+    ((equip.tipo === 'Artefato' ||
+      equip.tipo === 'Objeto Litúrgico' ||
+      equip.tipo === 'Item Mágico') &&
+      Boolean(equip.dano))
+  );
+};
+
+export const isEquipamentoArmaduraOuEscudo = (equip: EquipamentoData): boolean => {
+  return (
+    equip.tipo === 'Armadura' ||
+    equip.tipo === 'Escudo' ||
+    ((equip.tipo === 'Artefato' ||
+      equip.tipo === 'Objeto Litúrgico' ||
+      equip.tipo === 'Item Mágico') &&
+      equip.bonusCa !== undefined)
+  );
 };
 
 export default equipamentos;

@@ -2,6 +2,15 @@ import condicoesRaw from './condicoes.json';
 import pontosAcaoRaw from './pontos_acao.json';
 import armasMagicasRaw from './armas_magicas.json';
 import criacaoItensMagicosRaw from './criacao_itens_magicos.json';
+import pesquisaMagiasRaw from './pesquisa_magias.json';
+import conjuntosBardosRaw from './conjuntos_bardos.json';
+import aprimoramentosRaw from './aprimoramentos.json';
+import itensMonstruososRaw from './itens_monstruosos.json';
+import riquezaComercioRaw from './riqueza_comercio.json';
+import regrasEquipamentoRaw from './regras_equipamento.json';
+import regrasMagiasRaw from './regras_magias.json';
+import regrasItensMagicosRaw from './regras_itens_magicos.json';
+import materiaisEspeciaisRaw from './materiais_especiais.json';
 
 export interface CondicaoData {
   id: string;
@@ -27,6 +36,15 @@ export const condicoes: CondicaoData[] = condicoesRaw as CondicaoData[];
 export const pontosAcao: RegraData[] = pontosAcaoRaw as RegraData[];
 export const armasMagicas: RegraData[] = armasMagicasRaw as RegraData[];
 export const criacaoItensMagicos: RegraData[] = criacaoItensMagicosRaw as RegraData[];
+export const pesquisaMagias: RegraData[] = pesquisaMagiasRaw as RegraData[];
+export const conjuntosBardos: RegraData[] = conjuntosBardosRaw as RegraData[];
+export const aprimoramentos: RegraData[] = aprimoramentosRaw as RegraData[];
+export const itensMonstruosos: RegraData[] = itensMonstruososRaw as RegraData[];
+export const riquezaComercio: RegraData[] = riquezaComercioRaw as RegraData[];
+export const regrasEquipamento: RegraData[] = regrasEquipamentoRaw as RegraData[];
+export const regrasMagias: RegraData[] = regrasMagiasRaw as RegraData[];
+export const regrasItensMagicos: RegraData[] = regrasItensMagicosRaw as RegraData[];
+export const materiaisEspeciais: RegraData[] = materiaisEspeciaisRaw as RegraData[];
 
 export const todasRegras: RegraData[] = [
   ...condicoes.map((c) => ({
@@ -40,6 +58,15 @@ export const todasRegras: RegraData[] = [
   ...pontosAcao,
   ...armasMagicas,
   ...criacaoItensMagicos,
+  ...pesquisaMagias,
+  ...conjuntosBardos,
+  ...aprimoramentos,
+  ...itensMonstruosos,
+  ...riquezaComercio,
+  ...regrasEquipamento,
+  ...regrasMagias,
+  ...regrasItensMagicos,
+  ...materiaisEspeciais,
 ];
 
 export const getCondicaoPorId = (id: string): CondicaoData | undefined => {

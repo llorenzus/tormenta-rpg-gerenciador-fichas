@@ -1,0 +1,101 @@
+[
+  {
+    "id": "itens_magicos_identificacao_e_uso",
+    "nome": "Itens Mágicos: Identificação e Utilização",
+    "tipo": "Regras de Itens Mágicos",
+    "subtipo": "Regras Gerais",
+    "descricao": "Como identificar itens mágicos, ativar seus poderes e calcular a CD dos testes de resistência gerados por itens.",
+    "detalhes": "• Categorias: Armas, armaduras, escudos, poções, pergaminhos, varinhas, cajados e acessórios.\n• Identificando: Alguns itens têm inscrições ou aparência mágica evidente; outros exigem magias (Identificação, Analisar Encantamento) ou tentativa e erro.\n• Ativação: Armas, armaduras e escudos funcionam automaticamente ao empunhar ou vestir. Poções, pergaminhos, varinhas e cajados precisam ser ativados (ação padrão, salvo indicação contrária). Acessórios podem ser automáticos ou de ativação (geralmente exigem identificação prévia para ativar).\n• CD de Magias de Itens: CD 14 + nível da magia. Exceção: Cajados usam a CD como se o portador estivesse lançando a magia pessoalmente.\n• Sem Restrições de Conjuração: Lançar uma magia por um item mágico não sofre as limitações de conjuração direta (fala, gestos, desprevenido, etc.).",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "itens_magicos_limites_e_destruicao",
+    "nome": "Itens Mágicos: Limite de Uso, Acúmulo e Destruição",
+    "tipo": "Regras de Itens Mágicos",
+    "subtipo": "Regras Gerais",
+    "descricao": "Limite máximo de itens mágicos equipados simultaneamente, regras de acúmulo de bônus e resistência (PV, RD e testes) para destruir itens mágicos.",
+    "detalhes": "• Limite de Itens Mágicos: Um personagem pode usar tantas armas mágicas quanto puder empunhar, mais no máximo 4 itens mágicos entre armaduras, escudos e acessórios. Um quinto item não tem efeito até que outro seja removido. Poções, pergaminhos, varinhas e cajados não contam nesse limite.\n• Acúmulo de Bônus: Bônus de itens mágicos acumulam com outras fontes (talentos, magias...), mas não entre si (ex.: dois anéis de proteção +2 concedem apenas +2 na CA).\n• Destruindo Itens Mágicos: Têm o dobro de PV de um item normal do mesmo tipo e ganham bônus de RD e testes de resistência conforme sua aura:\n  - Aura Tênue: RD +5, Resistência +2.\n  - Aura Moderada: RD +10, Resistência +5.\n  - Aura Poderosa: RD +20, Resistência +10.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "itens_magicos_geracao_aleatoria",
+    "nome": "Geração Aleatória de Itens Mágicos",
+    "tipo": "Regras de Itens Mágicos",
+    "subtipo": "Tabelas de Tesouro",
+    "descricao": "Tabela de rolagem d% para sortear o tipo de item mágico (Menor, Médio ou Maior) em tesouros.",
+    "detalhes": "• Armas: Menor 01–05 | Médio 01–10 | Maior 01–25\n• Armaduras e Escudos: Menor 06–10 | Médio 11–20 | Maior 26–45\n• Poções: Menor 11–50 | Médio 21–40 | Maior 46–50\n• Pergaminhos: Menor 51–80 | Médio 41–55 | Maior —\n• Varinhas: Menor 81–90 | Médio 56–70 | Maior 51–60\n• Cajados: Menor — | Médio 71–80 | Maior 61–75\n• Acessórios: Menor 91–100 | Médio 81–100 | Maior 76–100",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "armaduras_escudos_magicos_regras_precos",
+    "nome": "Armaduras e Escudos Mágicos: Regras, Auras e Preços",
+    "tipo": "Regras de Itens Mágicos",
+    "subtipo": "Armaduras e Escudos",
+    "descricao": "Regras de bônus na CA, obra-prima, auras, limite de bônus (+5 real / +10 equivalente) e tabela de preços de armaduras e escudos mágicos.",
+    "detalhes": "• Regras Gerais: Somam o bônus mágico à CA além do bônus mundano. Toda armadura ou escudo mágico é obra-prima (-1 na penalidade de armadura), e o preço da tabela é somado ao preço do item obra-prima (item normal + 300 TO).\n• Limites e Auras: Bônus real máximo +5; bônus equivalente máximo +10 (com poderes especiais). Aura tênue (+1), moderada (+2 a +4) ou poderosa (+5 ou maior).\n• Tabela de Bônus e Preços (d% Menor | Médio | Maior):\n  - +1: +1.000 TO (01–70 | 01–10 | —)\n  - +2: +4.000 TO (71–85 | 11–40 | —)\n  - +3: +9.000 TO (— | 41–60 | 01–20)\n  - +4: +16.000 TO (— | 61–65 | 21–35)\n  - +5: +25.000 TO (— | — | 36–45)\n  - +6: +36.000 TO | +7: +49.000 TO | +8: +64.000 TO | +9: +81.000 TO | +10: +100.000 TO\n  - Poder especial e role novamente: (86–95 | 66–90 | 46–85)\n  - Item específico: (96–100 | 91–100 | 86–100)",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "pocoes_regras_e_tabela",
+    "nome": "Poções e Óleos: Regras e Tabela Completa",
+    "tipo": "Regras de Itens Mágicos",
+    "subtipo": "Poções e Óleos",
+    "descricao": "Líquidos mágicos em frascos de 30ml que geram efeitos de magias quando ingeridos (poções) ou aplicados externamente (óleos).",
+    "detalhes": "• Uso: Beber uma poção ou aplicar um óleo exige uma ação padrão (dar uma poção a uma criatura inconsciente exige ação completa). Afeta diretamente quem ingeriu ou recebeu a aplicação.\n• Poções de 50 TO (1º nível): Área escorregadia (óleo), Alarme (óleo), Cerrar portas (óleo), Ataque certeiro, Arma mágica (óleo), Armadura arcana, Aumentar pessoa, Curar ferimentos leves, Escudo da fé, Invisibilidade contra animais, Invisibilidade contra mortos-vivos, Passos sem pegadas, Pedra encantada (óleo), Presa mágica, Proteção contra o mal/bem/caos/ordem, Reduzir pessoa, Remover medo, Salto, Santuário, Suportar elementos.\n• Poções de 150 TO (2º nível): Agilidade do gato, Ajuda, Astúcia da raposa, Confundir detecção, Curar ferimentos moderados, Dissimular tendência, Escuridão (óleo), Esplendor da águia, Força do touro, Invisibilidade (poção ou óleo), Levitação (poção ou óleo), Nublar, Pele de árvore, Remover paralisia, Resistência a energia, Restauração menor, Retardar envenenamento, Sabedoria da coruja, Vigor do urso, Visão no escuro.\n• Poções de 250 TO (3º nível): Arma mágica maior (óleo), Curar ferimentos graves, Deslocamento, Dificultar detecção, Flecha de chamas (óleo), Forma gasosa, Fúria, Heroísmo, Idiomas, Lâmina afiada (óleo), Luz do dia (óleo), Presa mágica maior, Proteção contra energia, Remover cegueira/surdez, Remover doenças, Remover maldição, Respirar na água, Roupa encantada (óleo), Velocidade, Voo.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "pergaminhos_regras_e_precos",
+    "nome": "Pergaminhos: Regras de Uso e Preços",
+    "tipo": "Regras de Itens Mágicos",
+    "subtipo": "Pergaminhos",
+    "descricao": "Folhas mágicas (20x30cm) contendo a inscrição de uma única magia, que se desfazem em cinzas quando lidas.",
+    "detalhes": "• Ativação: Ler um pergaminho (ação padrão) ativa a magia e destrói o pergaminho. Exige um teste de Identificar Magia (CD 25) OU ser capaz de lançar a magia escrita (não precisa conhecê-la, apenas poder lançá-la pela classe e nível).\n• Tabela de Preços e Geração (Menor | Médio):\n  - Magia arcana de 1º nível: 25 TO (01–42 | 01–02)\n  - Magia divina de 1º nível: 25 TO (43–60 | 03)\n  - Magia arcana de 2º nível: 75 TO (61–85 | 04–29)\n  - Magia divina de 2º nível: 75 TO (86–97 | 30–40)\n  - Magia arcana de 3º nível: 125 TO (98–99 | 41–82)\n  - Magia divina de 3º nível: 125 TO (100 | 83–100)",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "pergaminhos_arcanos_tabelas",
+    "nome": "Pergaminhos Arcanos (1º, 2º e 3º Níveis)",
+    "tipo": "Regras de Itens Mágicos",
+    "subtipo": "Pergaminhos",
+    "descricao": "Tabelas d% completas para sorteio de pergaminhos arcanos de 1º, 2º e 3º níveis.",
+    "detalhes": "• 1º Nível (25 TO): 01-03 Alarme; 04-05 Animar corda; 06-07 Apagar; 08-10 Área escorregadia; 11-13 Arma mágica; 14-16 Armadura arcana; 17-18 Ataque certeiro; 19-21 Aumentar pessoa; 22-23 Aura mágica; 24-25 Causar medo; 26-28 Cerrar portas; 29-31 Compreender idiomas; 32-33 Detectar mortos-vivos; 34-35 Detectar portas secretas; 36-38 Disco flutuante; 39-41 Disfarce ilusório; 42-44 Enfeitiçar pessoa; 45-47 Escudo arcano; 48-49 Hipnotismo; 50-52 Identificação; 53-55 Imagem silenciosa; 56-57 Invocar monstro I; 58-59 Leque cromático; 60-64 Mãos flamejantes; 65-69 Mísseis mágicos; 70-71 Montaria arcana; 72-73 Névoa obscurecente; 74-75 Proteção contra o mal/bem/caos/ordem; 76 Queda suave; 77-78 Raio do enfraquecimento; 79-81 Recuo acelerado; 82-83 Reduzir pessoa; 84-86 Salto; 87-88 Servo invisível; 89-91 Sono; 92-93 Suportar elementos; 94-96 Toque chocante; 97-98 Toque macabro; 99-100 Ventriloquismo.\n• 2º Nível (75 TO): 01-03 Agilidade do gato; 04-05 Alterar-se; 06 Armadilha ilusória; 07-08 Arrombar; 09-11 Astúcia da raposa; 12-13 Aterrorizar; 14-15 Boca encantada; 16-17 Cegueira/surdez; 18-19 Chama contínua; 20-21 Comandar mortos-vivos; 22 Confundir detecção; 23-24 Despedaçar; 25-26 Detectar pensamentos; 27-28 Escuridão; 29-30 Esfera flamejante; 31-33 Esplendor da águia; 34-35 Flecha ácida; 36-38 Força do touro; 39-40 Imagem menor; 41-42 Invisibilidade; 43-44 Invocar enxames; 45-46 Invocar monstro II; 47-48 Levitação; 49-50 Localizar objeto; 51-52 Lufada de vento; 53-54 Mão espectral; 55 Névoa; 56-57 Nublar; 58 Obscurecer objeto; 59-60 Padrão hipnótico; 61 Pasmar monstro; 62-63 Patas de aranha; 64-65 Pirotecnia; 66-67 Poeira ofuscante; 68-69 Proteção contra flechas; 70-71 Raio ardente; 72-73 Reflexos; 74-75 Resistência a energia; 76 Riso histérico; 77-79 Sabedoria da coruja; 80-81 Teia; 82-83 Toque da idiotice; 84-85 Toque do carniçal; 86-87 Tranca arcana; 88-89 Truque da corda; 90-91 Vento sussurrante; 92-93 Ver o invisível; 94-96 Vigor do urso; 97-98 Visão no escuro; 99-100 Vitalidade ilusória.\n• 3º Nível (125 TO): 01-03 Arma mágica maior; 04-08 Bola de fogo; 09-11 Círculo mágico contra o mal/bem/caos/ordem; 12-13 Clarividência/clariaudiência; 14 Descanso tranquilo; 15-17 Deslocamento; 18-19 Dificultar detecção; 20-24 Dissipar magia; 25 Encolher item; 26 Escrita ilusória; 27 Esculpir som; 28-32 Esfera de invisibilidade; 33 Flecha de chamas; 34-35 Forma gasosa; 36-37 Fúria; 38-39 Heroísmo; 40-42 Idiomas; 43-44 Imagem maior; 45-46 Imobilizar mortos-vivos; 47-49 Imobilizar pessoa; 50-51 Invocar monstro III; 52-53 Lâmina afiada; 54-55 Lentidão; 56 Loquacidade; 57-58 Luz do dia; 59-60 Montaria fantasmagórica; 61-62 Muralha de vento; 63-64 Nevasca; 65-66 Névoa fétida; 67 Página secreta; 68 Pequeno refúgio; 69 Piscar; 70-74 Proteção contra energia; 75 Raio da exaustão; 77-80 Relâmpago; 82-83 Respirar na água; 85 Runas explosivas; 86 Selo da serpente sépia; 87-89 Sono profundo; 90-92 Sugestão; 93-94 Toque vampírico; 95-96 Velocidade; 97-98 Visão arcana; 99-100 Voo.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "pergaminhos_divinos_tabelas",
+    "nome": "Pergaminhos Divinos (1º, 2º e 3º Níveis)",
+    "tipo": "Regras de Itens Mágicos",
+    "subtipo": "Pergaminhos",
+    "descricao": "Tabelas d% completas para sorteio de pergaminhos divinos de 1º, 2º e 3º níveis.",
+    "detalhes": "• 1º Nível (25 TO): 01-03 Abençoar água; 04-05 Acalmar animais; 06-07 Amaldiçoar água; 08-10 Arma mágica; 11-12 Auxílio divino; 13-15 Bênção; 16-17 Bom fruto; 18-19 Cajado abençoado; 20-22 Causar medo; 23-25 Comandar; 26-28 Compreender idiomas; 29-30 Constrição; 31-32 Criar água; 33-34 Criar chamas; 35-39 Curar ferimentos leves; 40-41 Desespero; 42-44 Detectar animais; 45-47 Detectar armadilhas; 48-50 Detectar o mal/bem/caos/ordem; 51-53 Detectar mortos-vivos; 54-55 Enfeitiçar animal; 56-58 Escudo da fé; 59-60 Escudo entrópico; 61-62 Fogo das fadas; 63-64 Infligir ferimentos leves; 65-67 Invisibilidade contra animais; 68-70 Invisibilidade contra mortos-vivos; 71-72 Invocar monstro I; 73-75 Névoa obscurecente; 76-77 Passos longos; 78-79 Passos sem pegadas; 80-82 Pedra encantada; 83-84 Perdição; 85-86 Presa mágica; 87-89 Proteção contra o mal/bem/caos/ordem; 90-92 Remover medo; 93-95 Santuário; 96-100 Suportar elementos.\n• 2º Nível (75 TO): 01 Acalmar emoções; 02-03 Agilidade do gato; 04-05 Ajuda; 06 Amolecer terra e pedra; 07 Amor incontestável; 08-09 Arma espiritual; 10-11 Armadilha de fogo; 12-13 Augúrio; 14-15 Cativar; 16-17 Condição; 18-19 Consagrar; 20-24 Curar ferimentos moderados; 25 Descanso tranquilo; 26-27 Despedaçar; 28-29 Dissimular tendência; 30 Drenar força vital; 31-32 Encontrar armadilhas; 33-34 Escuridão; 35 Esfriar metal; 36-37 Esplendor da águia; 38 Esquentar metal; 39-40 Explosão sonora; 41-42 Falar com animais; 43-44 Força do touro; 45 Forma de árvore; 46-47 Imobilizar animal; 48-50 Imobilizar pessoa; 51-52 Infligir ferimentos moderados; 53-54 Invocar enxames; 55-56 Invocar monstro II; 57-58 Lâmina flamejante; 59-60 Lufada de vento; 61-62 Mensageiro animal; 63 Moldar madeira; 64-65 Patas de aranha; 66-67 Pele de árvore; 68-69 Profanar; 70-71 Proteger outro; 72-73 Reduzir animal; 74-75 Remover paralisia; 76-77 Resistência a energia; 78-82 Restauração menor; 83-85 Retardar envenenamento; 86-88 Sabedoria da coruja; 89-90 Silêncio; 91-92 Tendência em arma; 93 Torcer madeira; 94-95 Tornar inteiro; 96 Transe animal; 97-98 Vigor do urso; 99-100 Zona da verdade.\n• 3º Nível (125 TO): 01-02 Ampliar plantas; 03-04 Armadilha de corda; 05-06 Caminhar na água; 07-08 Cegueira/surdez; 09-10 Chama contínua; 11-15 Círculo mágico contra o mal/bem/caos/ordem; 16-17 Convocar relâmpagos; 18-19 Crescer espinhos; 20-21 Criar alimentos; 22-23 Criar mortos-vivos menor; 24-28 Curar ferimentos graves; 29-33 Dissipar magia; 34-35 Dominar animal; 36-37 Enfraquecer plantas; 38-39 Envenenamento; 40-41 Escuridão profunda; 42-43 Extinguir fogo; 44-45 Falar com os mortos; 46-47 Falar com plantas; 48-49 Infligir ferimentos graves; 50-51 Invocar monstro III; 52-53 Localizar objeto; 54-55 Luz cegante; 56-57 Luz do dia; 58-59 Mão opífera; 60-61 Mesclar-se às rochas; 62-63 Moldar rocha; 64-65 Muralha de vento; 66-67 Nevasca; 68-69 Obscurecer objeto; 70-72 Oração; 73-74 Praga; 75-76 Presa mágica maior; 77-79 Proteção contra energia; 80-81 Purgar invisibilidade; 82-84 Remover cegueira/surdez; 85-87 Remover doenças; 88-92 Remover maldição; 93-94 Respirar na água; 95-96 Rogar maldição; 97-98 Roupa encantada; 99-100 Símbolo de proteção.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "varinhas_regras_e_tabela",
+    "nome": "Varinhas: Regras e Tabela Completa",
+    "tipo": "Regras de Itens Mágicos",
+    "subtipo": "Varinhas",
+    "descricao": "Bastões finos (15–30cm) carregados com 50 PM para lançar uma magia específica de até 5º nível.",
+    "detalhes": "• Estatísticas e Uso: CA 7, RD 5, PV 5. Cada varinha nova vem com 50 PM e gasta PM conforme o nível da magia (quando zera, torna-se mundana e não pode ser recarregada). Para ativar: empunhar, apontar e passar em Identificar Magia (CD 25) OU ser capaz de lançar a magia.\n• 375 TO (Nível 0): Detectar magia, Luz.\n• 750 TO (1º nível): Aumentar pessoa, Curar ferimentos leves, Detectar portas secretas, Enfeitiçar animal, Enfeitiçar pessoa, Invocar monstro I, Leque cromático, Mãos flamejantes, Mísseis mágicos, Toque chocante.\n• 2.250 TO (2º nível): Agilidade do gato, Arrombar, Astúcia da raposa, Curar ferimentos moderados, Despedaçar, Escuridão, Esplendor da águia, Flecha ácida, Força do touro, Imobilizar pessoa, Invisibilidade, Invocar monstro II, Levitação, Luz do dia, Reflexos, Retardar envenenamento, Sabedoria da coruja, Silêncio, Teia, Toque do carniçal, Vigor do urso, Vitalidade ilusória.\n• 3.750 TO (3º nível): Bola de fogo, Convocar relâmpagos, Curar ferimentos graves, Dissipar magia, Imagem maior, Invocar monstro III, Lâmina afiada, Lentidão, Praga, Relâmpago, Sugestão.\n• 5.250 TO (4º nível): Âncora dimensional, Curar ferimentos críticos, Enfeitiçar monstro, Envenenamento, Infligir ferimentos críticos, Invisibilidade maior, Invocar monstro IV, Medo, Metamorfose, Muralha de fogo, Muralha de gelo, Remover veneno, Tempestade glacial.\n• 6.750 TO (5º nível): Cone glacial, Expulsão, Metamorfose tórrida, Viagem planar.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "cajados_regras_gerais",
+    "nome": "Cajados: Regras Gerais",
+    "tipo": "Regras de Itens Mágicos",
+    "subtipo": "Cajados",
+    "descricao": "Hastes longas e fortes de madeira carregadas com 100 PM capazes de lançar diversas magias à escolha do portador.",
+    "detalhes": "• Estatísticas: CA 7, RD 5, PV 10. Podem ser usados em combate como um bordão.\n• Ativação e CD: Empunhar e passar em Identificar Magia (CD 25) OU ser capaz de lançar a magia escolhida. Ao contrário de outros itens mágicos, a CD de magias lançadas por cajados é calculada como se o usuário a estivesse conjurando pessoalmente.\n• Cargas: Um cajado novo vem com 100 PM e gasta PM de acordo com a magia ativada. Sem PM, torna-se um item mundano e não pode ser recarregado.\n• Os 17 cajados específicos (Enfeitiçar, Fogo, Enxame, Cura, Iluminação, Frio, Abjuração, Adivinhação, Evocação, Encantamento, Ilusão, Necromancia, Transmutação, Florestas, Passagem, Poder e Vida) estão disponíveis na aba Equipamentos → Item Mágico.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "artefatos_regras_gerais",
+    "nome": "Artefatos: Regras Gerais",
+    "tipo": "Regras de Itens Mágicos",
+    "subtipo": "Artefatos",
+    "descricao": "Itens mágicos únicos e lendários forjados por divindades maiores com propósitos específicos.",
+    "detalhes": "• Natureza: Apenas divindades maiores podem criar artefatos. São relíquias lendárias que podem servir de eixo para uma campanha inteira.\n• Preço e Obtenção: Não possuem tabela de geração aleatória nem valor de compra em ouro — entram em jogo apenas por decisão deliberada do mestre.\n• Os artefatos lendários estão catalogados na aba Equipamentos → Artefato.",
+    "livroFonte": "Manual Básico"
+  }
+]

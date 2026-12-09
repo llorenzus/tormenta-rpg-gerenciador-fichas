@@ -1,0 +1,71 @@
+[
+  {
+    "id": "material_especial_aco_rubi",
+    "nome": "Aço-Rubi",
+    "tipo": "Materiais Especiais",
+    "subtipo": "Material Especial — Armas",
+    "preco": "Arma: +1.000 TO",
+    "descricao": "Metal com aparência de vidro avermelhado, mas duro como aço verdadeiro. Armas de aço-rubi vencem qualquer tipo de redução de dano.",
+    "detalhes": "• Armas: Vencem qualquer tipo de redução de dano, mesmo aquela que normalmente não pode ser ultrapassada por nada (como a RD dos bárbaros). Custo: +1.000 TO.\n• Armaduras e Escudos: Não é usado para armaduras ou escudos por sua raridade e por não apresentar qualidades protetoras especiais.\n• Origem: Comercializado por ferreiros anões de Doherimm sob segredo; há suspeitas de que o minério seja extraído de uma área de Tormenta subterrânea.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "material_especial_adamante",
+    "nome": "Adamante",
+    "tipo": "Materiais Especiais",
+    "subtipo": "Material Especial — Armas, Armaduras e Escudos",
+    "preco": "Arma: +1.500 TO | Armadura: +1.500 a +7.000 TO | Escudo Pesado: +1.500 TO",
+    "descricao": "Metal extremamente raro encontrado apenas em meteoritos (“ferro-meteórico”), escuro, fosco e mais denso e resistente que o aço.",
+    "detalhes": "• Armas: Causam dano como se fossem uma categoria de tamanho maior (ex.: um machado de batalha de adamante causa 2d6). Custo: +1.500 TO.\n• Armaduras e Escudos Pesados: Fornecem redução de dano conforme o tipo:\n  - Escudo pesado ou armadura leve: RD 1 (+1.500 TO).\n  - Armadura média: RD 2 (+3.000 TO).\n  - Armadura pesada: RD 3 (+7.000 TO).\n• Escudo leve: Não disponível.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "material_especial_gelo_eterno",
+    "nome": "Gelo Eterno",
+    "tipo": "Materiais Especiais",
+    "subtipo": "Material Especial — Armas, Armaduras e Escudos",
+    "preco": "Arma: +1.000 TO | Armadura: +500 a +2.000 TO | Escudo Pesado: +500 TO",
+    "descricao": "Tipo de gelo muito duro que nunca derrete, extraído das gélidas Montanhas Uivantes.",
+    "detalhes": "• Armas: Causam +1 ponto de dano por frio. Custo: +1.000 TO.\n• Armaduras e Escudos Pesados: Fornecem resistência a frio conforme o tipo:\n  - Escudo pesado ou armadura leve: resistência a frio 2 (+500 TO).\n  - Armadura média: resistência a frio 5 (+1.000 TO).\n  - Armadura pesada: resistência a frio 10 (+2.000 TO).\n• Escudo leve: Não disponível.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "material_especial_madeira_tollon",
+    "nome": "Madeira Tollon",
+    "tipo": "Materiais Especiais",
+    "subtipo": "Material Especial — Armas de Madeira e Escudos Leves",
+    "preco": "Arma: +100 TO | Escudo Leve: +1.000 TO",
+    "descricao": "Madeira negra produzida no reino de Tollon, dura como o ferro das melhores forjas e com propriedades mágicas.",
+    "detalhes": "• Armas (bordões, clavas, lanças, nunchakus e tacapes): Não oferecem bônus numérico, mas contam como armas mágicas para vencer redução de dano. Custo: +100 TO.\n• Escudos Leves: Oferecem RD 1. Custo: +1.000 TO.\n• Armaduras e Escudos Pesados: Não existem em madeira Tollon (são feitos de metal).\n• Compra em Tollon: O custo para itens adquiridos no próprio reino de Tollon cai pela metade.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "material_especial_materia_vermelha",
+    "nome": "Matéria Vermelha",
+    "tipo": "Materiais Especiais",
+    "subtipo": "Material Especial — Armas, Armaduras e Escudos",
+    "preco": "Arma: +1.000 TO | Armadura: +500 a +1.000 TO | Escudo: +500 TO",
+    "descricao": "Material de origem lefeu (garras, carapaças, minérios ou estruturas de áreas de Tormenta) com propriedades hostis e distorcidas.",
+    "detalhes": "• Armas: Causam +1d4 de dano extra contra quaisquer criaturas, exceto lefeu. Porém, a cada ataque corpo-a-corpo bem-sucedido, o usuário sofre 1 ponto de dano pela arma (lefou não sofrem este efeito colateral). Custo: +1.000 TO.\n• Armaduras e Escudos: Sua aparência “borrada” impõe chance de falha em cada golpe contra o usuário (lefeu e lefou ignoram esta chance):\n  - Escudo (leve ou pesado) ou armadura leve: 10% (+500 TO).\n  - Armadura média: 20% (+750 TO).\n  - Armadura pesada: 30% (+1.000 TO).\n• Penalidade Social: Todos os itens de matéria vermelha impõem penalidade de -2 em perícias baseadas em Carisma (exceto Intimidação).",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "material_especial_mitral",
+    "nome": "Mitral",
+    "tipo": "Materiais Especiais",
+    "subtipo": "Material Especial — Armas, Armaduras e Escudos",
+    "preco": "Arma: +1.000 TO | Armadura: +1.000 a +4.000 TO | Escudo Pesado: +1.000 TO",
+    "descricao": "Metal prateado, brilhante e muito raro minerado em veios profundos por anões, com metade do peso do aço.",
+    "detalhes": "• Peso: Metade do peso normal do aço.\n• Armas: Aumentam sua margem de ameaça em 1 (ex.: espada longa 19-20 torna-se 18-20). Custo: +1.000 TO.\n• Armaduras: Contam como uma categoria mais leve que o normal (ex.: cota de malha conta como leve), têm bônus máximo de Destreza aumentado em +2 e penalidade de armadura reduzida em 2. Custo: leve +1.000 TO | média +2.000 TO | pesada +4.000 TO.\n• Escudos: Escudos de mitral não possuem penalidade de armadura. Escudo pesado: +1.000 TO (escudo leve não disponível).",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "materiais_especiais_tabela_precos",
+    "nome": "Materiais Especiais: Tabela de Custos Adicionais",
+    "tipo": "Materiais Especiais",
+    "subtipo": "Tabela de Preços",
+    "descricao": "Resumo comparativo dos custos adicionais (em TO) para confeccionar armas, armaduras e escudos com materiais especiais.",
+    "detalhes": "• Arma*: Aço-Rubi +1.000 TO | Adamante +1.500 TO | Gelo Eterno +1.000 TO | Madeira Tollon +100 TO | Matéria Vermelha +1.000 TO | Mitral +1.000 TO\n• Armadura Leve: Aço-Rubi — | Adamante +1.500 TO | Gelo Eterno +500 TO | Madeira Tollon — | Matéria Vermelha +500 TO | Mitral +1.000 TO\n• Armadura Média: Aço-Rubi — | Adamante +3.000 TO | Gelo Eterno +1.000 TO | Madeira Tollon — | Matéria Vermelha +750 TO | Mitral +2.000 TO\n• Armadura Pesada: Aço-Rubi — | Adamante +7.000 TO | Gelo Eterno +2.000 TO | Madeira Tollon — | Matéria Vermelha +1.000 TO | Mitral +4.000 TO\n• Escudo Leve: Aço-Rubi — | Adamante — | Gelo Eterno — | Madeira Tollon +1.000 TO | Matéria Vermelha +500 TO | Mitral —\n• Escudo Pesado: Aço-Rubi — | Adamante +1.500 TO | Gelo Eterno +500 TO | Madeira Tollon — | Matéria Vermelha +500 TO | Mitral +1.000 TO",
+    "livroFonte": "Manual Básico"
+  }
+]
