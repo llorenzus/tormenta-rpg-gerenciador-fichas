@@ -7903,7 +7903,7 @@
     "preRequisitos": "Nenhum.",
     "proficiencias": "Armas simples e marciais, todas as armaduras e escudos.",
     "descricao": "Líder carismático, aristocrata ou governante que utiliza sua riqueza, presença magnética e autoridade incontestável para inspirar aliados e subjugar adversários.",
-    "livroFonte": "Manual do Malandro / Tormenta RPG",
+    "livroFonte": "Manual Básico / Manual do Malandro",
     "habilidades": [
       {
         "nivel": 1,
@@ -7942,52 +7942,6 @@
       }
     ],
     "pmInicial": "0"
-  },
-  {
-    "id": "shair",
-    "nome": "Sha'ir",
-    "tipo": "Basica",
-    "pvInicial": 12,
-    "pvPorNivel": 3,
-    "pmPorNivel": 4,
-    "bba": "3/4 por nível (médio)",
-    "preRequisitos": "Inteligência 13.",
-    "proficiencias": "Armas simples, nenhuma armadura ou escudo.",
-    "descricao": "Conjurador místico de inspiração tamuriana e dos desertos de Arton que canaliza magias através de um Gen, um espírito elemental miniatura mensageiro do cosmos.",
-    "livroFonte": "Manual do Arcano / TSRD",
-    "habilidades": [
-      {
-        "nivel": 1,
-        "nome": "Invocar Gen",
-        "descricao": "Convoca um pequeno espírito elemental (Água, Ar, Fogo, Luz, Terra ou Trevas) que busca magias no plano elemental e comunica-se telepaticamente."
-      },
-      {
-        "nivel": 1,
-        "nome": "Obter Magias",
-        "descricao": "Não possui grimório fixo; envia seu Gen para buscar qualquer magia desejada no cosmos através de um teste de Obter Magias (1d20 + nível de sha'ir contra CD 10 + nível da magia)."
-      },
-      {
-        "nivel": 1,
-        "nome": "Proteção Elemental",
-        "descricao": "Recebe bônus de +2 em testes de resistência contra efeitos e magias ligados ao elemento de seu Gen."
-      },
-      {
-        "nivel": 5,
-        "nome": "Viagem do Gen",
-        "descricao": "O Gen pode atravessar fendas planares trazendo magias de níveis superiores com tempo de busca reduzido pela metade."
-      },
-      {
-        "nivel": 10,
-        "nome": "Comunhão Elemental",
-        "descricao": "Ganha imunidade ao elemento associado ao seu Gen e pode falar com todas as criaturas elementais."
-      },
-      {
-        "nivel": 20,
-        "nome": "Mestre dos Gênios",
-        "descricao": "Pode convocar um Nobre Djinn ou Efreeti verdadeiro para conceder 3 desejos uma vez por mês."
-      }
-    ],
-    "pmInicial": "1 + mod. Carisma"
   },
   {
     "id": "ninja",

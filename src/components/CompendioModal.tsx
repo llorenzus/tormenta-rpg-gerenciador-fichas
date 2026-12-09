@@ -47,10 +47,15 @@ import {
   verificarPreRequisitosCumpridos,
   TipoEquipamento,
   TIPOS_EQUIPAMENTO,
+  CATEGORIAS_ARMA,
+  CategoriaArmaFiltro,
+  EMPUNHADURAS_ARMA,
+  EmpunhaduraArmaFiltro,
+  CATEGORIAS_ARMADURA_ESCUDO,
+  CategoriaArmaduraEscudoFiltro,
   TIPOS_REGRA,
   TipoRegraFiltro,
   MANUAIS_CLASSES,
-  MANUAIS_RACAS,
   NIVEIS_BONUS_ARMAS_MAGICAS,
   condicoes,
   todasRegras,
@@ -170,9 +175,6 @@ export const CompendioModal: React.FC<Props> = ({
   const [tipoMagiaSel, setTipoMagiaSel] = useState<'Todas' | 'Arcana' | 'Divina'>('Todas');
   const [escolaSel, setEscolaSel] = useState<string>('Todas');
 
-  // Filtros de Raças
-  const [manualRacaSel, setManualRacaSel] = useState<string>('Todos');
-
   // Filtros de Classes
   const [tipoClasseSel, setTipoClasseSel] = useState<'Todas' | 'Basica' | 'Prestigio'>('Todas');
   const [manualClasseSel, setManualClasseSel] = useState<string>('Todos');
@@ -181,6 +183,9 @@ export const CompendioModal: React.FC<Props> = ({
   const [tipoEquipSel, setTipoEquipSel] = useState<TipoEquipamento>(
     TIPOS_EQUIPAMENTO_COMPENDIO[0]
   );
+  const [categoriaArmaSel, setCategoriaArmaSel] = useState<CategoriaArmaFiltro>('Todas');
+  const [empunhaduraArmaSel, setEmpunhaduraArmaSel] = useState<EmpunhaduraArmaFiltro>('Todas');
+  const [categoriaArmaduraSel, setCategoriaArmaduraSel] = useState<CategoriaArmaduraEscudoFiltro>('Todas');
 
   // Filtros de Manobras (Posturas e Golpes)
   const [tipoManobraSel, setTipoManobraSel] = useState<'Todas' | 'Postura' | 'Golpe Marcial'>('Todas');
@@ -240,8 +245,8 @@ export const CompendioModal: React.FC<Props> = ({
 
   const racasFiltradas = useMemo(() => {
     if ((!visivel && !standalone) || abaAtiva !== 'racas') return [];
-    return filtrarRacas(buscaDebounced, manualRacaSel);
-  }, [visivel, standalone, abaAtiva, buscaDebounced, manualRacaSel]);
+    return filtrarRacas(buscaDebounced);
+  }, [visivel, standalone, abaAtiva, buscaDebounced]);
 
   const classesFiltradas = useMemo(() => {
     if ((!visivel && !standalone) || abaAtiva !== 'classes') return [];
@@ -250,8 +255,21 @@ export const CompendioModal: React.FC<Props> = ({
 
   const equipamentosFiltrados = useMemo(() => {
     if ((!visivel && !standalone) || abaAtiva !== 'equipamentos') return [];
-    return filtrarEquipamentos(buscaDebounced, tipoEquipSel);
-  }, [visivel, standalone, abaAtiva, buscaDebounced, tipoEquipSel]);
+    return filtrarEquipamentos(buscaDebounced, tipoEquipSel, {
+      categoriaArma: categoriaArmaSel,
+      empunhaduraArma: empunhaduraArmaSel,
+      categoriaArmadura: categoriaArmaduraSel,
+    });
+  }, [
+    visivel,
+    standalone,
+    abaAtiva,
+    buscaDebounced,
+    tipoEquipSel,
+    categoriaArmaSel,
+    empunhaduraArmaSel,
+    categoriaArmaduraSel,
+  ]);
 
   const manobrasFiltradas = useMemo(() => {
     if ((!visivel && !standalone) || abaAtiva !== 'manobras') return [];
@@ -513,19 +531,19 @@ export const CompendioModal: React.FC<Props> = ({
   const obterPlaceholderBusca = () => {
     switch (abaAtiva) {
       case 'talentos':
-        return 'Buscar talento por nome, pré-requisito ou efeito...';
+        return 'Buscar talento por nome...';
       case 'magias':
-        return 'Buscar magia por nome, escola ou efeito...';
+        return 'Buscar magia por nome...';
       case 'racas':
-        return 'Buscar raça por nome, tamanho ou traço racial...';
+        return 'Buscar raça por nome...';
       case 'classes':
-        return 'Buscar classe por nome, pré-requisito ou habilidade...';
+        return 'Buscar classe por nome...';
       case 'equipamentos':
-        return 'Buscar equipamento por nome, dano, tipo ou descrição...';
+        return 'Buscar equipamento por nome...';
       case 'manobras':
-        return 'Buscar manobra, postura ou golpe marcial...';
+        return 'Buscar manobra por nome...';
       case 'regras':
-        return 'Buscar regra, condição, ponto de ação ou poder de arma...';
+        return 'Buscar regra por nome...';
     }
   };
 
@@ -833,32 +851,6 @@ export const CompendioModal: React.FC<Props> = ({
             </View>
           )}
 
-          {abaAtiva === 'racas' && (
-            <View style={styles.filtrosContainer}>
-              <View style={styles.chipsWrap}>
-                {MANUAIS_RACAS.map((manual) => (
-                  <TouchableOpacity
-                    key={manual}
-                    style={[
-                      styles.chip,
-                      manualRacaSel === manual && styles.chipAtivo,
-                    ]}
-                    onPress={() => setManualRacaSel(manual)}
-                  >
-                    <Text
-                      style={[
-                        styles.chipText,
-                        manualRacaSel === manual && styles.chipTextAtivo,
-                      ]}
-                    >
-                      {manual === 'Todos' ? 'Todos os Manuais' : manual}
-                    </Text>
-                  </TouchableOpacity>
-                ))}
-              </View>
-            </View>
-          )}
-
           {abaAtiva === 'classes' && (
             <View style={styles.filtrosContainer}>
               <View style={styles.chipsWrap}>
@@ -922,7 +914,12 @@ export const CompendioModal: React.FC<Props> = ({
                       styles.chip,
                       tipoEquipSel === tipo && styles.chipAtivo,
                     ]}
-                    onPress={() => setTipoEquipSel(tipo)}
+                    onPress={() => {
+                      setTipoEquipSel(tipo);
+                      setCategoriaArmaSel('Todas');
+                      setEmpunhaduraArmaSel('Todas');
+                      setCategoriaArmaduraSel('Todas');
+                    }}
                   >
                     <Text
                       style={[
@@ -935,6 +932,78 @@ export const CompendioModal: React.FC<Props> = ({
                   </TouchableOpacity>
                 ))}
               </View>
+
+              {tipoEquipSel === 'Arma' && (
+                <>
+                  <View style={[styles.chipsWrap, { marginTop: 6 }]}>
+                    {CATEGORIAS_ARMA.map((cat) => (
+                      <TouchableOpacity
+                        key={cat}
+                        style={[
+                          styles.chip,
+                          categoriaArmaSel === cat && styles.chipAtivo,
+                        ]}
+                        onPress={() => setCategoriaArmaSel(cat)}
+                      >
+                        <Text
+                          style={[
+                            styles.chipText,
+                            categoriaArmaSel === cat && styles.chipTextAtivo,
+                          ]}
+                        >
+                          {cat === 'Todas' ? 'Todos os Tipos' : cat}
+                        </Text>
+                      </TouchableOpacity>
+                    ))}
+                  </View>
+
+                  <View style={[styles.chipsWrap, { marginTop: 6 }]}>
+                    {EMPUNHADURAS_ARMA.map((emp) => (
+                      <TouchableOpacity
+                        key={emp}
+                        style={[
+                          styles.chip,
+                          empunhaduraArmaSel === emp && styles.chipAtivo,
+                        ]}
+                        onPress={() => setEmpunhaduraArmaSel(emp)}
+                      >
+                        <Text
+                          style={[
+                            styles.chipText,
+                            empunhaduraArmaSel === emp && styles.chipTextAtivo,
+                          ]}
+                        >
+                          {emp === 'Todas' ? 'Qualquer Empunhadura' : emp}
+                        </Text>
+                      </TouchableOpacity>
+                    ))}
+                  </View>
+                </>
+              )}
+
+              {(tipoEquipSel === 'Armadura' || tipoEquipSel === 'Escudo') && (
+                <View style={[styles.chipsWrap, { marginTop: 6 }]}>
+                  {CATEGORIAS_ARMADURA_ESCUDO.map((cat) => (
+                    <TouchableOpacity
+                      key={cat}
+                      style={[
+                        styles.chip,
+                        categoriaArmaduraSel === cat && styles.chipAtivo,
+                      ]}
+                      onPress={() => setCategoriaArmaduraSel(cat)}
+                    >
+                      <Text
+                        style={[
+                          styles.chipText,
+                          categoriaArmaduraSel === cat && styles.chipTextAtivo,
+                        ]}
+                      >
+                        {cat === 'Todas' ? 'Todas as Categorias' : cat}
+                      </Text>
+                    </TouchableOpacity>
+                  ))}
+                </View>
+              )}
             </View>
           )}
 
@@ -1066,6 +1135,13 @@ export const CompendioModal: React.FC<Props> = ({
                               {item.categoria}
                             </Text>
                           </View>
+                          {item.livroFonte ? (
+                            <View style={styles.badgeLivro}>
+                              <Text style={styles.badgeLivroText}>
+                                {item.livroFonte}
+                              </Text>
+                            </View>
+                          ) : null}
                           {jaPossui && (
                             <View style={styles.badgePossui}>
                               <Text style={styles.badgePossuiText}>✓ Na Ficha</Text>
@@ -1237,6 +1313,13 @@ export const CompendioModal: React.FC<Props> = ({
                           <View style={styles.badgeTipo}>
                             <Text style={styles.badgeTipoText}>{item.tipo}</Text>
                           </View>
+                          {item.livroFonte ? (
+                            <View style={styles.badgeLivro}>
+                              <Text style={styles.badgeLivroText}>
+                                {item.livroFonte}
+                              </Text>
+                            </View>
+                          ) : null}
                           {jaPossui && (
                             <View style={styles.badgePossui}>
                               <Text style={styles.badgePossuiText}>
@@ -1770,6 +1853,13 @@ export const CompendioModal: React.FC<Props> = ({
                           <Text style={styles.cardItemResumo}>
                             Preço: {item.preco || '—'}
                             {item.bonusCa !== undefined ? ` • CA: +${item.bonusCa}` : ''}
+                          </Text>
+                        )}
+
+                        {item.tipo === 'Armadilha' && (
+                          <Text style={styles.cardItemResumo}>
+                            Matéria-Prima: {item.custoMateriaPrima || item.preco || '—'}
+                            {item.tempoFabricacao ? ` • Fabricação: ${item.tempoFabricacao}` : ''}
                           </Text>
                         )}
 

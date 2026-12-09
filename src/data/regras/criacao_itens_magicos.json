@@ -6,7 +6,7 @@
     "subtipo": "Regra Geral",
     "descricao": "Para fabricar qualquer item mágico, o conjurador precisa do talento de criação apropriado, de um ambiente adequado (laboratório ou oficina), de matérias-primas e do investimento de sua própria essência vital (XP).",
     "detalhes": "• Custo em Dinheiro (Matérias-Primas): Fabricar um item mágico consome matérias-primas equivalentes à metade do seu preço de mercado em Tibares de Ouro (TO).\n• Custo em Experiência (XP): O conjurador deve investir 1/25 (4%) do preço de mercado do item em Pontos de Experiência (XP). Esse XP é gasto permanentemente no momento em que o item é concluído.\n• Tempo de Fabricação: A fabricação exige 1 dia de trabalho ininterrupto (8 horas de dedicação) para cada 1.000 TO do preço de mercado (mínimo de 1 dia para itens de até 1.000 TO).\n• Pré-requisitos de Magia: O criador deve ser capaz de lançar todas as magias que o item replica ou emite. Dois conjuradores podem colaborar (um fornecendo a magia e outro o talento), dividindo o tempo de trabalho.\n• Nível Mínimo de Conjurador: O criador deve ter nível de conjurador igual ou superior ao nível mínimo necessário para lançar as magias que o item possui.",
-    "livroFonte": "Manual do Arcano / Manual Básico"
+    "livroFonte": "Manual do Arcano"
   },
   {
     "id": "criacao_pocoes",
