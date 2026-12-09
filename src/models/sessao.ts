@@ -26,6 +26,7 @@ export interface MesaCampanha {
   participantesUids: string[];
   criadaEm: number;
   atualizadaEm: number;
+  ultimaSessaoEm?: number;
 }
 
 export type VisibilidadeFichaSessao = 'mestre' | 'selecionados' | 'grupo';
@@ -239,8 +240,12 @@ export function normalizarMesaCampanha(
   const agora = Date.now();
   const criadaEm = normalizarTimestamp(dados.criadaEm, agora);
   const atualizadaEm = normalizarTimestamp(dados.atualizadaEm, criadaEm);
+  const ultimaSessaoEm =
+    dados.ultimaSessaoEm !== undefined && dados.ultimaSessaoEm !== null
+      ? normalizarTimestamp(dados.ultimaSessaoEm, 0)
+      : 0;
 
-  return {
+  const mesa: MesaCampanha = {
     id: normalizarTexto(dados.id, fallbackId),
     nome: normalizarTexto(dados.nome, 'Mesa sem nome'),
     codigoConvite: normalizarCodigoConvite(dados.codigoConvite),
@@ -251,6 +256,12 @@ export function normalizarMesaCampanha(
     criadaEm,
     atualizadaEm,
   };
+
+  if (ultimaSessaoEm > 0) {
+    mesa.ultimaSessaoEm = ultimaSessaoEm;
+  }
+
+  return mesa;
 }
 
 function normalizarAjusteMestre(valor: unknown): AjusteMestreMembro | undefined {

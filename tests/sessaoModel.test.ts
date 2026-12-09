@@ -93,8 +93,9 @@ describe('sessao.ts - Modelos e Normalizadores da Sessão Online', () => {
     assert.strictEqual(mesa.criadaEm, 1700000000000);
     assert.strictEqual(mesa.atualizadaEm, 1700000100500);
 
-    const mesaAoVivo = normalizarMesaCampanha({ id: 'm2', status: 'ao_vivo' });
+    const mesaAoVivo = normalizarMesaCampanha({ id: 'm2', status: 'ao_vivo', ultimaSessaoEm: 1700000900000 });
     assert.strictEqual(mesaAoVivo.status, 'ao_vivo');
+    assert.strictEqual(mesaAoVivo.ultimaSessaoEm, 1700000900000);
 
     const mesaNula = normalizarMesaCampanha(null, 'm-null');
     assert.strictEqual(mesaNula.id, 'm-null');

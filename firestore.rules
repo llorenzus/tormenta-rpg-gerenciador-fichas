@@ -91,8 +91,10 @@ service cloud.firestore {
         request.resource.data.mestreUid == request.auth.uid &&
         isValidSession(sessionId);
 
-      // Atualização: Mestre altera status/nome/participantes; jogador com convite válido adiciona apenas o próprio uid
-      allow update: if isValidSessionMasterUpdate(sessionId) || isSelfJoiningSession(sessionId);
+      // Atualização: Mestre altera dados da mesa; jogador entra por convite ou remove apenas o próprio uid ao sair
+      allow update: if isValidSessionMasterUpdate(sessionId) ||
+        isSelfJoiningSession(sessionId) ||
+        isSelfLeavingSession(sessionId);
 
       // Exclusão: apenas o Mestre da sessão
       allow delete: if isAuthenticated() && resource.data.mestreUid == request.auth.uid;
@@ -254,7 +256,7 @@ service cloud.firestore {
     function isValidSession(sessionId) {
       let data = request.resource.data;
       return (
-        data.keys().size() <= 14 &&
+        data.keys().size() <= 16 &&
         data.id is string &&
         data.id == sessionId &&
         data.id.size() > 0 &&
@@ -278,7 +280,8 @@ service cloud.firestore {
         data.participantesUids is list &&
         data.participantesUids.size() <= 50 &&
         data.criadaEm is number &&
-        data.atualizadaEm is number
+        data.atualizadaEm is number &&
+        (!('ultimaSessaoEm' in data) || data.ultimaSessaoEm is number)
       );
     }
 
@@ -290,8 +293,33 @@ service cloud.firestore {
         request.resource.data.mestreUid == resource.data.mestreUid &&
         request.resource.data.id == resource.data.id &&
         request.resource.data.criadaEm == resource.data.criadaEm &&
-        changedKeys.hasOnly(['status', 'nome', 'participantesUids', 'mestreNome', 'atualizadaEm']) &&
+        changedKeys.hasOnly([
+          'status',
+          'nome',
+          'participantesUids',
+          'mestreNome',
+          'atualizadaEm',
+          'codigoConvite',
+          'codigoConviteChave',
+          'ultimaSessaoEm'
+        ]) &&
         isValidSession(sessionId);
+    }
+
+    // Validação de saída definitiva de participante: jogador remove apenas o próprio UID de participantesUids
+    function isSelfLeavingSession(sessionId) {
+      let oldUids = resource.data.participantesUids;
+      let newUids = request.resource.data.participantesUids;
+      let changedKeys = request.resource.data.diff(resource.data).affectedKeys();
+      return isAuthenticated() &&
+        request.auth.uid in oldUids &&
+        changedKeys.hasOnly(['participantesUids', 'atualizadaEm']) &&
+        newUids is list &&
+        !(request.auth.uid in newUids) &&
+        oldUids.hasAll(newUids) &&
+        oldUids.removeAll(newUids).hasOnly([request.auth.uid]) &&
+        newUids.size() == oldUids.size() - 1 &&
+        request.resource.data.atualizadaEm is number;
     }
 
     // Validação de auto-entrada de usuário autenticado com convite válido em sessions/{sessionId}

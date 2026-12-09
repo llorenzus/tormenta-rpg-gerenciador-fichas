@@ -1,5 +1,6 @@
 import {
   Unsubscribe,
+  arrayRemove,
   arrayUnion,
   collection,
   doc,
@@ -41,6 +42,8 @@ export const MAX_TAMANHO_ORIGEM_ROLAGEM = 120;
 export const MAX_TAMANHO_CHARACTER_ID = 64;
 export const MAX_CONDICOES_MEMBRO = 30;
 export const MAX_TENTATIVAS_CODIGO_UNICO = 5;
+/** Subcoleções vinculadas à sessão limpas automaticamente ao excluir a mesa (extensível na Fase 4) */
+export const SUBCOLECOES_SESSAO_LIMPEZA = ['rolls', 'members'] as const;
 
 export interface UsuarioSessaoInput {
   uid: string;
@@ -672,6 +675,7 @@ export async function listarMinhasMesas(uid: string): Promise<MesaCampanha[]> {
 
 /**
  * Altera o status da sessão (`ao_vivo` ou `pausada`). Permitido apenas ao Mestre pelas regras do Firestore.
+ * Ao colocar em `'ao_vivo'`, registra também `ultimaSessaoEm`.
  */
 export async function alterarStatusSessao(
   sessionId: string,
@@ -681,11 +685,252 @@ export async function alterarStatusSessao(
   const statusValido = validarStatusSessao(status);
   exigirFirebaseConfigurado();
 
-  const sessionRef = doc(db, 'sessions', idSessao);
-  await updateDoc(sessionRef, {
+  const agora = Date.now();
+  const payload: Record<string, unknown> = {
     status: statusValido,
+    atualizadaEm: agora,
+  };
+  if (statusValido === 'ao_vivo') {
+    payload.ultimaSessaoEm = agora;
+  }
+
+  const sessionRef = doc(db, 'sessions', idSessao);
+  await updateDoc(sessionRef, payload);
+}
+
+/**
+ * Renomeia uma mesa de campanha e atualiza atomicamente o documento de convite correspondente.
+ * Operação permitida apenas ao Mestre pelas regras do Firestore.
+ */
+export async function renomearMesaCampanha(
+  sessionId: string,
+  novoNome: string,
+  codigoConviteAtual?: string
+): Promise<string> {
+  const idSessao = validarIdSessao(sessionId);
+  const nomeValidado = validarNomeMesa(novoNome);
+  exigirFirebaseConfigurado();
+
+  const sessionRef = doc(db, 'sessions', idSessao);
+  let codigoChave = codigoConviteAtual ? normalizarChaveConvite(codigoConviteAtual) : '';
+
+  if (!codigoChave) {
+    const snap = await getDoc(sessionRef);
+    if (!snap.exists()) {
+      throw new Error('Mesa de campanha não encontrada.');
+    }
+    const raw = snap.data() as Record<string, unknown>;
+    codigoChave = normalizarChaveConvite(raw.codigoConviteChave ?? raw.codigoConvite);
+  }
+
+  const agora = Date.now();
+  const batch = writeBatch(db);
+  batch.update(sessionRef, {
+    nome: nomeValidado,
+    atualizadaEm: agora,
+  });
+
+  if (codigoChave) {
+    const inviteRef = doc(db, 'session_invites', codigoChave);
+    const inviteSnap = await getDoc(inviteRef);
+    if (inviteSnap.exists()) {
+      batch.update(inviteRef, { nomeMesa: nomeValidado });
+    }
+  }
+
+  await batch.commit();
+  return nomeValidado;
+}
+
+/**
+ * Gera um novo código de convite exclusivo para a mesa, substituindo atomicamente
+ * o índice antigo em `session_invites/{codigoAntigo}` pelo novo.
+ * Operação permitida apenas ao Mestre.
+ */
+export async function regenerarCodigoMesa(
+  sessionId: string
+): Promise<{ codigoConvite: string; codigoConviteChave: string }> {
+  const idSessao = validarIdSessao(sessionId);
+  exigirFirebaseConfigurado();
+
+  const sessionRef = doc(db, 'sessions', idSessao);
+  const sessionSnap = await getDoc(sessionRef);
+  if (!sessionSnap.exists()) {
+    throw new Error('Mesa de campanha não encontrada.');
+  }
+
+  const raw = sessionSnap.data() as Record<string, unknown>;
+  const mesaAtual = normalizarMesaComCodigoAmigavel(raw, sessionSnap.id);
+  const chaveAntiga = normalizarChaveConvite(raw.codigoConviteChave ?? mesaAtual.codigoConvite);
+
+  let novoCodigoAmigavel = '';
+  let novaChave = '';
+
+  for (let tentativa = 0; tentativa < MAX_TENTATIVAS_CODIGO_UNICO; tentativa++) {
+    const candidato = gerarCodigoMesa();
+    const chave = normalizarChaveConvite(candidato);
+    if (chave === chaveAntiga) continue;
+    const inviteSnap = await getDoc(doc(db, 'session_invites', chave));
+    if (!inviteSnap.exists()) {
+      novoCodigoAmigavel = candidato;
+      novaChave = chave;
+      break;
+    }
+  }
+
+  if (!novoCodigoAmigavel || !novaChave) {
+    throw new Error('Não foi possível gerar um novo código de convite único. Tente novamente.');
+  }
+
+  const agora = Date.now();
+  const novoInviteRef = doc(db, 'session_invites', novaChave);
+  const payloadConvite: ConviteSessao = sanitizarPayloadFirestore({
+    codigo: novoCodigoAmigavel,
+    codigoChave: novaChave,
+    sessionId: idSessao,
+    mestreUid: mesaAtual.mestreUid,
+    nomeMesa: mesaAtual.nome,
+    criadaEm: agora,
+  });
+
+  const batch = writeBatch(db);
+  if (chaveAntiga) {
+    batch.delete(doc(db, 'session_invites', chaveAntiga));
+  }
+  batch.set(novoInviteRef, payloadConvite);
+  batch.update(sessionRef, {
+    codigoConvite: novoCodigoAmigavel,
+    codigoConviteChave: novaChave,
+    atualizadaEm: agora,
+  });
+
+  await batch.commit();
+
+  return {
+    codigoConvite: novoCodigoAmigavel,
+    codigoConviteChave: novaChave,
+  };
+}
+
+/**
+ * Leitura pontual (1 única consulta, sem listener permanente) dos membros vinculados a uma mesa.
+ * Usada no modal de gestão de participantes na aba Mesas Online.
+ */
+export async function listarMembrosMesa(sessionId: string): Promise<MembroSessao[]> {
+  const idSessao = validarIdSessao(sessionId);
+  if (!isFirebaseConfigured()) {
+    return [];
+  }
+
+  const membersCol = collection(db, 'sessions', idSessao, 'members');
+  const snapshot = await getDocs(membersCol);
+  return snapshot.docs
+    .map((docSnap) => normalizarMembroSessao(docSnap.data() as Record<string, unknown>, docSnap.id))
+    .sort((a, b) => a.nomePersonagem.localeCompare(b.nomePersonagem, 'pt-BR'));
+}
+
+/**
+ * Remove/expulsa um participante da mesa: retira seu UID de `participantesUids`
+ * e remove seu resumo em `sessions/{sessionId}/members/{uidAlvo}` atomicamente.
+ * Operação permitida apenas ao Mestre.
+ */
+export async function removerParticipanteMesa(
+  sessionId: string,
+  uidAlvo: string
+): Promise<void> {
+  const idSessao = validarIdSessao(sessionId);
+  const uidLimpo = validarUidUsuario(uidAlvo, 'Participante');
+  exigirFirebaseConfigurado();
+
+  const sessionRef = doc(db, 'sessions', idSessao);
+  const memberRef = doc(db, 'sessions', idSessao, 'members', uidLimpo);
+
+  const batch = writeBatch(db);
+  batch.update(sessionRef, {
+    participantesUids: arrayRemove(uidLimpo),
     atualizadaEm: Date.now(),
   });
+  batch.delete(memberRef);
+  await batch.commit();
+}
+
+/**
+ * Permite ao próprio jogador sair definitivamente de uma campanha, removendo
+ * apenas o próprio UID de `participantesUids` e excluindo seu resumo em `members/{uid}`.
+ */
+export async function sairDefinitivamenteDaMesa(
+  sessionId: string,
+  uidJogador: string
+): Promise<void> {
+  const idSessao = validarIdSessao(sessionId);
+  const uidLimpo = validarUidUsuario(uidJogador, 'Jogador');
+  exigirFirebaseConfigurado();
+
+  const sessionRef = doc(db, 'sessions', idSessao);
+  const memberRef = doc(db, 'sessions', idSessao, 'members', uidLimpo);
+
+  // Deleta primeiro o member (enquanto o usuário ainda está em participantesUids para satisfazer isSessionMemberOrMaster)
+  const batch = writeBatch(db);
+  batch.delete(memberRef);
+  batch.update(sessionRef, {
+    participantesUids: arrayRemove(uidLimpo),
+    atualizadaEm: Date.now(),
+  });
+  await batch.commit();
+}
+
+async function limparSubcolecaoSessaoEmLotes(
+  sessionId: string,
+  nomeSubcolecao: string
+): Promise<number> {
+  const subCol = collection(db, 'sessions', sessionId, nomeSubcolecao);
+  const snapshot = await getDocs(subCol);
+  if (snapshot.empty) return 0;
+
+  const TAMANHO_LOTE = 450;
+  for (let i = 0; i < snapshot.docs.length; i += TAMANHO_LOTE) {
+    const batch = writeBatch(db);
+    const fatia = snapshot.docs.slice(i, i + TAMANHO_LOTE);
+    for (const docSnap of fatia) {
+      batch.delete(docSnap.ref);
+    }
+    await batch.commit();
+  }
+  return snapshot.docs.length;
+}
+
+/**
+ * Exclui definitivamente uma mesa de campanha (Mestre), limpando todas as subcoleções
+ * configuradas em `SUBCOLECOES_SESSAO_LIMPEZA`, o índice de convite e o documento raiz.
+ */
+export async function excluirMesaCampanha(
+  sessionId: string,
+  codigoConviteAtual?: string
+): Promise<void> {
+  const idSessao = validarIdSessao(sessionId);
+  exigirFirebaseConfigurado();
+
+  const sessionRef = doc(db, 'sessions', idSessao);
+  let codigoChave = codigoConviteAtual ? normalizarChaveConvite(codigoConviteAtual) : '';
+
+  if (!codigoChave) {
+    const snap = await getDoc(sessionRef);
+    if (snap.exists()) {
+      const raw = snap.data() as Record<string, unknown>;
+      codigoChave = normalizarChaveConvite(raw.codigoConviteChave ?? raw.codigoConvite);
+    }
+  }
+
+  for (const subcolecao of SUBCOLECOES_SESSAO_LIMPEZA) {
+    await limparSubcolecaoSessaoEmLotes(idSessao, subcolecao);
+  }
+
+  const batch = writeBatch(db);
+  if (codigoChave) {
+    batch.delete(doc(db, 'session_invites', codigoChave));
+  }
+  batch.delete(sessionRef);
+  await batch.commit();
 }
 
 /**

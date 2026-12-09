@@ -13,9 +13,11 @@ import {
   definirPresencaMembroSessao,
   entrarMesaPorCodigo,
   enviarRolagemSessao,
+  excluirMesaCampanha,
   filtrarRolagensVisiveis,
   formatarCodigoConviteAmigavel,
   gerarCodigoMesa,
+  listarMembrosMesa,
   listarMinhasMesas,
   normalizarChaveConvite,
   normalizarLimiteRolagens,
@@ -25,7 +27,12 @@ import {
   observarSessao,
   prepararPayloadResumoMembro,
   prepararPayloadRolagemSessao,
+  regenerarCodigoMesa,
+  removerParticipanteMesa,
+  renomearMesaCampanha,
+  sairDefinitivamenteDaMesa,
   sanitizarPayloadFirestore,
+  SUBCOLECOES_SESSAO_LIMPEZA,
   validarCodigoConviteEntrada,
   validarIdSessao,
   validarNomeMesa,
@@ -356,6 +363,16 @@ describe('sessionService.ts - Validação de Parâmetros e Garantias Arquitetura
     await assert.rejects(() => atualizarResumoMembroSessao('', 'u1', { pvAtual: 10 }), /ID da sessão/);
     await assert.rejects(() => definirPresencaMembroSessao('sess-1', '', false), /UID obrigatório/);
     await assert.rejects(() => obterSessaoPorId(''), /ID da sessão/);
+    await assert.rejects(() => renomearMesaCampanha('', 'Novo Nome'), /ID da sessão/);
+    await assert.rejects(() => renomearMesaCampanha('sess-1', '   '), /nome válido/);
+    await assert.rejects(() => regenerarCodigoMesa(''), /ID da sessão/);
+    await assert.rejects(() => listarMembrosMesa(''), /ID da sessão/);
+    await assert.rejects(() => removerParticipanteMesa('', 'u1'), /ID da sessão/);
+    await assert.rejects(() => removerParticipanteMesa('sess-1', ''), /UID obrigatório/);
+    await assert.rejects(() => sairDefinitivamenteDaMesa('', 'u1'), /ID da sessão/);
+    await assert.rejects(() => sairDefinitivamenteDaMesa('sess-1', ''), /UID obrigatório/);
+    await assert.rejects(() => excluirMesaCampanha(''), /ID da sessão/);
+    assert.deepStrictEqual([...SUBCOLECOES_SESSAO_LIMPEZA], ['rolls', 'members']);
     await assert.rejects(
       () =>
         enviarRolagemSessao('sess-1', {
@@ -425,5 +442,8 @@ describe('sessionService.ts - Validação de Parâmetros e Garantias Arquitetura
     assert.ok(rulesSource.includes('match /rolls/{rollId}'));
     assert.ok(rulesSource.includes('allow update: if false;'));
     assert.ok(rulesSource.includes('data.dados.size() <= 30'));
+    assert.ok(rulesSource.includes('function isSelfLeavingSession('));
+    assert.ok(rulesSource.includes("'codigoConvite'"));
+    assert.ok(rulesSource.includes("'ultimaSessaoEm'"));
   });
 });

@@ -106,6 +106,7 @@ import {
   excluirFichaDaNuvem,
 } from './src/services/syncService';
 import {
+  aplicarRevogacaoAcessoDaMesa,
   aplicarVisibilidadeFichaNaMesa,
   registrarPerfilUsuario,
 } from './src/services/sharingService';
@@ -792,7 +793,69 @@ export default function App() {
 
   const handleSairDaSessao = () => {
     setPainelMesaStandaloneAberto(false);
+    setMembroInspecionadoNaMesa(null);
     sessaoAtiva.sairDaSessao().catch(() => {});
+  };
+
+  const handleTrocarFichaNaSessao = async (novaFicha: FichaPersonagem) => {
+    const mesa = sessaoAtiva.mesaAtiva;
+    if (!mesa || novaFicha.isCompartilhadaComigo) return;
+
+    let fichaFinal = novaFicha;
+    if (mesa.mestreUid !== usuarioAtual?.uid) {
+      const { fichaAtualizada } = await sincronizarAcessoFichaNaMesa(
+        novaFicha,
+        mesa,
+        'mestre',
+        [],
+        true
+      );
+      fichaFinal = fichaAtualizada;
+    }
+
+    await sessaoAtiva.vincularFichaNaSessao(fichaFinal);
+    setPainelMesaStandaloneAberto(false);
+    abrirFichaComNomeJogador(fichaFinal);
+  };
+
+  const handleMesaRemovidaDefinitivamente = (
+    mesaRemovida: MesaCampanha,
+    motivo: 'excluida' | 'saiu',
+    mesasRestantes: MesaCampanha[]
+  ) => {
+    if (sessaoAtiva.mesaAtiva?.id === mesaRemovida.id) {
+      handleSairDaSessao();
+    }
+
+    const user = usuarioAtual || obterUsuarioAtual();
+    if (motivo === 'saiu' && user?.uid) {
+      const uidsParaRevogar = [mesaRemovida.mestreUid, ...mesaRemovida.participantesUids];
+      const uidsProtegidos = mesasRestantes.flatMap((m) => [m.mestreUid, ...m.participantesUids]);
+
+      for (const fichaItem of fichasRef.current) {
+        if (fichaItem.isCompartilhadaComigo) continue;
+        const { fichaAtualizada, mudou } = aplicarRevogacaoAcessoDaMesa(
+          { uid: user.uid },
+          fichaItem,
+          uidsParaRevogar,
+          uidsProtegidos
+        );
+        if (mudou) {
+          setFichas((prev) =>
+            prev.map((f) => (f.id === fichaAtualizada.id ? fichaAtualizada : f))
+          );
+          if (fichaAbertaRef.current?.id === fichaAtualizada.id) {
+            setFichaAberta(fichaAtualizada);
+          }
+          salvarFichaLocal(fichaAtualizada).catch(() => {});
+          ultimoHashSalvoNuvemRef.current.set(
+            fichaAtualizada.id,
+            JSON.stringify(fichaAtualizada)
+          );
+          enviarFichaParaNuvem(user.uid, fichaAtualizada).catch(() => {});
+        }
+      }
+    }
   };
 
   const handleAbrirMesasDaFicha = async () => {
@@ -1550,6 +1613,10 @@ export default function App() {
               sessaoAtiva.papelNaMesa === 'jogador' ? handleAlterarVisibilidadeFicha : undefined
             }
             onInspecionarFichaMembro={setMembroInspecionadoNaMesa}
+            fichasDisponiveis={fichas}
+            onTrocarFichaNaSessao={
+              sessaoAtiva.papelNaMesa === 'jogador' ? handleTrocarFichaNaSessao : undefined
+            }
             idsRolagensAnimadasRef={idsRolagensAnimadasRef}
             onBottomSheetMesaVisivelChange={setBottomSheetMesaAbertoMobile}
             onChange={handleAtualizarFicha}
@@ -1570,6 +1637,7 @@ export default function App() {
             onEntrarMesaPorCodigo={handleEntrarMesaPorCodigo}
             onIniciarMesaMestre={handleIniciarMesaMestre}
             onObterUltimaFichaSalva={sessaoAtiva.obterUltimaFichaSalva}
+            onMesaRemovidaDefinitivamente={handleMesaRemovidaDefinitivamente}
             onAbrirConta={() => setModalContaVisivel(true)}
             onCriarNova={handleCriarNova}
             onImportarFicha={handleImportarFicha}
@@ -1663,6 +1731,10 @@ export default function App() {
                     : undefined
                 }
                 onInspecionarFichaMembro={setMembroInspecionadoNaMesa}
+                fichasDisponiveis={fichas}
+                onTrocarFichaNaSessao={
+                  sessaoAtiva.papelNaMesa === 'jogador' ? handleTrocarFichaNaSessao : undefined
+                }
               />
             )}
             {painelMesaStandaloneAberto && sessaoAtiva.papelNaMesa !== 'mestre' && (

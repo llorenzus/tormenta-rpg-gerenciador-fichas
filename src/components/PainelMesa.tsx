@@ -1,11 +1,13 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
+  Modal,
   Platform,
   ScrollView,
   StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
+  TouchableWithoutFeedback,
   View,
 } from 'react-native';
 import { User } from 'firebase/auth';
@@ -70,6 +72,8 @@ export interface PainelMesaProps {
     autorizadosUids: string[]
   ) => Promise<void> | void;
   onInspecionarFichaMembro?: (membro: MembroSessao) => void;
+  fichasDisponiveis?: FichaPersonagem[];
+  onTrocarFichaNaSessao?: (novaFicha: FichaPersonagem) => Promise<void> | void;
 }
 
 function formatarHoraCurta(timestamp: number): string {
@@ -121,6 +125,8 @@ export const PainelMesa: React.FC<PainelMesaProps> = ({
   onAtualizarCondicoes,
   onAlterarVisibilidadeFicha,
   onInspecionarFichaMembro,
+  fichasDisponiveis = [],
+  onTrocarFichaNaSessao,
 }) => {
   const [abaAtiva, setAbaAtiva] = useState<AbaPainelMesa>(abaInicial);
   useEffect(() => {
@@ -139,6 +145,8 @@ export const PainelMesa: React.FC<PainelMesaProps> = ({
   const [modalCondicoesAberto, setModalCondicoesAberto] = useState<boolean>(false);
   const [modalVisibilidadeAberto, setModalVisibilidadeAberto] = useState<boolean>(false);
   const [salvandoVisibilidade, setSalvandoVisibilidade] = useState<boolean>(false);
+  const [modalTrocarFichaAberto, setModalTrocarFichaAberto] = useState<boolean>(false);
+  const [trocandoFicha, setTrocandoFicha] = useState<boolean>(false);
 
   const totalDadosBandeja = useMemo(
     () => Object.values(bandeja).reduce((acc, qtd) => acc + (qtd || 0), 0),
@@ -961,6 +969,24 @@ export const PainelMesa: React.FC<PainelMesaProps> = ({
             <Text style={styles.grupoResumoText}>
               🟢 {membrosOnline} online de {membrosAoVivo.length} vinculado(s)
             </Text>
+
+            {papelNaMesa === 'jogador' &&
+              onTrocarFichaNaSessao &&
+              fichasDisponiveis.length > 0 && (
+                <TouchableOpacity
+                  style={styles.btnTrocarFichaSessao}
+                  onPress={() => {
+                    onRegistrarAtividade?.();
+                    setModalTrocarFichaAberto(true);
+                  }}
+                  activeOpacity={0.8}
+                  accessibilityLabel="Trocar ficha vinculada na sessão"
+                >
+                  <Text style={styles.btnTrocarFichaSessaoText}>
+                    {fichaAtual ? '🔄 Trocar Ficha' : '🛡️ Vincular Ficha'}
+                  </Text>
+                </TouchableOpacity>
+              )}
           </View>
 
           {membrosAoVivo.length === 0 ? (
@@ -1167,6 +1193,85 @@ export const PainelMesa: React.FC<PainelMesaProps> = ({
           }}
           onFechar={() => setModalVisibilidadeAberto(false)}
         />
+      )}
+
+      {onTrocarFichaNaSessao && (
+        <Modal
+          visible={modalTrocarFichaAberto}
+          transparent
+          animationType="fade"
+          onRequestClose={() => setModalTrocarFichaAberto(false)}
+        >
+          <TouchableWithoutFeedback onPress={() => setModalTrocarFichaAberto(false)}>
+            <View style={styles.trocarFichaOverlay}>
+              <TouchableWithoutFeedback>
+                <View style={styles.trocarFichaCard}>
+                  <View style={styles.trocarFichaHeader}>
+                    <Text style={styles.trocarFichaTitle}>🔄 Trocar Ficha na Sessão</Text>
+                    <TouchableOpacity
+                      onPress={() => setModalTrocarFichaAberto(false)}
+                      activeOpacity={0.8}
+                    >
+                      <Text style={styles.trocarFichaClose}>✕</Text>
+                    </TouchableOpacity>
+                  </View>
+
+                  <ScrollView
+                    style={styles.trocarFichaList}
+                    contentContainerStyle={styles.trocarFichaListContent}
+                  >
+                    {fichasDisponiveis
+                      .filter((f) => !f.isCompartilhadaComigo)
+                      .map((f) => {
+                        const ehAtual =
+                          f.id === (fichaAtual?.id || membroProprio?.characterId);
+                        return (
+                          <TouchableOpacity
+                            key={f.id}
+                            style={[
+                              styles.trocarFichaItem,
+                              ehAtual && styles.trocarFichaItemAtual,
+                            ]}
+                            disabled={trocandoFicha}
+                            onPress={async () => {
+                              if (ehAtual) {
+                                setModalTrocarFichaAberto(false);
+                                return;
+                              }
+                              setTrocandoFicha(true);
+                              try {
+                                await onTrocarFichaNaSessao(f);
+                                setModalTrocarFichaAberto(false);
+                              } finally {
+                                setTrocandoFicha(false);
+                              }
+                            }}
+                            activeOpacity={0.85}
+                          >
+                            <View style={styles.trocarFichaItemInfo}>
+                              <Text style={styles.trocarFichaItemNome} numberOfLines={1}>
+                                {f.nomePersonagem?.trim() || 'Personagem Sem Nome'}
+                              </Text>
+                              <Text style={styles.trocarFichaItemSub} numberOfLines={1}>
+                                {[f.raca?.trim(), f.classe?.trim(), `Nível ${f.nivel}`]
+                                  .filter(Boolean)
+                                  .join(' • ')}
+                              </Text>
+                            </View>
+                            {ehAtual && (
+                              <View style={styles.trocarFichaAtualBadge}>
+                                <Text style={styles.trocarFichaAtualText}>Ativa</Text>
+                              </View>
+                            )}
+                          </TouchableOpacity>
+                        );
+                      })}
+                  </ScrollView>
+                </View>
+              </TouchableWithoutFeedback>
+            </View>
+          </TouchableWithoutFeedback>
+        </Modal>
       )}
 
       {onAtualizarCondicoes && (
@@ -2091,5 +2196,102 @@ const styles = StyleSheet.create({
     fontSize: 11.5,
     fontWeight: 'bold',
     color: COLORS.white,
+  },
+  btnTrocarFichaSessao: {
+    backgroundColor: COLORS.surface,
+    borderWidth: 1,
+    borderColor: COLORS.primary,
+    borderRadius: 6,
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+  },
+  btnTrocarFichaSessaoText: {
+    fontSize: 11,
+    fontWeight: 'bold',
+    color: COLORS.primary,
+  },
+  trocarFichaOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0, 0, 0, 0.56)',
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 16,
+  },
+  trocarFichaCard: {
+    width: '100%',
+    maxWidth: 420,
+    maxHeight: '75%',
+    backgroundColor: COLORS.surface,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    overflow: 'hidden',
+  },
+  trocarFichaHeader: {
+    backgroundColor: COLORS.primaryDark,
+    paddingHorizontal: 14,
+    paddingVertical: 11,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  trocarFichaTitle: {
+    color: COLORS.white,
+    fontSize: 14.5,
+    fontWeight: 'bold',
+  },
+  trocarFichaClose: {
+    color: COLORS.white,
+    fontSize: 15,
+    fontWeight: 'bold',
+    paddingHorizontal: 4,
+  },
+  trocarFichaList: {
+    maxHeight: 340,
+  },
+  trocarFichaListContent: {
+    padding: 12,
+    gap: 8,
+  },
+  trocarFichaItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 8,
+    backgroundColor: COLORS.white,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    borderRadius: 8,
+    paddingHorizontal: 11,
+    paddingVertical: 9,
+  },
+  trocarFichaItemAtual: {
+    borderColor: COLORS.primary,
+    backgroundColor: '#FFFBEB',
+  },
+  trocarFichaItemInfo: {
+    flex: 1,
+    minWidth: 0,
+  },
+  trocarFichaItemNome: {
+    fontSize: 13.5,
+    fontWeight: 'bold',
+    color: COLORS.text,
+  },
+  trocarFichaItemSub: {
+    fontSize: 11.5,
+    color: COLORS.textSecondary,
+    marginTop: 2,
+  },
+  trocarFichaAtualBadge: {
+    backgroundColor: COLORS.primary,
+    borderRadius: 10,
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+  },
+  trocarFichaAtualText: {
+    color: COLORS.white,
+    fontSize: 10.5,
+    fontWeight: 'bold',
   },
 });

@@ -19,18 +19,35 @@ import {
   FichaPersonagem,
   formatarModificador,
 } from '../models/ficha';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { COLORS } from '../theme/colors';
 import { ModalSobre } from '../components/ModalSobre';
+import { ModalGerenciarMesa } from '../components/ModalGerenciarMesa';
 import { BannerSessaoAtivaHome } from '../components/BannerSessaoAtiva';
 import { MesaCampanha } from '../models/sessao';
-import { EstadoConexaoSessao } from '../services/sessaoAtivaManager';
+import {
+  EstadoConexaoSessao,
+  carregarMapaUltimaFichaPorSessao,
+  removerUltimaFichaDaSessao,
+} from '../services/sessaoAtivaManager';
 import {
   alterarStatusSessao,
   criarMesaCampanha,
   listarMinhasMesas,
 } from '../services/sessionService';
+import { copiarOuCompartilharCodigoMesa } from '../utils/copiarCodigoMesa';
 import { abrirCompendioEmJanelaSeparada } from '../utils/janelaCompendio';
 import { User } from 'firebase/auth';
+
+function formatarDataCurtaMesa(timestamp?: number): string {
+  if (!timestamp || !Number.isFinite(timestamp) || timestamp <= 0) return '';
+  const data = new Date(timestamp);
+  const dd = String(data.getDate()).padStart(2, '0');
+  const mm = String(data.getMonth() + 1).padStart(2, '0');
+  const hh = String(data.getHours()).padStart(2, '0');
+  const min = String(data.getMinutes()).padStart(2, '0');
+  return `${dd}/${mm} ${hh}:${min}`;
+}
 
 export type AbaHomeKey = 'meus' | 'mesas';
 
@@ -49,6 +66,11 @@ interface Props {
   ) => Promise<MesaCampanha>;
   onIniciarMesaMestre?: (mesa: MesaCampanha) => Promise<void>;
   onObterUltimaFichaSalva?: (sessionId: string) => Promise<string | null>;
+  onMesaRemovidaDefinitivamente?: (
+    mesa: MesaCampanha,
+    motivo: 'excluida' | 'saiu',
+    mesasRestantes: MesaCampanha[]
+  ) => void;
   onAbrirConta?: () => void;
   onCriarNova: () => void;
   onImportarFicha: () => void;
@@ -70,6 +92,7 @@ export const ListaFichasScreen: React.FC<Props> = ({
   onEntrarMesaPorCodigo,
   onIniciarMesaMestre,
   onObterUltimaFichaSalva,
+  onMesaRemovidaDefinitivamente,
   onAbrirConta,
   onCriarNova,
   onImportarFicha,
@@ -107,6 +130,9 @@ export const ListaFichasScreen: React.FC<Props> = ({
   // Modal Rápido de Seleção de Personagem (1ª entrada ou troca de ficha na campanha)
   const [mesaParaSelecionarFicha, setMesaParaSelecionarFicha] = useState<MesaCampanha | null>(null);
   const [ultimaFichaMesaSelecionadaId, setUltimaFichaMesaSelecionadaId] = useState<string | null>(null);
+  const [mapaUltimaFichaPorMesa, setMapaUltimaFichaPorMesa] = useState<Record<string, string>>({});
+  const [mesaParaGerenciar, setMesaParaGerenciar] = useState<MesaCampanha | null>(null);
+  const [codigoCopiadoMesaId, setCodigoCopiadoMesaId] = useState<string | null>(null);
 
   useEffect(() => {
     setAbaAtiva(abaInicial);
@@ -121,8 +147,12 @@ export const ListaFichasScreen: React.FC<Props> = ({
     setCarregandoMesas(true);
     setErroMesas(null);
     try {
-      const lista = await listarMinhasMesas(usuarioAtual.uid);
+      const [lista, mapaUltimas] = await Promise.all([
+        listarMinhasMesas(usuarioAtual.uid),
+        carregarMapaUltimaFichaPorSessao(AsyncStorage),
+      ]);
       setMinhasMesas(lista);
+      setMapaUltimaFichaPorMesa(mapaUltimas);
     } catch (err: any) {
       setErroMesas(err?.message || 'Não foi possível carregar suas mesas online.');
     } finally {
@@ -245,6 +275,16 @@ export const ListaFichasScreen: React.FC<Props> = ({
       Alert.alert('Erro ao Entrar', err?.message || 'Não foi possível vincular a ficha à mesa.');
     } finally {
       setAcaoMesaEmAndamento(false);
+    }
+  };
+
+  const handleCopiarCodigoMesaCard = async (mesa: MesaCampanha) => {
+    const res = await copiarOuCompartilharCodigoMesa(mesa.codigoConvite, mesa.nome);
+    if (res === 'copiado') {
+      setCodigoCopiadoMesaId(mesa.id);
+      setTimeout(() => {
+        setCodigoCopiadoMesaId((atual) => (atual === mesa.id ? null : atual));
+      }, 1800);
     }
   };
 
@@ -564,9 +604,46 @@ export const ListaFichasScreen: React.FC<Props> = ({
                         <Text style={styles.mesaNomeCard} numberOfLines={1}>
                           {mesa.nome}
                         </Text>
-                        <Text style={styles.mesaMetaCard} numberOfLines={1}>
-                          Mestre: {mesa.mestreNome} • Código: {mesa.codigoConvite}
-                        </Text>
+
+                        <View style={styles.mesaMetaDetailsRow}>
+                          <Text style={styles.mesaMetaCard} numberOfLines={1}>
+                            Mestre: {mesa.mestreNome} • 👥 {mesa.participantesUids.length}{' '}
+                            {mesa.participantesUids.length === 1 ? 'jogador' : 'jogadores'}
+                          </Text>
+                        </View>
+
+                        <View style={styles.mesaSubMetaRow}>
+                          <Text style={styles.mesaSubMetaText} numberOfLines={1}>
+                            {mesa.ultimaSessaoEm
+                              ? `🕒 Última sessão: ${formatarDataCurtaMesa(mesa.ultimaSessaoEm)}`
+                              : `🗓️ Criada em ${formatarDataCurtaMesa(mesa.criadaEm)}`}
+                            {!ehMestre && mapaUltimaFichaPorMesa[mesa.id]
+                              ? (() => {
+                                  const fVinc = fichas.find(
+                                    (f) => f.id === mapaUltimaFichaPorMesa[mesa.id]
+                                  );
+                                  return fVinc
+                                    ? ` • 🛡️ ${fVinc.nomePersonagem || 'Sem Nome'}`
+                                    : '';
+                                })()
+                              : ''}
+                          </Text>
+
+                          {mesa.codigoConvite ? (
+                            <TouchableOpacity
+                              style={styles.mesaCodeQuickBtn}
+                              onPress={() => handleCopiarCodigoMesaCard(mesa)}
+                              activeOpacity={0.8}
+                              accessibilityLabel={`Copiar código ${mesa.codigoConvite}`}
+                            >
+                              <Text style={styles.mesaCodeQuickBtnText}>
+                                {codigoCopiadoMesaId === mesa.id
+                                  ? '✓ Copiado'
+                                  : `📋 ${mesa.codigoConvite}`}
+                              </Text>
+                            </TouchableOpacity>
+                          ) : null}
+                        </View>
                       </View>
 
                       <View style={styles.mesaActionsRow}>
@@ -613,6 +690,20 @@ export const ListaFichasScreen: React.FC<Props> = ({
                             <Text style={styles.btnSecundarioMesaText}>🔄 Trocar Ficha</Text>
                           </TouchableOpacity>
                         )}
+
+                        <TouchableOpacity
+                          style={styles.btnGerenciarMesa}
+                          onPress={() => setMesaParaGerenciar(mesa)}
+                          disabled={acaoMesaEmAndamento}
+                          activeOpacity={0.8}
+                          accessibilityLabel={
+                            ehMestre ? `Gerenciar mesa ${mesa.nome}` : `Opções da mesa ${mesa.nome}`
+                          }
+                        >
+                          <Text style={styles.btnGerenciarMesaText}>
+                            {ehMestre ? '⚙️ Gerenciar' : '⚙️ Opções'}
+                          </Text>
+                        </TouchableOpacity>
                       </View>
                     </View>
                   );
@@ -1146,6 +1237,36 @@ export const ListaFichasScreen: React.FC<Props> = ({
           </View>
         </TouchableWithoutFeedback>
       </Modal>
+
+      {/* Modal de Gestão da Mesa (Mestre: renomear, novo código, expulsar, excluir; Jogador: sair da campanha) */}
+      {usuarioAtual?.uid && (
+        <ModalGerenciarMesa
+          mesa={mesaParaGerenciar}
+          usuarioUid={usuarioAtual.uid}
+          onFechar={() => setMesaParaGerenciar(null)}
+          onMesaAtualizada={(mesaAtualizada) => {
+            setMinhasMesas((prev) =>
+              prev.map((m) => (m.id === mesaAtualizada.id ? mesaAtualizada : m))
+            );
+            setMesaParaGerenciar(mesaAtualizada);
+          }}
+          onMesaRemovidaDaLista={(mesaId, motivo) => {
+            const mesaRemovida = minhasMesas.find((m) => m.id === mesaId) ?? mesaParaGerenciar;
+            const restantes = minhasMesas.filter((m) => m.id !== mesaId);
+            setMinhasMesas(restantes);
+            setMesaParaGerenciar(null);
+            removerUltimaFichaDaSessao(mesaId, AsyncStorage).catch(() => {});
+            setMapaUltimaFichaPorMesa((prev) => {
+              const copia = { ...prev };
+              delete copia[mesaId];
+              return copia;
+            });
+            if (mesaRemovida) {
+              onMesaRemovidaDefinitivamente?.(mesaRemovida, motivo, restantes);
+            }
+          }}
+        />
+      )}
 
       {/* Modal Sobre o Aplicativo & Isenção Legal */}
       <ModalSobre
@@ -2230,6 +2351,54 @@ const styles = StyleSheet.create({
   },
   menuItemTextHighlight: {
     color: '#1F1A17',
+  },
+  mesaMetaDetailsRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 8,
+  },
+  mesaSubMetaRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    flexWrap: 'wrap',
+    gap: 6,
+    marginTop: 4,
+  },
+  mesaSubMetaText: {
+    flex: 1,
+    minWidth: 140,
+    fontSize: 11.5,
+    color: COLORS.textSecondary,
+  },
+  mesaCodeQuickBtn: {
+    backgroundColor: COLORS.surfaceVariant,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    borderRadius: 6,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+  },
+  mesaCodeQuickBtnText: {
+    fontSize: 11.5,
+    fontWeight: '700',
+    color: COLORS.primaryDark,
+  },
+  btnGerenciarMesa: {
+    backgroundColor: COLORS.surfaceVariant,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    borderRadius: 7,
+    paddingHorizontal: 10,
+    paddingVertical: 8,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  btnGerenciarMesaText: {
+    fontSize: 12,
+    fontWeight: '700',
+    color: COLORS.text,
   },
 });
 

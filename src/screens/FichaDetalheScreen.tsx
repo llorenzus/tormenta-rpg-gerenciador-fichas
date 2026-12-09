@@ -104,6 +104,8 @@ interface Props {
     autorizadosUids: string[]
   ) => Promise<void> | void;
   onInspecionarFichaMembro?: (membro: MembroSessao) => void;
+  fichasDisponiveis?: FichaPersonagem[];
+  onTrocarFichaNaSessao?: (novaFicha: FichaPersonagem) => Promise<void> | void;
   idsRolagensAnimadasRef?: React.MutableRefObject<Set<string>>;
   onBottomSheetMesaVisivelChange?: (visivel: boolean) => void;
   onChange: (nova: FichaPersonagem) => void;
@@ -141,6 +143,8 @@ export const FichaDetalheScreen: React.FC<Props> = ({
   onAbrirMesas,
   onAlterarVisibilidadeFicha,
   onInspecionarFichaMembro,
+  fichasDisponiveis = [],
+  onTrocarFichaNaSessao,
   idsRolagensAnimadasRef,
   onBottomSheetMesaVisivelChange,
   onChange,
@@ -1060,6 +1064,8 @@ export const FichaDetalheScreen: React.FC<Props> = ({
                   }
                   onAlterarVisibilidadeFicha={!isReadOnly ? onAlterarVisibilidadeFicha : undefined}
                   onInspecionarFichaMembro={onInspecionarFichaMembro}
+                  fichasDisponiveis={!isReadOnly ? fichasDisponiveis : []}
+                  onTrocarFichaNaSessao={!isReadOnly ? onTrocarFichaNaSessao : undefined}
                 />
               </View>
             )
@@ -1121,6 +1127,8 @@ export const FichaDetalheScreen: React.FC<Props> = ({
                 }
                 onAlterarVisibilidadeFicha={!isReadOnly ? onAlterarVisibilidadeFicha : undefined}
                 onInspecionarFichaMembro={onInspecionarFichaMembro}
+                fichasDisponiveis={!isReadOnly ? fichasDisponiveis : []}
+                onTrocarFichaNaSessao={!isReadOnly ? onTrocarFichaNaSessao : undefined}
               />
             </View>
             {bottomSheetMesaAberto && (

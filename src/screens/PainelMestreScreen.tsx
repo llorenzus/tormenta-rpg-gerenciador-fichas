@@ -14,6 +14,7 @@ import {
 import { User } from 'firebase/auth';
 import { PainelMesa } from '../components/PainelMesa';
 import { ModalCondicoes } from '../components/ModalCondicoes';
+import { ModalGerenciarMesa } from '../components/ModalGerenciarMesa';
 import { ModalInspecionarFicha } from '../components/ModalInspecionarFicha';
 import { FichaPersonagem, formatarModificador } from '../models/ficha';
 import {
@@ -118,6 +119,7 @@ export const PainelMestreScreen: React.FC<PainelMestreScreenProps> = ({
   // Modal de gestão de condições de combate de um jogador
   const [membroCondicoes, setMembroCondicoes] = useState<MembroSessao | null>(null);
   const [salvandoCondicoes, setSalvandoCondicoes] = useState(false);
+  const [modalGerenciarAberto, setModalGerenciarAberto] = useState(false);
 
   const sessaoAoVivo = mesaAtiva.status === 'ao_vivo' && estadoConexao === 'conectado';
   const membrosOnline = membrosAoVivo.filter((m) => ehMembroOnlineEfetivo(m)).length;
@@ -591,6 +593,18 @@ export const PainelMestreScreen: React.FC<PainelMestreScreenProps> = ({
             </TouchableOpacity>
 
             <TouchableOpacity
+              style={styles.btnGerenciarHeader}
+              onPress={() => {
+                onRegistrarAtividade();
+                setModalGerenciarAberto(true);
+              }}
+              activeOpacity={0.8}
+              accessibilityLabel="Gerenciar mesa"
+            >
+              <Text style={styles.btnGerenciarHeaderText}>⚙️</Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity
               style={styles.btnSairHeader}
               onPress={onSairDaSessao}
               activeOpacity={0.8}
@@ -786,6 +800,22 @@ export const PainelMestreScreen: React.FC<PainelMestreScreenProps> = ({
         onSalvar={handleSalvarCondicoesMembro}
         onFechar={() => setMembroCondicoes(null)}
       />
+
+      {/* Modal de Gestão da Mesa direto do Painel do Mestre */}
+      {usuarioAtual?.uid && (
+        <ModalGerenciarMesa
+          mesa={modalGerenciarAberto ? mesaAtiva : null}
+          usuarioUid={usuarioAtual.uid}
+          onFechar={() => setModalGerenciarAberto(false)}
+          onMesaAtualizada={() => {
+            // O listener em tempo real de `observarSessao` já atualiza mesaAtiva automaticamente
+          }}
+          onMesaRemovidaDaLista={() => {
+            setModalGerenciarAberto(false);
+            onSairDaSessao();
+          }}
+        />
+      )}
 
       {/* Modal sob demanda de Inspeção de Ficha Completa em Modo Somente Leitura (sem desconectar o Mestre) */}
       <ModalInspecionarFicha
@@ -1514,6 +1544,19 @@ const styles = StyleSheet.create({
   btnCondicoesMestreText: {
     color: '#92400E',
     fontSize: 12,
+    fontWeight: 'bold',
+  },
+  btnGerenciarHeader: {
+    backgroundColor: 'rgba(255, 255, 255, 0.14)',
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.35)',
+    paddingHorizontal: 9,
+    paddingVertical: 7,
+    borderRadius: 7,
+  },
+  btnGerenciarHeaderText: {
+    color: COLORS.white,
+    fontSize: 13,
     fontWeight: 'bold',
   },
 });

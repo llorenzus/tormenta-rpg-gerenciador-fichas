@@ -286,6 +286,9 @@ describe('Consistência de Layout, Temas e Plataformas (Android / Windows)', () 
     assert.ok(mestreSrc.includes('Aplicar Dano') && mestreSrc.includes('Aplicar Cura'), 'PainelMestre deve suportar ajuste rápido de PV');
     assert.ok(painelSrc.includes('Rolagem Secreta (Escudo do Mestre)'), 'PainelMesa deve destacar toggle Escudo do Mestre');
     assert.ok(painelSrc.includes('ModalVisibilidadeFicha'), 'PainelMesa deve incluir controle opt-in de visibilidade da ficha');
+    assert.ok(painelSrc.includes('onTrocarFichaNaSessao'), 'PainelMesa deve permitir troca de ficha dentro da sessão');
+    assert.ok(homeSrc.includes('ModalGerenciarMesa'), 'Home deve incluir modal de gestão completa da mesa');
+    assert.ok(mestreSrc.includes('ModalGerenciarMesa'), 'PainelMestre deve permitir gerenciar mesa diretamente');
 
     // Home simplificada (sem aba Compartilhados) e App sem listener global permanente de compartilhadas
     assert.strictEqual(homeSrc.includes("abaAtiva === 'compartilhados'"), false, 'Home não deve mais exibir aba Compartilhados');
