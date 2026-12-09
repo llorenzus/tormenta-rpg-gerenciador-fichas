@@ -13,6 +13,7 @@ import {
   TIMEOUT_BACKGROUND_MS,
   TIMEOUT_INATIVIDADE_MS,
   TimerAdapter,
+  aplicarAjusteMestreNaFicha,
   carregarMapaUltimaFichaPorSessao,
   determinarPapelNaMesa,
   gerarHashResumoCombate,
@@ -658,5 +659,295 @@ describe('Integração Estrutural da Fase 3 (Hook, Banners, Home e App)', () => 
     assert.ok(app.includes('BannerEstadoConexaoSessao'));
     assert.ok(app.includes('agendarEspelhamentoFicha'));
     assert.ok(app.includes('handleVoltarParaMesa'));
+  });
+});
+
+describe('Correções de Bugs da Sessão Online (Item 1)', () => {
+  it('Bug 1 e 2: aplicarAjusteMestreNaFicha e sincronizarHashCombateAtual devem aplicar PV/condições sem sobrescrever', async () => {
+    const timers = criarFakeTimers(1_700_000_000_000);
+    const fakeService = criarFakeSessionService();
+    const manager = new SessaoAtivaManager({
+      timers: timers.adapter,
+      sessionService: fakeService.adapter,
+    });
+    manager.definirUsuario({ uid: 'uid-jogador', displayName: 'Lorenzo' });
+
+    const ficha = criarFichaExemplo('ficha-1', 'Valeros');
+    ficha.pvAtual = 25;
+    await manager.entrarNaSessao(criarMesaExemplo(), { fichaSelecionada: ficha });
+    assert.strictEqual(fakeService.contadores.atualizarResumoCalls.length, 1);
+
+    // 1. Mestre aplica -7 de dano (25 -> 18)
+    const resPv = aplicarAjusteMestreNaFicha(
+      ficha,
+      { id: 'mestre-pv-1', tipo: 'pv', deltaPv: -7, pvAtual: 18, criadoEm: 1_700_000_001_000 },
+      undefined,
+      1_700_000_001_000
+    );
+    assert.strictEqual(resPv.mudou, true);
+    assert.strictEqual(resPv.fichaAtualizada.pvAtual, 18);
+    assert.ok(resPv.mensagem.includes('7 de dano'));
+
+    // Jogador sincroniza hash local após aplicar o ajuste -> não deve gerar escrita redundante
+    manager.sincronizarHashCombateAtual(resPv.fichaAtualizada);
+    manager.agendarEspelhamentoFicha(resPv.fichaAtualizada);
+    timers.avancarTempo(2000);
+    assert.strictEqual(fakeService.contadores.atualizarResumoCalls.length, 1);
+
+    // 2. Mestre aplica condições Abalado e Caído
+    const resCond = aplicarAjusteMestreNaFicha(
+      resPv.fichaAtualizada,
+      {
+        id: 'mestre-cond-1',
+        tipo: 'condicoes',
+        condicoes: ['Abalado', 'Caído'],
+        criadoEm: 1_700_000_002_000,
+      },
+      undefined,
+      1_700_000_002_000
+    );
+    assert.strictEqual(resCond.mudou, true);
+    assert.deepStrictEqual(resCond.fichaAtualizada.condicoes, ['Abalado', 'Caído']);
+
+    // Quando jogador editar outro campo de combate (PM), condições do Mestre devem ser preservadas no envio
+    manager.sincronizarHashCombateAtual(resCond.fichaAtualizada);
+    manager.agendarEspelhamentoFicha({ ...resCond.fichaAtualizada, pmAtual: 5 });
+    timers.avancarTempo(DEBOUNCE_ESPELHAMENTO_MS);
+    assert.strictEqual(fakeService.contadores.atualizarResumoCalls.length, 2);
+    assert.deepStrictEqual(
+      fakeService.contadores.atualizarResumoCalls[1].resumo.condicoes,
+      ['Abalado', 'Caído']
+    );
+    assert.strictEqual(fakeService.contadores.atualizarResumoCalls[1].resumo.pvAtual, 18);
+
+    manager.destruir();
+  });
+
+  it('Bug 4: Trava 2 (inatividade), Trava 3 (background) e aoFecharJanela devem marcar presença offline', async () => {
+    const timers = criarFakeTimers();
+    const fakeService = criarFakeSessionService();
+    const manager = new SessaoAtivaManager({
+      timers: timers.adapter,
+      sessionService: fakeService.adapter,
+    });
+    manager.definirUsuario({ uid: 'uid-jogador', displayName: 'Lorenzo' });
+    const ficha = criarFichaExemplo();
+
+    await manager.entrarNaSessao(criarMesaExemplo(), { fichaSelecionada: ficha });
+
+    // Fechar janela tenta enviar online: false
+    manager.aoFecharJanela();
+    assert.strictEqual(fakeService.contadores.presencaCalls.length, 1);
+    assert.strictEqual(fakeService.contadores.presencaCalls[0].online, false);
+
+    // Background > 3min marca online: false
+    manager.aoIrParaSegundoPlano();
+    timers.avancarTempo(TIMEOUT_BACKGROUND_MS + 100);
+    assert.strictEqual(fakeService.contadores.presencaCalls.length, 2);
+    assert.strictEqual(fakeService.contadores.presencaCalls[1].online, false);
+
+    // Reconectar marca online: true
+    await manager.reconectar();
+    assert.strictEqual(fakeService.contadores.presencaCalls.length, 3);
+    assert.strictEqual(fakeService.contadores.presencaCalls[2].online, true);
+
+    // Inatividade 2h marca online: false
+    timers.avancarTempo(TIMEOUT_INATIVIDADE_MS + 100);
+    assert.strictEqual(fakeService.contadores.presencaCalls.length, 4);
+    assert.strictEqual(fakeService.contadores.presencaCalls[3].online, false);
+
+    manager.destruir();
+  });
+
+  it('Bug 6: reconectar() deve verificar obterSessaoPorId antes de abrir os 3 listeners se a mesa continuar pausada', async () => {
+    const timers = criarFakeTimers();
+    const fakeService = criarFakeSessionService();
+    let statusServidor: 'ao_vivo' | 'pausada' = 'pausada';
+    let consultasStatus = 0;
+
+    fakeService.adapter.obterSessaoPorId = async (sessionId) => {
+      consultasStatus += 1;
+      return criarMesaExemplo({ id: sessionId, status: statusServidor });
+    };
+
+    const manager = new SessaoAtivaManager({
+      timers: timers.adapter,
+      sessionService: fakeService.adapter,
+    });
+    manager.definirUsuario({ uid: 'uid-jogador', displayName: 'Lorenzo' });
+
+    await manager.entrarNaSessao(criarMesaExemplo({ status: 'pausada' }));
+    assert.strictEqual(fakeService.contadores.observarSessao, 0);
+
+    // Tentativa de reconexão enquanto mesa segue pausada -> 1 leitura e ZERO listeners abertos
+    await manager.reconectar();
+    assert.strictEqual(consultasStatus, 1);
+    assert.strictEqual(fakeService.contadores.observarSessao, 0);
+    assert.strictEqual(fakeService.contadores.observarMembros, 0);
+    assert.strictEqual(fakeService.contadores.observarRolagens, 0);
+    assert.strictEqual(manager.getEstado().estadoConexao, 'encerrada_mestre');
+
+    // Mestre reabre a sessão -> agora sim abre os 3 listeners
+    statusServidor = 'ao_vivo';
+    await manager.reconectar();
+    assert.strictEqual(consultasStatus, 2);
+    assert.strictEqual(fakeService.contadores.observarSessao, 1);
+    assert.strictEqual(fakeService.contadores.observarMembros, 1);
+    assert.strictEqual(fakeService.contadores.observarRolagens, 1);
+    assert.strictEqual(manager.getEstado().estadoConexao, 'conectado');
+
+    manager.destruir();
+  });
+
+  it('Bug 5: PainelMesa e PainelMestreScreen devem usar copiarOuCompartilharCodigoMesa com suporte mobile', () => {
+    const painelMesaSrc = fs.readFileSync(
+      path.resolve(__dirname, '..', 'src', 'components', 'PainelMesa.tsx'),
+      'utf8'
+    );
+    const painelMestreSrc = fs.readFileSync(
+      path.resolve(__dirname, '..', 'src', 'screens', 'PainelMestreScreen.tsx'),
+      'utf8'
+    );
+    const utilSrc = fs.readFileSync(
+      path.resolve(__dirname, '..', 'src', 'utils', 'copiarCodigoMesa.ts'),
+      'utf8'
+    );
+
+    assert.ok(painelMesaSrc.includes('copiarOuCompartilharCodigoMesa'));
+    assert.ok(painelMestreSrc.includes('copiarOuCompartilharCodigoMesa'));
+    assert.ok(utilSrc.includes('Share.share'));
+    assert.ok(utilSrc.includes('Alert.alert'));
+  });
+
+  it('Fase 3: aplicarAjusteMestreNaFicha deve sincronizar PM, PE e ajustes combinados com toast claro', () => {
+    const ficha = criarFichaExemplo('ficha-mago', 'Ezren');
+    // ficha começa com pvAtual=25/30, pmAtual=10/12, peAtual=5/5
+
+    const resPm = aplicarAjusteMestreNaFicha(
+      ficha,
+      {
+        id: 'mestre-pm-1',
+        tipo: 'pm',
+        deltaPm: -4,
+        pmAtual: 6,
+        criadoEm: 1_700_000_010_000,
+      },
+      undefined,
+      1_700_000_010_000
+    );
+    assert.strictEqual(resPm.mudou, true);
+    assert.strictEqual(resPm.fichaAtualizada.pmAtual, 6);
+    assert.ok(resPm.mensagem.includes('−4 PM'));
+
+    const resPe = aplicarAjusteMestreNaFicha(
+      resPm.fichaAtualizada,
+      {
+        id: 'mestre-pe-1',
+        tipo: 'pe',
+        deltaPe: -2,
+        peAtual: 3,
+        criadoEm: 1_700_000_011_000,
+      },
+      undefined,
+      1_700_000_011_000
+    );
+    assert.strictEqual(resPe.mudou, true);
+    assert.strictEqual(resPe.fichaAtualizada.peAtual, 3);
+    assert.ok(resPe.mensagem.includes('−2 PE'));
+
+    const resCombo = aplicarAjusteMestreNaFicha(
+      resPe.fichaAtualizada,
+      {
+        id: 'mestre-rec-1',
+        tipo: 'recursos',
+        deltaPv: 5,
+        pvAtual: 30,
+        deltaPm: 4,
+        pmAtual: 10,
+        deltaPe: 2,
+        peAtual: 5,
+        criadoEm: 1_700_000_012_000,
+      },
+      undefined,
+      1_700_000_012_000
+    );
+    assert.strictEqual(resCombo.mudou, true);
+    assert.strictEqual(resCombo.fichaAtualizada.pvAtual, 30);
+    assert.strictEqual(resCombo.fichaAtualizada.pmAtual, 10);
+    assert.strictEqual(resCombo.fichaAtualizada.peAtual, 5);
+    assert.ok(resCombo.mensagem.includes('PV: 30'));
+    assert.ok(resCombo.mensagem.includes('PM: 10'));
+    assert.ok(resCombo.mensagem.includes('PE: 5'));
+  });
+
+  it('Mestre deve conseguir pausar e retomar (iniciar novamente) a sessão mesmo com estado local desatualizado', async () => {
+    const timers = criarFakeTimers();
+    const fakeService = criarFakeSessionService();
+    const statusAlterados: Array<{ id: string; status: string }> = [];
+    fakeService.adapter.alterarStatusSessao = async (id, status) => {
+      statusAlterados.push({ id, status });
+    };
+
+    const manager = new SessaoAtivaManager({
+      timers: timers.adapter,
+      sessionService: fakeService.adapter,
+    });
+    manager.definirUsuario({ uid: 'uid-mestre', displayName: 'Mestre' });
+
+    const mesa = criarMesaExemplo({ status: 'pausada' });
+    await manager.iniciarSessaoComoMestre(mesa);
+    assert.strictEqual(manager.getEstado().estadoConexao, 'conectado');
+    assert.strictEqual(manager.getEstado().mesaAtiva?.status, 'ao_vivo');
+    assert.strictEqual(fakeService.getListenersAtivos(), 3);
+
+    // Pausa a sessão
+    await manager.encerrarSessaoComoMestre();
+    assert.strictEqual(manager.getEstado().estadoConexao, 'encerrada_mestre');
+    assert.strictEqual(manager.getEstado().mesaAtiva?.status, 'pausada');
+    assert.strictEqual(fakeService.getListenersAtivos(), 0);
+
+    // Retoma a sessão novamente (mesmo passando objeto com status 'ao_vivo' desatualizado)
+    await manager.iniciarSessaoComoMestre({ ...mesa, status: 'ao_vivo' });
+    assert.strictEqual(manager.getEstado().estadoConexao, 'conectado');
+    assert.strictEqual(manager.getEstado().mesaAtiva?.status, 'ao_vivo');
+    assert.strictEqual(fakeService.getListenersAtivos(), 3);
+    assert.deepStrictEqual(
+      statusAlterados.map((s) => s.status),
+      ['ao_vivo', 'pausada', 'ao_vivo']
+    );
+
+    manager.destruir();
+  });
+
+  it('Mestre nunca deve vincular nem espelhar personagem próprio na mesa', async () => {
+    const storage = criarFakeStorage();
+    const timers = criarFakeTimers();
+    const fakeService = criarFakeSessionService();
+    const manager = new SessaoAtivaManager({
+      storage,
+      timers: timers.adapter,
+      sessionService: fakeService.adapter,
+    });
+    manager.definirUsuario({ uid: 'uid-mestre', displayName: 'Mestre' });
+
+    const mesa = criarMesaExemplo({ status: 'ao_vivo' });
+    const fichaMestre = criarFichaExemplo('ficha-do-mestre', 'Personagem do Mestre');
+
+    // Mesmo tentando passar fichaSelecionada na entrada ou chamando vincularFichaNaSessao
+    await manager.entrarNaSessao(mesa, { fichaSelecionada: fichaMestre, fichasLocais: [fichaMestre] });
+    assert.strictEqual(manager.getEstado().papelNaMesa, 'mestre');
+    assert.strictEqual(manager.getEstado().fichaVinculadaId, null);
+
+    await manager.vincularFichaNaSessao(fichaMestre);
+    assert.strictEqual(manager.getEstado().fichaVinculadaId, null);
+
+    manager.agendarEspelhamentoFicha({ ...fichaMestre, pvAtual: 10 });
+    timers.avancarTempo(DEBOUNCE_ESPELHAMENTO_MS + 50);
+    await manager.flushEspelhamentoFicha({ ...fichaMestre, pvAtual: 5 });
+
+    assert.strictEqual(fakeService.contadores.atualizarResumoCalls.length, 0);
+    assert.strictEqual(await obterUltimaFichaDaSessao(mesa.id, storage), null);
+
+    manager.destruir();
   });
 });

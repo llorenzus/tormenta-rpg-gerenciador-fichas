@@ -1,6 +1,6 @@
 {
   "name": "trpg-gerenciador-fichas",
-  "version": "1.4.3",
+  "version": "1.4.4",
   "description": "Aplicativo para gerenciamento de fichas de personagem do sistema Tormenta RPG (TRPG)",
   "repository": {
     "type": "git",

@@ -36,6 +36,7 @@ export interface UseSessaoAtivaRetorno extends EstadoSessaoAtiva {
   obterUltimaFichaSalva: (sessionId: string) => Promise<string | null>;
   agendarEspelhamentoFicha: (ficha: FichaPersonagem) => void;
   flushEspelhamentoFicha: (fichaAtual?: FichaPersonagem | null) => Promise<void>;
+  sincronizarHashCombateAtual: (ficha: FichaPersonagem) => void;
   enviarRolagemNaSessao: (rolagem: NovaRolagemSessaoInput) => Promise<RolagemSessao | null>;
 }
 
@@ -131,9 +132,17 @@ export function useSessaoAtiva(
     window.addEventListener('pointerdown', handleInteracaoUsuario, { passive: true });
     window.addEventListener('keydown', handleInteracaoUsuario, { passive: true });
 
+    const handleFecharJanela = () => {
+      managerRef.current?.aoFecharJanela();
+    };
+    window.addEventListener('pagehide', handleFecharJanela);
+    window.addEventListener('beforeunload', handleFecharJanela);
+
     return () => {
       window.removeEventListener('pointerdown', handleInteracaoUsuario);
       window.removeEventListener('keydown', handleInteracaoUsuario);
+      window.removeEventListener('pagehide', handleFecharJanela);
+      window.removeEventListener('beforeunload', handleFecharJanela);
     };
   }, [estaConectado]);
 
@@ -194,6 +203,10 @@ export function useSessaoAtiva(
     []
   );
 
+  const sincronizarHashCombateAtual = useCallback((ficha: FichaPersonagem) => {
+    managerRef.current?.sincronizarHashCombateAtual(ficha);
+  }, []);
+
   const enviarRolagemNaSessao = useCallback(
     async (rolagem: NovaRolagemSessaoInput) => {
       if (!managerRef.current) return null;
@@ -216,6 +229,7 @@ export function useSessaoAtiva(
     obterUltimaFichaSalva,
     agendarEspelhamentoFicha,
     flushEspelhamentoFicha,
+    sincronizarHashCombateAtual,
     enviarRolagemNaSessao,
   };
 }

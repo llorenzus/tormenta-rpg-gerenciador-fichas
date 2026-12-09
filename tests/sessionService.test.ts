@@ -13,18 +13,26 @@ import {
   definirPresencaMembroSessao,
   entrarMesaPorCodigo,
   enviarRolagemSessao,
+  excluirMesaCampanha,
   filtrarRolagensVisiveis,
   formatarCodigoConviteAmigavel,
   gerarCodigoMesa,
+  listarMembrosMesa,
   listarMinhasMesas,
   normalizarChaveConvite,
   normalizarLimiteRolagens,
+  obterSessaoPorId,
   observarMembrosSessao,
   observarRolagensSessao,
   observarSessao,
   prepararPayloadResumoMembro,
   prepararPayloadRolagemSessao,
+  regenerarCodigoMesa,
+  removerParticipanteMesa,
+  renomearMesaCampanha,
+  sairDefinitivamenteDaMesa,
   sanitizarPayloadFirestore,
+  SUBCOLECOES_SESSAO_LIMPEZA,
   validarCodigoConviteEntrada,
   validarIdSessao,
   validarNomeMesa,
@@ -163,6 +171,50 @@ describe('sessionService.ts - Sanitização de Payloads para Firestore', () => {
     assert.strictEqual((payload.nomePersonagem as string).length, 120);
     assert.strictEqual((payload.characterId as string).length, 64);
     assert.strictEqual((payload.condicoes as string[]).length, MAX_CONDICOES_MEMBRO);
+
+    const payloadComAjuste = prepararPayloadResumoMembro(
+      'uid-jogador-2',
+      {
+        pvAtual: 15,
+        ajusteMestre: {
+          id: 'mestre-pv-123',
+          tipo: 'pv',
+          deltaPv: -5,
+          pvAtual: 15,
+          criadoEm: 1700000100000,
+        },
+      },
+      1700000100000
+    );
+    assert.deepStrictEqual(payloadComAjuste.ajusteMestre, {
+      id: 'mestre-pv-123',
+      tipo: 'pv',
+      deltaPv: -5,
+      pvAtual: 15,
+      criadoEm: 1700000100000,
+    });
+
+    const payloadComAjustePm = prepararPayloadResumoMembro(
+      'uid-jogador-2',
+      {
+        pmAtual: 6,
+        ajusteMestre: {
+          id: 'mestre-pm-124',
+          tipo: 'pm',
+          deltaPm: -4,
+          pmAtual: 6,
+          criadoEm: 1700000100500,
+        },
+      },
+      1700000100500
+    );
+    assert.deepStrictEqual(payloadComAjustePm.ajusteMestre, {
+      id: 'mestre-pm-124',
+      tipo: 'pm',
+      deltaPm: -4,
+      pmAtual: 6,
+      criadoEm: 1700000100500,
+    });
   });
 
   it('prepararPayloadRolagemSessao deve validar limites de dados, truncar textos e eliminar undefined', () => {
@@ -332,6 +384,17 @@ describe('sessionService.ts - Validação de Parâmetros e Garantias Arquitetura
     await assert.rejects(() => alterarStatusSessao('sess-1', 'outra' as any), /Status de sessão inválido/);
     await assert.rejects(() => atualizarResumoMembroSessao('', 'u1', { pvAtual: 10 }), /ID da sessão/);
     await assert.rejects(() => definirPresencaMembroSessao('sess-1', '', false), /UID obrigatório/);
+    await assert.rejects(() => obterSessaoPorId(''), /ID da sessão/);
+    await assert.rejects(() => renomearMesaCampanha('', 'Novo Nome'), /ID da sessão/);
+    await assert.rejects(() => renomearMesaCampanha('sess-1', '   '), /nome válido/);
+    await assert.rejects(() => regenerarCodigoMesa(''), /ID da sessão/);
+    await assert.rejects(() => listarMembrosMesa(''), /ID da sessão/);
+    await assert.rejects(() => removerParticipanteMesa('', 'u1'), /ID da sessão/);
+    await assert.rejects(() => removerParticipanteMesa('sess-1', ''), /UID obrigatório/);
+    await assert.rejects(() => sairDefinitivamenteDaMesa('', 'u1'), /ID da sessão/);
+    await assert.rejects(() => sairDefinitivamenteDaMesa('sess-1', ''), /UID obrigatório/);
+    await assert.rejects(() => excluirMesaCampanha(''), /ID da sessão/);
+    assert.deepStrictEqual([...SUBCOLECOES_SESSAO_LIMPEZA], ['rolls', 'members']);
     await assert.rejects(
       () =>
         enviarRolagemSessao('sess-1', {
@@ -401,5 +464,10 @@ describe('sessionService.ts - Validação de Parâmetros e Garantias Arquitetura
     assert.ok(rulesSource.includes('match /rolls/{rollId}'));
     assert.ok(rulesSource.includes('allow update: if false;'));
     assert.ok(rulesSource.includes('data.dados.size() <= 30'));
+    assert.ok(rulesSource.includes('function isSelfLeavingSession('));
+    assert.ok(rulesSource.includes("'codigoConvite'"));
+    assert.ok(rulesSource.includes("'ultimaSessaoEm'"));
+    assert.ok(rulesSource.includes("data.ajusteMestre.tipo in ['pv', 'pm', 'pe', 'recursos', 'condicoes']"));
+    assert.ok(rulesSource.includes('memberUid != get(/databases/$(database)/documents/sessions/$(sessionId)).data.mestreUid'));
   });
 });

@@ -26,6 +26,24 @@ export interface MesaCampanha {
   participantesUids: string[];
   criadaEm: number;
   atualizadaEm: number;
+  ultimaSessaoEm?: number;
+}
+
+export type VisibilidadeFichaSessao = 'mestre' | 'selecionados' | 'grupo';
+
+export type TipoAjusteMestre = 'pv' | 'pm' | 'pe' | 'recursos' | 'condicoes';
+
+export interface AjusteMestreMembro {
+  id: string;
+  tipo: TipoAjusteMestre;
+  deltaPv?: number;
+  deltaPm?: number;
+  deltaPe?: number;
+  pvAtual?: number;
+  pmAtual?: number;
+  peAtual?: number;
+  condicoes?: string[];
+  criadoEm: number;
 }
 
 export interface MembroSessao {
@@ -47,6 +65,90 @@ export interface MembroSessao {
   condicoes: string[];
   online: boolean;
   atualizadoEm: number;
+  ajusteMestre?: AjusteMestreMembro;
+  visibilidadeFicha?: VisibilidadeFichaSessao;
+  autorizadosVerFichaUids?: string[];
+}
+
+export function normalizarVisibilidadeFicha(valor: unknown): VisibilidadeFichaSessao {
+  if (valor === 'selecionados' || valor === 'grupo') {
+    return valor;
+  }
+  return 'mestre';
+}
+
+/**
+ * Verifica se o usuário atual (`usuarioUid`) tem permissão de visualização
+ * da ficha completa de `membro` dentro da sessão:
+ * - Mestre sempre pode inspecionar fichas vinculadas à sua mesa.
+ * - Colegas da mesa só podem ver se o dono habilitou `'grupo'` ou incluiu o UID em `'selecionados'`.
+ * (A segurança real no servidor é garantida por `characters/{id}.sharedWithUids` em `firestore.rules`.)
+ */
+export function podeVerFichaDoMembro(
+  membro: Pick<MembroSessao, 'uid' | 'characterId' | 'visibilidadeFicha' | 'autorizadosVerFichaUids'>,
+  usuarioUid: string | null | undefined,
+  mestreUid: string | null | undefined
+): boolean {
+  const viewer = typeof usuarioUid === 'string' ? usuarioUid.trim() : '';
+  if (!viewer || !membro.characterId?.trim()) return false;
+  if (membro.uid === viewer) return false;
+  if (mestreUid && viewer === mestreUid.trim()) return true;
+
+  const visibilidade = normalizarVisibilidadeFicha(membro.visibilidadeFicha);
+  if (visibilidade === 'grupo') return true;
+  if (visibilidade === 'selecionados') {
+    return Array.isArray(membro.autorizadosVerFichaUids) &&
+      membro.autorizadosVerFichaUids.includes(viewer);
+  }
+  return false;
+}
+
+/**
+ * Tempo máximo (2h15m — superior à trava de inatividade de 2h) para considerar
+ * uma presença `online: true` como ativa sem exigir heartbeats periódicos.
+ */
+export const TIMEOUT_PRESENCA_OBSOLETA_MS = (2 * 60 + 15) * 60 * 1000;
+
+/**
+ * Determina se um membro deve ser exibido como efetivamente online na mesa,
+ * protegendo contra encerramentos abruptos (queda de energia/fechamento forçado)
+ * sem gastar nenhuma escrita extra no Firestore.
+ */
+export function ehMembroOnlineEfetivo(
+  membro: Pick<MembroSessao, 'online' | 'atualizadoEm'>,
+  agora: number = Date.now(),
+  limiteMs: number = TIMEOUT_PRESENCA_OBSOLETA_MS
+): boolean {
+  if (!membro || !membro.online) return false;
+  if (!Number.isFinite(membro.atualizadoEm) || membro.atualizadoEm <= 0) return true;
+  return agora - membro.atualizadoEm <= limiteMs;
+}
+
+/**
+ * Conta quantas rolagens recentes ainda não foram visualizadas pelo usuário no Log (100% local,
+ * zero custo no Firestore). Ignora rolagens criadas pelo próprio usuário e histórico anterior
+ * ao `ultimoTimestampVisto`.
+ */
+export function contarRolagensNaoLidas(
+  rolagens: RolagemSessao[],
+  ultimoTimestampVisto: number,
+  usuarioUid?: string | null
+): number {
+  if (!Array.isArray(rolagens) || rolagens.length === 0) return 0;
+  const corte =
+    typeof ultimoTimestampVisto === 'number' && Number.isFinite(ultimoTimestampVisto)
+      ? ultimoTimestampVisto
+      : 0;
+  const uidProprio = typeof usuarioUid === 'string' ? usuarioUid.trim() : '';
+
+  let count = 0;
+  for (const r of rolagens) {
+    if (!r || typeof r.criadoEm !== 'number') continue;
+    if (r.criadoEm <= corte) continue;
+    if (uidProprio && r.autorUid === uidProprio) continue;
+    count += 1;
+  }
+  return count;
 }
 
 export interface RolagemSessao {
@@ -171,8 +273,12 @@ export function normalizarMesaCampanha(
   const agora = Date.now();
   const criadaEm = normalizarTimestamp(dados.criadaEm, agora);
   const atualizadaEm = normalizarTimestamp(dados.atualizadaEm, criadaEm);
+  const ultimaSessaoEm =
+    dados.ultimaSessaoEm !== undefined && dados.ultimaSessaoEm !== null
+      ? normalizarTimestamp(dados.ultimaSessaoEm, 0)
+      : 0;
 
-  return {
+  const mesa: MesaCampanha = {
     id: normalizarTexto(dados.id, fallbackId),
     nome: normalizarTexto(dados.nome, 'Mesa sem nome'),
     codigoConvite: normalizarCodigoConvite(dados.codigoConvite),
@@ -183,6 +289,68 @@ export function normalizarMesaCampanha(
     criadaEm,
     atualizadaEm,
   };
+
+  if (ultimaSessaoEm > 0) {
+    mesa.ultimaSessaoEm = ultimaSessaoEm;
+  }
+
+  return mesa;
+}
+
+function normalizarTipoAjusteMestre(valor: unknown): TipoAjusteMestre {
+  if (
+    valor === 'pv' ||
+    valor === 'pm' ||
+    valor === 'pe' ||
+    valor === 'recursos' ||
+    valor === 'condicoes'
+  ) {
+    return valor;
+  }
+  return 'pv';
+}
+
+function normalizarAjusteMestre(valor: unknown): AjusteMestreMembro | undefined {
+  if (!valor || typeof valor !== 'object' || Array.isArray(valor)) {
+    return undefined;
+  }
+  const raw = valor as Record<string, unknown>;
+  const id = normalizarTexto(raw.id, '').slice(0, 64);
+  if (!id) return undefined;
+
+  const tipo: TipoAjusteMestre = normalizarTipoAjusteMestre(raw.tipo);
+  const criadoEm = normalizarTimestamp(raw.criadoEm, 0);
+  if (criadoEm <= 0) return undefined;
+
+  const ajuste: AjusteMestreMembro = {
+    id,
+    tipo,
+    criadoEm,
+  };
+
+  if (raw.deltaPv !== undefined && raw.deltaPv !== null && Number.isFinite(Number(raw.deltaPv))) {
+    ajuste.deltaPv = Math.trunc(Number(raw.deltaPv));
+  }
+  if (raw.deltaPm !== undefined && raw.deltaPm !== null && Number.isFinite(Number(raw.deltaPm))) {
+    ajuste.deltaPm = Math.trunc(Number(raw.deltaPm));
+  }
+  if (raw.deltaPe !== undefined && raw.deltaPe !== null && Number.isFinite(Number(raw.deltaPe))) {
+    ajuste.deltaPe = Math.trunc(Number(raw.deltaPe));
+  }
+  if (raw.pvAtual !== undefined && raw.pvAtual !== null && Number.isFinite(Number(raw.pvAtual))) {
+    ajuste.pvAtual = Math.trunc(Number(raw.pvAtual));
+  }
+  if (raw.pmAtual !== undefined && raw.pmAtual !== null && Number.isFinite(Number(raw.pmAtual))) {
+    ajuste.pmAtual = Math.trunc(Number(raw.pmAtual));
+  }
+  if (raw.peAtual !== undefined && raw.peAtual !== null && Number.isFinite(Number(raw.peAtual))) {
+    ajuste.peAtual = Math.trunc(Number(raw.peAtual));
+  }
+  if (Array.isArray(raw.condicoes)) {
+    ajuste.condicoes = normalizarListaStringsUnicas(raw.condicoes).slice(0, 30);
+  }
+
+  return ajuste;
 }
 
 export function normalizarMembroSessao(
@@ -191,8 +359,9 @@ export function normalizarMembroSessao(
 ): MembroSessao {
   const dados = raw && typeof raw === 'object' ? raw : {};
   const agora = Date.now();
+  const ajusteMestre = normalizarAjusteMestre(dados.ajusteMestre);
 
-  return {
+  const normalizado: MembroSessao = {
     uid: normalizarTexto(dados.uid, fallbackUid),
     jogadorNome: normalizarTexto(dados.jogadorNome, 'Jogador'),
     characterId: normalizarTexto(dados.characterId, ''),
@@ -212,6 +381,20 @@ export function normalizarMembroSessao(
     online: Boolean(dados.online),
     atualizadoEm: normalizarTimestamp(dados.atualizadoEm, agora),
   };
+
+  if (ajusteMestre) {
+    normalizado.ajusteMestre = ajusteMestre;
+  }
+  if (dados.visibilidadeFicha !== undefined) {
+    normalizado.visibilidadeFicha = normalizarVisibilidadeFicha(dados.visibilidadeFicha);
+  }
+  if (Array.isArray(dados.autorizadosVerFichaUids)) {
+    normalizado.autorizadosVerFichaUids = normalizarListaStringsUnicas(
+      dados.autorizadosVerFichaUids
+    ).slice(0, 50);
+  }
+
+  return normalizado;
 }
 
 function normalizarDadosRolados(valor: unknown): DadoRolado[] {
@@ -333,7 +516,7 @@ export function extrairResumoMembroDaFicha(
     reflexos: calcularResistencia(ficha, 'reflexos'),
     vontade: calcularResistencia(ficha, 'vontade'),
     percepcao: calcularPercepcaoDaFicha(ficha),
-    condicoes: opcoes?.condicoes ?? [],
+    condicoes: opcoes?.condicoes ?? ficha.condicoes ?? [],
     online: opcoes?.online ?? true,
     atualizadoEm: opcoes?.atualizadoEm ?? Date.now(),
   });

@@ -179,6 +179,9 @@ export interface FichaPersonagem {
   // Buffs e Efeitos Temporários (Atributos, Resistências e PV Temporário)
   buffsTemporarios?: BuffsTemporarios;
 
+  // Condições de combate ativas (ex: Abalado, Caído, Desprevenido) — sincronizadas na mesa online
+  condicoes?: string[];
+
   // Compartilhamento entre jogadores
   compartilhadaCom?: { uid: string; email?: string; username?: string; compartilhadoEm?: number }[];
   sharedWithUids?: string[];
@@ -888,6 +891,25 @@ export function aplicarClasseNaFicha(
   };
 }
 
+export function obterCondicoesFicha(ficha: Pick<FichaPersonagem, 'condicoes'> | null | undefined): string[] {
+  return normalizarCondicoesFicha(ficha?.condicoes) ?? [];
+}
+
+function normalizarCondicoesFicha(valor: unknown): string[] | undefined {
+  if (!Array.isArray(valor) || valor.length === 0) return undefined;
+  const vistos = new Set<string>();
+  const resultado: string[] = [];
+  for (const item of valor) {
+    if (resultado.length >= 30) break;
+    if (typeof item !== 'string') continue;
+    const limpo = item.trim().slice(0, 60);
+    if (!limpo || vistos.has(limpo)) continue;
+    vistos.add(limpo);
+    resultado.push(limpo);
+  }
+  return resultado.length > 0 ? resultado : undefined;
+}
+
 export function normalizarFicha(ficha: FichaPersonagem): FichaPersonagem {
   const classesNormalizadas = obterClassesFicha(ficha);
   const nivelCalculado = calcularNivelTotal(classesNormalizadas);
@@ -961,6 +983,7 @@ export function normalizarFicha(ficha: FichaPersonagem): FichaPersonagem {
     ordemAbas: Array.isArray(ficha.ordemAbas) ? ficha.ordemAbas : undefined,
     abasOcultas: Array.isArray(ficha.abasOcultas) ? (ficha.abasOcultas as string[]) : [],
     buffsTemporarios: ficha.buffsTemporarios || undefined,
+    condicoes: normalizarCondicoesFicha(ficha.condicoes),
     compartilhadaCom: Array.isArray(ficha.compartilhadaCom) ? ficha.compartilhadaCom : undefined,
     sharedWithUids: sharedWithUidsLimpos,
     isCompartilhadaComigo: !!ficha.isCompartilhadaComigo,

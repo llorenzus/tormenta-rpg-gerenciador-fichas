@@ -10,13 +10,18 @@ import {
   obterPvMaxEfetivo,
 } from '../src/models/ficha';
 import {
+  TIMEOUT_PRESENCA_OBSOLETA_MS,
+  contarRolagensNaoLidas,
+  ehMembroOnlineEfetivo,
   extrairResumoMembroDaFicha,
   gerarCodigoConvite,
   normalizarCodigoConvite,
   normalizarMesaCampanha,
   normalizarMembroSessao,
   normalizarRolagemSessao,
+  podeVerFichaDoMembro,
 } from '../src/models/sessao';
+import { buscarRegraCondicao } from '../src/data/regras';
 import { MAX_DADOS_POR_ROLAGEM } from '../src/utils/diceRoller';
 
 function criarFichaExemplo(): FichaPersonagem {
@@ -90,8 +95,9 @@ describe('sessao.ts - Modelos e Normalizadores da Sessão Online', () => {
     assert.strictEqual(mesa.criadaEm, 1700000000000);
     assert.strictEqual(mesa.atualizadaEm, 1700000100500);
 
-    const mesaAoVivo = normalizarMesaCampanha({ id: 'm2', status: 'ao_vivo' });
+    const mesaAoVivo = normalizarMesaCampanha({ id: 'm2', status: 'ao_vivo', ultimaSessaoEm: 1700000900000 });
     assert.strictEqual(mesaAoVivo.status, 'ao_vivo');
+    assert.strictEqual(mesaAoVivo.ultimaSessaoEm, 1700000900000);
 
     const mesaNula = normalizarMesaCampanha(null, 'm-null');
     assert.strictEqual(mesaNula.id, 'm-null');
@@ -244,5 +250,158 @@ describe('sessao.ts - Modelos e Normalizadores da Sessão Online', () => {
     const codigo = gerarCodigoConvite(6);
     assert.strictEqual(codigo.length, 6);
     assert.match(codigo, /^[A-HJ-NP-Z2-9]{6}$/);
+  });
+
+  it('extrairResumoMembroDaFicha deve espelhar ficha.condicoes automaticamente quando opcoes.condicoes não for passado', () => {
+    const ficha = criarFichaExemplo();
+    ficha.condicoes = ['Abalado', 'Caído'];
+
+    const resumo = extrairResumoMembroDaFicha(ficha, 'uid-lucas', 'Lucas');
+    assert.deepStrictEqual(resumo.condicoes, ['Abalado', 'Caído']);
+  });
+
+  it('normalizarMembroSessao deve preservar ajusteMestre válido e ehMembroOnlineEfetivo deve detectar presença obsoleta', () => {
+    const agora = 1_700_000_000_000;
+    const membro = normalizarMembroSessao(
+      {
+        uid: 'u1',
+        online: true,
+        atualizadoEm: agora,
+        ajusteMestre: {
+          id: 'mestre-pv-1',
+          tipo: 'pv',
+          deltaPv: -7,
+          pvAtual: 23,
+          criadoEm: agora,
+        },
+      },
+      'u1'
+    );
+
+    assert.deepStrictEqual(membro.ajusteMestre, {
+      id: 'mestre-pv-1',
+      tipo: 'pv',
+      deltaPv: -7,
+      pvAtual: 23,
+      criadoEm: agora,
+    });
+
+    assert.strictEqual(ehMembroOnlineEfetivo(membro, agora + 60_000), true);
+    assert.strictEqual(
+      ehMembroOnlineEfetivo(membro, agora + TIMEOUT_PRESENCA_OBSOLETA_MS + 1),
+      false
+    );
+    assert.strictEqual(ehMembroOnlineEfetivo({ ...membro, online: false }, agora), false);
+  });
+
+  it('podeVerFichaDoMembro deve respeitar padrão Apenas Mestre e modos selecionados/grupo', () => {
+    const base = {
+      uid: 'uid-dono',
+      characterId: 'char-1',
+    };
+
+    // Padrão (sem visibilidadeFicha definida): apenas o Mestre vê
+    assert.strictEqual(podeVerFichaDoMembro(base, 'uid-mestre', 'uid-mestre'), true);
+    assert.strictEqual(podeVerFichaDoMembro(base, 'uid-colega-1', 'uid-mestre'), false);
+    assert.strictEqual(podeVerFichaDoMembro(base, 'uid-dono', 'uid-mestre'), false);
+
+    // Selecionados: Mestre + apenas colegas autorizados
+    const selecionados = {
+      ...base,
+      visibilidadeFicha: 'selecionados' as const,
+      autorizadosVerFichaUids: ['uid-colega-1'],
+    };
+    assert.strictEqual(podeVerFichaDoMembro(selecionados, 'uid-mestre', 'uid-mestre'), true);
+    assert.strictEqual(podeVerFichaDoMembro(selecionados, 'uid-colega-1', 'uid-mestre'), true);
+    assert.strictEqual(podeVerFichaDoMembro(selecionados, 'uid-colega-2', 'uid-mestre'), false);
+
+    // Grupo: todos os colegas da mesa veem
+    const grupo = {
+      ...base,
+      visibilidadeFicha: 'grupo' as const,
+    };
+    assert.strictEqual(podeVerFichaDoMembro(grupo, 'uid-colega-2', 'uid-mestre'), true);
+  });
+
+  it('normalizarMembroSessao deve preservar ajusteMestre para PM e PE', () => {
+    const agora = 1_700_000_000_000;
+    const membroPm = normalizarMembroSessao(
+      {
+        uid: 'u1',
+        ajusteMestre: {
+          id: 'mestre-pm-1',
+          tipo: 'pm',
+          deltaPm: -3,
+          pmAtual: 7,
+          criadoEm: agora,
+        },
+      },
+      'u1'
+    );
+    assert.deepStrictEqual(membroPm.ajusteMestre, {
+      id: 'mestre-pm-1',
+      tipo: 'pm',
+      deltaPm: -3,
+      pmAtual: 7,
+      criadoEm: agora,
+    });
+
+    const membroPe = normalizarMembroSessao(
+      {
+        uid: 'u1',
+        ajusteMestre: {
+          id: 'mestre-pe-1',
+          tipo: 'pe',
+          deltaPe: 1,
+          peAtual: 4,
+          criadoEm: agora,
+        },
+      },
+      'u1'
+    );
+    assert.deepStrictEqual(membroPe.ajusteMestre, {
+      id: 'mestre-pe-1',
+      tipo: 'pe',
+      deltaPe: 1,
+      peAtual: 4,
+      criadoEm: agora,
+    });
+  });
+
+  it('contarRolagensNaoLidas deve ignorar rolagens próprias e anteriores ao marco local', () => {
+    const baseRoll = {
+      autorNome: 'Alguém',
+      personagemNome: 'Herói',
+      origem: 'Teste',
+      formula: '1d20',
+      dados: [{ lados: 20, resultado: 10, sinal: 1 as const }],
+      modificador: 0,
+      total: 10,
+      critico: false,
+      falhaCritica: false,
+      secreta: false,
+    };
+
+    const rolagens = [
+      { ...baseRoll, id: 'r1', autorUid: 'uid-outro', criadoEm: 1000 }, // antiga
+      { ...baseRoll, id: 'r2', autorUid: 'uid-eu', criadoEm: 1500 }, // própria
+      { ...baseRoll, id: 'r3', autorUid: 'uid-outro', criadoEm: 2000 }, // nova de colega
+      { ...baseRoll, id: 'r4', autorUid: 'uid-mestre', criadoEm: 2500 }, // nova do mestre
+    ];
+
+    assert.strictEqual(contarRolagensNaoLidas(rolagens, 1000, 'uid-eu'), 2);
+    assert.strictEqual(contarRolagensNaoLidas(rolagens, 2500, 'uid-eu'), 0);
+    assert.strictEqual(contarRolagensNaoLidas(rolagens, 1000, null), 3);
+  });
+
+  it('buscarRegraCondicao deve localizar regras oficiais ignorando acento/caixa e retornar null para personalizadas', () => {
+    const abalado = buscarRegraCondicao('abalado');
+    assert.ok(abalado && abalado.nome.toLowerCase() === 'abalado' && abalado.descricao.length > 10);
+
+    const caido = buscarRegraCondicao('Caido');
+    assert.ok(caido && caido.descricao.length > 10);
+
+    assert.strictEqual(buscarRegraCondicao('Maldição Inventada da Campanha'), null);
+    assert.strictEqual(buscarRegraCondicao(''), null);
   });
 });

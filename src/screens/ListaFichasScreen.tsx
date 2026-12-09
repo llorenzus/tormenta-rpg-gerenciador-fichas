@@ -19,24 +19,40 @@ import {
   FichaPersonagem,
   formatarModificador,
 } from '../models/ficha';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { COLORS } from '../theme/colors';
 import { ModalSobre } from '../components/ModalSobre';
+import { ModalGerenciarMesa } from '../components/ModalGerenciarMesa';
 import { BannerSessaoAtivaHome } from '../components/BannerSessaoAtiva';
 import { MesaCampanha } from '../models/sessao';
-import { EstadoConexaoSessao } from '../services/sessaoAtivaManager';
+import {
+  EstadoConexaoSessao,
+  carregarMapaUltimaFichaPorSessao,
+  removerUltimaFichaDaSessao,
+} from '../services/sessaoAtivaManager';
 import {
   alterarStatusSessao,
   criarMesaCampanha,
   listarMinhasMesas,
 } from '../services/sessionService';
+import { copiarOuCompartilharCodigoMesa } from '../utils/copiarCodigoMesa';
 import { abrirCompendioEmJanelaSeparada } from '../utils/janelaCompendio';
 import { User } from 'firebase/auth';
 
-export type AbaHomeKey = 'meus' | 'compartilhados' | 'mesas';
+function formatarDataCurtaMesa(timestamp?: number): string {
+  if (!timestamp || !Number.isFinite(timestamp) || timestamp <= 0) return '';
+  const data = new Date(timestamp);
+  const dd = String(data.getDate()).padStart(2, '0');
+  const mm = String(data.getMonth() + 1).padStart(2, '0');
+  const hh = String(data.getHours()).padStart(2, '0');
+  const min = String(data.getMinutes()).padStart(2, '0');
+  return `${dd}/${mm} ${hh}:${min}`;
+}
+
+export type AbaHomeKey = 'meus' | 'mesas';
 
 interface Props {
   fichas: FichaPersonagem[];
-  fichasCompartilhadas?: FichaPersonagem[];
   usuarioAtual?: User | null;
   abaInicial?: AbaHomeKey;
   mesaAtiva?: MesaCampanha | null;
@@ -50,6 +66,11 @@ interface Props {
   ) => Promise<MesaCampanha>;
   onIniciarMesaMestre?: (mesa: MesaCampanha) => Promise<void>;
   onObterUltimaFichaSalva?: (sessionId: string) => Promise<string | null>;
+  onMesaRemovidaDefinitivamente?: (
+    mesa: MesaCampanha,
+    motivo: 'excluida' | 'saiu',
+    mesasRestantes: MesaCampanha[]
+  ) => void;
   onAbrirConta?: () => void;
   onCriarNova: () => void;
   onImportarFicha: () => void;
@@ -61,7 +82,6 @@ interface Props {
 
 export const ListaFichasScreen: React.FC<Props> = ({
   fichas,
-  fichasCompartilhadas = [],
   usuarioAtual,
   abaInicial = 'meus',
   mesaAtiva = null,
@@ -72,6 +92,7 @@ export const ListaFichasScreen: React.FC<Props> = ({
   onEntrarMesaPorCodigo,
   onIniciarMesaMestre,
   onObterUltimaFichaSalva,
+  onMesaRemovidaDefinitivamente,
   onAbrirConta,
   onCriarNova,
   onImportarFicha,
@@ -85,7 +106,6 @@ export const ListaFichasScreen: React.FC<Props> = ({
   const numColumns = width >= 1200 ? 3 : width >= 800 ? 2 : 1;
 
   const [abaAtiva, setAbaAtiva] = useState<AbaHomeKey>(abaInicial);
-  const [filtroCompartilhados, setFiltroCompartilhados] = useState('');
   const [fichaParaExcluir, setFichaParaExcluir] = useState<FichaPersonagem | null>(null);
   const [sobreVisivel, setSobreVisivel] = useState(false);
   const [menuMobileAberto, setMenuMobileAberto] = useState(false);
@@ -110,6 +130,9 @@ export const ListaFichasScreen: React.FC<Props> = ({
   // Modal Rápido de Seleção de Personagem (1ª entrada ou troca de ficha na campanha)
   const [mesaParaSelecionarFicha, setMesaParaSelecionarFicha] = useState<MesaCampanha | null>(null);
   const [ultimaFichaMesaSelecionadaId, setUltimaFichaMesaSelecionadaId] = useState<string | null>(null);
+  const [mapaUltimaFichaPorMesa, setMapaUltimaFichaPorMesa] = useState<Record<string, string>>({});
+  const [mesaParaGerenciar, setMesaParaGerenciar] = useState<MesaCampanha | null>(null);
+  const [codigoCopiadoMesaId, setCodigoCopiadoMesaId] = useState<string | null>(null);
 
   useEffect(() => {
     setAbaAtiva(abaInicial);
@@ -124,8 +147,12 @@ export const ListaFichasScreen: React.FC<Props> = ({
     setCarregandoMesas(true);
     setErroMesas(null);
     try {
-      const lista = await listarMinhasMesas(usuarioAtual.uid);
+      const [lista, mapaUltimas] = await Promise.all([
+        listarMinhasMesas(usuarioAtual.uid),
+        carregarMapaUltimaFichaPorSessao(AsyncStorage),
+      ]);
       setMinhasMesas(lista);
+      setMapaUltimaFichaPorMesa(mapaUltimas);
     } catch (err: any) {
       setErroMesas(err?.message || 'Não foi possível carregar suas mesas online.');
     } finally {
@@ -204,7 +231,12 @@ export const ListaFichasScreen: React.FC<Props> = ({
           await onEntrarMesa(mesa, null);
         }
       } catch (err: any) {
-        Alert.alert('Erro na Mesa', err?.message || 'Não foi possível abrir a mesa.');
+        const msg = err?.message || 'Não foi possível abrir a mesa.';
+        if (Platform.OS === 'web' && typeof window !== 'undefined' && typeof window.alert === 'function') {
+          window.alert(`Erro na Mesa\n\n${msg}`);
+        } else {
+          Alert.alert('Erro na Mesa', msg);
+        }
       } finally {
         setAcaoMesaEmAndamento(false);
       }
@@ -251,6 +283,16 @@ export const ListaFichasScreen: React.FC<Props> = ({
     }
   };
 
+  const handleCopiarCodigoMesaCard = async (mesa: MesaCampanha) => {
+    const res = await copiarOuCompartilharCodigoMesa(mesa.codigoConvite, mesa.nome);
+    if (res === 'copiado') {
+      setCodigoCopiadoMesaId(mesa.id);
+      setTimeout(() => {
+        setCodigoCopiadoMesaId((atual) => (atual === mesa.id ? null : atual));
+      }, 1800);
+    }
+  };
+
   const handlePausarMesaCard = async (mesa: MesaCampanha) => {
     if (!usuarioAtual?.uid || mesa.mestreUid !== usuarioAtual.uid) return;
     setAcaoMesaEmAndamento(true);
@@ -265,24 +307,6 @@ export const ListaFichasScreen: React.FC<Props> = ({
       setAcaoMesaEmAndamento(false);
     }
   };
-
-  // Filtro exclusivo para a aba de personagens compartilhados
-  const listaCompartilhadosFiltrada = React.useMemo(() => {
-    const termo = filtroCompartilhados.trim().toLowerCase();
-    if (!termo) return fichasCompartilhadas;
-    return fichasCompartilhadas.filter((f) => {
-      const nome = (f.nomePersonagem || '').toLowerCase();
-      const dono = (f.donoNome || '').toLowerCase();
-      const jogador = (f.jogador || '').toLowerCase();
-      const campanha = (f.campanha || '').toLowerCase();
-      return (
-        nome.includes(termo) ||
-        dono.includes(termo) ||
-        jogador.includes(termo) ||
-        campanha.includes(termo)
-      );
-    });
-  }, [fichasCompartilhadas, filtroCompartilhados]);
 
   const confirmarExclusao = (ficha: FichaPersonagem) => {
     setFichaParaExcluir(ficha);
@@ -411,7 +435,7 @@ export const ListaFichasScreen: React.FC<Props> = ({
         </View>
       </View>
 
-      {/* Abas: Meus Personagens | Compartilhados | Mesas Online */}
+      {/* Abas: Meus Personagens | Mesas Online */}
       <View style={[styles.tabsBarWrap, isDesktop && styles.tabsBarWrapDesktop]}>
         <ScrollView
           horizontal
@@ -429,16 +453,6 @@ export const ListaFichasScreen: React.FC<Props> = ({
           </TouchableOpacity>
 
           <TouchableOpacity
-            style={[styles.mainTabBtn, abaAtiva === 'compartilhados' && styles.mainTabBtnActive]}
-            onPress={() => setAbaAtiva('compartilhados')}
-            activeOpacity={0.8}
-          >
-            <Text style={[styles.mainTabText, abaAtiva === 'compartilhados' && styles.mainTabTextActive]}>
-              👥 {isDesktop ? 'Personagens Compartilhados' : 'Compartilhados'} ({fichasCompartilhadas.length})
-            </Text>
-          </TouchableOpacity>
-
-          <TouchableOpacity
             style={[styles.mainTabBtn, abaAtiva === 'mesas' && styles.mainTabBtnActive]}
             onPress={() => setAbaAtiva('mesas')}
             activeOpacity={0.8}
@@ -449,35 +463,6 @@ export const ListaFichasScreen: React.FC<Props> = ({
           </TouchableOpacity>
         </ScrollView>
       </View>
-
-      {/* Barra de Busca e Filtro (Exclusiva para a aba de Personagens Compartilhados) */}
-      {abaAtiva === 'compartilhados' && fichasCompartilhadas.length > 0 && (
-        <View style={[styles.filterBarWrap, isDesktop && styles.filterBarWrapDesktop]}>
-          <View style={[styles.filterBarContent, isDesktop && styles.desktopMaxWidth]}>
-            <View style={styles.filterInputRow}>
-              <Text style={styles.filterIcon}>🔍</Text>
-              <TextInput
-                style={styles.filterInput}
-                value={filtroCompartilhados}
-                onChangeText={setFiltroCompartilhados}
-                placeholder="Filtrar por nome de personagem, jogador ou campanha..."
-                placeholderTextColor={COLORS.textSecondary}
-                autoCapitalize="none"
-                autoCorrect={false}
-              />
-              {filtroCompartilhados.length > 0 && (
-                <TouchableOpacity
-                  onPress={() => setFiltroCompartilhados('')}
-                  style={styles.filterClearBtn}
-                  hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-                >
-                  <Text style={styles.filterClearBtnText}>✕</Text>
-                </TouchableOpacity>
-              )}
-            </View>
-          </View>
-        </View>
-      )}
 
       {abaAtiva === 'mesas' ? (
         !usuarioAtual ? (
@@ -624,9 +609,46 @@ export const ListaFichasScreen: React.FC<Props> = ({
                         <Text style={styles.mesaNomeCard} numberOfLines={1}>
                           {mesa.nome}
                         </Text>
-                        <Text style={styles.mesaMetaCard} numberOfLines={1}>
-                          Mestre: {mesa.mestreNome} • Código: {mesa.codigoConvite}
-                        </Text>
+
+                        <View style={styles.mesaMetaDetailsRow}>
+                          <Text style={styles.mesaMetaCard} numberOfLines={1}>
+                            Mestre: {mesa.mestreNome} • 👥 {mesa.participantesUids.length}{' '}
+                            {mesa.participantesUids.length === 1 ? 'jogador' : 'jogadores'}
+                          </Text>
+                        </View>
+
+                        <View style={styles.mesaSubMetaRow}>
+                          <Text style={styles.mesaSubMetaText} numberOfLines={1}>
+                            {mesa.ultimaSessaoEm
+                              ? `🕒 Última sessão: ${formatarDataCurtaMesa(mesa.ultimaSessaoEm)}`
+                              : `🗓️ Criada em ${formatarDataCurtaMesa(mesa.criadaEm)}`}
+                            {!ehMestre && mapaUltimaFichaPorMesa[mesa.id]
+                              ? (() => {
+                                  const fVinc = fichas.find(
+                                    (f) => f.id === mapaUltimaFichaPorMesa[mesa.id]
+                                  );
+                                  return fVinc
+                                    ? ` • 🛡️ ${fVinc.nomePersonagem || 'Sem Nome'}`
+                                    : '';
+                                })()
+                              : ''}
+                          </Text>
+
+                          {mesa.codigoConvite ? (
+                            <TouchableOpacity
+                              style={styles.mesaCodeQuickBtn}
+                              onPress={() => handleCopiarCodigoMesaCard(mesa)}
+                              activeOpacity={0.8}
+                              accessibilityLabel={`Copiar código ${mesa.codigoConvite}`}
+                            >
+                              <Text style={styles.mesaCodeQuickBtnText}>
+                                {codigoCopiadoMesaId === mesa.id
+                                  ? '✓ Copiado'
+                                  : `📋 ${mesa.codigoConvite}`}
+                              </Text>
+                            </TouchableOpacity>
+                          ) : null}
+                        </View>
                       </View>
 
                       <View style={styles.mesaActionsRow}>
@@ -673,6 +695,20 @@ export const ListaFichasScreen: React.FC<Props> = ({
                             <Text style={styles.btnSecundarioMesaText}>🔄 Trocar Ficha</Text>
                           </TouchableOpacity>
                         )}
+
+                        <TouchableOpacity
+                          style={styles.btnGerenciarMesa}
+                          onPress={() => setMesaParaGerenciar(mesa)}
+                          disabled={acaoMesaEmAndamento}
+                          activeOpacity={0.8}
+                          accessibilityLabel={
+                            ehMestre ? `Gerenciar mesa ${mesa.nome}` : `Opções da mesa ${mesa.nome}`
+                          }
+                        >
+                          <Text style={styles.btnGerenciarMesaText}>
+                            {ehMestre ? '⚙️ Gerenciar' : '⚙️ Opções'}
+                          </Text>
+                        </TouchableOpacity>
                       </View>
                     </View>
                   );
@@ -717,50 +753,16 @@ export const ListaFichasScreen: React.FC<Props> = ({
             </View>
           </View>
         </View>
-      ) : abaAtiva === 'compartilhados' && fichasCompartilhadas.length === 0 ? (
-        <View style={styles.emptyWrap}>
-          <View style={[styles.emptyCard, isDesktop && styles.emptyCardDesktop]}>
-            <Text style={styles.emptyTitle}>Nenhum personagem compartilhado</Text>
-            <Text style={styles.emptyDesc}>
-              Personagens compartilhados por outros jogadores aparecerão aqui para você acompanhar em tempo real.
-            </Text>
-            <View style={styles.infoBoxShared}>
-              <Text style={styles.infoBoxSharedText}>
-                💡 Para receber acesso, peça para o dono da ficha clicar no botão "👥 Compartilhar" dentro da ficha dele e informar seu username (
-                <Text style={styles.negrito}>
-                  {usuarioAtual?.displayName || usuarioAtual?.email?.split('@')[0] || 'seu usuário'}
-                </Text>
-                ) ou seu e-mail.
-              </Text>
-            </View>
-          </View>
-        </View>
-      ) : abaAtiva === 'compartilhados' && listaCompartilhadosFiltrada.length === 0 ? (
-        <View style={styles.emptyWrap}>
-          <View style={[styles.emptyCard, isDesktop && styles.emptyCardDesktop]}>
-            <Text style={styles.emptyTitle}>Nenhum personagem encontrado</Text>
-            <Text style={styles.emptyDesc}>
-              Nenhum personagem compartilhado corresponde à busca "{filtroCompartilhados}".
-            </Text>
-            <TouchableOpacity
-              style={styles.btnLimparFiltro}
-              onPress={() => setFiltroCompartilhados('')}
-            >
-              <Text style={styles.btnLimparFiltroText}>Limpar Filtro</Text>
-            </TouchableOpacity>
-          </View>
-        </View>
       ) : (
         <FlatList
           key={`lista-fichas-grid-${numColumns}-${abaAtiva}`}
-          data={abaAtiva === 'meus' ? fichas : listaCompartilhadosFiltrada}
+          data={fichas}
           keyExtractor={(item) => item.id}
           numColumns={numColumns}
           columnWrapperStyle={numColumns > 1 ? styles.gridRow : undefined}
           contentContainerStyle={[styles.listContent, isDesktop && styles.listContentDesktop]}
           renderItem={({ item }) => {
             const ca = calcularCaTotal(item);
-            const isCompartilhada = abaAtiva === 'compartilhados' || !!item.isCompartilhadaComigo;
             const subtitulo = [
               item.raca?.trim(),
               item.classe?.trim(),
@@ -774,32 +776,10 @@ export const ListaFichasScreen: React.FC<Props> = ({
                 style={[
                   styles.fichaCard,
                   numColumns > 1 && styles.fichaCardGrid,
-                  isCompartilhada && styles.fichaCardShared,
                 ]}
                 onPress={() => onAbrirFicha(item)}
                 activeOpacity={0.85}
               >
-                {/* Badges de compartilhamento, dono e campanha */}
-                {isCompartilhada && (
-                  <View style={styles.sharedBadgesRow}>
-                    <View style={styles.badgeReadOnly}>
-                      <Text style={styles.badgeReadOnlyText}>👁️ Apenas Leitura</Text>
-                    </View>
-                    <View style={styles.badgeOwner}>
-                      <Text style={styles.badgeOwnerText} numberOfLines={1}>
-                        👤 Dono: {item.donoNome || item.jogador || 'Outro Jogador'}
-                      </Text>
-                    </View>
-                    {item.campanha ? (
-                      <View style={styles.badgeCampanha}>
-                        <Text style={styles.badgeCampanhaText} numberOfLines={1}>
-                          🎲 {item.campanha}
-                        </Text>
-                      </View>
-                    ) : null}
-                  </View>
-                )}
-
                 <View style={styles.fichaCardTop}>
                   <View style={styles.fichaTitleCol}>
                     <Text style={styles.fichaNome} numberOfLines={1}>
@@ -817,18 +797,12 @@ export const ListaFichasScreen: React.FC<Props> = ({
                       <Text style={styles.btnExportText}>Exportar</Text>
                     </TouchableOpacity>
 
-                    {!isCompartilhada ? (
-                      <TouchableOpacity
-                        style={styles.btnDelete}
-                        onPress={() => confirmarExclusao(item)}
-                      >
-                        <Text style={styles.btnDeleteText}>Excluir</Text>
-                      </TouchableOpacity>
-                    ) : (
-                      <View style={styles.btnVer}>
-                        <Text style={styles.btnVerText}>Ver →</Text>
-                      </View>
-                    )}
+                    <TouchableOpacity
+                      style={styles.btnDelete}
+                      onPress={() => confirmarExclusao(item)}
+                    >
+                      <Text style={styles.btnDeleteText}>Excluir</Text>
+                    </TouchableOpacity>
                   </View>
                 </View>
 
@@ -860,9 +834,7 @@ export const ListaFichasScreen: React.FC<Props> = ({
                 {isDesktop && (
                   <View style={styles.desktopOpenHint}>
                     <Text style={styles.desktopOpenHintText}>
-                      {isCompartilhada
-                        ? 'Clique para visualizar a ficha em tempo real (somente leitura) →'
-                        : 'Clique para abrir e editar a ficha →'}
+                      Clique para abrir e editar a ficha →
                     </Text>
                   </View>
                 )}
@@ -1270,6 +1242,36 @@ export const ListaFichasScreen: React.FC<Props> = ({
           </View>
         </TouchableWithoutFeedback>
       </Modal>
+
+      {/* Modal de Gestão da Mesa (Mestre: renomear, novo código, expulsar, excluir; Jogador: sair da campanha) */}
+      {usuarioAtual?.uid && (
+        <ModalGerenciarMesa
+          mesa={mesaParaGerenciar}
+          usuarioUid={usuarioAtual.uid}
+          onFechar={() => setMesaParaGerenciar(null)}
+          onMesaAtualizada={(mesaAtualizada) => {
+            setMinhasMesas((prev) =>
+              prev.map((m) => (m.id === mesaAtualizada.id ? mesaAtualizada : m))
+            );
+            setMesaParaGerenciar(mesaAtualizada);
+          }}
+          onMesaRemovidaDaLista={(mesaId, motivo) => {
+            const mesaRemovida = minhasMesas.find((m) => m.id === mesaId) ?? mesaParaGerenciar;
+            const restantes = minhasMesas.filter((m) => m.id !== mesaId);
+            setMinhasMesas(restantes);
+            setMesaParaGerenciar(null);
+            removerUltimaFichaDaSessao(mesaId, AsyncStorage).catch(() => {});
+            setMapaUltimaFichaPorMesa((prev) => {
+              const copia = { ...prev };
+              delete copia[mesaId];
+              return copia;
+            });
+            if (mesaRemovida) {
+              onMesaRemovidaDefinitivamente?.(mesaRemovida, motivo, restantes);
+            }
+          }}
+        />
+      )}
 
       {/* Modal Sobre o Aplicativo & Isenção Legal */}
       <ModalSobre
@@ -2354,6 +2356,54 @@ const styles = StyleSheet.create({
   },
   menuItemTextHighlight: {
     color: '#1F1A17',
+  },
+  mesaMetaDetailsRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 8,
+  },
+  mesaSubMetaRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    flexWrap: 'wrap',
+    gap: 6,
+    marginTop: 4,
+  },
+  mesaSubMetaText: {
+    flex: 1,
+    minWidth: 140,
+    fontSize: 11.5,
+    color: COLORS.textSecondary,
+  },
+  mesaCodeQuickBtn: {
+    backgroundColor: COLORS.surfaceVariant,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    borderRadius: 6,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+  },
+  mesaCodeQuickBtnText: {
+    fontSize: 11.5,
+    fontWeight: '700',
+    color: COLORS.primaryDark,
+  },
+  btnGerenciarMesa: {
+    backgroundColor: COLORS.surfaceVariant,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    borderRadius: 7,
+    paddingHorizontal: 10,
+    paddingVertical: 8,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  btnGerenciarMesaText: {
+    fontSize: 12,
+    fontWeight: '700',
+    color: COLORS.text,
   },
 });
 

@@ -76,6 +76,37 @@ export const getCondicaoPorId = (id: string): CondicaoData | undefined => {
   return condicoes.find((c) => c.id === id);
 };
 
+function normalizarChaveCondicao(texto: string): string {
+  return (texto || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .trim()
+    .toLowerCase();
+}
+
+/**
+ * Busca a regra oficial de Tormenta RPG de uma condição pelo nome (ignorando caixa e acentos).
+ * Retorna `null` para condições personalizadas criadas pela mesa.
+ */
+export const buscarRegraCondicao = (
+  nomeCondicao: string | null | undefined
+): CondicaoData | null => {
+  if (!nomeCondicao || typeof nomeCondicao !== 'string') return null;
+  const alvo = normalizarChaveCondicao(nomeCondicao);
+  if (!alvo) return null;
+
+  const exata = condicoes.find((c) => normalizarChaveCondicao(c.nome) === alvo);
+  if (exata) return exata;
+
+  return (
+    condicoes.find(
+      (c) =>
+        normalizarChaveCondicao(c.id) === alvo ||
+        normalizarChaveCondicao(c.nome).startsWith(alvo)
+    ) ?? null
+  );
+};
+
 export const getRegraPorId = (id: string): RegraData | undefined => {
   return todasRegras.find((r) => r.id === id);
 };

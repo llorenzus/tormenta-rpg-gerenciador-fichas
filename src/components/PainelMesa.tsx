@@ -1,19 +1,33 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
+  Modal,
   Platform,
   ScrollView,
   StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
+  TouchableWithoutFeedback,
   View,
 } from 'react-native';
 import { User } from 'firebase/auth';
-import { FichaPersonagem, formatarModificador } from '../models/ficha';
-import { MesaCampanha, MembroSessao, RolagemSessao } from '../models/sessao';
+import { FichaPersonagem, formatarModificador, obterCondicoesFicha } from '../models/ficha';
+import {
+  MesaCampanha,
+  MembroSessao,
+  RolagemSessao,
+  VisibilidadeFichaSessao,
+  ehMembroOnlineEfetivo,
+  normalizarVisibilidadeFicha,
+  podeVerFichaDoMembro,
+} from '../models/sessao';
 import { EstadoConexaoSessao, PapelNaMesa } from '../services/sessaoAtivaManager';
 import { NovaRolagemSessaoInput } from '../services/sessionService';
 import { COLORS } from '../theme/colors';
+import { copiarOuCompartilharCodigoMesa } from '../utils/copiarCodigoMesa';
+import { ModalCondicoes } from './ModalCondicoes';
+import { ModalDetalheCondicao } from './ModalDetalheCondicao';
+import { ModalVisibilidadeFicha } from './ModalVisibilidadeFicha';
 import {
   MAX_DADOS_POR_ROLAGEM,
   ResultadoRolagem,
@@ -53,6 +67,16 @@ export interface PainelMesaProps {
   onSairDaSessao?: () => void;
   onRecolher?: () => void;
   onRegistrarAtividade?: () => void;
+  onAtualizarCondicoes?: (novasCondicoes: string[]) => void;
+  onAlterarVisibilidadeFicha?: (
+    visibilidade: VisibilidadeFichaSessao,
+    autorizadosUids: string[]
+  ) => Promise<void> | void;
+  onInspecionarFichaMembro?: (membro: MembroSessao) => void;
+  fichasDisponiveis?: FichaPersonagem[];
+  onTrocarFichaNaSessao?: (novaFicha: FichaPersonagem) => Promise<void> | void;
+  rolagensNaoLidas?: number;
+  onVisualizarLog?: () => void;
 }
 
 function formatarHoraCurta(timestamp: number): string {
@@ -101,6 +125,13 @@ export const PainelMesa: React.FC<PainelMesaProps> = ({
   onSairDaSessao,
   onRecolher,
   onRegistrarAtividade,
+  onAtualizarCondicoes,
+  onAlterarVisibilidadeFicha,
+  onInspecionarFichaMembro,
+  fichasDisponiveis = [],
+  onTrocarFichaNaSessao,
+  rolagensNaoLidas = 0,
+  onVisualizarLog,
 }) => {
   const [abaAtiva, setAbaAtiva] = useState<AbaPainelMesa>(abaInicial);
   useEffect(() => {
@@ -116,6 +147,26 @@ export const PainelMesa: React.FC<PainelMesaProps> = ({
   const [ultimoResultadoLocal, setUltimoResultadoLocal] = useState<ResultadoRolagem | null>(null);
   const [codigoCopiado, setCodigoCopiado] = useState<boolean>(false);
   const [acaoMestreCarregando, setAcaoMestreCarregando] = useState<boolean>(false);
+  const [modalCondicoesAberto, setModalCondicoesAberto] = useState<boolean>(false);
+  const [modalVisibilidadeAberto, setModalVisibilidadeAberto] = useState<boolean>(false);
+  const [salvandoVisibilidade, setSalvandoVisibilidade] = useState<boolean>(false);
+  const [modalTrocarFichaAberto, setModalTrocarFichaAberto] = useState<boolean>(false);
+  const [trocandoFicha, setTrocandoFicha] = useState<boolean>(false);
+  const [condicaoDetalhe, setCondicaoDetalhe] = useState<{
+    nome: string;
+    podeEditar: boolean;
+  } | null>(null);
+
+  const ultimoTimestampRolagem = useMemo(
+    () => rolagensAoVivo.reduce((max, r) => Math.max(max, Number(r.criadoEm) || 0), 0),
+    [rolagensAoVivo]
+  );
+
+  useEffect(() => {
+    if (abaAtiva === 'log') {
+      onVisualizarLog?.();
+    }
+  }, [abaAtiva, ultimoTimestampRolagem, onVisualizarLog]);
 
   const totalDadosBandeja = useMemo(
     () => Object.values(bandeja).reduce((acc, qtd) => acc + (qtd || 0), 0),
@@ -185,18 +236,13 @@ export const PainelMesa: React.FC<PainelMesaProps> = ({
 
   const handleCopiarCodigo = async () => {
     onRegistrarAtividade?.();
-    try {
-      if (
-        Platform.OS === 'web' &&
-        typeof navigator !== 'undefined' &&
-        navigator.clipboard?.writeText
-      ) {
-        await navigator.clipboard.writeText(mesaAtiva.codigoConvite);
-        setCodigoCopiado(true);
-        setTimeout(() => setCodigoCopiado(false), 1800);
-      }
-    } catch {
-      // Ignora se clipboard não estiver disponível
+    const resultado = await copiarOuCompartilharCodigoMesa(
+      mesaAtiva.codigoConvite,
+      mesaAtiva.nome
+    );
+    if (resultado === 'copiado') {
+      setCodigoCopiado(true);
+      setTimeout(() => setCodigoCopiado(false), 1800);
     }
   };
 
@@ -324,7 +370,30 @@ export const PainelMesa: React.FC<PainelMesaProps> = ({
     }
   };
 
-  const membrosOnline = membrosAoVivo.filter((m) => m.online).length;
+  const membrosJogadores = useMemo(
+    () => membrosAoVivo.filter((m) => m.uid !== mesaAtiva.mestreUid),
+    [membrosAoVivo, mesaAtiva.mestreUid]
+  );
+  const membrosOnline = membrosJogadores.filter((m) => ehMembroOnlineEfetivo(m)).length;
+  const membroProprio = useMemo(
+    () =>
+      usuarioAtual?.uid ? membrosJogadores.find((m) => m.uid === usuarioAtual.uid) ?? null : null,
+    [membrosJogadores, usuarioAtual?.uid]
+  );
+  const colegasParaVisibilidade = useMemo(
+    () => membrosJogadores.filter((m) => m.uid !== usuarioAtual?.uid),
+    [membrosJogadores, usuarioAtual?.uid]
+  );
+
+  const obterRotuloVisibilidade = (membro: MembroSessao): string => {
+    const modo = normalizarVisibilidadeFicha(membro.visibilidadeFicha);
+    if (modo === 'grupo') return '👥 Grupo vê ficha';
+    if (modo === 'selecionados') {
+      const qtd = membro.autorizadosVerFichaUids?.length || 0;
+      return qtd > 0 ? `👤 ${qtd} colega(s)` : '🔒 Só Mestre';
+    }
+    return '🔒 Só Mestre';
+  };
 
   return (
     <View style={[styles.container, modoCompacto && styles.containerCompacto]}>
@@ -440,9 +509,21 @@ export const PainelMesa: React.FC<PainelMesaProps> = ({
           onPress={() => handleTrocarAba('log')}
           activeOpacity={0.8}
         >
-          <Text style={[styles.miniTabText, abaAtiva === 'log' && styles.miniTabTextActive]}>
-            📜 Log ({rolagensAoVivo.length})
-          </Text>
+          <View style={styles.miniTabLabelRow}>
+            <Text
+              style={[styles.miniTabText, abaAtiva === 'log' && styles.miniTabTextActive]}
+              numberOfLines={1}
+            >
+              📜 Log ({rolagensAoVivo.length})
+            </Text>
+            {abaAtiva !== 'log' && rolagensNaoLidas > 0 && (
+              <View style={styles.unreadBadgeMini}>
+                <Text style={styles.unreadBadgeMiniText}>
+                  {rolagensNaoLidas > 9 ? '9+' : rolagensNaoLidas}
+                </Text>
+              </View>
+            )}
+          </View>
         </TouchableOpacity>
 
         <TouchableOpacity
@@ -837,7 +918,9 @@ export const PainelMesa: React.FC<PainelMesaProps> = ({
                   <View style={styles.rollAuthorCol}>
                     <Text style={styles.rollCharName} numberOfLines={1}>
                       {item.autorUid === mesaAtiva.mestreUid
-                        ? '👑 Mestre'
+                        ? item.personagemNome && item.personagemNome !== 'Mestre'
+                          ? `👑 ${item.personagemNome}`
+                          : '👑 Mestre'
                         : item.personagemNome || item.autorNome}
                     </Text>
                     <Text style={styles.rollMetaText} numberOfLines={1}>
@@ -920,11 +1003,29 @@ export const PainelMesa: React.FC<PainelMesaProps> = ({
         >
           <View style={styles.grupoResumoRow}>
             <Text style={styles.grupoResumoText}>
-              🟢 {membrosOnline} online de {membrosAoVivo.length} vinculado(s)
+              🟢 {membrosOnline} online de {membrosJogadores.length} vinculado(s)
             </Text>
+
+            {papelNaMesa === 'jogador' &&
+              onTrocarFichaNaSessao &&
+              fichasDisponiveis.length > 0 && (
+                <TouchableOpacity
+                  style={styles.btnTrocarFichaSessao}
+                  onPress={() => {
+                    onRegistrarAtividade?.();
+                    setModalTrocarFichaAberto(true);
+                  }}
+                  activeOpacity={0.8}
+                  accessibilityLabel="Trocar ficha vinculada na sessão"
+                >
+                  <Text style={styles.btnTrocarFichaSessaoText}>
+                    {fichaAtual ? '🔄 Trocar Ficha' : '🛡️ Vincular Ficha'}
+                  </Text>
+                </TouchableOpacity>
+              )}
           </View>
 
-          {membrosAoVivo.length === 0 ? (
+          {membrosJogadores.length === 0 ? (
             <View style={styles.emptyBox}>
               <Text style={styles.emptyTitle}>Nenhum personagem vinculado ainda</Text>
               <Text style={styles.emptyDesc}>
@@ -933,16 +1034,18 @@ export const PainelMesa: React.FC<PainelMesaProps> = ({
               </Text>
             </View>
           ) : (
-            membrosAoVivo.map((membro) => {
+            membrosJogadores.map((membro) => {
               const pctPv = calcularPorcentagemBarra(membro.pvAtual, membro.pvMax);
               const pctPm = calcularPorcentagemBarra(membro.pmAtual, membro.pmMax);
               const pctPe = calcularPorcentagemBarra(membro.peAtual, membro.peMax);
+              const estaOnline = ehMembroOnlineEfetivo(membro);
+              const ehProprioMembro = Boolean(usuarioAtual?.uid && membro.uid === usuarioAtual.uid);
 
               return (
                 <View key={membro.uid} style={styles.memberCard}>
                   <View style={styles.memberHeader}>
                     <View style={styles.memberNameWrap}>
-                      <Text style={styles.memberOnlineDot}>{membro.online ? '🟢' : '⚪'}</Text>
+                      <Text style={styles.memberOnlineDot}>{estaOnline ? '🟢' : '⚪'}</Text>
                       <View style={styles.memberTitleCol}>
                         <Text style={styles.memberCharName} numberOfLines={1}>
                           {membro.nomePersonagem}
@@ -1037,21 +1140,214 @@ export const PainelMesa: React.FC<PainelMesaProps> = ({
                   </View>
 
                   {/* Condições ativas */}
-                  {membro.condicoes.length > 0 && (
+                  {(membro.condicoes.length > 0 || (ehProprioMembro && onAtualizarCondicoes)) && (
                     <View style={styles.condicoesRow}>
                       {membro.condicoes.map((cond) => (
-                        <View key={`${membro.uid}-${cond}`} style={styles.condicaoChip}>
+                        <TouchableOpacity
+                          key={`${membro.uid}-${cond}`}
+                          style={styles.condicaoChip}
+                          onPress={() => {
+                            onRegistrarAtividade?.();
+                            setCondicaoDetalhe({
+                              nome: cond,
+                              podeEditar: Boolean(ehProprioMembro && onAtualizarCondicoes),
+                            });
+                          }}
+                          activeOpacity={0.75}
+                          accessibilityLabel={`Ver regra da condição ${cond}`}
+                        >
                           <Text style={styles.condicaoChipText}>⚠️ {cond}</Text>
-                        </View>
+                        </TouchableOpacity>
                       ))}
+                      {ehProprioMembro && onAtualizarCondicoes && (
+                        <TouchableOpacity
+                          style={styles.btnEditarCondicoes}
+                          onPress={() => {
+                            onRegistrarAtividade?.();
+                            setModalCondicoesAberto(true);
+                          }}
+                          activeOpacity={0.8}
+                        >
+                          <Text style={styles.btnEditarCondicoesText}>
+                            {membro.condicoes.length > 0 ? '✎ Condições' : '+ Condições'}
+                          </Text>
+                        </TouchableOpacity>
+                      )}
                     </View>
                   )}
+
+                  {/* Ações de Visibilidade (dono) ou Inspeção Somente Leitura (colegas autorizados / Mestre) */}
+                  {(ehProprioMembro && onAlterarVisibilidadeFicha) ||
+                  (!ehProprioMembro &&
+                    onInspecionarFichaMembro &&
+                    podeVerFichaDoMembro(membro, usuarioAtual?.uid, mesaAtiva.mestreUid)) ? (
+                    <View style={styles.memberFooterActionsRow}>
+                      {ehProprioMembro && onAlterarVisibilidadeFicha && (
+                        <TouchableOpacity
+                          style={styles.btnVisibilidadeFicha}
+                          onPress={() => {
+                            onRegistrarAtividade?.();
+                            setModalVisibilidadeAberto(true);
+                          }}
+                          activeOpacity={0.8}
+                          accessibilityLabel="Configurar visibilidade da ficha na mesa"
+                        >
+                          <Text style={styles.btnVisibilidadeFichaText}>
+                            👁️ {obterRotuloVisibilidade(membro)}
+                          </Text>
+                        </TouchableOpacity>
+                      )}
+
+                      {!ehProprioMembro &&
+                        onInspecionarFichaMembro &&
+                        podeVerFichaDoMembro(membro, usuarioAtual?.uid, mesaAtiva.mestreUid) && (
+                          <TouchableOpacity
+                            style={styles.btnVerFichaColega}
+                            onPress={() => {
+                              onRegistrarAtividade?.();
+                              onInspecionarFichaMembro(membro);
+                            }}
+                            activeOpacity={0.8}
+                            accessibilityLabel={`Ver ficha de ${membro.nomePersonagem}`}
+                          >
+                            <Text style={styles.btnVerFichaColegaText}>👁️ Ver Ficha</Text>
+                          </TouchableOpacity>
+                        )}
+                    </View>
+                  ) : null}
                 </View>
               );
             })
           )}
         </ScrollView>
       )}
+
+      {onAlterarVisibilidadeFicha && (
+        <ModalVisibilidadeFicha
+          visivel={modalVisibilidadeAberto}
+          nomePersonagem={fichaAtual?.nomePersonagem || membroProprio?.nomePersonagem}
+          visibilidadeAtual={normalizarVisibilidadeFicha(membroProprio?.visibilidadeFicha)}
+          autorizadosAtuais={membroProprio?.autorizadosVerFichaUids ?? []}
+          colegasMesa={colegasParaVisibilidade}
+          salvando={salvandoVisibilidade}
+          onSalvar={async (visibilidade, autorizadosUids) => {
+            setSalvandoVisibilidade(true);
+            try {
+              await onAlterarVisibilidadeFicha(visibilidade, autorizadosUids);
+              setModalVisibilidadeAberto(false);
+            } finally {
+              setSalvandoVisibilidade(false);
+            }
+          }}
+          onFechar={() => setModalVisibilidadeAberto(false)}
+        />
+      )}
+
+      {onTrocarFichaNaSessao && (
+        <Modal
+          visible={modalTrocarFichaAberto}
+          transparent
+          animationType="fade"
+          onRequestClose={() => setModalTrocarFichaAberto(false)}
+        >
+          <TouchableWithoutFeedback onPress={() => setModalTrocarFichaAberto(false)}>
+            <View style={styles.trocarFichaOverlay}>
+              <TouchableWithoutFeedback>
+                <View style={styles.trocarFichaCard}>
+                  <View style={styles.trocarFichaHeader}>
+                    <Text style={styles.trocarFichaTitle}>🔄 Trocar Ficha na Sessão</Text>
+                    <TouchableOpacity
+                      onPress={() => setModalTrocarFichaAberto(false)}
+                      activeOpacity={0.8}
+                    >
+                      <Text style={styles.trocarFichaClose}>✕</Text>
+                    </TouchableOpacity>
+                  </View>
+
+                  <ScrollView
+                    style={styles.trocarFichaList}
+                    contentContainerStyle={styles.trocarFichaListContent}
+                  >
+                    {fichasDisponiveis
+                      .filter((f) => !f.isCompartilhadaComigo)
+                      .map((f) => {
+                        const ehAtual =
+                          f.id === (fichaAtual?.id || membroProprio?.characterId);
+                        return (
+                          <TouchableOpacity
+                            key={f.id}
+                            style={[
+                              styles.trocarFichaItem,
+                              ehAtual && styles.trocarFichaItemAtual,
+                            ]}
+                            disabled={trocandoFicha}
+                            onPress={async () => {
+                              if (ehAtual) {
+                                setModalTrocarFichaAberto(false);
+                                return;
+                              }
+                              setTrocandoFicha(true);
+                              try {
+                                await onTrocarFichaNaSessao(f);
+                                setModalTrocarFichaAberto(false);
+                              } finally {
+                                setTrocandoFicha(false);
+                              }
+                            }}
+                            activeOpacity={0.85}
+                          >
+                            <View style={styles.trocarFichaItemInfo}>
+                              <Text style={styles.trocarFichaItemNome} numberOfLines={1}>
+                                {f.nomePersonagem?.trim() || 'Personagem Sem Nome'}
+                              </Text>
+                              <Text style={styles.trocarFichaItemSub} numberOfLines={1}>
+                                {[f.raca?.trim(), f.classe?.trim(), `Nível ${f.nivel}`]
+                                  .filter(Boolean)
+                                  .join(' • ')}
+                              </Text>
+                            </View>
+                            {ehAtual && (
+                              <View style={styles.trocarFichaAtualBadge}>
+                                <Text style={styles.trocarFichaAtualText}>Ativa</Text>
+                              </View>
+                            )}
+                          </TouchableOpacity>
+                        );
+                      })}
+                  </ScrollView>
+                </View>
+              </TouchableWithoutFeedback>
+            </View>
+          </TouchableWithoutFeedback>
+        </Modal>
+      )}
+
+      {onAtualizarCondicoes && (
+        <ModalCondicoes
+          visivel={modalCondicoesAberto}
+          tituloPersonagem={fichaAtual?.nomePersonagem || 'Meu Personagem'}
+          condicoesAtuais={
+            fichaAtual
+              ? obterCondicoesFicha(fichaAtual)
+              : membrosAoVivo.find((m) => m.uid === usuarioAtual?.uid)?.condicoes ?? []
+          }
+          onSalvar={(novas) => {
+            onAtualizarCondicoes(novas);
+            setModalCondicoesAberto(false);
+          }}
+          onFechar={() => setModalCondicoesAberto(false)}
+        />
+      )}
+
+      <ModalDetalheCondicao
+        nomeCondicao={condicaoDetalhe?.nome ?? null}
+        onFechar={() => setCondicaoDetalhe(null)}
+        onEditarCondicoes={
+          condicaoDetalhe?.podeEditar && onAtualizarCondicoes
+            ? () => setModalCondicoesAberto(true)
+            : undefined
+        }
+      />
     </View>
   );
 };
@@ -1911,5 +2207,169 @@ const styles = StyleSheet.create({
   },
   escudoSwitchTextAtivo: {
     color: '#1F1A17',
+  },
+  btnEditarCondicoes: {
+    backgroundColor: COLORS.surfaceVariant,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    borderRadius: 12,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+  },
+  btnEditarCondicoesText: {
+    fontSize: 11,
+    fontWeight: '700',
+    color: COLORS.primary,
+  },
+  memberFooterActionsRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'flex-end',
+    gap: 8,
+    marginTop: 6,
+    paddingTop: 6,
+    borderTopWidth: 1,
+    borderTopColor: COLORS.border,
+  },
+  btnVisibilidadeFicha: {
+    backgroundColor: COLORS.surfaceVariant,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    borderRadius: 6,
+    paddingHorizontal: 9,
+    paddingVertical: 5,
+  },
+  btnVisibilidadeFichaText: {
+    fontSize: 11,
+    fontWeight: '700',
+    color: COLORS.primaryDark,
+  },
+  btnVerFichaColega: {
+    backgroundColor: COLORS.primary,
+    borderRadius: 6,
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+  },
+  btnVerFichaColegaText: {
+    fontSize: 11.5,
+    fontWeight: 'bold',
+    color: COLORS.white,
+  },
+  btnTrocarFichaSessao: {
+    backgroundColor: COLORS.surface,
+    borderWidth: 1,
+    borderColor: COLORS.primary,
+    borderRadius: 6,
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+  },
+  btnTrocarFichaSessaoText: {
+    fontSize: 11,
+    fontWeight: 'bold',
+    color: COLORS.primary,
+  },
+  trocarFichaOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0, 0, 0, 0.56)',
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 16,
+  },
+  trocarFichaCard: {
+    width: '100%',
+    maxWidth: 420,
+    maxHeight: '75%',
+    backgroundColor: COLORS.surface,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    overflow: 'hidden',
+  },
+  trocarFichaHeader: {
+    backgroundColor: COLORS.primaryDark,
+    paddingHorizontal: 14,
+    paddingVertical: 11,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  trocarFichaTitle: {
+    color: COLORS.white,
+    fontSize: 14.5,
+    fontWeight: 'bold',
+  },
+  trocarFichaClose: {
+    color: COLORS.white,
+    fontSize: 15,
+    fontWeight: 'bold',
+    paddingHorizontal: 4,
+  },
+  trocarFichaList: {
+    maxHeight: 340,
+  },
+  trocarFichaListContent: {
+    padding: 12,
+    gap: 8,
+  },
+  trocarFichaItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 8,
+    backgroundColor: COLORS.white,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    borderRadius: 8,
+    paddingHorizontal: 11,
+    paddingVertical: 9,
+  },
+  trocarFichaItemAtual: {
+    borderColor: COLORS.primary,
+    backgroundColor: '#FFFBEB',
+  },
+  trocarFichaItemInfo: {
+    flex: 1,
+    minWidth: 0,
+  },
+  trocarFichaItemNome: {
+    fontSize: 13.5,
+    fontWeight: 'bold',
+    color: COLORS.text,
+  },
+  trocarFichaItemSub: {
+    fontSize: 11.5,
+    color: COLORS.textSecondary,
+    marginTop: 2,
+  },
+  trocarFichaAtualBadge: {
+    backgroundColor: COLORS.primary,
+    borderRadius: 10,
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+  },
+  trocarFichaAtualText: {
+    color: COLORS.white,
+    fontSize: 10.5,
+    fontWeight: 'bold',
+  },
+  miniTabLabelRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 4,
+  },
+  unreadBadgeMini: {
+    backgroundColor: COLORS.danger,
+    borderRadius: 9,
+    minWidth: 17,
+    height: 17,
+    paddingHorizontal: 4,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  unreadBadgeMiniText: {
+    color: COLORS.white,
+    fontSize: 10,
+    fontWeight: 'bold',
   },
 });
