@@ -1,0 +1,74 @@
+[
+  {
+    "id": "talentos_grupos_e_regras_gerais",
+    "nome": "Grupos de Talentos, Pré-Requisitos e Cumulatividade",
+    "tipo": "Regras de Talentos",
+    "subtipo": "Regras Gerais",
+    "descricao": "Organização dos talentos por grupos, regras para satisfazer ou perder pré-requisitos e quando efeitos de talentos se acumulam.",
+    "detalhes": "• Grupos de Talentos:\n  - Combate: aprimoram habilidades de combate, ou oferecem manobras especiais.\n  - Perícias: aprimoram o uso de perícias, ou oferecem novas utilizações para elas.\n  - Magia: permitem a personagens conjuradores lançar magias de formas diferentes ou mais eficazes.\n  - Poderes Concedidos: fornecem habilidades especiais para devotos dos deuses.\n  - Tormenta: fornecem habilidades ligadas à tempestade rubra. São poderosos, mas o preço por aceitá-los é alto.\n  - Destino: talentos que não se encaixam em nenhum outro grupo; normalmente ligados a sorte, sobrevivência e relação com outros personagens.\n  - Suplementos introduzem grupos adicionais, como Talentos Raciais e Talentos Regionais.\n• Pré-Requisitos: Para escolher um talento, o personagem deve possuir todos os requisitos listados (habilidade, graduação de perícia, bônus base de ataque, resistência, outro talento etc.). Um personagem pode receber um talento no mesmo nível em que atinge o pré-requisito. Caso perca algum requisito (por exemplo, veneno que reduza a Força abaixo de 13 para Ataque Poderoso), não pode usar o talento até restaurá-lo.\n• Talentos Cumulativos: Talentos iguais não se acumulam (você não pode escolher Foco em Arma duas vezes para a mesma arma, mas pode escolhê-lo para armas diferentes). Talentos diferentes que dão bônus ao mesmo elemento se acumulam (como Foco em Arma e Especialização em Arma). Talentos de uso diário podem ser escolhidos mais de uma vez para usos adicionais quando indicado; efeitos cumulativos são sempre explicados na descrição do talento.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "talentos_raciais_regras",
+    "nome": "Talentos Raciais (1º Nível e Pré-Requisitos Anatômicos)",
+    "tipo": "Regras de Talentos",
+    "subtipo": "Talentos Raciais",
+    "descricao": "Regras para talentos exclusivos de determinadas raças ou traços anatômicos, incluindo restrições de 1º nível e transformações posteriores.",
+    "detalhes": "• Escopo: Talentos raciais só podem ser escolhidos por personagens de determinadas raças ou com determinadas características anatômicas.\n• Talentos de 1º Nível: Alguns talentos representam diferenças anatômicas radicais (como Grandão e Quatro Braços) e normalmente só podem ser adquiridos no 1º nível, porque o personagem já nasceu ou foi criado dessa forma. O mestre pode permitir adquiri-los em níveis posteriores mediante uma metamorfose incomum com condição especial (como um ritual, uma poção rara ou a bênção de um clérigo de uma divindade específica).\n• Pré-Requisitos Anatômicos: Vários talentos exigem traços anatômicos específicos, como asas, cauda ou vários braços. Esses traços podem ser raciais ou obtidos por outros talentos (como Asas Celestiais ou Quatro Braços). Traços obtidos de formas temporárias e/ou não naturais (magias, itens mágicos ou habilidade de forma selvagem) não satisfazem os pré-requisitos destes talentos.",
+    "livroFonte": "Manual das Raças"
+  },
+  {
+    "id": "talentos_ambientais_regras",
+    "nome": "Talentos Ambientais (Adaptações Raciais)",
+    "tipo": "Regras de Talentos",
+    "subtipo": "Talentos Ambientais",
+    "descricao": "Adaptações raciais a diferentes ambientes de Arton e as quatro opções de regra que o mestre escolhe para liberar seu acesso.",
+    "detalhes": "Talentos ambientais representam adaptações raciais a certo tipo de ambiente (como Raça das Águas, Raça do Deserto, Raça Noturna, Raça Subterrânea etc.). Seu acesso a personagens jogadores deve ser escolhido pelo mestre, entre as seguintes opções:\n• Apenas humanos: Como os humanos são a raça mais adaptável e mutável, talentos ambientais ficam disponíveis apenas para humanos.\n• Apenas humanos e meio-humanos: Também ficam disponíveis para raças meio-humanas ou de sangue humano (lefou, meio-elfos, meio-orcs, minauros e moreau). Considere “humana” qualquer raça com pelo menos um modificador de habilidade livre para escolher (meio-dríades e meio-gênios não se qualificam).\n• Apenas 1º nível: Qualquer raça humanoide pode escolher talentos ambientais, representando variações herdadas dos pais em regiões distintas — mas eles só podem ser adquiridos no 1º nível.\n• Ah, vale tudo!: Em um mundo de deuses e magia, os talentos podem ter origem natural ou sobrenatural (bênçãos divinas, experimentos arcanos, rituais etc.), podendo ser adquiridos livremente conforme o critério do mestre.",
+    "livroFonte": "Manual das Raças"
+  },
+  {
+    "id": "talentos_devotos_e_poderes_concedidos",
+    "nome": "Devotos dos Deuses e Poderes Concedidos",
+    "tipo": "Regras de Talentos",
+    "subtipo": "Poderes Concedidos",
+    "descricao": "Como personagens de qualquer classe podem se tornar devotos de um deus para ter acesso a talentos de Poder Concedido.",
+    "detalhes": "• Devoção em Qualquer Classe: Mesmo personagens que não pertencem a classes conjuradoras divinas podem ser devotos de um deus do Panteão (guerreiros devotos de Keenn, ladinos devotos de Hyninn etc.).\n• Acesso via Talento Devoto: O talento Devoto (pré-requisito: Sab 11 e estar entre os adoradores típicos do deus escolhido) funciona como a habilidade de classe devoto (de clérigos, druidas e paladinos), permitindo que o personagem adquira talentos de Poder Concedido de sua divindade padroeira.",
+    "livroFonte": "Manual do Devoto"
+  },
+  {
+    "id": "talentos_combate_manobras_escolas_gritos",
+    "nome": "Golpes Marciais, Posturas, Escolas de Combate e Gritos de Poder",
+    "tipo": "Regras de Talentos",
+    "subtipo": "Talentos de Combate Avançados",
+    "descricao": "Regras opcionais de combate que adicionam pontos de energia, golpes, posturas, escolas de combate e gritos de fúria através de talentos.",
+    "detalhes": "Todas estas mecânicas estão sujeitas à aprovação do mestre (que pode, por exemplo, restringir golpes, posturas e escolas a classes combatentes como guerreiro, monge ou samurai).\n• Golpes Marciais (talento Conhecimento de Golpes): Manobras executadas em combate no lugar de ataques normais. Cada escolha do talento concede 2 golpes e 3 pontos de energia. Gastar uma ação completa para tomar fôlego e se concentrar recupera 3 pontos de energia.\n• Posturas (talento Conhecimento de Posturas): Posições específicas de combate que não precisam ser ativadas — você declara qual está usando e recebe seus benefícios. Cada escolha do talento concede 2 posturas. Só é possível usar uma postura por vez, podendo trocar uma vez por rodada como ação livre.\n• Escolas de Combate (talento Treinado em Escola): Representam domínio de um estilo específico e exigem pré-requisitos complexos (outros talentos, golpes e posturas). Cada escola é um talento separado; você pode aprender várias, mas só recebe o benefício de uma escola por vez.\n• Gritos de Poder (talento Gritos de Poder): Usos variantes da habilidade fúria. Cada escolha do talento concede 2 gritos. Só podem ser usados em fúria, como ação livre (salvo indicação contrária), consumindo rodadas da duração da fúria. Efeitos não instantâneos terminam com a fúria. CD dos testes de resistência = 10 + metade do nível + mod. Car.",
+    "livroFonte": "Manual do Combate"
+  },
+  {
+    "id": "talentos_armadilhas_e_musica_bardo",
+    "nome": "Talentos de Armadilha e de Música de Bardo",
+    "tipo": "Regras de Talentos",
+    "subtipo": "Armadilhas e Músicas",
+    "descricao": "Regras para construção, ocultação, detecção, desarme e dano das armadilhas do talento Preparar Armadilhas, além dos talentos de Música de Bardo.",
+    "detalhes": "• Construção e Armação: Com Preparar Armadilhas, construir uma armadilha exige 10 minutos e o custo em matérias-primas; armá-la exige uma ação completa em espaço adjacente livre (área de 3m de lado; afeta a primeira criatura que entrar). Com Armadilheiro de Combate, você pode carregar 1 + mod. Int armadilhas pré-construídas.\n• Detecção e Desarme: Armadilhas ficam escondidas (exceto se armadas à vista). Detectar exige a habilidade encontrar armadilhas e teste de Percepção (CD 20 + mod. Int ou Sab do armadilheiro). Desarmar exige kit de ladrão e Ladinagem (CD 20 + mod. Int ou Sab; sem kit sofre –5; falhar por 5+ ativa a armadilha sem direito a teste de resistência). Uma criatura que note a armadilha pode pular sobre ela (Atletismo CD 25, ou CD 15 com 6m de corrida), atravessá-la sem ativar (Acrobacia CD 20) ou contorná-la.\n• CD e Dano: A CD para resistir aos efeitos das armadilhas é 15 + metade do nível do armadilheiro + mod. Int ou Sab (à sua escolha). Some metade do seu nível ao dano de todas as armadilhas, como se fossem armas.\n• Talentos de Música de Bardo: Modificam ou ampliam a habilidade música de bardo (alcance, novos efeitos, afetar construtos ou mortos-vivos, gerar PV temporários ou pontos de ação etc.), consumindo usos diários da habilidade conforme cada talento.",
+    "livroFonte": "Manual do Malandro"
+  },
+  {
+    "id": "talentos_nativos_regionais_regras",
+    "nome": "Talentos Nativos (Regionais) e Reinos de Arton",
+    "tipo": "Regras de Talentos",
+    "subtipo": "Talentos Regionais",
+    "descricao": "Restrição de reino natal para talentos nativos, o talento opcional Adaptação Cultural e a lista de talentos disponíveis em cada reino.",
+    "detalhes": "• Regra Geral: Um personagem só pode ter talentos nativos de um único reino (seu reino natal).\n• Talentos de Outros Reinos: O mestre pode permitir o talento opcional Adaptação Cultural (Destino), que concede +2 em Conhecimento (geografia) e permite escolher talentos nativos de qualquer reino.\n• O Reinado:\n  - Ahlen: Bairrista, Esperteza, Intolerância, Trapaceiro.\n  - Bielefeld: Cavaleiro Nato, Educação de Cavaleiro, Patriota, Valoroso.\n  - Collen: Olhos Aguçados, Olhos do Destino, Olhos Especiais, Paciente.\n  - Deheon: Aventureiro Nato, Cosmopolita, Patriota, Prece para Valkaria, Prosperidade.\n  - Hongari: Hospitalidade, Paciente, Pacifismo, Prece para os Mortos.\n  - Khubar: Amigo das Águas, Barbarismo, Criar Tatuagem Mágica, Fúria Leal, Pulmões de Aço, Tatuagem Mística.\n  - Montanhas Uivantes: Arma Dupla, Barbarismo, Berço de Gelo, Fúria Leal.\n  - Namalkah: Barbarismo, Cavaleiro Nato, Fúria Leal, Vínculo com Cavalo.\n  - Pondsmânia: Amigo Invisível, Conhecimento de Fadas, Conhecimento de Magia, Furtividade das Fadas.\n  - Portsmouth: Apóstata, Bairrista, Faro para Magos, Patriota.\n  - Sambúrdia: Amigo das Árvores, Arma Dupla, Comerciante Nato, Prosperidade.\n  - Sckharshantallas: Bairrista, Berço de Fogo, Herdeiro do Dragão, Inimigo de Dragões, Valoroso.\n  - Trebuck: Patriota, Resistência à Tormenta, Valoroso.\n  - Tyrondir: Inimigo da Aliança Negra, Resoluto, Sangue Goblin.\n  - União Púrpura: Arma Dupla, Barbarismo, Fúria Leal, Resoluto.\n  - Wynlla: Conhecimento de Magia, Mago Nato, Prosperidade.\n  - Yuden: Bairrista, Intolerância, Lutar em Formação, Patriota.\n  - Zakharov: Arma de Família, Armeiro Dedicado, Colecionador de Armas, Mestre Armeiro, Resistência à Tormenta.\n• O Império de Tauron:\n  - Fortuna: Conhecimento de Lendas, Pacifismo, Supersticioso.\n  - Lomatubar: Pioneiro, Resistência a Doenças, Sangue Orc, Valoroso.\n  - Petrynia: Aventureiro Nato, Comerciante Nato, Conhecimento de Lendas, Contador de Histórias.\n  - Tapista: Bairrista, Intolerância, Lógica Labiríntica, Lutar em Formação, Patriota.\n  - Tollon: Amigo das Árvores, Arma de Madeira Mágica, Pioneiro, Resoluto.\n  - Tragematum: Comerciante Nato, Hospitalidade, Pacifismo, Prosperidade.\n• A Liga Independente:\n  - Callistia: Amigo das Águas, Histórias de Pescador, Paciente, Pulmões de Aço.\n  - Nova Ghondriann: Comerciante Nato, Hospitalidade, Independente, Pacifismo.\n  - Salistick: Ateu, Autônomo, Médico Nato, Pacifismo, Resistência a Doenças.\n• Doherimm: Arma de Família, Caminho para Doherimm, Intolerância, Lutar em Formação, Mestre Armeiro, Patriota.",
+    "livroFonte": "O Mundo de Arton"
+  },
+  {
+    "id": "talentos_da_tormenta_regras",
+    "nome": "Talentos da Tormenta e Perda de Carisma",
+    "tipo": "Regras de Talentos",
+    "subtipo": "Talentos da Tormenta",
+    "descricao": "Preço em Carisma ao adquirir talentos da Tormenta, escalonamento por quantidade de talentos e acesso por quaisquer raças (especialmente lefou).",
+    "detalhes": "• Custo em Carisma: Escolher um talento da Tormenta sempre causa a perda permanente de 1 ponto de Carisma.\n• Acesso: A maioria dos talentos da Tormenta pode ser adquirida por quaisquer raças, embora sejam mais adequados aos lefou (que recebem dois deles como talentos adicionais).\n• Escalonamento: Muitos talentos da Tormenta têm efeitos que aumentam conforme o número total de talentos da Tormenta que o personagem possui (por exemplo, +1 a cada dois outros talentos da Tormenta).",
+    "livroFonte": "Manual Básico / Manual das Raças"
+  }
+]

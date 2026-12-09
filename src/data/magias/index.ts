@@ -14,6 +14,7 @@ export interface MagiaData {
   componenteMaterial?: string;
   custoXp?: string;
   descricao: string;
+  livroFonte?: string;
 }
 
 export const magias: MagiaData[] = magiasRaw as unknown as MagiaData[];

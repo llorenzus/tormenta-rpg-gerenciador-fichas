@@ -10,7 +10,8 @@ export type TipoEquipamento =
   | 'Objeto Litúrgico'
   | 'Simbionte'
   | 'Artefato'
-  | 'Implante';
+  | 'Implante'
+  | 'Armadilha';
 
 export interface EquipamentoData {
   id: string;
@@ -86,6 +87,10 @@ export const getImplantes = (): EquipamentoData[] => {
 
 export const getObjetosLiturgicos = (): EquipamentoData[] => {
   return equipamentos.filter((e) => e.tipo === 'Objeto Litúrgico');
+};
+
+export const getArmadilhas = (): EquipamentoData[] => {
+  return equipamentos.filter((e) => e.tipo === 'Armadilha');
 };
 
 export const isEquipamentoArma = (equip: EquipamentoData): boolean => {

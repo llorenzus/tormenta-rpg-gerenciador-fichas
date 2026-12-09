@@ -398,6 +398,7 @@ export const CATEGORIAS_TALENTO: Array<CategoriaTalento | 'Todas'> = [
   'Magia',
   'Perícia',
   'Poderes Concedidos',
+  'Racial',
   'Regional',
   'Tormenta',
 ];
@@ -414,6 +415,7 @@ export const TIPOS_EQUIPAMENTO: Array<'Todos' | TipoEquipamento> = [
   'Simbionte',
   'Artefato',
   'Implante',
+  'Armadilha',
 ];
 
 export const MANUAIS_CLASSES = [
@@ -423,10 +425,13 @@ export const MANUAIS_CLASSES = [
   'Manual do Arcano',
   'Manual do Malandro',
   'Manual do Combate',
+  'Manual das Classes de Prestígio',
+  'Manual das Raças',
   'Reinos de Moreania',
   'Guia da Trilogia',
   'Guerras Táuricas',
-  'Império de Jade',
+  'Valkaria: Cidade sob a Deusa',
+  'Bestiário de Arton',
   'Conteúdo Adicional',
 ] as const;
 
@@ -461,6 +466,7 @@ export const TIPOS_REGRA = [
   'Materiais Especiais',
   'Regras de Magias',
   'Regras de Itens Mágicos',
+  'Regras de Talentos',
 ] as const;
 
 export type TipoRegraFiltro = (typeof TIPOS_REGRA)[number];
@@ -487,6 +493,7 @@ export const filtrarRegras = (
       if (categoria === 'Materiais Especiais' && r.tipo !== 'Materiais Especiais') return false;
       if (categoria === 'Regras de Magias' && r.tipo !== 'Regras de Magias') return false;
       if (categoria === 'Regras de Itens Mágicos' && r.tipo !== 'Regras de Itens Mágicos') return false;
+      if (categoria === 'Regras de Talentos' && r.tipo !== 'Regras de Talentos') return false;
 
       if (categoria === 'Armas Mágicas' && bonusArma !== 'Todos') {
         const bonus = r.bonusEquivalente || '';

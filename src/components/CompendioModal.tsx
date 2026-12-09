@@ -1066,6 +1066,13 @@ export const CompendioModal: React.FC<Props> = ({
                               {item.categoria}
                             </Text>
                           </View>
+                          {item.livroFonte ? (
+                            <View style={styles.badgeLivro}>
+                              <Text style={styles.badgeLivroText}>
+                                {item.livroFonte}
+                              </Text>
+                            </View>
+                          ) : null}
                           {jaPossui && (
                             <View style={styles.badgePossui}>
                               <Text style={styles.badgePossuiText}>✓ Na Ficha</Text>
@@ -1237,6 +1244,13 @@ export const CompendioModal: React.FC<Props> = ({
                           <View style={styles.badgeTipo}>
                             <Text style={styles.badgeTipoText}>{item.tipo}</Text>
                           </View>
+                          {item.livroFonte ? (
+                            <View style={styles.badgeLivro}>
+                              <Text style={styles.badgeLivroText}>
+                                {item.livroFonte}
+                              </Text>
+                            </View>
+                          ) : null}
                           {jaPossui && (
                             <View style={styles.badgePossui}>
                               <Text style={styles.badgePossuiText}>
@@ -1770,6 +1784,13 @@ export const CompendioModal: React.FC<Props> = ({
                           <Text style={styles.cardItemResumo}>
                             Preço: {item.preco || '—'}
                             {item.bonusCa !== undefined ? ` • CA: +${item.bonusCa}` : ''}
+                          </Text>
+                        )}
+
+                        {item.tipo === 'Armadilha' && (
+                          <Text style={styles.cardItemResumo}>
+                            Matéria-Prima: {item.custoMateriaPrima || item.preco || '—'}
+                            {item.tempoFabricacao ? ` • Fabricação: ${item.tempoFabricacao}` : ''}
                           </Text>
                         )}
 
