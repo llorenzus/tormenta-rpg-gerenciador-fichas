@@ -10,6 +10,7 @@ import {
   StatusBar,
   StyleSheet,
   Text,
+  TouchableOpacity,
   View,
 } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -21,6 +22,7 @@ import { BannerEstadoConexaoSessao } from './src/components/BannerSessaoAtiva';
 import { OverlayAnimacaoDados } from './src/components/OverlayAnimacaoDados';
 import { PainelMesa } from './src/components/PainelMesa';
 import { useSessaoAtiva } from './src/hooks/useSessaoAtiva';
+import { aplicarAjusteMestreNaFicha } from './src/services/sessaoAtivaManager';
 import {
   PreferenciaAnimacaoDados,
   SolicitacaoRolagemRapida,
@@ -122,10 +124,20 @@ export default function App() {
   const [somDadosAtivo, setSomDadosAtivo] = useState<boolean>(true);
   const [rolagemLocalAnimacao, setRolagemLocalAnimacao] =
     useState<RolagemSessao | null>(null);
+  const [bottomSheetMesaAbertoMobile, setBottomSheetMesaAbertoMobile] = useState(false);
+  const [avisoAjusteMestre, setAvisoAjusteMestre] = useState<string | null>(null);
 
   // Gerenciador global de Sessão Online ativa com as 3 travas de economia de cota
   const sessaoAtiva = useSessaoAtiva(usuarioAtual);
   const ultimoToqueAtividadeRef = useRef<number>(0);
+  const idsRolagensAnimadasRef = useRef<Set<string>>(new Set());
+  const idsAjustesMestreVistosRef = useRef<Set<string>>(new Set());
+  const chaveSessaoAjustesInicializadaRef = useRef<string | null>(null);
+  const timerAvisoAjusteMestreRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const fichasRef = useRef<FichaPersonagem[]>([]);
+  const fichaAbertaRef = useRef<FichaPersonagem | null>(null);
+  fichasRef.current = fichas;
+  fichaAbertaRef.current = fichaAberta;
 
   // Debounce e ref para persistência assíncrona fluída no mobile sem travar a thread JS
   const salvarDebounceRef = useRef<NodeJS.Timeout | null>(null);
@@ -150,6 +162,9 @@ export default function App() {
       }
       if (salvarNuvemDebounceRef.current) {
         clearTimeout(salvarNuvemDebounceRef.current);
+      }
+      if (timerAvisoAjusteMestreRef.current) {
+        clearTimeout(timerAvisoAjusteMestreRef.current);
       }
     };
   }, []);
@@ -412,6 +427,124 @@ export default function App() {
     sessaoAtiva.fichaVinculadaId,
     fichaAberta?.id,
     sessaoAtiva.agendarEspelhamentoFicha,
+  ]);
+
+  // Limpa IDs de animação e flag do bottom sheet ao sair/trocar de sessão
+  useEffect(() => {
+    if (!sessaoAtiva.mesaAtiva) {
+      idsRolagensAnimadasRef.current.clear();
+      idsAjustesMestreVistosRef.current.clear();
+      chaveSessaoAjustesInicializadaRef.current = null;
+      setBottomSheetMesaAbertoMobile(false);
+    }
+  }, [sessaoAtiva.mesaAtiva?.id]);
+
+  // Sincronização bidirecional: aplica ajustes do Mestre (PV e Condições) de volta na ficha do jogador
+  useEffect(() => {
+    const mesaId = sessaoAtiva.mesaAtiva?.id;
+    const fichaVinculadaId = sessaoAtiva.fichaVinculadaId;
+    const uid = usuarioAtual?.uid;
+
+    if (
+      !mesaId ||
+      !fichaVinculadaId ||
+      !uid ||
+      sessaoAtiva.papelNaMesa !== 'jogador' ||
+      sessaoAtiva.estadoConexao !== 'conectado'
+    ) {
+      return;
+    }
+
+    const membroProprio = sessaoAtiva.membrosAoVivo.find((m) => m.uid === uid);
+    if (!membroProprio) return;
+
+    const chaveSessao = `${mesaId}:${fichaVinculadaId}`;
+    const ehPrimeiraLeituraSessao = chaveSessaoAjustesInicializadaRef.current !== chaveSessao;
+    if (ehPrimeiraLeituraSessao) {
+      chaveSessaoAjustesInicializadaRef.current = chaveSessao;
+    }
+
+    const ajuste = membroProprio.ajusteMestre;
+    if (!ajuste || !ajuste.id || idsAjustesMestreVistosRef.current.has(ajuste.id)) {
+      return;
+    }
+
+    const fichaAtualAlvo =
+      (fichaAbertaRef.current &&
+      !fichaAbertaRef.current.isCompartilhadaComigo &&
+      fichaAbertaRef.current.id === fichaVinculadaId
+        ? fichaAbertaRef.current
+        : fichasRef.current.find(
+            (f) => f.id === fichaVinculadaId && !f.isCompartilhadaComigo
+          )) ?? null;
+
+    if (!fichaAtualAlvo) {
+      idsAjustesMestreVistosRef.current.add(ajuste.id);
+      return;
+    }
+
+    const atualizadoLocal = Number(fichaAtualAlvo.updatedAt || fichaAtualAlvo.atualizadoEm) || 0;
+    // Na primeira carga da sessão, ignora ajustes antigos anteriores à última edição local da ficha
+    if (ehPrimeiraLeituraSessao && ajuste.criadoEm <= atualizadoLocal) {
+      idsAjustesMestreVistosRef.current.add(ajuste.id);
+      return;
+    }
+
+    idsAjustesMestreVistosRef.current.add(ajuste.id);
+
+    const { fichaAtualizada, mudou, mensagem } = aplicarAjusteMestreNaFicha(
+      fichaAtualAlvo,
+      ajuste,
+      membroProprio
+    );
+
+    if (mudou) {
+      // Atualiza hash de combate imediatamente para impedir sobrescrita em debounce pendente
+      sessaoAtiva.sincronizarHashCombateAtual(fichaAtualizada);
+
+      if (fichaPendenteSalvarRef.current?.id === fichaAtualizada.id) {
+        fichaPendenteSalvarRef.current = fichaAtualizada;
+      }
+      if (fichaPendenteNuvemRef.current?.id === fichaAtualizada.id) {
+        fichaPendenteNuvemRef.current = fichaAtualizada;
+      }
+
+      if (fichaAbertaRef.current?.id === fichaAtualizada.id) {
+        setFichaAberta(fichaAtualizada);
+      }
+
+      setFichas((prev) =>
+        prev.map((f) => (f.id === fichaAtualizada.id ? fichaAtualizada : f))
+      );
+
+      salvarFichaLocal(fichaAtualizada).catch(() => {});
+
+      const userAuth = usuarioAtual || obterUsuarioAtual();
+      if (userAuth) {
+        ultimoHashSalvoNuvemRef.current.set(
+          fichaAtualizada.id,
+          JSON.stringify(fichaAtualizada)
+        );
+        enviarFichaParaNuvem(userAuth.uid, fichaAtualizada).catch(() => {});
+      }
+    }
+
+    setAvisoAjusteMestre(mensagem);
+    if (timerAvisoAjusteMestreRef.current) {
+      clearTimeout(timerAvisoAjusteMestreRef.current);
+    }
+    timerAvisoAjusteMestreRef.current = setTimeout(() => {
+      setAvisoAjusteMestre(null);
+      timerAvisoAjusteMestreRef.current = null;
+    }, 4500);
+  }, [
+    sessaoAtiva.mesaAtiva?.id,
+    sessaoAtiva.fichaVinculadaId,
+    sessaoAtiva.papelNaMesa,
+    sessaoAtiva.estadoConexao,
+    sessaoAtiva.membrosAoVivo,
+    sessaoAtiva.sincronizarHashCombateAtual,
+    usuarioAtual?.uid,
   ]);
 
   const handleRegistrarInteracaoSessao = () => {
@@ -1153,6 +1286,20 @@ export default function App() {
         style={styles.container}
         onTouchStart={handleRegistrarInteracaoSessao}
       >
+        {/* Toast discreto quando o Mestre ajusta PV ou Condições do personagem */}
+        {appLiberado && avisoAjusteMestre && (
+          <TouchableOpacity
+            style={styles.toastAjusteMestre}
+            onPress={() => setAvisoAjusteMestre(null)}
+            activeOpacity={0.9}
+            accessibilityRole="button"
+            accessibilityLabel="Aviso de ajuste do Mestre. Toque para fechar."
+          >
+            <Text style={styles.toastAjusteMestreText}>{avisoAjusteMestre}</Text>
+            <Text style={styles.toastAjusteMestreClose}>✕</Text>
+          </TouchableOpacity>
+        )}
+
         {/* Banner global de travas de cota (inatividade, segundo plano ou sessão encerrada pelo Mestre) */}
         {appLiberado && (
           <BannerEstadoConexaoSessao
@@ -1208,6 +1355,8 @@ export default function App() {
             onVoltarHome={() => setPainelMesaStandaloneAberto(false)}
             onSairDaSessao={handleSairDaSessao}
             onRegistrarAtividade={sessaoAtiva.registrarAtividade}
+            idsRolagensAnimadasRef={idsRolagensAnimadasRef}
+            onBottomSheetMesaVisivelChange={setBottomSheetMesaAbertoMobile}
           />
         ) : fichaAberta ? (
           <FichaDetalheScreen
@@ -1239,6 +1388,8 @@ export default function App() {
             onSairDaSessao={handleSairDaSessao}
             onRegistrarAtividadeSessao={sessaoAtiva.registrarAtividade}
             onAbrirMesas={handleAbrirMesasDaFicha}
+            idsRolagensAnimadasRef={idsRolagensAnimadasRef}
+            onBottomSheetMesaVisivelChange={setBottomSheetMesaAbertoMobile}
             onChange={handleAtualizarFicha}
             onSalvarManual={handleSalvarManual}
             onExportar={() => handleExportarFicha(fichaAberta)}
@@ -1310,6 +1461,41 @@ export default function App() {
                 onSairDaSessao={handleSairDaSessao}
                 onRecolher={() => setPainelMesaStandaloneAberto(false)}
                 onRegistrarAtividade={sessaoAtiva.registrarAtividade}
+                onAtualizarCondicoes={
+                  sessaoAtiva.fichaVinculadaId
+                    ? (novas) => {
+                        const alvo = fichas.find(
+                          (f) => f.id === sessaoAtiva.fichaVinculadaId && !f.isCompartilhadaComigo
+                        );
+                        if (!alvo) return;
+                        const atualizada: FichaPersonagem = {
+                          ...alvo,
+                          condicoes: novas.length > 0 ? novas : undefined,
+                          atualizadoEm: Date.now(),
+                          updatedAt: Date.now(),
+                        };
+                        if (fichaAberta?.id === alvo.id) {
+                          handleAtualizarFicha(atualizada);
+                          return;
+                        }
+                        setFichas((prev) =>
+                          prev.map((f) => (f.id === atualizada.id ? atualizada : f))
+                        );
+                        salvarFichaLocal(atualizada).catch(() => {});
+                        const userAuth = usuarioAtual || obterUsuarioAtual();
+                        if (userAuth) {
+                          ultimoHashSalvoNuvemRef.current.set(
+                            atualizada.id,
+                            JSON.stringify(atualizada)
+                          );
+                          enviarFichaParaNuvem(userAuth.uid, atualizada).catch(() => {});
+                        }
+                        if (sessaoAtiva.estadoConexao === 'conectado') {
+                          sessaoAtiva.agendarEspelhamentoFicha(atualizada);
+                        }
+                      }
+                    : undefined
+                }
               />
             )}
             {painelMesaStandaloneAberto && sessaoAtiva.papelNaMesa !== 'mestre' && (
@@ -1321,13 +1507,15 @@ export default function App() {
                 mestreUid={sessaoAtiva.mesaAtiva?.mestreUid || null}
                 preferencia={preferenciaAnimacao}
                 somAtivo={somDadosAtivo}
+                idsJaAnimadosRef={idsRolagensAnimadasRef}
               />
             )}
           </SafeAreaView>
         </Modal>
 
         {/* Overlay global não-intrusivo de animação de dados (pointerEvents="box-none") */}
-        {!(painelMesaStandaloneAberto && sessaoAtiva.papelNaMesa !== 'mestre') && (
+        {!(painelMesaStandaloneAberto && sessaoAtiva.papelNaMesa !== 'mestre') &&
+          !bottomSheetMesaAbertoMobile && (
           <OverlayAnimacaoDados
             rolagensSessao={sessaoAtiva.rolagensAoVivo}
             entrouEmTimestamp={sessaoAtiva.entrouEmTimestamp}
@@ -1336,6 +1524,7 @@ export default function App() {
             mestreUid={sessaoAtiva.mesaAtiva?.mestreUid || null}
             preferencia={preferenciaAnimacao}
             somAtivo={somDadosAtivo}
+            idsJaAnimadosRef={idsRolagensAnimadasRef}
           />
         )}
 
@@ -1445,5 +1634,28 @@ const styles = StyleSheet.create({
   authLoadingText: {
     fontSize: 14,
     color: COLORS.textSecondary,
+  },
+  toastAjusteMestre: {
+    backgroundColor: '#3B0764',
+    borderBottomWidth: 1,
+    borderBottomColor: COLORS.gold,
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 10,
+  },
+  toastAjusteMestreText: {
+    flex: 1,
+    color: '#FEF3C7',
+    fontSize: 13,
+    fontWeight: '700',
+  },
+  toastAjusteMestreClose: {
+    color: '#FFEAA7',
+    fontSize: 13,
+    fontWeight: 'bold',
+    paddingHorizontal: 4,
   },
 });

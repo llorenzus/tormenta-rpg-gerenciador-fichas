@@ -45,6 +45,8 @@ export interface OverlayAnimacaoDadosProps {
   preferencia: PreferenciaAnimacaoDados;
   /** Preferência de efeito sonoro salva no AsyncStorage (padrão: true) */
   somAtivo?: boolean;
+  /** Conjunto compartilhado de IDs já animados para evitar replay ao alternar modais */
+  idsJaAnimadosRef?: React.MutableRefObject<Set<string>>;
 }
 
 interface DadoAnimadoItemProps {
@@ -310,12 +312,14 @@ export const OverlayAnimacaoDados: React.FC<OverlayAnimacaoDadosProps> = ({
   mestreUid = null,
   preferencia,
   somAtivo = true,
+  idsJaAnimadosRef: idsJaAnimadosExternoRef,
 }) => {
   const [fila, setFila] = useState<RolagemSessao[]>([]);
   const [travado, setTravado] = useState<boolean>(false);
   const [valoresCiclados, setValoresCiclados] = useState<number[]>([]);
 
-  const idsJaAnimadosRef = useRef<Set<string>>(new Set());
+  const idsJaAnimadosInternoRef = useRef<Set<string>>(new Set());
+  const idsJaAnimadosRef = idsJaAnimadosExternoRef ?? idsJaAnimadosInternoRef;
   const somAtivoRef = useRef<boolean>(somAtivo);
   somAtivoRef.current = somAtivo;
 

@@ -15,14 +15,21 @@ import {
 } from 'react-native';
 import { User } from 'firebase/auth';
 import { PainelMesa } from '../components/PainelMesa';
+import { ModalCondicoes } from '../components/ModalCondicoes';
 import { FichaPersonagem, formatarModificador } from '../models/ficha';
-import { MesaCampanha, MembroSessao, RolagemSessao } from '../models/sessao';
+import {
+  MesaCampanha,
+  MembroSessao,
+  RolagemSessao,
+  ehMembroOnlineEfetivo,
+} from '../models/sessao';
 import { EstadoConexaoSessao } from '../services/sessaoAtivaManager';
 import {
   NovaRolagemSessaoInput,
   atualizarResumoMembroSessao,
 } from '../services/sessionService';
 import { COLORS } from '../theme/colors';
+import { copiarOuCompartilharCodigoMesa } from '../utils/copiarCodigoMesa';
 import {
   PreferenciaAnimacaoDados,
   SolicitacaoRolagemRapida,
@@ -52,6 +59,8 @@ export interface PainelMestreScreenProps {
   onVoltarHome: () => void;
   onSairDaSessao: () => void;
   onRegistrarAtividade: () => void;
+  idsRolagensAnimadasRef?: React.MutableRefObject<Set<string>>;
+  onBottomSheetMesaVisivelChange?: (visivel: boolean) => void;
 }
 
 function calcularPorcentagem(atual: number, maximo: number): number {
@@ -90,6 +99,8 @@ export const PainelMestreScreen: React.FC<PainelMestreScreenProps> = ({
   onVoltarHome,
   onSairDaSessao,
   onRegistrarAtividade,
+  idsRolagensAnimadasRef,
+  onBottomSheetMesaVisivelChange,
 }) => {
   const { width } = useWindowDimensions();
   const isDesktop = width >= 900;
@@ -110,8 +121,12 @@ export const PainelMestreScreen: React.FC<PainelMestreScreenProps> = ({
   const [deltaPvInput, setDeltaPvInput] = useState<string>('5');
   const [aplicandoPv, setAplicandoPv] = useState(false);
 
+  // Modal de gestão de condições de combate de um jogador
+  const [membroCondicoes, setMembroCondicoes] = useState<MembroSessao | null>(null);
+  const [salvandoCondicoes, setSalvandoCondicoes] = useState(false);
+
   const sessaoAoVivo = mesaAtiva.status === 'ao_vivo' && estadoConexao === 'conectado';
-  const membrosOnline = membrosAoVivo.filter((m) => m.online).length;
+  const membrosOnline = membrosAoVivo.filter((m) => ehMembroOnlineEfetivo(m)).length;
 
   // Mantém a ficha inspecionada sincronizada ao vivo via coleção unificada `characters`
   const fichaInspecionada = useMemo(() => {
@@ -123,35 +138,14 @@ export const PainelMestreScreen: React.FC<PainelMestreScreenProps> = ({
 
   const handleCopiarCodigo = async () => {
     onRegistrarAtividade();
-    const codigo = mesaAtiva.codigoConvite;
-    if (!codigo) return;
-
-    try {
-      if (Platform.OS === 'web' && typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(codigo);
-        setCodigoCopiado(true);
-        setTimeout(() => setCodigoCopiado(false), 2000);
-        return;
-      }
-      if (Platform.OS === 'web' && typeof document !== 'undefined') {
-        const el = document.createElement('textarea');
-        el.value = codigo;
-        document.body.appendChild(el);
-        el.select();
-        document.execCommand('copy');
-        document.body.removeChild(el);
-        setCodigoCopiado(true);
-        setTimeout(() => setCodigoCopiado(false), 2000);
-        return;
-      }
-    } catch {
-      // Fallback abaixo
-    }
-
-    Alert.alert(
-      'Código de Convite da Mesa',
-      `Compartilhe este código com seus jogadores:\n\n${codigo}`
+    const resultado = await copiarOuCompartilharCodigoMesa(
+      mesaAtiva.codigoConvite,
+      mesaAtiva.nome
     );
+    if (resultado === 'copiado') {
+      setCodigoCopiado(true);
+      setTimeout(() => setCodigoCopiado(false), 2000);
+    }
   };
 
   const handleAlternarStatusSessao = async () => {
@@ -203,11 +197,20 @@ export const PainelMestreScreen: React.FC<PainelMestreScreenProps> = ({
     onRegistrarAtividade();
     setAplicandoPv(true);
     try {
-      const novoPv = Math.max(-999, Math.min(membro.pvMax + 999, membro.pvAtual + Math.trunc(delta)));
+      const agora = Date.now();
+      const deltaInt = Math.trunc(delta);
+      const novoPv = Math.max(-999, Math.min(membro.pvMax + 999, membro.pvAtual + deltaInt));
       await atualizarResumoMembroSessao(mesaAtiva.id, membro.uid, {
         ...membro,
         pvAtual: novoPv,
-        atualizadoEm: Date.now(),
+        atualizadoEm: agora,
+        ajusteMestre: {
+          id: `mestre-pv-${agora}-${Math.random().toString(36).slice(2, 7)}`,
+          tipo: 'pv',
+          deltaPv: deltaInt,
+          pvAtual: novoPv,
+          criadoEm: agora,
+        },
       });
       setMembroAjustePv(null);
     } catch (err: any) {
@@ -217,6 +220,34 @@ export const PainelMestreScreen: React.FC<PainelMestreScreenProps> = ({
       );
     } finally {
       setAplicandoPv(false);
+    }
+  };
+
+  const handleSalvarCondicoesMembro = async (novasCondicoes: string[]) => {
+    if (!membroCondicoes || salvandoCondicoes) return;
+    onRegistrarAtividade();
+    setSalvandoCondicoes(true);
+    try {
+      const agora = Date.now();
+      await atualizarResumoMembroSessao(mesaAtiva.id, membroCondicoes.uid, {
+        ...membroCondicoes,
+        condicoes: novasCondicoes,
+        atualizadoEm: agora,
+        ajusteMestre: {
+          id: `mestre-cond-${agora}-${Math.random().toString(36).slice(2, 7)}`,
+          tipo: 'condicoes',
+          condicoes: novasCondicoes,
+          criadoEm: agora,
+        },
+      });
+      setMembroCondicoes(null);
+    } catch (err: any) {
+      Alert.alert(
+        'Erro ao Atualizar Condições',
+        err?.message || 'Não foi possível atualizar as condições deste personagem.'
+      );
+    } finally {
+      setSalvandoCondicoes(false);
     }
   };
 
@@ -249,6 +280,8 @@ export const PainelMestreScreen: React.FC<PainelMestreScreenProps> = ({
           fichasLocais.some((f) => f.id === membro.characterId))
     );
 
+    const estaOnline = ehMembroOnlineEfetivo(membro);
+
     return (
       <View
         key={membro.uid}
@@ -256,20 +289,20 @@ export const PainelMestreScreen: React.FC<PainelMestreScreenProps> = ({
           styles.playerCard,
           colunasGrid === 2 && styles.playerCardCol2,
           colunasGrid === 3 && styles.playerCardCol3,
-          !membro.online && styles.playerCardOffline,
+          !estaOnline && styles.playerCardOffline,
         ]}
       >
         {/* Cabeçalho do Card */}
         <View style={styles.playerCardTop}>
           <View style={styles.playerIdentityCol}>
             <View style={styles.playerNameRow}>
-              <Text style={styles.onlineDot}>{membro.online ? '🟢' : '⚪'}</Text>
+              <Text style={styles.onlineDot}>{estaOnline ? '🟢' : '⚪'}</Text>
               <Text style={styles.playerCharName} numberOfLines={1}>
                 {membro.nomePersonagem}
               </Text>
             </View>
             <Text style={styles.playerSubName} numberOfLines={1}>
-              Jogador: {membro.jogadorNome} • {membro.online ? 'Online' : 'Offline'}
+              Jogador: {membro.jogadorNome} • {estaOnline ? 'Online' : 'Offline'}
             </Text>
           </View>
 
@@ -361,16 +394,25 @@ export const PainelMestreScreen: React.FC<PainelMestreScreenProps> = ({
 
         {/* Condições / Buffs ativos */}
         {membro.condicoes.length > 0 && (
-          <View style={styles.condicoesWrap}>
+          <TouchableOpacity
+            style={styles.condicoesWrap}
+            onPress={() => {
+              if (!sessaoAoVivo) return;
+              onRegistrarAtividade();
+              setMembroCondicoes(membro);
+            }}
+            disabled={!sessaoAoVivo}
+            activeOpacity={0.8}
+          >
             {membro.condicoes.map((cond) => (
               <View key={`${membro.uid}-${cond}`} style={styles.condicaoTag}>
                 <Text style={styles.condicaoTagText}>⚠️ {cond}</Text>
               </View>
             ))}
-          </View>
+          </TouchableOpacity>
         )}
 
-        {/* Ações do Mestre: Dano/Cura Rápida no PV + Ver Ficha */}
+        {/* Ações do Mestre: Dano/Cura Rápida no PV + Condições + Ver Ficha */}
         <View style={styles.cardFooterRow}>
           <View style={styles.pvQuickRow}>
             <TouchableOpacity
@@ -401,6 +443,21 @@ export const PainelMestreScreen: React.FC<PainelMestreScreenProps> = ({
               accessibilityLabel={`Curar 1 PV em ${membro.nomePersonagem}`}
             >
               <Text style={styles.btnPvPlusText}>+1</Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={styles.btnCondicoesMestre}
+              onPress={() => {
+                onRegistrarAtividade();
+                setMembroCondicoes(membro);
+              }}
+              disabled={salvandoCondicoes || !sessaoAoVivo}
+              activeOpacity={0.8}
+              accessibilityLabel={`Gerenciar condições de ${membro.nomePersonagem}`}
+            >
+              <Text style={styles.btnCondicoesMestreText}>
+                ⚠️{membro.condicoes.length > 0 ? ` ${membro.condicoes.length}` : ''}
+              </Text>
             </TouchableOpacity>
           </View>
 
@@ -793,6 +850,16 @@ export const PainelMestreScreen: React.FC<PainelMestreScreenProps> = ({
         </TouchableWithoutFeedback>
       </Modal>
 
+      {/* Modal de Condições de Combate do Jogador (Mestre) */}
+      <ModalCondicoes
+        visivel={!!membroCondicoes}
+        tituloPersonagem={membroCondicoes?.nomePersonagem}
+        condicoesAtuais={membroCondicoes?.condicoes ?? []}
+        salvando={salvandoCondicoes}
+        onSalvar={handleSalvarCondicoesMembro}
+        onFechar={() => setMembroCondicoes(null)}
+      />
+
       {/* Modal de Inspeção de Ficha Completa em Modo Somente Leitura (sem desconectar o Mestre) */}
       <Modal
         visible={!!fichaInspecionada}
@@ -826,6 +893,8 @@ export const PainelMestreScreen: React.FC<PainelMestreScreenProps> = ({
                 onSairDaSessao();
               }}
               onRegistrarAtividadeSessao={onRegistrarAtividade}
+              idsRolagensAnimadasRef={idsRolagensAnimadasRef}
+              onBottomSheetMesaVisivelChange={onBottomSheetMesaVisivelChange}
               onChange={() => {}}
               onSalvarManual={() => true}
               onExportar={() => onExportarFicha(fichaInspecionada)}
@@ -1519,5 +1588,20 @@ const styles = StyleSheet.create({
   modalFichaSafeArea: {
     flex: 1,
     backgroundColor: COLORS.primaryDark,
+  },
+  btnCondicoesMestre: {
+    backgroundColor: '#FEF3C7',
+    borderWidth: 1,
+    borderColor: '#D97706',
+    paddingHorizontal: 8,
+    paddingVertical: 6,
+    borderRadius: 6,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  btnCondicoesMestreText: {
+    color: '#92400E',
+    fontSize: 12,
+    fontWeight: 'bold',
   },
 });

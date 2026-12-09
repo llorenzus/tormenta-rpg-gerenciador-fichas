@@ -60,7 +60,12 @@ import { abrirCompendioEmJanelaSeparada } from '../utils/janelaCompendio';
 import { ModalCompartilharFicha } from '../components/ModalCompartilharFicha';
 import { OverlayAnimacaoDados } from '../components/OverlayAnimacaoDados';
 import { AbaPainelMesa, PainelMesa } from '../components/PainelMesa';
-import { MesaCampanha, MembroSessao, RolagemSessao } from '../models/sessao';
+import {
+  MesaCampanha,
+  MembroSessao,
+  RolagemSessao,
+  ehMembroOnlineEfetivo,
+} from '../models/sessao';
 import { EstadoConexaoSessao, PapelNaMesa } from '../services/sessaoAtivaManager';
 import { NovaRolagemSessaoInput } from '../services/sessionService';
 import {
@@ -94,6 +99,8 @@ interface Props {
   onSairDaSessao?: () => void;
   onRegistrarAtividadeSessao?: () => void;
   onAbrirMesas?: () => void;
+  idsRolagensAnimadasRef?: React.MutableRefObject<Set<string>>;
+  onBottomSheetMesaVisivelChange?: (visivel: boolean) => void;
   onChange: (nova: FichaPersonagem) => void;
   onSalvarManual: () => Promise<boolean> | boolean;
   onExportar: () => void;
@@ -127,6 +134,8 @@ export const FichaDetalheScreen: React.FC<Props> = ({
   onSairDaSessao,
   onRegistrarAtividadeSessao,
   onAbrirMesas,
+  idsRolagensAnimadasRef,
+  onBottomSheetMesaVisivelChange,
   onChange,
   onSalvarManual,
   onExportar,
@@ -152,6 +161,17 @@ export const FichaDetalheScreen: React.FC<Props> = ({
       setBottomSheetMesaAberto(false);
     }
   }, [sessaoOnlineAtiva]);
+
+  // Informa o App quando o Bottom Sheet mobile está aberto para suprimir o overlay global duplicado
+  const bottomSheetEfetivoVisivel = Boolean(!isDesktop && sessaoOnlineAtiva && bottomSheetMesaAberto);
+  useEffect(() => {
+    onBottomSheetMesaVisivelChange?.(bottomSheetEfetivoVisivel);
+    return () => {
+      if (bottomSheetEfetivoVisivel) {
+        onBottomSheetMesaVisivelChange?.(false);
+      }
+    };
+  }, [bottomSheetEfetivoVisivel, onBottomSheetMesaVisivelChange]);
 
   // Wrapper seguro para evitar mutações em fichas de somente leitura
   const handleSafeChange = (nova: FichaPersonagem) => {
@@ -874,7 +894,7 @@ export const FichaDetalheScreen: React.FC<Props> = ({
                             activeOpacity={0.8}
                           >
                             <Text style={styles.mobileGrupoDot}>
-                              {membro.online ? '🟢' : '⚪'}
+                              {ehMembroOnlineEfetivo(membro) ? '🟢' : '⚪'}
                             </Text>
                             <Text style={styles.mobileGrupoNome} numberOfLines={1}>
                               {membro.nomePersonagem}
@@ -1033,6 +1053,15 @@ export const FichaDetalheScreen: React.FC<Props> = ({
                   onSairDaSessao={onSairDaSessao}
                   onRecolher={() => setPainelMesaRecolhidoDesktop(true)}
                   onRegistrarAtividade={onRegistrarAtividadeSessao}
+                  onAtualizarCondicoes={
+                    !isReadOnly
+                      ? (novas) =>
+                          handleSafeChange({
+                            ...ficha,
+                            condicoes: novas.length > 0 ? novas : undefined,
+                          })
+                      : undefined
+                  }
                 />
               </View>
             )
@@ -1083,6 +1112,15 @@ export const FichaDetalheScreen: React.FC<Props> = ({
                 }}
                 onRecolher={() => setBottomSheetMesaAberto(false)}
                 onRegistrarAtividade={onRegistrarAtividadeSessao}
+                onAtualizarCondicoes={
+                  !isReadOnly
+                    ? (novas) =>
+                        handleSafeChange({
+                          ...ficha,
+                          condicoes: novas.length > 0 ? novas : undefined,
+                        })
+                    : undefined
+                }
               />
             </View>
             {bottomSheetMesaAberto && (
@@ -1094,6 +1132,7 @@ export const FichaDetalheScreen: React.FC<Props> = ({
                 mestreUid={mesaAtiva?.mestreUid || null}
                 preferencia={preferenciaAnimacao}
                 somAtivo={somAtivo}
+                idsJaAnimadosRef={idsRolagensAnimadasRef}
               />
             )}
           </View>

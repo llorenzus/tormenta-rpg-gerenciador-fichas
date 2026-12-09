@@ -9,11 +9,18 @@ import {
   View,
 } from 'react-native';
 import { User } from 'firebase/auth';
-import { FichaPersonagem, formatarModificador } from '../models/ficha';
-import { MesaCampanha, MembroSessao, RolagemSessao } from '../models/sessao';
+import { FichaPersonagem, formatarModificador, obterCondicoesFicha } from '../models/ficha';
+import {
+  MesaCampanha,
+  MembroSessao,
+  RolagemSessao,
+  ehMembroOnlineEfetivo,
+} from '../models/sessao';
 import { EstadoConexaoSessao, PapelNaMesa } from '../services/sessaoAtivaManager';
 import { NovaRolagemSessaoInput } from '../services/sessionService';
 import { COLORS } from '../theme/colors';
+import { copiarOuCompartilharCodigoMesa } from '../utils/copiarCodigoMesa';
+import { ModalCondicoes } from './ModalCondicoes';
 import {
   MAX_DADOS_POR_ROLAGEM,
   ResultadoRolagem,
@@ -53,6 +60,7 @@ export interface PainelMesaProps {
   onSairDaSessao?: () => void;
   onRecolher?: () => void;
   onRegistrarAtividade?: () => void;
+  onAtualizarCondicoes?: (novasCondicoes: string[]) => void;
 }
 
 function formatarHoraCurta(timestamp: number): string {
@@ -101,6 +109,7 @@ export const PainelMesa: React.FC<PainelMesaProps> = ({
   onSairDaSessao,
   onRecolher,
   onRegistrarAtividade,
+  onAtualizarCondicoes,
 }) => {
   const [abaAtiva, setAbaAtiva] = useState<AbaPainelMesa>(abaInicial);
   useEffect(() => {
@@ -116,6 +125,7 @@ export const PainelMesa: React.FC<PainelMesaProps> = ({
   const [ultimoResultadoLocal, setUltimoResultadoLocal] = useState<ResultadoRolagem | null>(null);
   const [codigoCopiado, setCodigoCopiado] = useState<boolean>(false);
   const [acaoMestreCarregando, setAcaoMestreCarregando] = useState<boolean>(false);
+  const [modalCondicoesAberto, setModalCondicoesAberto] = useState<boolean>(false);
 
   const totalDadosBandeja = useMemo(
     () => Object.values(bandeja).reduce((acc, qtd) => acc + (qtd || 0), 0),
@@ -185,18 +195,13 @@ export const PainelMesa: React.FC<PainelMesaProps> = ({
 
   const handleCopiarCodigo = async () => {
     onRegistrarAtividade?.();
-    try {
-      if (
-        Platform.OS === 'web' &&
-        typeof navigator !== 'undefined' &&
-        navigator.clipboard?.writeText
-      ) {
-        await navigator.clipboard.writeText(mesaAtiva.codigoConvite);
-        setCodigoCopiado(true);
-        setTimeout(() => setCodigoCopiado(false), 1800);
-      }
-    } catch {
-      // Ignora se clipboard não estiver disponível
+    const resultado = await copiarOuCompartilharCodigoMesa(
+      mesaAtiva.codigoConvite,
+      mesaAtiva.nome
+    );
+    if (resultado === 'copiado') {
+      setCodigoCopiado(true);
+      setTimeout(() => setCodigoCopiado(false), 1800);
     }
   };
 
@@ -324,7 +329,7 @@ export const PainelMesa: React.FC<PainelMesaProps> = ({
     }
   };
 
-  const membrosOnline = membrosAoVivo.filter((m) => m.online).length;
+  const membrosOnline = membrosAoVivo.filter((m) => ehMembroOnlineEfetivo(m)).length;
 
   return (
     <View style={[styles.container, modoCompacto && styles.containerCompacto]}>
@@ -937,12 +942,14 @@ export const PainelMesa: React.FC<PainelMesaProps> = ({
               const pctPv = calcularPorcentagemBarra(membro.pvAtual, membro.pvMax);
               const pctPm = calcularPorcentagemBarra(membro.pmAtual, membro.pmMax);
               const pctPe = calcularPorcentagemBarra(membro.peAtual, membro.peMax);
+              const estaOnline = ehMembroOnlineEfetivo(membro);
+              const ehProprioMembro = Boolean(usuarioAtual?.uid && membro.uid === usuarioAtual.uid);
 
               return (
                 <View key={membro.uid} style={styles.memberCard}>
                   <View style={styles.memberHeader}>
                     <View style={styles.memberNameWrap}>
-                      <Text style={styles.memberOnlineDot}>{membro.online ? '🟢' : '⚪'}</Text>
+                      <Text style={styles.memberOnlineDot}>{estaOnline ? '🟢' : '⚪'}</Text>
                       <View style={styles.memberTitleCol}>
                         <Text style={styles.memberCharName} numberOfLines={1}>
                           {membro.nomePersonagem}
@@ -1037,13 +1044,27 @@ export const PainelMesa: React.FC<PainelMesaProps> = ({
                   </View>
 
                   {/* Condições ativas */}
-                  {membro.condicoes.length > 0 && (
+                  {(membro.condicoes.length > 0 || (ehProprioMembro && onAtualizarCondicoes)) && (
                     <View style={styles.condicoesRow}>
                       {membro.condicoes.map((cond) => (
                         <View key={`${membro.uid}-${cond}`} style={styles.condicaoChip}>
                           <Text style={styles.condicaoChipText}>⚠️ {cond}</Text>
                         </View>
                       ))}
+                      {ehProprioMembro && onAtualizarCondicoes && (
+                        <TouchableOpacity
+                          style={styles.btnEditarCondicoes}
+                          onPress={() => {
+                            onRegistrarAtividade?.();
+                            setModalCondicoesAberto(true);
+                          }}
+                          activeOpacity={0.8}
+                        >
+                          <Text style={styles.btnEditarCondicoesText}>
+                            {membro.condicoes.length > 0 ? '✎ Condições' : '+ Condições'}
+                          </Text>
+                        </TouchableOpacity>
+                      )}
                     </View>
                   )}
                 </View>
@@ -1051,6 +1072,23 @@ export const PainelMesa: React.FC<PainelMesaProps> = ({
             })
           )}
         </ScrollView>
+      )}
+
+      {onAtualizarCondicoes && (
+        <ModalCondicoes
+          visivel={modalCondicoesAberto}
+          tituloPersonagem={fichaAtual?.nomePersonagem || 'Meu Personagem'}
+          condicoesAtuais={
+            fichaAtual
+              ? obterCondicoesFicha(fichaAtual)
+              : membrosAoVivo.find((m) => m.uid === usuarioAtual?.uid)?.condicoes ?? []
+          }
+          onSalvar={(novas) => {
+            onAtualizarCondicoes(novas);
+            setModalCondicoesAberto(false);
+          }}
+          onFechar={() => setModalCondicoesAberto(false)}
+        />
       )}
     </View>
   );
@@ -1911,5 +1949,18 @@ const styles = StyleSheet.create({
   },
   escudoSwitchTextAtivo: {
     color: '#1F1A17',
+  },
+  btnEditarCondicoes: {
+    backgroundColor: COLORS.surfaceVariant,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    borderRadius: 12,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+  },
+  btnEditarCondicoesText: {
+    fontSize: 11,
+    fontWeight: '700',
+    color: COLORS.primary,
   },
 });

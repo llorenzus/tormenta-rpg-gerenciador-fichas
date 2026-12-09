@@ -305,4 +305,21 @@ describe('Integração Estrutural da Fase 5 (Overlay e Botões 1 Toque)', () => 
       'OverlayAnimacaoDados deve disparar efeito sonoro ao rolar dados'
     );
   });
+
+  it('Bug 3: App e FichaDetalheScreen devem suprimir overlay global quando bottom sheet mobile estiver aberto e compartilhar idsJaAnimadosRef', () => {
+    const appSrc = fs.readFileSync(path.resolve(__dirname, '../App.tsx'), 'utf8');
+    const fichaSrc = fs.readFileSync(
+      path.resolve(__dirname, '../src/screens/FichaDetalheScreen.tsx'),
+      'utf8'
+    );
+    const overlaySrc = fs.readFileSync(
+      path.resolve(__dirname, '../src/components/OverlayAnimacaoDados.tsx'),
+      'utf8'
+    );
+
+    assert.ok(overlaySrc.includes('idsJaAnimadosRef?:'), 'OverlayAnimacaoDados deve aceitar idsJaAnimadosRef compartilhado');
+    assert.ok(fichaSrc.includes('onBottomSheetMesaVisivelChange'), 'FichaDetalheScreen deve informar abertura do bottom sheet mobile');
+    assert.ok(appSrc.includes('!bottomSheetMesaAbertoMobile'), 'App.tsx deve suprimir overlay global enquanto bottom sheet mobile estiver aberto');
+    assert.ok(appSrc.includes('idsJaAnimadosRef={idsRolagensAnimadasRef}'), 'App.tsx deve compartilhar idsRolagensAnimadasRef entre os overlays');
+  });
 });

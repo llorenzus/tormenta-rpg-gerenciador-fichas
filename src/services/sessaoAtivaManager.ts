@@ -1,5 +1,6 @@
-import { FichaPersonagem } from '../models/ficha';
+import { FichaPersonagem, obterCondicoesFicha } from '../models/ficha';
 import {
+  AjusteMestreMembro,
   MesaCampanha,
   MembroSessao,
   RolagemSessao,
@@ -15,6 +16,7 @@ import {
   definirPresencaMembroSessao,
   entrarMesaPorCodigo,
   enviarRolagemSessao,
+  obterSessaoPorId,
   observarMembrosSessao,
   observarRolagensSessao,
   observarSessao,
@@ -47,6 +49,7 @@ export interface StorageAssincronoLeve {
 }
 
 export interface SessionServiceAdapter {
+  obterSessaoPorId?: (sessionId: string) => Promise<MesaCampanha | null>;
   observarSessao: (
     sessionId: string,
     callback: (mesa: MesaCampanha | null) => void,
@@ -138,6 +141,7 @@ export const ESTADO_SESSAO_INICIAL: EstadoSessaoAtiva = {
 };
 
 const defaultSessionServiceAdapter: SessionServiceAdapter = {
+  obterSessaoPorId,
   observarSessao,
   observarMembrosSessao,
   observarRolagensSessao,
@@ -216,6 +220,96 @@ export function gerarHashResumoCombate(
     percepcao: resumo.percepcao,
     condicoes: condicoesOrdenadas,
   });
+}
+
+export interface ResultadoAplicacaoAjusteMestre {
+  fichaAtualizada: FichaPersonagem;
+  mudou: boolean;
+  mensagem: string;
+}
+
+/**
+ * Aplica de forma pura e idempotente um ajuste originado pelo Mestre (PV ou Condições)
+ * sobre a `FichaPersonagem` do jogador, preservando consistência com a sincronização em nuvem.
+ */
+export function aplicarAjusteMestreNaFicha(
+  ficha: FichaPersonagem,
+  ajuste: AjusteMestreMembro,
+  membroRemoto?: Pick<MembroSessao, 'pvAtual' | 'condicoes'>,
+  agora: number = Date.now()
+): ResultadoAplicacaoAjusteMestre {
+  const timestamp = Math.max(agora, ajuste.criadoEm || 0);
+
+  if (ajuste.tipo === 'condicoes') {
+    const condicoesDestino = Array.isArray(ajuste.condicoes)
+      ? ajuste.condicoes
+      : Array.isArray(membroRemoto?.condicoes)
+      ? membroRemoto.condicoes
+      : [];
+
+    const limpas: string[] = [];
+    const vistos = new Set<string>();
+    for (const c of condicoesDestino) {
+      if (limpas.length >= 30) break;
+      if (typeof c !== 'string') continue;
+      const t = c.trim().slice(0, 60);
+      if (!t || vistos.has(t)) continue;
+      vistos.add(t);
+      limpas.push(t);
+    }
+
+    const atuais = obterCondicoesFicha(ficha);
+    const chaveAtual = [...atuais].sort().join('|');
+    const chaveNova = [...limpas].sort().join('|');
+    const mudou = chaveAtual !== chaveNova;
+
+    const fichaAtualizada: FichaPersonagem = mudou
+      ? {
+          ...ficha,
+          condicoes: limpas.length > 0 ? limpas : undefined,
+          atualizadoEm: timestamp,
+          updatedAt: timestamp,
+        }
+      : ficha;
+
+    const mensagem =
+      limpas.length === 0
+        ? '👑 Mestre removeu todas as suas condições.'
+        : `👑 Mestre atualizou suas condições: ${limpas.join(', ')}`;
+
+    return { fichaAtualizada, mudou, mensagem };
+  }
+
+  const pvAlvo =
+    typeof ajuste.pvAtual === 'number' && Number.isFinite(ajuste.pvAtual)
+      ? Math.trunc(ajuste.pvAtual)
+      : typeof membroRemoto?.pvAtual === 'number' && Number.isFinite(membroRemoto.pvAtual)
+      ? Math.trunc(membroRemoto.pvAtual)
+      : ficha.pvAtual;
+
+  const mudou = pvAlvo !== ficha.pvAtual;
+  const delta =
+    typeof ajuste.deltaPv === 'number' && Number.isFinite(ajuste.deltaPv)
+      ? Math.trunc(ajuste.deltaPv)
+      : pvAlvo - ficha.pvAtual;
+
+  const fichaAtualizada: FichaPersonagem = mudou
+    ? {
+        ...ficha,
+        pvAtual: pvAlvo,
+        atualizadoEm: timestamp,
+        updatedAt: timestamp,
+      }
+    : ficha;
+
+  const mensagem =
+    delta < 0
+      ? `👑 Mestre aplicou ${Math.abs(delta)} de dano (PV atual: ${pvAlvo})`
+      : delta > 0
+      ? `👑 Mestre aplicou +${delta} de cura (PV atual: ${pvAlvo})`
+      : `👑 Mestre ajustou seu PV para ${pvAlvo}`;
+
+  return { fichaAtualizada, mudou, mensagem };
 }
 
 // ========================================================
@@ -483,6 +577,19 @@ export class SessaoAtivaManager {
     });
   }
 
+  private notificarPresencaOfflineBestEffort(): void {
+    const mesa = this.estado.mesaAtiva;
+    const user = this.usuarioAtual;
+    if (
+      mesa &&
+      user?.uid &&
+      this.estado.papelNaMesa === 'jogador' &&
+      this.estado.fichaVinculadaId
+    ) {
+      this.service.definirPresencaMembroSessao(mesa.id, user.uid, false).catch(() => {});
+    }
+  }
+
   /**
    * Trava 2: Executada após 2 horas sem atividade local.
    */
@@ -491,6 +598,7 @@ export class SessaoAtivaManager {
       return;
     }
 
+    this.notificarPresencaOfflineBestEffort();
     this.desconectarTodosListeners();
     this.limparTimerInatividade();
     this.limparTimerBackground();
@@ -510,6 +618,7 @@ export class SessaoAtivaManager {
       return;
     }
 
+    this.notificarPresencaOfflineBestEffort();
     this.desconectarTodosListeners();
     this.limparTimerInatividade();
     this.limparTimerEspelhamento();
@@ -523,6 +632,17 @@ export class SessaoAtivaManager {
       estadoConexao: 'pausado_background',
       avisoSessao: 'Conexão pausada em segundo plano',
     });
+  }
+
+  /**
+   * Chamado em eventos de fechamento de aba/janela (Web/Electron) para tentar marcar
+   * presença `online: false` sem encerrar o estado caso o navegador cancele o unload.
+   */
+  public aoFecharJanela(): void {
+    if (this.estado.estadoConexao !== 'conectado') {
+      return;
+    }
+    this.notificarPresencaOfflineBestEffort();
   }
 
   private conectarListeners(mesa: MesaCampanha, papel: PapelNaMesa): void {
@@ -826,6 +946,8 @@ export class SessaoAtivaManager {
   /**
    * Reconecta manualmente após Trava 2 (inatividade), Trava 3 (background) ou
    * Trava 1 (quando o Mestre reabrir a sessão).
+   * Verifica o status da mesa com 1 leitura (`obterSessaoPorId`) antes de reabrir os 3 listeners
+   * para economizar cota do Firestore caso a sessão ainda esteja pausada.
    */
   public async reconectar(): Promise<void> {
     const mesa = this.estado.mesaAtiva;
@@ -841,9 +963,29 @@ export class SessaoAtivaManager {
       return;
     }
 
-    // Reabre os listeners; caso a mesa ainda esteja 'pausada' no servidor,
-    // a Trava 1 desconectará imediatamente ao receber o snapshot da mesa.
-    this.conectarListeners(mesa, papel);
+    let mesaParaConectar: MesaCampanha = mesa;
+
+    if (this.service.obterSessaoPorId) {
+      const geracaoVerificacao = this.conexaoGeracao;
+      try {
+        const mesaRemota = await this.service.obterSessaoPorId(mesa.id);
+        if (geracaoVerificacao !== this.conexaoGeracao) {
+          return;
+        }
+        if (!mesaRemota || mesaRemota.status === 'pausada') {
+          this.acionarTravaFimSessaoMestre(mesaRemota);
+          return;
+        }
+        mesaParaConectar = mesaRemota;
+      } catch (err) {
+        if (geracaoVerificacao !== this.conexaoGeracao) {
+          return;
+        }
+        console.warn('Falha ao consultar status da sessão antes de reconectar:', err);
+      }
+    }
+
+    this.conectarListeners(mesaParaConectar, papel);
 
     const estadoAposConexao = this.getEstado();
     if (
@@ -851,8 +993,33 @@ export class SessaoAtivaManager {
       papel === 'jogador' &&
       estadoAposConexao.fichaVinculadaId
     ) {
-      this.service.definirPresencaMembroSessao(mesa.id, user.uid, true).catch(() => {});
+      this.service.definirPresencaMembroSessao(mesaParaConectar.id, user.uid, true).catch(() => {});
     }
+  }
+
+  /**
+   * Atualiza o hash de combate local após aplicar um ajuste vindo do Mestre (PV/Condições),
+   * cancelando qualquer debounce pendente para impedir sobrescrita ou escrita redundante.
+   */
+  public sincronizarHashCombateAtual(ficha: FichaPersonagem): void {
+    const user = this.usuarioAtual;
+    if (
+      !user?.uid ||
+      !ficha ||
+      ficha.isCompartilhadaComigo ||
+      this.estado.fichaVinculadaId !== ficha.id
+    ) {
+      return;
+    }
+
+    this.limparTimerEspelhamento();
+    const resumo = extrairResumoMembroDaFicha(
+      ficha,
+      user.uid,
+      obterNomeJogadorSessao(user),
+      { online: true, atualizadoEm: this.timers.now() }
+    );
+    this.ultimoHashCombateEnviado = gerarHashResumoCombate(resumo);
   }
 
   /**
@@ -941,9 +1108,17 @@ export class SessaoAtivaManager {
     // Se estava conectado e voltou antes do timer disparar, verifica se o SO suspendeu timers
     if (this.estado.estadoConexao === 'conectado') {
       if (backgroundDesde !== null && agora - backgroundDesde >= this.timeoutBackgroundMs) {
-        // Ficou > 3 min em background com timer suspenso pelo SO: reconecta limpo
+        // Ficou > 3 min em background com timer suspenso pelo SO: reconecta limpo verificando status
         this.desconectarTodosListeners();
-        this.conectarListeners(mesa, this.estado.papelNaMesa ?? 'jogador');
+        if (this.service.obterSessaoPorId) {
+          this.emitirEstado({
+            estadoConexao: 'pausado_background',
+            avisoSessao: 'Reconectando à sessão...',
+          });
+          void this.reconectar();
+        } else {
+          this.conectarListeners(mesa, this.estado.papelNaMesa ?? 'jogador');
+        }
         return;
       }
 

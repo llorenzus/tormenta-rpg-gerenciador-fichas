@@ -191,7 +191,8 @@ service cloud.firestore {
         (!('habilidadesClasse' in data) || (data.habilidadesClasse is list && data.habilidadesClasse.size() <= 80)) &&
         (!('manobras' in data) || (data.manobras is list && data.manobras.size() <= 50)) &&
         (!('itensGerais' in data) || (data.itensGerais is list && data.itensGerais.size() <= 150)) &&
-        (!('pericias' in data) || (data.pericias is list && data.pericias.size() <= 60))
+        (!('pericias' in data) || (data.pericias is list && data.pericias.size() <= 60)) &&
+        (!('condicoes' in data) || (data.condicoes is list && data.condicoes.size() <= 30))
       );
     }
 
@@ -349,7 +350,18 @@ service cloud.firestore {
         data.condicoes is list &&
         data.condicoes.size() <= 30 &&
         data.online is bool &&
-        data.atualizadoEm is number
+        data.atualizadoEm is number &&
+        (
+          !('ajusteMestre' in data) ||
+          (
+            data.ajusteMestre is map &&
+            data.ajusteMestre.id is string &&
+            data.ajusteMestre.id.size() > 0 &&
+            data.ajusteMestre.id.size() <= 64 &&
+            data.ajusteMestre.tipo in ['pv', 'condicoes'] &&
+            data.ajusteMestre.criadoEm is number
+          )
+        )
       );
     }
 

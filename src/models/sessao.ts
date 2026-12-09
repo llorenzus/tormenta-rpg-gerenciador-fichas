@@ -28,6 +28,15 @@ export interface MesaCampanha {
   atualizadaEm: number;
 }
 
+export interface AjusteMestreMembro {
+  id: string;
+  tipo: 'pv' | 'condicoes';
+  deltaPv?: number;
+  pvAtual?: number;
+  condicoes?: string[];
+  criadoEm: number;
+}
+
 export interface MembroSessao {
   uid: string;
   jogadorNome: string;
@@ -47,6 +56,28 @@ export interface MembroSessao {
   condicoes: string[];
   online: boolean;
   atualizadoEm: number;
+  ajusteMestre?: AjusteMestreMembro;
+}
+
+/**
+ * Tempo máximo (2h15m — superior à trava de inatividade de 2h) para considerar
+ * uma presença `online: true` como ativa sem exigir heartbeats periódicos.
+ */
+export const TIMEOUT_PRESENCA_OBSOLETA_MS = (2 * 60 + 15) * 60 * 1000;
+
+/**
+ * Determina se um membro deve ser exibido como efetivamente online na mesa,
+ * protegendo contra encerramentos abruptos (queda de energia/fechamento forçado)
+ * sem gastar nenhuma escrita extra no Firestore.
+ */
+export function ehMembroOnlineEfetivo(
+  membro: Pick<MembroSessao, 'online' | 'atualizadoEm'>,
+  agora: number = Date.now(),
+  limiteMs: number = TIMEOUT_PRESENCA_OBSOLETA_MS
+): boolean {
+  if (!membro || !membro.online) return false;
+  if (!Number.isFinite(membro.atualizadoEm) || membro.atualizadoEm <= 0) return true;
+  return agora - membro.atualizadoEm <= limiteMs;
 }
 
 export interface RolagemSessao {
@@ -185,14 +216,46 @@ export function normalizarMesaCampanha(
   };
 }
 
+function normalizarAjusteMestre(valor: unknown): AjusteMestreMembro | undefined {
+  if (!valor || typeof valor !== 'object' || Array.isArray(valor)) {
+    return undefined;
+  }
+  const raw = valor as Record<string, unknown>;
+  const id = normalizarTexto(raw.id, '').slice(0, 64);
+  if (!id) return undefined;
+
+  const tipo: 'pv' | 'condicoes' = raw.tipo === 'condicoes' ? 'condicoes' : 'pv';
+  const criadoEm = normalizarTimestamp(raw.criadoEm, 0);
+  if (criadoEm <= 0) return undefined;
+
+  const ajuste: AjusteMestreMembro = {
+    id,
+    tipo,
+    criadoEm,
+  };
+
+  if (raw.deltaPv !== undefined && raw.deltaPv !== null && Number.isFinite(Number(raw.deltaPv))) {
+    ajuste.deltaPv = Math.trunc(Number(raw.deltaPv));
+  }
+  if (raw.pvAtual !== undefined && raw.pvAtual !== null && Number.isFinite(Number(raw.pvAtual))) {
+    ajuste.pvAtual = Math.trunc(Number(raw.pvAtual));
+  }
+  if (Array.isArray(raw.condicoes)) {
+    ajuste.condicoes = normalizarListaStringsUnicas(raw.condicoes).slice(0, 30);
+  }
+
+  return ajuste;
+}
+
 export function normalizarMembroSessao(
   raw: (Partial<MembroSessao> & Record<string, unknown>) | null | undefined,
   fallbackUid = ''
 ): MembroSessao {
   const dados = raw && typeof raw === 'object' ? raw : {};
   const agora = Date.now();
+  const ajusteMestre = normalizarAjusteMestre(dados.ajusteMestre);
 
-  return {
+  const normalizado: MembroSessao = {
     uid: normalizarTexto(dados.uid, fallbackUid),
     jogadorNome: normalizarTexto(dados.jogadorNome, 'Jogador'),
     characterId: normalizarTexto(dados.characterId, ''),
@@ -212,6 +275,12 @@ export function normalizarMembroSessao(
     online: Boolean(dados.online),
     atualizadoEm: normalizarTimestamp(dados.atualizadoEm, agora),
   };
+
+  if (ajusteMestre) {
+    normalizado.ajusteMestre = ajusteMestre;
+  }
+
+  return normalizado;
 }
 
 function normalizarDadosRolados(valor: unknown): DadoRolado[] {
@@ -333,7 +402,7 @@ export function extrairResumoMembroDaFicha(
     reflexos: calcularResistencia(ficha, 'reflexos'),
     vontade: calcularResistencia(ficha, 'vontade'),
     percepcao: calcularPercepcaoDaFicha(ficha),
-    condicoes: opcoes?.condicoes ?? [],
+    condicoes: opcoes?.condicoes ?? ficha.condicoes ?? [],
     online: opcoes?.online ?? true,
     atualizadoEm: opcoes?.atualizadoEm ?? Date.now(),
   });

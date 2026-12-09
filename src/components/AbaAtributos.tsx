@@ -21,6 +21,7 @@ import {
   obterBonusArmaduraEquipada,
   obterBonusEscudoEquipado,
   obterBuffsTemporarios,
+  obterCondicoesFicha,
   obterBbaTotal,
   obterMeioNivel,
   obterModAtributo,
@@ -38,6 +39,7 @@ import {
 import { BarraDeProgressoRecurso } from './BarraDeProgressoRecurso';
 import { CampoInteiro, SecaoHeader, StepperValor } from './CommonInput';
 import { ModalBuffsTemporarios } from './ModalBuffsTemporarios';
+import { ModalCondicoes } from './ModalCondicoes';
 
 interface Props {
   ficha: FichaPersonagem;
@@ -47,6 +49,8 @@ interface Props {
 
 export const AbaAtributos: React.FC<Props> = ({ ficha, onChange, onRolarRapido }) => {
   const [modalBuffsAberto, setModalBuffsAberto] = useState(false);
+  const [modalCondicoesAberto, setModalCondicoesAberto] = useState(false);
+  const condicoesAtivas = obterCondicoesFicha(ficha);
   const { width: windowWidth } = useWindowDimensions();
   const [larguraContainer, setLarguraContainer] = useState(windowWidth);
 
@@ -986,6 +990,51 @@ export const AbaAtributos: React.FC<Props> = ({ ficha, onChange, onRolarRapido }
         </TouchableOpacity>
       </View>
 
+      {/* BARRA DE CONDIÇÕES DE COMBATE (SINCRONIZADAS NA MESA ONLINE) */}
+      <TouchableOpacity
+        style={[
+          styles.bannerCondicoes,
+          condicoesAtivas.length > 0 && styles.bannerCondicoesAtivo,
+        ]}
+        onPress={() => setModalCondicoesAberto(true)}
+        activeOpacity={0.8}
+        accessibilityLabel="Gerenciar Condições de Combate"
+      >
+        <View style={styles.bannerCondicoesLeft}>
+          <Text style={styles.bannerCondicoesIcon}>⚠️</Text>
+          <View style={styles.bannerCondicoesTextCol}>
+            <View style={styles.bannerCondicoesTitleRow}>
+              <Text style={styles.bannerCondicoesTitle} numberOfLines={1}>
+                Condições de Combate
+              </Text>
+              {condicoesAtivas.length > 0 && (
+                <View style={styles.badgeCondicoesContador}>
+                  <Text style={styles.badgeCondicoesContadorText}>
+                    {condicoesAtivas.length} ATIVA(S)
+                  </Text>
+                </View>
+              )}
+            </View>
+            {condicoesAtivas.length > 0 ? (
+              <View style={styles.condicoesChipsPreview}>
+                {condicoesAtivas.map((cond) => (
+                  <View key={cond} style={styles.condicaoChipInline}>
+                    <Text style={styles.condicaoChipInlineText}>{cond}</Text>
+                  </View>
+                ))}
+              </View>
+            ) : (
+              <Text style={styles.bannerCondicoesSubtitle} numberOfLines={1}>
+                Marque condições (Abalado, Caído, Desprevenido...) — visível ao vivo na mesa
+              </Text>
+            )}
+          </View>
+        </View>
+        <Text style={styles.bannerCondicoesActionText}>
+          {isMobile ? '❯' : 'Gerenciar ❯'}
+        </Text>
+      </TouchableOpacity>
+
       {/* BANNER GLOBAL DE SUGESTÕES PENDENTES (APLICA PV, PM E BBA DE UMA VEZ) */}
       {temSugestoesPendentes && (
         <View style={styles.bannerAplicarTodas}>
@@ -1064,6 +1113,20 @@ export const AbaAtributos: React.FC<Props> = ({ ficha, onChange, onRolarRapido }
         ficha={ficha}
         onChange={onChange}
         onFechar={() => setModalBuffsAberto(false)}
+      />
+
+      <ModalCondicoes
+        visivel={modalCondicoesAberto}
+        tituloPersonagem={ficha.nomePersonagem || 'Personagem'}
+        condicoesAtuais={condicoesAtivas}
+        onSalvar={(novas) => {
+          onChange({
+            ...ficha,
+            condicoes: novas.length > 0 ? novas : undefined,
+          });
+          setModalCondicoesAberto(false);
+        }}
+        onFechar={() => setModalCondicoesAberto(false)}
       />
     </ScrollView>
   );
@@ -1849,5 +1912,87 @@ const styles = StyleSheet.create({
     color: COLORS.white,
     fontSize: 12,
     fontWeight: 'bold',
+  },
+  bannerCondicoes: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    backgroundColor: COLORS.surface,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    borderRadius: 10,
+    paddingHorizontal: 12,
+    paddingVertical: 9,
+    marginBottom: 10,
+    gap: 10,
+  },
+  bannerCondicoesAtivo: {
+    backgroundColor: '#FFFBEB',
+    borderColor: '#D97706',
+  },
+  bannerCondicoesLeft: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    minWidth: 0,
+  },
+  bannerCondicoesIcon: {
+    fontSize: 16,
+  },
+  bannerCondicoesTextCol: {
+    flex: 1,
+    minWidth: 0,
+    gap: 3,
+  },
+  bannerCondicoesTitleRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    flexWrap: 'wrap',
+  },
+  bannerCondicoesTitle: {
+    fontSize: 13,
+    fontWeight: 'bold',
+    color: COLORS.primaryDark,
+  },
+  badgeCondicoesContador: {
+    backgroundColor: '#D97706',
+    paddingHorizontal: 6,
+    paddingVertical: 1.5,
+    borderRadius: 10,
+  },
+  badgeCondicoesContadorText: {
+    color: COLORS.white,
+    fontSize: 10,
+    fontWeight: 'bold',
+  },
+  bannerCondicoesSubtitle: {
+    fontSize: 11.5,
+    color: COLORS.textSecondary,
+  },
+  condicoesChipsPreview: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 5,
+    marginTop: 2,
+  },
+  condicaoChipInline: {
+    backgroundColor: '#FEF3C7',
+    borderWidth: 1,
+    borderColor: '#D97706',
+    borderRadius: 10,
+    paddingHorizontal: 7,
+    paddingVertical: 2,
+  },
+  condicaoChipInlineText: {
+    fontSize: 11,
+    fontWeight: '700',
+    color: '#92400E',
+  },
+  bannerCondicoesActionText: {
+    fontSize: 12,
+    fontWeight: 'bold',
+    color: COLORS.primary,
   },
 });

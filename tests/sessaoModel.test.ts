@@ -10,6 +10,8 @@ import {
   obterPvMaxEfetivo,
 } from '../src/models/ficha';
 import {
+  TIMEOUT_PRESENCA_OBSOLETA_MS,
+  ehMembroOnlineEfetivo,
   extrairResumoMembroDaFicha,
   gerarCodigoConvite,
   normalizarCodigoConvite,
@@ -244,5 +246,47 @@ describe('sessao.ts - Modelos e Normalizadores da Sessão Online', () => {
     const codigo = gerarCodigoConvite(6);
     assert.strictEqual(codigo.length, 6);
     assert.match(codigo, /^[A-HJ-NP-Z2-9]{6}$/);
+  });
+
+  it('extrairResumoMembroDaFicha deve espelhar ficha.condicoes automaticamente quando opcoes.condicoes não for passado', () => {
+    const ficha = criarFichaExemplo();
+    ficha.condicoes = ['Abalado', 'Caído'];
+
+    const resumo = extrairResumoMembroDaFicha(ficha, 'uid-lucas', 'Lucas');
+    assert.deepStrictEqual(resumo.condicoes, ['Abalado', 'Caído']);
+  });
+
+  it('normalizarMembroSessao deve preservar ajusteMestre válido e ehMembroOnlineEfetivo deve detectar presença obsoleta', () => {
+    const agora = 1_700_000_000_000;
+    const membro = normalizarMembroSessao(
+      {
+        uid: 'u1',
+        online: true,
+        atualizadoEm: agora,
+        ajusteMestre: {
+          id: 'mestre-pv-1',
+          tipo: 'pv',
+          deltaPv: -7,
+          pvAtual: 23,
+          criadoEm: agora,
+        },
+      },
+      'u1'
+    );
+
+    assert.deepStrictEqual(membro.ajusteMestre, {
+      id: 'mestre-pv-1',
+      tipo: 'pv',
+      deltaPv: -7,
+      pvAtual: 23,
+      criadoEm: agora,
+    });
+
+    assert.strictEqual(ehMembroOnlineEfetivo(membro, agora + 60_000), true);
+    assert.strictEqual(
+      ehMembroOnlineEfetivo(membro, agora + TIMEOUT_PRESENCA_OBSOLETA_MS + 1),
+      false
+    );
+    assert.strictEqual(ehMembroOnlineEfetivo({ ...membro, online: false }, agora), false);
   });
 });

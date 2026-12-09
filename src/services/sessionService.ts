@@ -344,6 +344,42 @@ export function prepararPayloadResumoMembro(
   if ('online' in resumo && resumo.online !== undefined) {
     payload.online = Boolean(resumo.online);
   }
+  if ('ajusteMestre' in resumo && resumo.ajusteMestre && typeof resumo.ajusteMestre === 'object') {
+    const rawAjuste = resumo.ajusteMestre;
+    const idAjuste = typeof rawAjuste.id === 'string' ? limitarTexto(rawAjuste.id, 64) : '';
+    const criadoEmAjuste =
+      typeof rawAjuste.criadoEm === 'number' && Number.isFinite(rawAjuste.criadoEm) && rawAjuste.criadoEm > 0
+        ? Math.trunc(rawAjuste.criadoEm)
+        : agora;
+
+    if (idAjuste) {
+      const ajusteLimpo: Record<string, unknown> = {
+        id: idAjuste,
+        tipo: rawAjuste.tipo === 'condicoes' ? 'condicoes' : 'pv',
+        criadoEm: criadoEmAjuste,
+      };
+      if (rawAjuste.deltaPv !== undefined && Number.isFinite(Number(rawAjuste.deltaPv))) {
+        ajusteLimpo.deltaPv = Math.trunc(Number(rawAjuste.deltaPv));
+      }
+      if (rawAjuste.pvAtual !== undefined && Number.isFinite(Number(rawAjuste.pvAtual))) {
+        ajusteLimpo.pvAtual = Math.trunc(Number(rawAjuste.pvAtual));
+      }
+      if (Array.isArray(rawAjuste.condicoes)) {
+        const vistos = new Set<string>();
+        const conds: string[] = [];
+        for (const item of rawAjuste.condicoes) {
+          if (conds.length >= MAX_CONDICOES_MEMBRO) break;
+          if (typeof item !== 'string') continue;
+          const limpo = limitarTexto(item, 60);
+          if (!limpo || vistos.has(limpo)) continue;
+          vistos.add(limpo);
+          conds.push(limpo);
+        }
+        ajusteLimpo.condicoes = conds;
+      }
+      payload.ajusteMestre = ajusteLimpo;
+    }
+  }
 
   return sanitizarPayloadFirestore(payload);
 }
@@ -559,6 +595,27 @@ export async function entrarMesaPorCodigo(
   }
 
   return { mesa, membro };
+}
+
+/**
+ * Busca os metadados atuais de uma sessão específica com 1 única leitura (`getDoc`).
+ * Utilizado antes de reconectar listeners para evitar abrir `members` e `rolls` caso a mesa ainda esteja pausada.
+ */
+export async function obterSessaoPorId(sessionId: string): Promise<MesaCampanha | null> {
+  const idSessao = validarIdSessao(sessionId);
+  if (!isFirebaseConfigured()) {
+    return null;
+  }
+
+  const sessionSnap = await getDoc(doc(db, 'sessions', idSessao));
+  if (!sessionSnap.exists()) {
+    return null;
+  }
+
+  return normalizarMesaComCodigoAmigavel(
+    sessionSnap.data() as Record<string, unknown>,
+    sessionSnap.id
+  );
 }
 
 /**
