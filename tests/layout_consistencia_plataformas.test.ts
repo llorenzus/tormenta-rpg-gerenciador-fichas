@@ -257,9 +257,13 @@ describe('Consistência de Layout, Temas e Plataformas (Android / Windows)', () 
     assert.ok(fichaSrc.includes('bottomSheetContainer'), 'Mobile deve abrir PainelMesa em Bottom Sheet');
     assert.ok(fichaSrc.includes('mesaHeaderBtn'), 'Cabeçalho da ficha deve possuir botão discreto da mesa');
 
-    // 4. PainelMestreScreen (Fase 6) com grade responsiva, Ver Ficha somente leitura e Escudo do Mestre
+    // 4. PainelMestreScreen e ModalInspecionarFicha com grade responsiva, Ver Ficha sob demanda e Escudo do Mestre
     const mestreSrc = fs.readFileSync(
       path.resolve(__dirname, '../src/screens/PainelMestreScreen.tsx'),
+      'utf8'
+    );
+    const inspecionarSrc = fs.readFileSync(
+      path.resolve(__dirname, '../src/components/ModalInspecionarFicha.tsx'),
       'utf8'
     );
     assert.ok(mestreSrc.includes('Copiar Código'), 'PainelMestre deve ter botão Copiar Código');
@@ -276,11 +280,17 @@ describe('Consistência de Layout, Temas e Plataformas (Android / Windows)', () 
       'PainelMestre deve possuir grade responsiva de 1, 2 e 3 colunas'
     );
     assert.ok(mestreSrc.includes('Ver Ficha'), 'Cards do Mestre devem ter botão Ver Ficha');
-    assert.ok(mestreSrc.includes('somenteLeitura={true}'), 'Ver Ficha deve abrir FichaDetalheScreen em modo somente leitura');
+    assert.ok(mestreSrc.includes('ModalInspecionarFicha'), 'PainelMestre deve abrir ficha sob demanda via ModalInspecionarFicha');
+    assert.ok(inspecionarSrc.includes('somenteLeitura={true}'), 'ModalInspecionarFicha deve abrir FichaDetalheScreen em modo somente leitura');
+    assert.ok(inspecionarSrc.includes('observarFichaPorIdSobDemanda'), 'ModalInspecionarFicha deve usar leitura sob demanda');
     assert.ok(mestreSrc.includes('Aplicar Dano') && mestreSrc.includes('Aplicar Cura'), 'PainelMestre deve suportar ajuste rápido de PV');
     assert.ok(painelSrc.includes('Rolagem Secreta (Escudo do Mestre)'), 'PainelMesa deve destacar toggle Escudo do Mestre');
+    assert.ok(painelSrc.includes('ModalVisibilidadeFicha'), 'PainelMesa deve incluir controle opt-in de visibilidade da ficha');
 
+    // Home simplificada (sem aba Compartilhados) e App sem listener global permanente de compartilhadas
+    assert.strictEqual(homeSrc.includes("abaAtiva === 'compartilhados'"), false, 'Home não deve mais exibir aba Compartilhados');
     const appSrc = fs.readFileSync(path.resolve(__dirname, '../App.tsx'), 'utf8');
     assert.ok(appSrc.includes('PainelMestreScreen'), 'App.tsx deve integrar PainelMestreScreen');
+    assert.strictEqual(appSrc.includes('observarFichasCompartilhadasComigo'), false, 'App.tsx não deve manter listener global permanente de fichas compartilhadas');
   });
 });

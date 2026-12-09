@@ -28,6 +28,8 @@ export interface MesaCampanha {
   atualizadaEm: number;
 }
 
+export type VisibilidadeFichaSessao = 'mestre' | 'selecionados' | 'grupo';
+
 export interface AjusteMestreMembro {
   id: string;
   tipo: 'pv' | 'condicoes';
@@ -57,6 +59,41 @@ export interface MembroSessao {
   online: boolean;
   atualizadoEm: number;
   ajusteMestre?: AjusteMestreMembro;
+  visibilidadeFicha?: VisibilidadeFichaSessao;
+  autorizadosVerFichaUids?: string[];
+}
+
+export function normalizarVisibilidadeFicha(valor: unknown): VisibilidadeFichaSessao {
+  if (valor === 'selecionados' || valor === 'grupo') {
+    return valor;
+  }
+  return 'mestre';
+}
+
+/**
+ * Verifica se o usuário atual (`usuarioUid`) tem permissão de visualização
+ * da ficha completa de `membro` dentro da sessão:
+ * - Mestre sempre pode inspecionar fichas vinculadas à sua mesa.
+ * - Colegas da mesa só podem ver se o dono habilitou `'grupo'` ou incluiu o UID em `'selecionados'`.
+ * (A segurança real no servidor é garantida por `characters/{id}.sharedWithUids` em `firestore.rules`.)
+ */
+export function podeVerFichaDoMembro(
+  membro: Pick<MembroSessao, 'uid' | 'characterId' | 'visibilidadeFicha' | 'autorizadosVerFichaUids'>,
+  usuarioUid: string | null | undefined,
+  mestreUid: string | null | undefined
+): boolean {
+  const viewer = typeof usuarioUid === 'string' ? usuarioUid.trim() : '';
+  if (!viewer || !membro.characterId?.trim()) return false;
+  if (membro.uid === viewer) return false;
+  if (mestreUid && viewer === mestreUid.trim()) return true;
+
+  const visibilidade = normalizarVisibilidadeFicha(membro.visibilidadeFicha);
+  if (visibilidade === 'grupo') return true;
+  if (visibilidade === 'selecionados') {
+    return Array.isArray(membro.autorizadosVerFichaUids) &&
+      membro.autorizadosVerFichaUids.includes(viewer);
+  }
+  return false;
 }
 
 /**
@@ -278,6 +315,14 @@ export function normalizarMembroSessao(
 
   if (ajusteMestre) {
     normalizado.ajusteMestre = ajusteMestre;
+  }
+  if (dados.visibilidadeFicha !== undefined) {
+    normalizado.visibilidadeFicha = normalizarVisibilidadeFicha(dados.visibilidadeFicha);
+  }
+  if (Array.isArray(dados.autorizadosVerFichaUids)) {
+    normalizado.autorizadosVerFichaUids = normalizarListaStringsUnicas(
+      dados.autorizadosVerFichaUids
+    ).slice(0, 50);
   }
 
   return normalizado;

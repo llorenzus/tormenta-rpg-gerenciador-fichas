@@ -3,6 +3,7 @@ import assert from 'node:assert';
 import {
   aplicarCompartilhamentoFicha,
   aplicarRevogacaoCompartilhamento,
+  aplicarVisibilidadeFichaNaMesa,
   mesclarFichasCompartilhadasPorId,
 } from '../src/services/sharingService';
 import { FichaPersonagem, normalizarFicha } from '../src/models/ficha';
@@ -149,5 +150,66 @@ describe('Serviço de Compartilhamento de Fichas (sharingService)', () => {
     // Em empate de timestamp, prioriza coleção raiz `characters`
     assert.strictEqual(resultado[2].id, 'char-3');
     assert.strictEqual(resultado[2].nomePersonagem, 'Mago Raiz');
+  });
+
+  it('aplicarVisibilidadeFichaNaMesa deve controlar acesso opt-in (mestre, selecionados, grupo) preservando outras mesas', () => {
+    const base = criarFichaBase('char-mesa', 'Kael');
+    base.sharedWithUids = ['gm-outra-mesa'];
+
+    // 1. Padrão 'mestre': adiciona mestre da mesa sem expor aos colegas e preserva outra mesa
+    const r1 = aplicarVisibilidadeFichaNaMesa({
+      dono: donoMock,
+      ficha: base,
+      mestreUid: 'gm-1',
+      visibilidade: 'mestre',
+      participantesMesaUids: ['user-dono-123', 'colega-a', 'colega-b'],
+    });
+    assert.strictEqual(r1.mudou, true);
+    assert.deepStrictEqual(r1.fichaAtualizada.sharedWithUids?.sort(), ['gm-1', 'gm-outra-mesa']);
+    assert.deepStrictEqual(r1.uidsAutorizadosMesa, []);
+
+    // 2. 'selecionados': libera colega-a, mantém colega-b bloqueado
+    const r2 = aplicarVisibilidadeFichaNaMesa({
+      dono: donoMock,
+      ficha: r1.fichaAtualizada,
+      mestreUid: 'gm-1',
+      visibilidade: 'selecionados',
+      autorizadosUids: ['colega-a'],
+      participantesMesaUids: ['user-dono-123', 'colega-a', 'colega-b'],
+    });
+    assert.strictEqual(r2.mudou, true);
+    assert.deepStrictEqual(r2.fichaAtualizada.sharedWithUids?.sort(), [
+      'colega-a',
+      'gm-1',
+      'gm-outra-mesa',
+    ]);
+    assert.deepStrictEqual(r2.uidsAutorizadosMesa, ['colega-a']);
+
+    // 3. 'grupo': libera todos os participantes da mesa
+    const r3 = aplicarVisibilidadeFichaNaMesa({
+      dono: donoMock,
+      ficha: r2.fichaAtualizada,
+      mestreUid: 'gm-1',
+      visibilidade: 'grupo',
+      participantesMesaUids: ['user-dono-123', 'colega-a', 'colega-b'],
+    });
+    assert.strictEqual(r3.mudou, true);
+    assert.deepStrictEqual(r3.fichaAtualizada.sharedWithUids?.sort(), [
+      'colega-a',
+      'colega-b',
+      'gm-1',
+      'gm-outra-mesa',
+    ]);
+
+    // 4. Voltar para 'mestre' revoga colega-a e colega-b desta mesa, preservando gm-1 e gm-outra-mesa
+    const r4 = aplicarVisibilidadeFichaNaMesa({
+      dono: donoMock,
+      ficha: r3.fichaAtualizada,
+      mestreUid: 'gm-1',
+      visibilidade: 'mestre',
+      participantesMesaUids: ['user-dono-123', 'colega-a', 'colega-b'],
+    });
+    assert.strictEqual(r4.mudou, true);
+    assert.deepStrictEqual(r4.fichaAtualizada.sharedWithUids?.sort(), ['gm-1', 'gm-outra-mesa']);
   });
 });

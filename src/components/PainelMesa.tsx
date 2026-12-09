@@ -14,13 +14,17 @@ import {
   MesaCampanha,
   MembroSessao,
   RolagemSessao,
+  VisibilidadeFichaSessao,
   ehMembroOnlineEfetivo,
+  normalizarVisibilidadeFicha,
+  podeVerFichaDoMembro,
 } from '../models/sessao';
 import { EstadoConexaoSessao, PapelNaMesa } from '../services/sessaoAtivaManager';
 import { NovaRolagemSessaoInput } from '../services/sessionService';
 import { COLORS } from '../theme/colors';
 import { copiarOuCompartilharCodigoMesa } from '../utils/copiarCodigoMesa';
 import { ModalCondicoes } from './ModalCondicoes';
+import { ModalVisibilidadeFicha } from './ModalVisibilidadeFicha';
 import {
   MAX_DADOS_POR_ROLAGEM,
   ResultadoRolagem,
@@ -61,6 +65,11 @@ export interface PainelMesaProps {
   onRecolher?: () => void;
   onRegistrarAtividade?: () => void;
   onAtualizarCondicoes?: (novasCondicoes: string[]) => void;
+  onAlterarVisibilidadeFicha?: (
+    visibilidade: VisibilidadeFichaSessao,
+    autorizadosUids: string[]
+  ) => Promise<void> | void;
+  onInspecionarFichaMembro?: (membro: MembroSessao) => void;
 }
 
 function formatarHoraCurta(timestamp: number): string {
@@ -110,6 +119,8 @@ export const PainelMesa: React.FC<PainelMesaProps> = ({
   onRecolher,
   onRegistrarAtividade,
   onAtualizarCondicoes,
+  onAlterarVisibilidadeFicha,
+  onInspecionarFichaMembro,
 }) => {
   const [abaAtiva, setAbaAtiva] = useState<AbaPainelMesa>(abaInicial);
   useEffect(() => {
@@ -126,6 +137,8 @@ export const PainelMesa: React.FC<PainelMesaProps> = ({
   const [codigoCopiado, setCodigoCopiado] = useState<boolean>(false);
   const [acaoMestreCarregando, setAcaoMestreCarregando] = useState<boolean>(false);
   const [modalCondicoesAberto, setModalCondicoesAberto] = useState<boolean>(false);
+  const [modalVisibilidadeAberto, setModalVisibilidadeAberto] = useState<boolean>(false);
+  const [salvandoVisibilidade, setSalvandoVisibilidade] = useState<boolean>(false);
 
   const totalDadosBandeja = useMemo(
     () => Object.values(bandeja).reduce((acc, qtd) => acc + (qtd || 0), 0),
@@ -330,6 +343,27 @@ export const PainelMesa: React.FC<PainelMesaProps> = ({
   };
 
   const membrosOnline = membrosAoVivo.filter((m) => ehMembroOnlineEfetivo(m)).length;
+  const membroProprio = useMemo(
+    () => (usuarioAtual?.uid ? membrosAoVivo.find((m) => m.uid === usuarioAtual.uid) ?? null : null),
+    [membrosAoVivo, usuarioAtual?.uid]
+  );
+  const colegasParaVisibilidade = useMemo(
+    () =>
+      membrosAoVivo.filter(
+        (m) => m.uid !== usuarioAtual?.uid && m.uid !== mesaAtiva.mestreUid
+      ),
+    [membrosAoVivo, usuarioAtual?.uid, mesaAtiva.mestreUid]
+  );
+
+  const obterRotuloVisibilidade = (membro: MembroSessao): string => {
+    const modo = normalizarVisibilidadeFicha(membro.visibilidadeFicha);
+    if (modo === 'grupo') return '👥 Grupo vê ficha';
+    if (modo === 'selecionados') {
+      const qtd = membro.autorizadosVerFichaUids?.length || 0;
+      return qtd > 0 ? `👤 ${qtd} colega(s)` : '🔒 Só Mestre';
+    }
+    return '🔒 Só Mestre';
+  };
 
   return (
     <View style={[styles.container, modoCompacto && styles.containerCompacto]}>
@@ -1067,11 +1101,72 @@ export const PainelMesa: React.FC<PainelMesaProps> = ({
                       )}
                     </View>
                   )}
+
+                  {/* Ações de Visibilidade (dono) ou Inspeção Somente Leitura (colegas autorizados / Mestre) */}
+                  {(ehProprioMembro && onAlterarVisibilidadeFicha) ||
+                  (!ehProprioMembro &&
+                    onInspecionarFichaMembro &&
+                    podeVerFichaDoMembro(membro, usuarioAtual?.uid, mesaAtiva.mestreUid)) ? (
+                    <View style={styles.memberFooterActionsRow}>
+                      {ehProprioMembro && onAlterarVisibilidadeFicha && (
+                        <TouchableOpacity
+                          style={styles.btnVisibilidadeFicha}
+                          onPress={() => {
+                            onRegistrarAtividade?.();
+                            setModalVisibilidadeAberto(true);
+                          }}
+                          activeOpacity={0.8}
+                          accessibilityLabel="Configurar visibilidade da ficha na mesa"
+                        >
+                          <Text style={styles.btnVisibilidadeFichaText}>
+                            👁️ {obterRotuloVisibilidade(membro)}
+                          </Text>
+                        </TouchableOpacity>
+                      )}
+
+                      {!ehProprioMembro &&
+                        onInspecionarFichaMembro &&
+                        podeVerFichaDoMembro(membro, usuarioAtual?.uid, mesaAtiva.mestreUid) && (
+                          <TouchableOpacity
+                            style={styles.btnVerFichaColega}
+                            onPress={() => {
+                              onRegistrarAtividade?.();
+                              onInspecionarFichaMembro(membro);
+                            }}
+                            activeOpacity={0.8}
+                            accessibilityLabel={`Ver ficha de ${membro.nomePersonagem}`}
+                          >
+                            <Text style={styles.btnVerFichaColegaText}>👁️ Ver Ficha</Text>
+                          </TouchableOpacity>
+                        )}
+                    </View>
+                  ) : null}
                 </View>
               );
             })
           )}
         </ScrollView>
+      )}
+
+      {onAlterarVisibilidadeFicha && (
+        <ModalVisibilidadeFicha
+          visivel={modalVisibilidadeAberto}
+          nomePersonagem={fichaAtual?.nomePersonagem || membroProprio?.nomePersonagem}
+          visibilidadeAtual={normalizarVisibilidadeFicha(membroProprio?.visibilidadeFicha)}
+          autorizadosAtuais={membroProprio?.autorizadosVerFichaUids ?? []}
+          colegasMesa={colegasParaVisibilidade}
+          salvando={salvandoVisibilidade}
+          onSalvar={async (visibilidade, autorizadosUids) => {
+            setSalvandoVisibilidade(true);
+            try {
+              await onAlterarVisibilidadeFicha(visibilidade, autorizadosUids);
+              setModalVisibilidadeAberto(false);
+            } finally {
+              setSalvandoVisibilidade(false);
+            }
+          }}
+          onFechar={() => setModalVisibilidadeAberto(false)}
+        />
       )}
 
       {onAtualizarCondicoes && (
@@ -1962,5 +2057,39 @@ const styles = StyleSheet.create({
     fontSize: 11,
     fontWeight: '700',
     color: COLORS.primary,
+  },
+  memberFooterActionsRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'flex-end',
+    gap: 8,
+    marginTop: 6,
+    paddingTop: 6,
+    borderTopWidth: 1,
+    borderTopColor: COLORS.border,
+  },
+  btnVisibilidadeFicha: {
+    backgroundColor: COLORS.surfaceVariant,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    borderRadius: 6,
+    paddingHorizontal: 9,
+    paddingVertical: 5,
+  },
+  btnVisibilidadeFichaText: {
+    fontSize: 11,
+    fontWeight: '700',
+    color: COLORS.primaryDark,
+  },
+  btnVerFichaColega: {
+    backgroundColor: COLORS.primary,
+    borderRadius: 6,
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+  },
+  btnVerFichaColegaText: {
+    fontSize: 11.5,
+    fontWeight: 'bold',
+    color: COLORS.white,
   },
 });

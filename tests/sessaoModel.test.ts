@@ -18,6 +18,7 @@ import {
   normalizarMesaCampanha,
   normalizarMembroSessao,
   normalizarRolagemSessao,
+  podeVerFichaDoMembro,
 } from '../src/models/sessao';
 import { MAX_DADOS_POR_ROLAGEM } from '../src/utils/diceRoller';
 
@@ -288,5 +289,34 @@ describe('sessao.ts - Modelos e Normalizadores da Sessão Online', () => {
       false
     );
     assert.strictEqual(ehMembroOnlineEfetivo({ ...membro, online: false }, agora), false);
+  });
+
+  it('podeVerFichaDoMembro deve respeitar padrão Apenas Mestre e modos selecionados/grupo', () => {
+    const base = {
+      uid: 'uid-dono',
+      characterId: 'char-1',
+    };
+
+    // Padrão (sem visibilidadeFicha definida): apenas o Mestre vê
+    assert.strictEqual(podeVerFichaDoMembro(base, 'uid-mestre', 'uid-mestre'), true);
+    assert.strictEqual(podeVerFichaDoMembro(base, 'uid-colega-1', 'uid-mestre'), false);
+    assert.strictEqual(podeVerFichaDoMembro(base, 'uid-dono', 'uid-mestre'), false);
+
+    // Selecionados: Mestre + apenas colegas autorizados
+    const selecionados = {
+      ...base,
+      visibilidadeFicha: 'selecionados' as const,
+      autorizadosVerFichaUids: ['uid-colega-1'],
+    };
+    assert.strictEqual(podeVerFichaDoMembro(selecionados, 'uid-mestre', 'uid-mestre'), true);
+    assert.strictEqual(podeVerFichaDoMembro(selecionados, 'uid-colega-1', 'uid-mestre'), true);
+    assert.strictEqual(podeVerFichaDoMembro(selecionados, 'uid-colega-2', 'uid-mestre'), false);
+
+    // Grupo: todos os colegas da mesa veem
+    const grupo = {
+      ...base,
+      visibilidadeFicha: 'grupo' as const,
+    };
+    assert.strictEqual(podeVerFichaDoMembro(grupo, 'uid-colega-2', 'uid-mestre'), true);
   });
 });

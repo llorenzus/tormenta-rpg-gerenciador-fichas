@@ -12,8 +12,9 @@ import {
 } from 'firebase/firestore';
 import { User } from 'firebase/auth';
 import { FichaPersonagem, normalizarFicha } from '../models/ficha';
+import { VisibilidadeFichaSessao } from '../models/sessao';
 import { db, isFirebaseConfigured } from './firebase';
-import { COLECAO_CHARACTERS, prepararFichaParaFirestore } from './syncService';
+import { COLECAO_CHARACTERS, MAX_SHARED_WITH_UIDS, prepararFichaParaFirestore } from './syncService';
 
 export interface PerfilPublicoUsuario {
   uid: string;
@@ -302,6 +303,156 @@ function normalizarDocumentoCompartilhado(
     donoNome: dados.donoNome || (dados as any).ownerName || dados.jogador || 'Outro Jogador',
     donoId,
   });
+}
+
+export interface OpcoesVisibilidadeFichaMesa {
+  dono: { uid: string; displayName?: string | null; email?: string | null };
+  ficha: FichaPersonagem;
+  mestreUid: string;
+  mestreNome?: string;
+  visibilidade: VisibilidadeFichaSessao;
+  autorizadosUids?: string[];
+  participantesMesaUids?: string[];
+  /** Quando true (entrada/reentrada na mesa), apenas garante o Mestre sem revogar colegas já autorizados */
+  preservarColegasExistentes?: boolean;
+}
+
+/**
+ * Função pura: Sincroniza `sharedWithUids` de uma ficha para uma Mesa Online respeitando
+ * a visibilidade escolhida pelo dono:
+ * - `'mestre'` (padrão): libera leitura apenas para o Mestre da mesa (remove colegas desta mesa).
+ * - `'selecionados'`: libera leitura para o Mestre + UIDs explicitamente escolhidos pelo dono.
+ * - `'grupo'`: libera leitura para o Mestre + todos os participantes atuais da mesa.
+ * Preserva compartilhamentos de outras mesas (UIDs fora de `participantesMesaUids`).
+ */
+export function aplicarVisibilidadeFichaNaMesa(
+  opcoes: OpcoesVisibilidadeFichaMesa
+): { fichaAtualizada: FichaPersonagem; mudou: boolean; uidsAutorizadosMesa: string[] } {
+  const donoUid = opcoes.dono?.uid?.trim() || '';
+  const mestreUid = opcoes.mestreUid?.trim() || '';
+  if (!donoUid || !opcoes.ficha?.id) {
+    return { fichaAtualizada: opcoes.ficha, mudou: false, uidsAutorizadosMesa: [] };
+  }
+
+  const participantesLimpos = new Set<string>(
+    (opcoes.participantesMesaUids || [])
+      .map((u) => (typeof u === 'string' ? u.trim() : ''))
+      .filter((u) => Boolean(u) && u !== donoUid)
+  );
+
+  const autorizadosEscolhidos = Array.from(
+    new Set(
+      (opcoes.autorizadosUids || [])
+        .map((u) => (typeof u === 'string' ? u.trim() : ''))
+        .filter((u) => Boolean(u) && u !== donoUid && u !== mestreUid)
+    )
+  );
+
+  let colegasPermitidos: string[] = [];
+  if (opcoes.visibilidade === 'grupo') {
+    colegasPermitidos = Array.from(participantesLimpos).filter((u) => u !== mestreUid);
+  } else if (opcoes.visibilidade === 'selecionados') {
+    colegasPermitidos = autorizadosEscolhidos;
+  }
+
+  // Mantém UIDs de outras mesas, remove colegas desta mesa que deixaram de estar autorizados
+  const existentes = new Set<string>(
+    (opcoes.ficha.sharedWithUids || [])
+      .map((u) => (typeof u === 'string' ? u.trim() : ''))
+      .filter((u) => Boolean(u) && u !== donoUid)
+  );
+
+  if (!opcoes.preservarColegasExistentes) {
+    for (const participante of participantesLimpos) {
+      if (participante !== mestreUid) {
+        existentes.delete(participante);
+      }
+    }
+  }
+
+  if (mestreUid && mestreUid !== donoUid) {
+    existentes.add(mestreUid);
+  }
+  for (const colega of colegasPermitidos) {
+    existentes.add(colega);
+  }
+
+  const novosSharedUids = Array.from(existentes).slice(0, MAX_SHARED_WITH_UIDS);
+  const atuaisOrdenados = [...(opcoes.ficha.sharedWithUids || [])].sort().join('|');
+  const novosOrdenados = [...novosSharedUids].sort().join('|');
+  const mudou = atuaisOrdenados !== novosOrdenados || opcoes.ficha.ownerId !== donoUid;
+
+  if (!mudou) {
+    return {
+      fichaAtualizada: opcoes.ficha,
+      mudou: false,
+      uidsAutorizadosMesa: colegasPermitidos,
+    };
+  }
+
+  const donoNome =
+    opcoes.dono.displayName?.trim() ||
+    opcoes.dono.email?.split('@')[0]?.trim() ||
+    opcoes.ficha.donoNome ||
+    'Jogador';
+  const agora = Date.now();
+
+  const fichaAtualizada = normalizarFicha({
+    ...opcoes.ficha,
+    ownerId: donoUid,
+    userId: donoUid,
+    donoId: donoUid,
+    donoNome,
+    sharedWithUids: novosSharedUids,
+    atualizadoEm: agora,
+    updatedAt: agora,
+  });
+
+  return {
+    fichaAtualizada,
+    mudou: true,
+    uidsAutorizadosMesa: colegasPermitidos,
+  };
+}
+
+/**
+ * Observa sob demanda uma única ficha na coleção raiz `characters/{characterId}`
+ * apenas enquanto o modal `👁️ Ver Ficha` estiver aberto (economizando cota do Firestore).
+ */
+export function observarFichaPorIdSobDemanda(
+  characterId: string,
+  onAtualizacao: (ficha: FichaPersonagem | null) => void,
+  onError?: (error: Error & { code?: string }) => void
+): Unsubscribe {
+  const idLimpo = typeof characterId === 'string' ? characterId.trim() : '';
+  if (!isFirebaseConfigured() || !idLimpo) {
+    onAtualizacao(null);
+    return () => {};
+  }
+
+  try {
+    const docRef = doc(db, COLECAO_CHARACTERS, idLimpo);
+    return onSnapshot(
+      docRef,
+      (docSnap) => {
+        if (!docSnap.exists()) {
+          onAtualizacao(null);
+          return;
+        }
+        onAtualizacao(
+          normalizarDocumentoCompartilhado(docSnap.id, docSnap.data() as FichaPersonagem)
+        );
+      },
+      (error: any) => {
+        console.warn('Erro ao observar ficha sob demanda:', error?.code, error?.message);
+        if (onError) onError(error);
+      }
+    );
+  } catch (error: any) {
+    console.warn('Falha ao iniciar listener sob demanda de ficha:', error);
+    if (onError) onError(error);
+    return () => {};
+  }
 }
 
 /**

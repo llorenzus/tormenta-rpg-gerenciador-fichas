@@ -380,6 +380,28 @@ export function prepararPayloadResumoMembro(
       payload.ajusteMestre = ajusteLimpo;
     }
   }
+  if ('visibilidadeFicha' in resumo && resumo.visibilidadeFicha !== undefined) {
+    payload.visibilidadeFicha =
+      resumo.visibilidadeFicha === 'selecionados' || resumo.visibilidadeFicha === 'grupo'
+        ? resumo.visibilidadeFicha
+        : 'mestre';
+  }
+  if ('autorizadosVerFichaUids' in resumo && resumo.autorizadosVerFichaUids !== undefined) {
+    const lista = Array.isArray(resumo.autorizadosVerFichaUids)
+      ? resumo.autorizadosVerFichaUids
+      : [];
+    const vistos = new Set<string>();
+    const uidsLimpos: string[] = [];
+    for (const item of lista) {
+      if (uidsLimpos.length >= 50) break;
+      if (typeof item !== 'string') continue;
+      const limpo = limitarTexto(item, 128);
+      if (!limpo || limpo === uidValido || vistos.has(limpo)) continue;
+      vistos.add(limpo);
+      uidsLimpos.push(limpo);
+    }
+    payload.autorizadosVerFichaUids = uidsLimpos;
+  }
 
   return sanitizarPayloadFirestore(payload);
 }

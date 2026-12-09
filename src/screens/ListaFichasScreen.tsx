@@ -32,11 +32,10 @@ import {
 import { abrirCompendioEmJanelaSeparada } from '../utils/janelaCompendio';
 import { User } from 'firebase/auth';
 
-export type AbaHomeKey = 'meus' | 'compartilhados' | 'mesas';
+export type AbaHomeKey = 'meus' | 'mesas';
 
 interface Props {
   fichas: FichaPersonagem[];
-  fichasCompartilhadas?: FichaPersonagem[];
   usuarioAtual?: User | null;
   abaInicial?: AbaHomeKey;
   mesaAtiva?: MesaCampanha | null;
@@ -61,7 +60,6 @@ interface Props {
 
 export const ListaFichasScreen: React.FC<Props> = ({
   fichas,
-  fichasCompartilhadas = [],
   usuarioAtual,
   abaInicial = 'meus',
   mesaAtiva = null,
@@ -85,7 +83,6 @@ export const ListaFichasScreen: React.FC<Props> = ({
   const numColumns = width >= 1200 ? 3 : width >= 800 ? 2 : 1;
 
   const [abaAtiva, setAbaAtiva] = useState<AbaHomeKey>(abaInicial);
-  const [filtroCompartilhados, setFiltroCompartilhados] = useState('');
   const [fichaParaExcluir, setFichaParaExcluir] = useState<FichaPersonagem | null>(null);
   const [sobreVisivel, setSobreVisivel] = useState(false);
   const [menuMobileAberto, setMenuMobileAberto] = useState(false);
@@ -266,24 +263,6 @@ export const ListaFichasScreen: React.FC<Props> = ({
     }
   };
 
-  // Filtro exclusivo para a aba de personagens compartilhados
-  const listaCompartilhadosFiltrada = React.useMemo(() => {
-    const termo = filtroCompartilhados.trim().toLowerCase();
-    if (!termo) return fichasCompartilhadas;
-    return fichasCompartilhadas.filter((f) => {
-      const nome = (f.nomePersonagem || '').toLowerCase();
-      const dono = (f.donoNome || '').toLowerCase();
-      const jogador = (f.jogador || '').toLowerCase();
-      const campanha = (f.campanha || '').toLowerCase();
-      return (
-        nome.includes(termo) ||
-        dono.includes(termo) ||
-        jogador.includes(termo) ||
-        campanha.includes(termo)
-      );
-    });
-  }, [fichasCompartilhadas, filtroCompartilhados]);
-
   const confirmarExclusao = (ficha: FichaPersonagem) => {
     setFichaParaExcluir(ficha);
   };
@@ -411,7 +390,7 @@ export const ListaFichasScreen: React.FC<Props> = ({
         </View>
       </View>
 
-      {/* Abas: Meus Personagens | Compartilhados | Mesas Online */}
+      {/* Abas: Meus Personagens | Mesas Online */}
       <View style={[styles.tabsBarWrap, isDesktop && styles.tabsBarWrapDesktop]}>
         <ScrollView
           horizontal
@@ -429,16 +408,6 @@ export const ListaFichasScreen: React.FC<Props> = ({
           </TouchableOpacity>
 
           <TouchableOpacity
-            style={[styles.mainTabBtn, abaAtiva === 'compartilhados' && styles.mainTabBtnActive]}
-            onPress={() => setAbaAtiva('compartilhados')}
-            activeOpacity={0.8}
-          >
-            <Text style={[styles.mainTabText, abaAtiva === 'compartilhados' && styles.mainTabTextActive]}>
-              👥 {isDesktop ? 'Personagens Compartilhados' : 'Compartilhados'} ({fichasCompartilhadas.length})
-            </Text>
-          </TouchableOpacity>
-
-          <TouchableOpacity
             style={[styles.mainTabBtn, abaAtiva === 'mesas' && styles.mainTabBtnActive]}
             onPress={() => setAbaAtiva('mesas')}
             activeOpacity={0.8}
@@ -449,35 +418,6 @@ export const ListaFichasScreen: React.FC<Props> = ({
           </TouchableOpacity>
         </ScrollView>
       </View>
-
-      {/* Barra de Busca e Filtro (Exclusiva para a aba de Personagens Compartilhados) */}
-      {abaAtiva === 'compartilhados' && fichasCompartilhadas.length > 0 && (
-        <View style={[styles.filterBarWrap, isDesktop && styles.filterBarWrapDesktop]}>
-          <View style={[styles.filterBarContent, isDesktop && styles.desktopMaxWidth]}>
-            <View style={styles.filterInputRow}>
-              <Text style={styles.filterIcon}>🔍</Text>
-              <TextInput
-                style={styles.filterInput}
-                value={filtroCompartilhados}
-                onChangeText={setFiltroCompartilhados}
-                placeholder="Filtrar por nome de personagem, jogador ou campanha..."
-                placeholderTextColor={COLORS.textSecondary}
-                autoCapitalize="none"
-                autoCorrect={false}
-              />
-              {filtroCompartilhados.length > 0 && (
-                <TouchableOpacity
-                  onPress={() => setFiltroCompartilhados('')}
-                  style={styles.filterClearBtn}
-                  hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-                >
-                  <Text style={styles.filterClearBtnText}>✕</Text>
-                </TouchableOpacity>
-              )}
-            </View>
-          </View>
-        </View>
-      )}
 
       {abaAtiva === 'mesas' ? (
         !usuarioAtual ? (
@@ -717,50 +657,16 @@ export const ListaFichasScreen: React.FC<Props> = ({
             </View>
           </View>
         </View>
-      ) : abaAtiva === 'compartilhados' && fichasCompartilhadas.length === 0 ? (
-        <View style={styles.emptyWrap}>
-          <View style={[styles.emptyCard, isDesktop && styles.emptyCardDesktop]}>
-            <Text style={styles.emptyTitle}>Nenhum personagem compartilhado</Text>
-            <Text style={styles.emptyDesc}>
-              Personagens compartilhados por outros jogadores aparecerão aqui para você acompanhar em tempo real.
-            </Text>
-            <View style={styles.infoBoxShared}>
-              <Text style={styles.infoBoxSharedText}>
-                💡 Para receber acesso, peça para o dono da ficha clicar no botão "👥 Compartilhar" dentro da ficha dele e informar seu username (
-                <Text style={styles.negrito}>
-                  {usuarioAtual?.displayName || usuarioAtual?.email?.split('@')[0] || 'seu usuário'}
-                </Text>
-                ) ou seu e-mail.
-              </Text>
-            </View>
-          </View>
-        </View>
-      ) : abaAtiva === 'compartilhados' && listaCompartilhadosFiltrada.length === 0 ? (
-        <View style={styles.emptyWrap}>
-          <View style={[styles.emptyCard, isDesktop && styles.emptyCardDesktop]}>
-            <Text style={styles.emptyTitle}>Nenhum personagem encontrado</Text>
-            <Text style={styles.emptyDesc}>
-              Nenhum personagem compartilhado corresponde à busca "{filtroCompartilhados}".
-            </Text>
-            <TouchableOpacity
-              style={styles.btnLimparFiltro}
-              onPress={() => setFiltroCompartilhados('')}
-            >
-              <Text style={styles.btnLimparFiltroText}>Limpar Filtro</Text>
-            </TouchableOpacity>
-          </View>
-        </View>
       ) : (
         <FlatList
           key={`lista-fichas-grid-${numColumns}-${abaAtiva}`}
-          data={abaAtiva === 'meus' ? fichas : listaCompartilhadosFiltrada}
+          data={fichas}
           keyExtractor={(item) => item.id}
           numColumns={numColumns}
           columnWrapperStyle={numColumns > 1 ? styles.gridRow : undefined}
           contentContainerStyle={[styles.listContent, isDesktop && styles.listContentDesktop]}
           renderItem={({ item }) => {
             const ca = calcularCaTotal(item);
-            const isCompartilhada = abaAtiva === 'compartilhados' || !!item.isCompartilhadaComigo;
             const subtitulo = [
               item.raca?.trim(),
               item.classe?.trim(),
@@ -774,32 +680,10 @@ export const ListaFichasScreen: React.FC<Props> = ({
                 style={[
                   styles.fichaCard,
                   numColumns > 1 && styles.fichaCardGrid,
-                  isCompartilhada && styles.fichaCardShared,
                 ]}
                 onPress={() => onAbrirFicha(item)}
                 activeOpacity={0.85}
               >
-                {/* Badges de compartilhamento, dono e campanha */}
-                {isCompartilhada && (
-                  <View style={styles.sharedBadgesRow}>
-                    <View style={styles.badgeReadOnly}>
-                      <Text style={styles.badgeReadOnlyText}>👁️ Apenas Leitura</Text>
-                    </View>
-                    <View style={styles.badgeOwner}>
-                      <Text style={styles.badgeOwnerText} numberOfLines={1}>
-                        👤 Dono: {item.donoNome || item.jogador || 'Outro Jogador'}
-                      </Text>
-                    </View>
-                    {item.campanha ? (
-                      <View style={styles.badgeCampanha}>
-                        <Text style={styles.badgeCampanhaText} numberOfLines={1}>
-                          🎲 {item.campanha}
-                        </Text>
-                      </View>
-                    ) : null}
-                  </View>
-                )}
-
                 <View style={styles.fichaCardTop}>
                   <View style={styles.fichaTitleCol}>
                     <Text style={styles.fichaNome} numberOfLines={1}>
@@ -817,18 +701,12 @@ export const ListaFichasScreen: React.FC<Props> = ({
                       <Text style={styles.btnExportText}>Exportar</Text>
                     </TouchableOpacity>
 
-                    {!isCompartilhada ? (
-                      <TouchableOpacity
-                        style={styles.btnDelete}
-                        onPress={() => confirmarExclusao(item)}
-                      >
-                        <Text style={styles.btnDeleteText}>Excluir</Text>
-                      </TouchableOpacity>
-                    ) : (
-                      <View style={styles.btnVer}>
-                        <Text style={styles.btnVerText}>Ver →</Text>
-                      </View>
-                    )}
+                    <TouchableOpacity
+                      style={styles.btnDelete}
+                      onPress={() => confirmarExclusao(item)}
+                    >
+                      <Text style={styles.btnDeleteText}>Excluir</Text>
+                    </TouchableOpacity>
                   </View>
                 </View>
 
@@ -860,9 +738,7 @@ export const ListaFichasScreen: React.FC<Props> = ({
                 {isDesktop && (
                   <View style={styles.desktopOpenHint}>
                     <Text style={styles.desktopOpenHintText}>
-                      {isCompartilhada
-                        ? 'Clique para visualizar a ficha em tempo real (somente leitura) →'
-                        : 'Clique para abrir e editar a ficha →'}
+                      Clique para abrir e editar a ficha →
                     </Text>
                   </View>
                 )}

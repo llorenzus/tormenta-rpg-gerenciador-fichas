@@ -1,9 +1,7 @@
-import React, { useMemo, useState } from 'react';
+import React, { useState } from 'react';
 import {
   Alert,
   Modal,
-  Platform,
-  SafeAreaView,
   ScrollView,
   StyleSheet,
   Text,
@@ -16,6 +14,7 @@ import {
 import { User } from 'firebase/auth';
 import { PainelMesa } from '../components/PainelMesa';
 import { ModalCondicoes } from '../components/ModalCondicoes';
+import { ModalInspecionarFicha } from '../components/ModalInspecionarFicha';
 import { FichaPersonagem, formatarModificador } from '../models/ficha';
 import {
   MesaCampanha,
@@ -34,7 +33,6 @@ import {
   PreferenciaAnimacaoDados,
   SolicitacaoRolagemRapida,
 } from '../utils/animacaoDadosUtils';
-import { FichaDetalheScreen } from './FichaDetalheScreen';
 
 export interface PainelMestreScreenProps {
   mesaAtiva: MesaCampanha;
@@ -42,7 +40,6 @@ export interface PainelMestreScreenProps {
   membrosAoVivo: MembroSessao[];
   rolagensAoVivo: RolagemSessao[];
   usuarioAtual: User | null;
-  fichasCompartilhadas: FichaPersonagem[];
   fichasLocais?: FichaPersonagem[];
   preferenciaAnimacao: PreferenciaAnimacaoDados;
   onAlterarPreferenciaAnimacao: (pref: PreferenciaAnimacaoDados) => void;
@@ -82,7 +79,6 @@ export const PainelMestreScreen: React.FC<PainelMestreScreenProps> = ({
   membrosAoVivo,
   rolagensAoVivo,
   usuarioAtual,
-  fichasCompartilhadas,
   fichasLocais = [],
   preferenciaAnimacao,
   onAlterarPreferenciaAnimacao,
@@ -111,10 +107,8 @@ export const PainelMestreScreen: React.FC<PainelMestreScreenProps> = ({
   const [codigoCopiado, setCodigoCopiado] = useState(false);
   const [carregandoStatus, setCarregandoStatus] = useState(false);
 
-  // Modal de visualização da ficha completa do jogador (modo somente leitura)
-  const [fichaInspecionadaId, setFichaInspecionadaId] = useState<string | null>(null);
-  const [membroSemFichaCompartilhada, setMembroSemFichaCompartilhada] =
-    useState<MembroSessao | null>(null);
+  // Modal sob demanda de visualização da ficha completa do jogador (modo somente leitura)
+  const [membroInspecionado, setMembroInspecionado] = useState<MembroSessao | null>(null);
 
   // Modal de confirmação rápida para Dano / Cura no PV de um jogador
   const [membroAjustePv, setMembroAjustePv] = useState<MembroSessao | null>(null);
@@ -127,14 +121,6 @@ export const PainelMestreScreen: React.FC<PainelMestreScreenProps> = ({
 
   const sessaoAoVivo = mesaAtiva.status === 'ao_vivo' && estadoConexao === 'conectado';
   const membrosOnline = membrosAoVivo.filter((m) => ehMembroOnlineEfetivo(m)).length;
-
-  // Mantém a ficha inspecionada sincronizada ao vivo via coleção unificada `characters`
-  const fichaInspecionada = useMemo(() => {
-    if (!fichaInspecionadaId) return null;
-    const compartilhada = fichasCompartilhadas.find((f) => f.id === fichaInspecionadaId);
-    if (compartilhada) return compartilhada;
-    return fichasLocais.find((f) => f.id === fichaInspecionadaId) ?? null;
-  }, [fichaInspecionadaId, fichasCompartilhadas, fichasLocais]);
 
   const handleCopiarCodigo = async () => {
     onRegistrarAtividade();
@@ -170,20 +156,7 @@ export const PainelMestreScreen: React.FC<PainelMestreScreenProps> = ({
 
   const handleVerFichaMembro = (membro: MembroSessao) => {
     onRegistrarAtividade();
-    if (!membro.characterId) {
-      setMembroSemFichaCompartilhada(membro);
-      return;
-    }
-
-    const encontrada =
-      fichasCompartilhadas.find((f) => f.id === membro.characterId) ||
-      fichasLocais.find((f) => f.id === membro.characterId);
-
-    if (encontrada) {
-      setFichaInspecionadaId(encontrada.id);
-    } else {
-      setMembroSemFichaCompartilhada(membro);
-    }
+    setMembroInspecionado(membro);
   };
 
   const handleAbrirAjustePv = (membro: MembroSessao, valorInicial = 5) => {
@@ -274,11 +247,7 @@ export const PainelMestreScreen: React.FC<PainelMestreScreenProps> = ({
     const pctPv = calcularPorcentagem(membro.pvAtual, membro.pvMax);
     const pctPm = calcularPorcentagem(membro.pmAtual, membro.pmMax);
     const pctPe = calcularPorcentagem(membro.peAtual, membro.peMax);
-    const possuiFichaDisponivel = Boolean(
-      membro.characterId &&
-        (fichasCompartilhadas.some((f) => f.id === membro.characterId) ||
-          fichasLocais.some((f) => f.id === membro.characterId))
-    );
+    const possuiFichaDisponivel = Boolean(membro.characterId);
 
     const estaOnline = ehMembroOnlineEfetivo(membro);
 
@@ -551,6 +520,7 @@ export const PainelMestreScreen: React.FC<PainelMestreScreenProps> = ({
       onSairDaSessao={onSairDaSessao}
       onRecolher={isDesktop ? () => setPainelLateralRecolhido(true) : undefined}
       onRegistrarAtividade={onRegistrarAtividade}
+      onInspecionarFichaMembro={handleVerFichaMembro}
     />
   );
 
@@ -807,49 +777,6 @@ export const PainelMestreScreen: React.FC<PainelMestreScreenProps> = ({
         </TouchableWithoutFeedback>
       </Modal>
 
-      {/* Modal de Aviso quando o jogador ainda não compartilhou a ficha via shared_characters */}
-      <Modal
-        visible={!!membroSemFichaCompartilhada}
-        transparent
-        animationType="fade"
-        onRequestClose={() => setMembroSemFichaCompartilhada(null)}
-      >
-        <TouchableWithoutFeedback onPress={() => setMembroSemFichaCompartilhada(null)}>
-          <View style={styles.modalOverlay}>
-            <TouchableWithoutFeedback>
-              <View style={styles.modalCard}>
-                <View style={styles.modalHeader}>
-                  <Text style={styles.modalTitle}>👁️ Ficha Completa Não Compartilhada</Text>
-                </View>
-                <View style={styles.modalBody}>
-                  <Text style={styles.modalInfoText}>
-                    A ficha completa de{' '}
-                    <Text style={styles.modalPvDestaque}>
-                      {membroSemFichaCompartilhada?.nomePersonagem}
-                    </Text>{' '}
-                    ainda não foi compartilhada com sua conta de Mestre.
-                  </Text>
-                  <Text style={styles.modalInfoHint}>
-                    💡 Peça ao jogador ({membroSemFichaCompartilhada?.jogadorNome}) para abrir a
-                    ficha, tocar em "👥 Compartilhar" e adicionar seu usuário (
-                    {usuarioAtual?.displayName || usuarioAtual?.email || 'Mestre'}). Enquanto isso,
-                    PV, PM, PE, CA, Resistências e Percepção continuam sincronizando ao vivo aqui no
-                    card!
-                  </Text>
-                  <TouchableOpacity
-                    style={styles.btnEntendi}
-                    onPress={() => setMembroSemFichaCompartilhada(null)}
-                    activeOpacity={0.85}
-                  >
-                    <Text style={styles.btnEntendiText}>Entendi</Text>
-                  </TouchableOpacity>
-                </View>
-              </View>
-            </TouchableWithoutFeedback>
-          </View>
-        </TouchableWithoutFeedback>
-      </Modal>
-
       {/* Modal de Condições de Combate do Jogador (Mestre) */}
       <ModalCondicoes
         visivel={!!membroCondicoes}
@@ -860,49 +787,34 @@ export const PainelMestreScreen: React.FC<PainelMestreScreenProps> = ({
         onFechar={() => setMembroCondicoes(null)}
       />
 
-      {/* Modal de Inspeção de Ficha Completa em Modo Somente Leitura (sem desconectar o Mestre) */}
-      <Modal
-        visible={!!fichaInspecionada}
-        animationType="slide"
-        onRequestClose={() => setFichaInspecionadaId(null)}
-      >
-        <SafeAreaView style={styles.modalFichaSafeArea}>
-          {fichaInspecionada && (
-            <FichaDetalheScreen
-              ficha={fichaInspecionada}
-              somenteLeitura={true}
-              usuarioAtual={usuarioAtual}
-              mesaAtiva={mesaAtiva}
-              papelNaMesa="mestre"
-              estadoConexaoSessao={estadoConexao}
-              membrosAoVivo={membrosAoVivo}
-              rolagensAoVivo={rolagensAoVivo}
-              preferenciaAnimacao={preferenciaAnimacao}
-              onAlterarPreferenciaAnimacao={onAlterarPreferenciaAnimacao}
-              somAtivo={somAtivo}
-              onAlterarSomAtivo={onAlterarSomAtivo}
-              onAnimarRolagemLocal={onAnimarRolagemLocal}
-              onRolarRapido={onRolarRapido}
-              onEnviarRolagemSessao={onEnviarRolagem}
-              onIniciarSessao={onIniciarSessao}
-              onEncerrarSessao={onEncerrarSessao}
-              onLimparLogSessao={handleConfirmarLimparLog}
-              onReconectarSessao={onReconectar}
-              onSairDaSessao={() => {
-                setFichaInspecionadaId(null);
-                onSairDaSessao();
-              }}
-              onRegistrarAtividadeSessao={onRegistrarAtividade}
-              idsRolagensAnimadasRef={idsRolagensAnimadasRef}
-              onBottomSheetMesaVisivelChange={onBottomSheetMesaVisivelChange}
-              onChange={() => {}}
-              onSalvarManual={() => true}
-              onExportar={() => onExportarFicha(fichaInspecionada)}
-              onVoltar={() => setFichaInspecionadaId(null)}
-            />
-          )}
-        </SafeAreaView>
-      </Modal>
+      {/* Modal sob demanda de Inspeção de Ficha Completa em Modo Somente Leitura (sem desconectar o Mestre) */}
+      <ModalInspecionarFicha
+        membro={membroInspecionado}
+        fichasLocais={fichasLocais}
+        usuarioAtual={usuarioAtual}
+        mesaAtiva={mesaAtiva}
+        papelNaMesa="mestre"
+        estadoConexao={estadoConexao}
+        membrosAoVivo={membrosAoVivo}
+        rolagensAoVivo={rolagensAoVivo}
+        preferenciaAnimacao={preferenciaAnimacao}
+        onAlterarPreferenciaAnimacao={onAlterarPreferenciaAnimacao}
+        somAtivo={somAtivo}
+        onAlterarSomAtivo={onAlterarSomAtivo}
+        onAnimarRolagemLocal={onAnimarRolagemLocal}
+        onRolarRapido={onRolarRapido}
+        onEnviarRolagemSessao={onEnviarRolagem}
+        onIniciarSessao={onIniciarSessao}
+        onEncerrarSessao={onEncerrarSessao}
+        onLimparLogSessao={handleConfirmarLimparLog}
+        onReconectarSessao={onReconectar}
+        onSairDaSessao={onSairDaSessao}
+        onRegistrarAtividadeSessao={onRegistrarAtividade}
+        idsRolagensAnimadasRef={idsRolagensAnimadasRef}
+        onBottomSheetMesaVisivelChange={onBottomSheetMesaVisivelChange}
+        onExportarFicha={onExportarFicha}
+        onFechar={() => setMembroInspecionado(null)}
+      />
     </View>
   );
 };

@@ -320,7 +320,7 @@ service cloud.firestore {
     function isValidSessionMember(memberUid) {
       let data = request.resource.data;
       return (
-        data.keys().size() <= 22 &&
+        data.keys().size() <= 25 &&
         data.uid is string &&
         data.uid == memberUid &&
         data.uid.size() > 0 &&
@@ -361,6 +361,14 @@ service cloud.firestore {
             data.ajusteMestre.tipo in ['pv', 'condicoes'] &&
             data.ajusteMestre.criadoEm is number
           )
+        ) &&
+        (
+          !('visibilidadeFicha' in data) ||
+          data.visibilidadeFicha in ['mestre', 'selecionados', 'grupo']
+        ) &&
+        (
+          !('autorizadosVerFichaUids' in data) ||
+          (data.autorizadosVerFichaUids is list && data.autorizadosVerFichaUids.size() <= 50)
         )
       );
     }

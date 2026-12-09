@@ -57,13 +57,13 @@ import {
 import { COLORS } from '../theme/colors';
 import { sincronizarTalentosIniciaisDeClasse } from '../utils/talentosIniciaisClasse';
 import { abrirCompendioEmJanelaSeparada } from '../utils/janelaCompendio';
-import { ModalCompartilharFicha } from '../components/ModalCompartilharFicha';
 import { OverlayAnimacaoDados } from '../components/OverlayAnimacaoDados';
 import { AbaPainelMesa, PainelMesa } from '../components/PainelMesa';
 import {
   MesaCampanha,
   MembroSessao,
   RolagemSessao,
+  VisibilidadeFichaSessao,
   ehMembroOnlineEfetivo,
 } from '../models/sessao';
 import { EstadoConexaoSessao, PapelNaMesa } from '../services/sessaoAtivaManager';
@@ -99,6 +99,11 @@ interface Props {
   onSairDaSessao?: () => void;
   onRegistrarAtividadeSessao?: () => void;
   onAbrirMesas?: () => void;
+  onAlterarVisibilidadeFicha?: (
+    visibilidade: VisibilidadeFichaSessao,
+    autorizadosUids: string[]
+  ) => Promise<void> | void;
+  onInspecionarFichaMembro?: (membro: MembroSessao) => void;
   idsRolagensAnimadasRef?: React.MutableRefObject<Set<string>>;
   onBottomSheetMesaVisivelChange?: (visivel: boolean) => void;
   onChange: (nova: FichaPersonagem) => void;
@@ -134,6 +139,8 @@ export const FichaDetalheScreen: React.FC<Props> = ({
   onSairDaSessao,
   onRegistrarAtividadeSessao,
   onAbrirMesas,
+  onAlterarVisibilidadeFicha,
+  onInspecionarFichaMembro,
   idsRolagensAnimadasRef,
   onBottomSheetMesaVisivelChange,
   onChange,
@@ -145,7 +152,6 @@ export const FichaDetalheScreen: React.FC<Props> = ({
   const isDesktop = width >= 850;
   const isReadOnly = !!somenteLeitura || !!ficha.isCompartilhadaComigo;
 
-  const [modalCompartilharAberto, setModalCompartilharAberto] = useState(false);
   const [menuMobileFichaAberto, setMenuMobileFichaAberto] = useState(false);
 
   // Estados de interface da Sessão Online (usados SOMENTE quando houver mesaAtiva)
@@ -785,16 +791,6 @@ export const FichaDetalheScreen: React.FC<Props> = ({
                 </Text>
               </TouchableOpacity>
 
-              {!isReadOnly && usuarioAtual && (
-                <TouchableOpacity
-                  style={styles.btnCompartilharTop}
-                  onPress={() => setModalCompartilharAberto(true)}
-                  activeOpacity={0.8}
-                >
-                  <Text style={styles.btnCompartilharTopText}>👥 Compartilhar</Text>
-                </TouchableOpacity>
-              )}
-
               <TouchableOpacity style={styles.exportBtn} onPress={onExportar} activeOpacity={0.8}>
                 <Text style={styles.exportBtnText}>Exportar</Text>
               </TouchableOpacity>
@@ -1062,6 +1058,8 @@ export const FichaDetalheScreen: React.FC<Props> = ({
                           })
                       : undefined
                   }
+                  onAlterarVisibilidadeFicha={!isReadOnly ? onAlterarVisibilidadeFicha : undefined}
+                  onInspecionarFichaMembro={onInspecionarFichaMembro}
                 />
               </View>
             )
@@ -1121,6 +1119,8 @@ export const FichaDetalheScreen: React.FC<Props> = ({
                         })
                     : undefined
                 }
+                onAlterarVisibilidadeFicha={!isReadOnly ? onAlterarVisibilidadeFicha : undefined}
+                onInspecionarFichaMembro={onInspecionarFichaMembro}
               />
             </View>
             {bottomSheetMesaAberto && (
@@ -1202,20 +1202,6 @@ export const FichaDetalheScreen: React.FC<Props> = ({
                     <Text style={styles.menuFichaItemText}>Compêndio de Regras</Text>
                   </TouchableOpacity>
 
-                  {!isReadOnly && usuarioAtual && (
-                    <TouchableOpacity
-                      style={styles.menuFichaItem}
-                      onPress={() => {
-                        setMenuMobileFichaAberto(false);
-                        setModalCompartilharAberto(true);
-                      }}
-                      activeOpacity={0.8}
-                    >
-                      <Text style={styles.menuFichaIcon}>👥</Text>
-                      <Text style={styles.menuFichaItemText}>Compartilhar Ficha</Text>
-                    </TouchableOpacity>
-                  )}
-
                   <TouchableOpacity
                     style={styles.menuFichaItem}
                     onPress={() => {
@@ -1269,17 +1255,6 @@ export const FichaDetalheScreen: React.FC<Props> = ({
         onAplicarClasseAFicha={handleAplicarClasse}
         onAdicionarEquipamentoAFicha={handleAdicionarEquipamento}
         onAdicionarManobraAFicha={handleAdicionarManobra}
-      />
-
-      {/* Modal de Compartilhamento de Ficha */}
-      <ModalCompartilharFicha
-        visivel={modalCompartilharAberto}
-        ficha={ficha}
-        usuarioAtual={usuarioAtual || null}
-        onFechar={() => setModalCompartilharAberto(false)}
-        onFichaAtualizada={(fAtualizada) => {
-          onChange(fAtualizada);
-        }}
       />
     </KeyboardAvoidingView>
   );
