@@ -413,6 +413,7 @@ export const MANUAIS_CLASSES = [
   'Guia da Trilogia',
   'Guerras Táuricas',
   'Império de Jade',
+  'Conteúdo Adicional',
 ] as const;
 
 export const MANUAIS_RACAS = [

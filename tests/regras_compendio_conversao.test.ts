@@ -15,13 +15,15 @@ import {
   filtrarManobras,
   filtrarRegras,
   normalizarTexto,
+  calcularSugestoesClasses,
+  MANUAIS_CLASSES,
   MagiaData,
   TalentoData,
   EquipamentoData,
   PosturaData,
   GolpeMarcialData,
 } from '../src/data';
-import { obterHabilidadesMagicasArma } from '../src/models/ficha';
+import { criarNovaFichaPadrao, obterHabilidadesMagicasArma } from '../src/models/ficha';
 
 describe('Conversões e Consultas do Compêndio (TRPG)', () => {
   it('deve converter Magia para item da ficha respeitando custo de PM e descrição', () => {
@@ -292,10 +294,150 @@ describe('Conversões e Consultas do Compêndio (TRPG)', () => {
     assert.strictEqual(classesMoreania.length >= 1, true);
     assert.ok(classesMoreania.some((c) => c.nome === 'Artífice'));
 
+    assert.strictEqual(
+      (MANUAIS_CLASSES as readonly string[]).includes('Conteúdo Adicional'),
+      true
+    );
+    const classesAdicionais = filtrarClasses('', 'Todas', 'Conteúdo Adicional');
+    assert.strictEqual(classesAdicionais.length >= 1, true);
+    assert.strictEqual(
+      classesAdicionais.every((c) => c.livroFonte.includes('Conteúdo Adicional')),
+      true
+    );
+    assert.ok(classesAdicionais.some((c) => c.nome === 'Xamã'));
+
     // Raças por manual
     const racasBasico = filtrarRacas('', 'Manual Básico');
     assert.strictEqual(racasBasico.length > 0, true);
     assert.strictEqual(racasBasico.every((r) => r.livroFonte.includes('Manual Básico')), true);
+  });
+
+  it('deve conter a classe Xamã (Conteúdo Adicional: Dragão Brasil 138) com totens, caminhos e cálculos corretos', () => {
+    const encontradas = filtrarClasses('Xamã');
+    const xama = encontradas.find((c) => c.id === 'xama');
+    assert.ok(xama, 'Classe Xamã deve existir no compêndio');
+    assert.strictEqual(xama.livroFonte, 'Conteúdo Adicional: Dragão Brasil 138');
+    assert.strictEqual(xama.tipo, 'Basica');
+    assert.strictEqual(xama.pvInicial, 16);
+    assert.strictEqual(xama.pvPorNivel, 4);
+    assert.strictEqual(xama.pmInicial, '5 + mod. Sabedoria');
+    assert.strictEqual(xama.pmPorNivel, 3);
+    assert.strictEqual(xama.bba, '3/4 por nível');
+    assert.strictEqual(xama.preRequisitos, 'Nenhum.');
+    assert.strictEqual(xama.periciasIniciais, '4 + mod. Inteligência');
+    assert.strictEqual(xama.periciasDeClasse?.length, 8);
+
+    const totemHab = xama.habilidades.find((h) => h.nome === 'Totem Xamânico');
+    assert.ok(totemHab, 'Habilidade Totem Xamânico deve existir');
+    const totensEsperados = [
+      'Calcinante (fogo)',
+      'Elemental do Fogo (fogo)',
+      'Labareda (fogo)',
+      'Magma Líquido (fogo)',
+      'Aterramento (ar)',
+      'Capacitor (ar)',
+      'Elemental da Tempestade (ar)',
+      'Rajada de Vento (ar)',
+      'Maré de Magia (água)',
+      'Ressonância (água)',
+      'Torrente Curativa (água)',
+      'Vínculo Espiritual (água)',
+      'Elemental da Terra (terra)',
+      'Prisão Terrena (terra)',
+      'Muralha Terrana (terra)',
+      'Sísmico (terra)',
+    ];
+    for (const totem of totensEsperados) {
+      assert.ok(totemHab.descricao.includes(totem), `Totem "${totem}" deve constar na descrição`);
+    }
+
+    const nomesHabs = xama.habilidades.map((h) => h.nome);
+    assert.ok(nomesHabs.includes('Mestre dos Elementos'));
+    assert.ok(nomesHabs.includes('Xamanismo (Lobo Espiritual)'));
+    assert.ok(nomesHabs.includes('Caminho dos Elementos'));
+    assert.ok(nomesHabs.includes('Xamanismo (Caminhar sobre a Água)'));
+    assert.ok(nomesHabs.includes('Xamanismo (Visão Distante)'));
+    assert.ok(nomesHabs.includes('Xamanismo (Revocação Astral)'));
+    assert.ok(nomesHabs.includes('Xamanismo (Reencarnação)'));
+
+    const fichaXama = criarNovaFichaPadrao();
+    fichaXama.constituicao = 14; // +2
+    fichaXama.sabedoria = 16; // +3
+    fichaXama.classes = [{ id: 'c-xama', nome: 'Xamã', nivel: 5 }];
+    const derivados = calcularSugestoesClasses(fichaXama);
+    assert.ok(derivados, 'Sugestões de classe devem ser calculadas para Xamã');
+    // PV: (16+2) + 4*(4+2) = 18 + 24 = 42
+    assert.strictEqual(derivados.pvTotal, 42);
+    // PM: (5+3) + 4*3 = 8 + 12 = 20
+    assert.strictEqual(derivados.pmTotal, 20);
+    // BBA 3/4 no 5º nível: floor(5 * 0.75) = 3
+    assert.strictEqual(derivados.bba, 3);
+  });
+
+  it('deve conter a classe de prestígio Cavaleiro da Morte (Conteúdo Adicional: Dragão Brasil 138) com disciplinas e cálculo de PM fixo', () => {
+    const prestigiosAdicionais = filtrarClasses('', 'Prestigio', 'Conteúdo Adicional');
+    const cavaleiro = prestigiosAdicionais.find((c) => c.id === 'cavaleiro_da_morte');
+    assert.ok(cavaleiro, 'Cavaleiro da Morte deve aparecer em Prestígio + Conteúdo Adicional');
+    assert.strictEqual(cavaleiro.livroFonte, 'Conteúdo Adicional: Dragão Brasil 138');
+    assert.strictEqual(cavaleiro.tipo, 'Prestigio');
+    assert.strictEqual(cavaleiro.pvPorNivel, 3);
+    assert.strictEqual(cavaleiro.pmInicial, '4');
+    assert.strictEqual(cavaleiro.pmPorNivel, 2);
+    assert.strictEqual(cavaleiro.bba, '1 por nível (total)');
+
+    const nomesHabs = cavaleiro.habilidades.map((h) => h.nome);
+    for (const habEsperada of [
+      'Magia da Alma',
+      'Golpe da Morte',
+      'Reerguido',
+      'Disciplina da Necrópole',
+      'Garra da Morte',
+      'Disciplina da Necrópole (4º nível)',
+      'Corcel da Morte',
+      'Disciplina da Necrópole (6º nível)',
+      'Andar do Espectro',
+      'Disciplina da Necrópole (8º nível)',
+      'Zona Antimagia',
+      'Disciplina da Necrópole (10º nível)',
+    ]) {
+      assert.ok(nomesHabs.includes(habEsperada), `Habilidade "${habEsperada}" deve existir`);
+    }
+
+    const textoCompletoHabs = cavaleiro.habilidades.map((h) => h.descricao).join('\n');
+    for (const poder of [
+      'Golpe Gélido',
+      'Impacto Uivante',
+      'Inverno Impiedoso',
+      'Fortitude Gélida',
+      'Sopro da Serpe Gélida',
+      'Peste Sanguínea',
+      'Sangue Fervente',
+      'Sorvessangue',
+      'Escudo de Sangue',
+      'Purgatório',
+      'Reviver Morto',
+      'Ataque Supurante',
+      'Morte e Decomposição',
+      'Eclosão',
+    ]) {
+      assert.ok(textoCompletoHabs.includes(poder), `Poder de disciplina "${poder}" deve constar`);
+    }
+
+    // Multiclasse Guerreiro 5 / Cavaleiro da Morte 3 (CON 14 = +2)
+    const fichaMulti = criarNovaFichaPadrao();
+    fichaMulti.constituicao = 14; // +2
+    fichaMulti.classes = [
+      { id: 'c-guerreiro', nome: 'Guerreiro', nivel: 5 },
+      { id: 'c-dk', nome: 'Cavaleiro da Morte', nivel: 3 },
+    ];
+    const derivados = calcularSugestoesClasses(fichaMulti);
+    assert.ok(derivados, 'Sugestões de classe devem ser calculadas para multiclasse');
+    // PV Guerreiro 5: (20+2) + 4*(5+2) = 22 + 28 = 50; Cavaleiro da Morte 3: 3*(3+2) = 15 -> Total 65
+    assert.strictEqual(derivados.pvTotal, 65);
+    // PM Cavaleiro da Morte 3: 4 inicial + 2*2 = 8 PM
+    assert.strictEqual(derivados.pmTotal, 8);
+    // BBA: Guerreiro 5 (+5) + Cavaleiro da Morte 3 (+3) = +8
+    assert.strictEqual(derivados.bba, 8);
   });
 
   it('deve manter listagens ordenadas em ordem alfabética', () => {

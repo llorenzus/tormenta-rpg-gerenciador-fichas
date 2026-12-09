@@ -1609,6 +1609,19 @@ export const CompendioModal: React.FC<Props> = ({
                           </View>
                         ) : null}
 
+                        {(item.periciasIniciais || (item.periciasDeClasse && item.periciasDeClasse.length > 0)) ? (
+                          <View style={styles.proficienciasBox}>
+                            <Text style={styles.beneficioLabel}>
+                              Perícias de Classe{item.periciasIniciais ? ` (${item.periciasIniciais})` : ''}:
+                            </Text>
+                            {item.periciasDeClasse && item.periciasDeClasse.length > 0 ? (
+                              <Text style={styles.beneficioTexto}>
+                                {item.periciasDeClasse.join(', ')}.
+                              </Text>
+                            ) : null}
+                          </View>
+                        ) : null}
+
                         <Text style={styles.secaoTituloInterno}>
                           Habilidades de Classe:
                         </Text>
