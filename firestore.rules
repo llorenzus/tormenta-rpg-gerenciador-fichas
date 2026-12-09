@@ -100,9 +100,11 @@ service cloud.firestore {
       allow delete: if isAuthenticated() && resource.data.mestreUid == request.auth.uid;
 
       // Subcoleção de membros da sessão: sessions/{sessionId}/members/{memberUid}
+      // O Mestre gerencia a mesa (não ocupa slot de personagem jogador em members/{mestreUid})
       match /members/{memberUid} {
         allow read: if isSessionMemberOrMaster(sessionId);
         allow create, update: if isSessionMemberOrMaster(sessionId) &&
+          memberUid != get(/databases/$(database)/documents/sessions/$(sessionId)).data.mestreUid &&
           (request.auth.uid == memberUid || isSessionMaster(sessionId)) &&
           isValidSessionMember(memberUid);
         allow delete: if isSessionMemberOrMaster(sessionId) &&
@@ -386,7 +388,7 @@ service cloud.firestore {
             data.ajusteMestre.id is string &&
             data.ajusteMestre.id.size() > 0 &&
             data.ajusteMestre.id.size() <= 64 &&
-            data.ajusteMestre.tipo in ['pv', 'condicoes'] &&
+            data.ajusteMestre.tipo in ['pv', 'pm', 'pe', 'recursos', 'condicoes'] &&
             data.ajusteMestre.criadoEm is number
           )
         ) &&

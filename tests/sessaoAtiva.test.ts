@@ -818,4 +818,136 @@ describe('Correções de Bugs da Sessão Online (Item 1)', () => {
     assert.ok(utilSrc.includes('Share.share'));
     assert.ok(utilSrc.includes('Alert.alert'));
   });
+
+  it('Fase 3: aplicarAjusteMestreNaFicha deve sincronizar PM, PE e ajustes combinados com toast claro', () => {
+    const ficha = criarFichaExemplo('ficha-mago', 'Ezren');
+    // ficha começa com pvAtual=25/30, pmAtual=10/12, peAtual=5/5
+
+    const resPm = aplicarAjusteMestreNaFicha(
+      ficha,
+      {
+        id: 'mestre-pm-1',
+        tipo: 'pm',
+        deltaPm: -4,
+        pmAtual: 6,
+        criadoEm: 1_700_000_010_000,
+      },
+      undefined,
+      1_700_000_010_000
+    );
+    assert.strictEqual(resPm.mudou, true);
+    assert.strictEqual(resPm.fichaAtualizada.pmAtual, 6);
+    assert.ok(resPm.mensagem.includes('−4 PM'));
+
+    const resPe = aplicarAjusteMestreNaFicha(
+      resPm.fichaAtualizada,
+      {
+        id: 'mestre-pe-1',
+        tipo: 'pe',
+        deltaPe: -2,
+        peAtual: 3,
+        criadoEm: 1_700_000_011_000,
+      },
+      undefined,
+      1_700_000_011_000
+    );
+    assert.strictEqual(resPe.mudou, true);
+    assert.strictEqual(resPe.fichaAtualizada.peAtual, 3);
+    assert.ok(resPe.mensagem.includes('−2 PE'));
+
+    const resCombo = aplicarAjusteMestreNaFicha(
+      resPe.fichaAtualizada,
+      {
+        id: 'mestre-rec-1',
+        tipo: 'recursos',
+        deltaPv: 5,
+        pvAtual: 30,
+        deltaPm: 4,
+        pmAtual: 10,
+        deltaPe: 2,
+        peAtual: 5,
+        criadoEm: 1_700_000_012_000,
+      },
+      undefined,
+      1_700_000_012_000
+    );
+    assert.strictEqual(resCombo.mudou, true);
+    assert.strictEqual(resCombo.fichaAtualizada.pvAtual, 30);
+    assert.strictEqual(resCombo.fichaAtualizada.pmAtual, 10);
+    assert.strictEqual(resCombo.fichaAtualizada.peAtual, 5);
+    assert.ok(resCombo.mensagem.includes('PV: 30'));
+    assert.ok(resCombo.mensagem.includes('PM: 10'));
+    assert.ok(resCombo.mensagem.includes('PE: 5'));
+  });
+
+  it('Mestre deve conseguir pausar e retomar (iniciar novamente) a sessão mesmo com estado local desatualizado', async () => {
+    const timers = criarFakeTimers();
+    const fakeService = criarFakeSessionService();
+    const statusAlterados: Array<{ id: string; status: string }> = [];
+    fakeService.adapter.alterarStatusSessao = async (id, status) => {
+      statusAlterados.push({ id, status });
+    };
+
+    const manager = new SessaoAtivaManager({
+      timers: timers.adapter,
+      sessionService: fakeService.adapter,
+    });
+    manager.definirUsuario({ uid: 'uid-mestre', displayName: 'Mestre' });
+
+    const mesa = criarMesaExemplo({ status: 'pausada' });
+    await manager.iniciarSessaoComoMestre(mesa);
+    assert.strictEqual(manager.getEstado().estadoConexao, 'conectado');
+    assert.strictEqual(manager.getEstado().mesaAtiva?.status, 'ao_vivo');
+    assert.strictEqual(fakeService.getListenersAtivos(), 3);
+
+    // Pausa a sessão
+    await manager.encerrarSessaoComoMestre();
+    assert.strictEqual(manager.getEstado().estadoConexao, 'encerrada_mestre');
+    assert.strictEqual(manager.getEstado().mesaAtiva?.status, 'pausada');
+    assert.strictEqual(fakeService.getListenersAtivos(), 0);
+
+    // Retoma a sessão novamente (mesmo passando objeto com status 'ao_vivo' desatualizado)
+    await manager.iniciarSessaoComoMestre({ ...mesa, status: 'ao_vivo' });
+    assert.strictEqual(manager.getEstado().estadoConexao, 'conectado');
+    assert.strictEqual(manager.getEstado().mesaAtiva?.status, 'ao_vivo');
+    assert.strictEqual(fakeService.getListenersAtivos(), 3);
+    assert.deepStrictEqual(
+      statusAlterados.map((s) => s.status),
+      ['ao_vivo', 'pausada', 'ao_vivo']
+    );
+
+    manager.destruir();
+  });
+
+  it('Mestre nunca deve vincular nem espelhar personagem próprio na mesa', async () => {
+    const storage = criarFakeStorage();
+    const timers = criarFakeTimers();
+    const fakeService = criarFakeSessionService();
+    const manager = new SessaoAtivaManager({
+      storage,
+      timers: timers.adapter,
+      sessionService: fakeService.adapter,
+    });
+    manager.definirUsuario({ uid: 'uid-mestre', displayName: 'Mestre' });
+
+    const mesa = criarMesaExemplo({ status: 'ao_vivo' });
+    const fichaMestre = criarFichaExemplo('ficha-do-mestre', 'Personagem do Mestre');
+
+    // Mesmo tentando passar fichaSelecionada na entrada ou chamando vincularFichaNaSessao
+    await manager.entrarNaSessao(mesa, { fichaSelecionada: fichaMestre, fichasLocais: [fichaMestre] });
+    assert.strictEqual(manager.getEstado().papelNaMesa, 'mestre');
+    assert.strictEqual(manager.getEstado().fichaVinculadaId, null);
+
+    await manager.vincularFichaNaSessao(fichaMestre);
+    assert.strictEqual(manager.getEstado().fichaVinculadaId, null);
+
+    manager.agendarEspelhamentoFicha({ ...fichaMestre, pvAtual: 10 });
+    timers.avancarTempo(DEBOUNCE_ESPELHAMENTO_MS + 50);
+    await manager.flushEspelhamentoFicha({ ...fichaMestre, pvAtual: 5 });
+
+    assert.strictEqual(fakeService.contadores.atualizarResumoCalls.length, 0);
+    assert.strictEqual(await obterUltimaFichaDaSessao(mesa.id, storage), null);
+
+    manager.destruir();
+  });
 });

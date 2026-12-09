@@ -17,8 +17,8 @@ import { observarFichaPorIdSobDemanda } from '../services/sharingService';
 import { COLORS } from '../theme/colors';
 import {
   PreferenciaAnimacaoDados,
-  SolicitacaoRolagemRapida,
 } from '../utils/animacaoDadosUtils';
+import { OverlayAnimacaoDados } from './OverlayAnimacaoDados';
 import { FichaDetalheScreen } from '../screens/FichaDetalheScreen';
 
 export interface ModalInspecionarFichaProps {
@@ -37,7 +37,6 @@ export interface ModalInspecionarFichaProps {
   somAtivo?: boolean;
   onAlterarSomAtivo?: (ativo: boolean) => void;
   onAnimarRolagemLocal?: (rolagem: RolagemSessao) => void;
-  onRolarRapido?: (solicitacao: SolicitacaoRolagemRapida) => void;
   onEnviarRolagemSessao?: (rolagem: NovaRolagemSessaoInput) => Promise<RolagemSessao | null>;
   onIniciarSessao?: () => Promise<void> | void;
   onEncerrarSessao?: () => Promise<void> | void;
@@ -45,18 +44,22 @@ export interface ModalInspecionarFichaProps {
   onReconectarSessao?: () => Promise<void> | void;
   onSairDaSessao?: () => void;
   onRegistrarAtividadeSessao?: () => void;
+  rolagensNaoLidas?: number;
+  onVisualizarLog?: () => void;
   idsRolagensAnimadasRef?: React.MutableRefObject<Set<string>>;
   onBottomSheetMesaVisivelChange?: (visivel: boolean) => void;
   onExportarFicha: (ficha: FichaPersonagem) => void;
   onFechar: () => void;
+  modoEmbutido?: boolean;
 }
 
 /**
- * Modal sob demanda para visualização somente leitura da ficha completa de um membro da mesa.
- * Abre `onSnapshot` em `characters/{characterId}` exclusivamente enquanto visível,
- * encerrando o listener imediatamente ao fechar para economizar cota do Firestore.
+ * Conteúdo reutilizável de inspeção sob demanda da ficha completa (modo somente leitura).
+ * Abre `onSnapshot` em `characters/{characterId}` exclusivamente enquanto montado com `membro`,
+ * podendo ser renderizado tanto embutido na aba dinâmica do Painel do Mestre mobile quanto
+ * dentro de `ModalInspecionarFicha` no desktop / inspeção por colegas.
  */
-export const ModalInspecionarFicha: React.FC<ModalInspecionarFichaProps> = ({
+export const InspecionarFichaConteudo: React.FC<ModalInspecionarFichaProps> = ({
   membro,
   fichasLocais = [],
   usuarioAtual,
@@ -72,7 +75,6 @@ export const ModalInspecionarFicha: React.FC<ModalInspecionarFichaProps> = ({
   somAtivo,
   onAlterarSomAtivo,
   onAnimarRolagemLocal,
-  onRolarRapido,
   onEnviarRolagemSessao,
   onIniciarSessao,
   onEncerrarSessao,
@@ -80,10 +82,13 @@ export const ModalInspecionarFicha: React.FC<ModalInspecionarFichaProps> = ({
   onReconectarSessao,
   onSairDaSessao,
   onRegistrarAtividadeSessao,
+  rolagensNaoLidas = 0,
+  onVisualizarLog,
   idsRolagensAnimadasRef,
   onBottomSheetMesaVisivelChange,
   onExportarFicha,
   onFechar,
+  modoEmbutido = false,
 }) => {
   const [fichaCarregada, setFichaCarregada] = useState<FichaPersonagem | null>(null);
   const [carregando, setCarregando] = useState(false);
@@ -154,81 +159,122 @@ export const ModalInspecionarFicha: React.FC<ModalInspecionarFichaProps> = ({
     };
   }, [membro?.uid, characterId, papelNaMesa]);
 
+  if (!membro) return null;
+
+  if (fichaCarregada) {
+    return (
+      <FichaDetalheScreen
+        ficha={fichaCarregada}
+        somenteLeitura={true}
+        modoEmbutido={modoEmbutido}
+        usuarioAtual={usuarioAtual}
+        mesaAtiva={mesaAtiva}
+        papelNaMesa={papelNaMesa}
+        estadoConexaoSessao={estadoConexao}
+        membrosAoVivo={membrosAoVivo}
+        rolagensAoVivo={rolagensAoVivo}
+        entrouEmTimestampSessao={entrouEmTimestampSessao}
+        rolagemLocalAnimacao={rolagemLocalAnimacao}
+        preferenciaAnimacao={preferenciaAnimacao}
+        onAlterarPreferenciaAnimacao={onAlterarPreferenciaAnimacao}
+        somAtivo={somAtivo}
+        onAlterarSomAtivo={onAlterarSomAtivo}
+        onAnimarRolagemLocal={onAnimarRolagemLocal}
+        onEnviarRolagemSessao={onEnviarRolagemSessao}
+        onIniciarSessao={onIniciarSessao}
+        onEncerrarSessao={onEncerrarSessao}
+        onLimparLogSessao={onLimparLogSessao}
+        onReconectarSessao={onReconectarSessao}
+        onSairDaSessao={() => {
+          onFechar();
+          onSairDaSessao?.();
+        }}
+        onRegistrarAtividadeSessao={onRegistrarAtividadeSessao}
+        rolagensNaoLidas={rolagensNaoLidas}
+        onVisualizarLog={onVisualizarLog}
+        idsRolagensAnimadasRef={idsRolagensAnimadasRef}
+        onBottomSheetMesaVisivelChange={onBottomSheetMesaVisivelChange}
+        onChange={() => {}}
+        onSalvarManual={() => true}
+        onExportar={() => onExportarFicha(fichaCarregada)}
+        onVoltar={onFechar}
+        rotuloVoltar="← Mesa"
+      />
+    );
+  }
+
+  return (
+    <View style={styles.statusContainer}>
+      <View style={styles.statusCard}>
+        <Text style={styles.statusTitle}>
+          👁️ {membro?.nomePersonagem || 'Inspeção de Ficha'}
+        </Text>
+
+        {carregando ? (
+          <View style={styles.loadingWrap}>
+            <ActivityIndicator size="large" color={COLORS.primary} />
+            <Text style={styles.statusDesc}>Carregando ficha completa em tempo real...</Text>
+          </View>
+        ) : (
+          <>
+            <Text style={styles.statusDesc}>
+              {erroAcesso || 'Ficha indisponível no momento.'}
+            </Text>
+            <Text style={styles.statusHint}>
+              💡 Enquanto isso, os dados de combate (PV, PM, PE, CA, Resistências, Percepção
+              e Condições) continuam visíveis ao vivo no card da mesa.
+            </Text>
+          </>
+        )}
+
+        <TouchableOpacity
+          style={styles.btnFechar}
+          onPress={onFechar}
+          activeOpacity={0.85}
+        >
+          <Text style={styles.btnFecharText}>Voltar para a Mesa</Text>
+        </TouchableOpacity>
+      </View>
+    </View>
+  );
+};
+
+/**
+ * Modal sob demanda para visualização somente leitura da ficha completa de um membro da mesa.
+ * Abre `onSnapshot` em `characters/{characterId}` exclusivamente enquanto visível,
+ * encerrando o listener imediatamente ao fechar para economizar cota do Firestore.
+ */
+export const ModalInspecionarFicha: React.FC<ModalInspecionarFichaProps> = (props) => {
+  const [bottomSheetInternoAberto, setBottomSheetInternoAberto] = useState(false);
+
   return (
     <Modal
-      visible={!!membro}
+      visible={!!props.membro}
       animationType="slide"
-      onRequestClose={onFechar}
+      onRequestClose={props.onFechar}
     >
       <SafeAreaView style={styles.safeArea}>
-        {fichaCarregada ? (
-          <FichaDetalheScreen
-            ficha={fichaCarregada}
-            somenteLeitura={true}
-            usuarioAtual={usuarioAtual}
-            mesaAtiva={mesaAtiva}
-            papelNaMesa={papelNaMesa}
-            estadoConexaoSessao={estadoConexao}
-            membrosAoVivo={membrosAoVivo}
-            rolagensAoVivo={rolagensAoVivo}
-            entrouEmTimestampSessao={entrouEmTimestampSessao}
-            rolagemLocalAnimacao={rolagemLocalAnimacao}
-            preferenciaAnimacao={preferenciaAnimacao}
-            onAlterarPreferenciaAnimacao={onAlterarPreferenciaAnimacao}
-            somAtivo={somAtivo}
-            onAlterarSomAtivo={onAlterarSomAtivo}
-            onAnimarRolagemLocal={onAnimarRolagemLocal}
-            onRolarRapido={onRolarRapido}
-            onEnviarRolagemSessao={onEnviarRolagemSessao}
-            onIniciarSessao={onIniciarSessao}
-            onEncerrarSessao={onEncerrarSessao}
-            onLimparLogSessao={onLimparLogSessao}
-            onReconectarSessao={onReconectarSessao}
-            onSairDaSessao={() => {
-              onFechar();
-              onSairDaSessao?.();
-            }}
-            onRegistrarAtividadeSessao={onRegistrarAtividadeSessao}
-            idsRolagensAnimadasRef={idsRolagensAnimadasRef}
-            onBottomSheetMesaVisivelChange={onBottomSheetMesaVisivelChange}
-            onChange={() => {}}
-            onSalvarManual={() => true}
-            onExportar={() => onExportarFicha(fichaCarregada)}
-            onVoltar={onFechar}
+        <InspecionarFichaConteudo
+          {...props}
+          modoEmbutido={false}
+          onBottomSheetMesaVisivelChange={(visivel) => {
+            setBottomSheetInternoAberto(visivel);
+            props.onBottomSheetMesaVisivelChange?.(visivel);
+          }}
+        />
+
+        {/* Overlay de animação de dados montado dentro do Modal para sempre aparecer acima da ficha inspecionada */}
+        {!!props.membro && !bottomSheetInternoAberto && (
+          <OverlayAnimacaoDados
+            rolagensSessao={props.rolagensAoVivo}
+            entrouEmTimestamp={props.entrouEmTimestampSessao}
+            rolagemLocalDisparada={props.rolagemLocalAnimacao}
+            usuarioUid={props.usuarioAtual?.uid || null}
+            mestreUid={props.mesaAtiva?.mestreUid || null}
+            preferencia={props.preferenciaAnimacao}
+            somAtivo={props.somAtivo}
+            idsJaAnimadosRef={props.idsRolagensAnimadasRef}
           />
-        ) : (
-          <View style={styles.statusContainer}>
-            <View style={styles.statusCard}>
-              <Text style={styles.statusTitle}>
-                👁️ {membro?.nomePersonagem || 'Inspeção de Ficha'}
-              </Text>
-
-              {carregando ? (
-                <View style={styles.loadingWrap}>
-                  <ActivityIndicator size="large" color={COLORS.primary} />
-                  <Text style={styles.statusDesc}>Carregando ficha completa em tempo real...</Text>
-                </View>
-              ) : (
-                <>
-                  <Text style={styles.statusDesc}>
-                    {erroAcesso || 'Ficha indisponível no momento.'}
-                  </Text>
-                  <Text style={styles.statusHint}>
-                    💡 Enquanto isso, os dados de combate (PV, PM, PE, CA, Resistências, Percepção
-                    e Condições) continuam visíveis ao vivo no card da mesa.
-                  </Text>
-                </>
-              )}
-
-              <TouchableOpacity
-                style={styles.btnFechar}
-                onPress={onFechar}
-                activeOpacity={0.85}
-              >
-                <Text style={styles.btnFecharText}>Voltar para a Mesa</Text>
-              </TouchableOpacity>
-            </View>
-          </View>
         )}
       </SafeAreaView>
     </Modal>

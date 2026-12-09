@@ -31,11 +31,17 @@ export interface MesaCampanha {
 
 export type VisibilidadeFichaSessao = 'mestre' | 'selecionados' | 'grupo';
 
+export type TipoAjusteMestre = 'pv' | 'pm' | 'pe' | 'recursos' | 'condicoes';
+
 export interface AjusteMestreMembro {
   id: string;
-  tipo: 'pv' | 'condicoes';
+  tipo: TipoAjusteMestre;
   deltaPv?: number;
+  deltaPm?: number;
+  deltaPe?: number;
   pvAtual?: number;
+  pmAtual?: number;
+  peAtual?: number;
   condicoes?: string[];
   criadoEm: number;
 }
@@ -116,6 +122,33 @@ export function ehMembroOnlineEfetivo(
   if (!membro || !membro.online) return false;
   if (!Number.isFinite(membro.atualizadoEm) || membro.atualizadoEm <= 0) return true;
   return agora - membro.atualizadoEm <= limiteMs;
+}
+
+/**
+ * Conta quantas rolagens recentes ainda não foram visualizadas pelo usuário no Log (100% local,
+ * zero custo no Firestore). Ignora rolagens criadas pelo próprio usuário e histórico anterior
+ * ao `ultimoTimestampVisto`.
+ */
+export function contarRolagensNaoLidas(
+  rolagens: RolagemSessao[],
+  ultimoTimestampVisto: number,
+  usuarioUid?: string | null
+): number {
+  if (!Array.isArray(rolagens) || rolagens.length === 0) return 0;
+  const corte =
+    typeof ultimoTimestampVisto === 'number' && Number.isFinite(ultimoTimestampVisto)
+      ? ultimoTimestampVisto
+      : 0;
+  const uidProprio = typeof usuarioUid === 'string' ? usuarioUid.trim() : '';
+
+  let count = 0;
+  for (const r of rolagens) {
+    if (!r || typeof r.criadoEm !== 'number') continue;
+    if (r.criadoEm <= corte) continue;
+    if (uidProprio && r.autorUid === uidProprio) continue;
+    count += 1;
+  }
+  return count;
 }
 
 export interface RolagemSessao {
@@ -264,6 +297,19 @@ export function normalizarMesaCampanha(
   return mesa;
 }
 
+function normalizarTipoAjusteMestre(valor: unknown): TipoAjusteMestre {
+  if (
+    valor === 'pv' ||
+    valor === 'pm' ||
+    valor === 'pe' ||
+    valor === 'recursos' ||
+    valor === 'condicoes'
+  ) {
+    return valor;
+  }
+  return 'pv';
+}
+
 function normalizarAjusteMestre(valor: unknown): AjusteMestreMembro | undefined {
   if (!valor || typeof valor !== 'object' || Array.isArray(valor)) {
     return undefined;
@@ -272,7 +318,7 @@ function normalizarAjusteMestre(valor: unknown): AjusteMestreMembro | undefined 
   const id = normalizarTexto(raw.id, '').slice(0, 64);
   if (!id) return undefined;
 
-  const tipo: 'pv' | 'condicoes' = raw.tipo === 'condicoes' ? 'condicoes' : 'pv';
+  const tipo: TipoAjusteMestre = normalizarTipoAjusteMestre(raw.tipo);
   const criadoEm = normalizarTimestamp(raw.criadoEm, 0);
   if (criadoEm <= 0) return undefined;
 
@@ -285,8 +331,20 @@ function normalizarAjusteMestre(valor: unknown): AjusteMestreMembro | undefined 
   if (raw.deltaPv !== undefined && raw.deltaPv !== null && Number.isFinite(Number(raw.deltaPv))) {
     ajuste.deltaPv = Math.trunc(Number(raw.deltaPv));
   }
+  if (raw.deltaPm !== undefined && raw.deltaPm !== null && Number.isFinite(Number(raw.deltaPm))) {
+    ajuste.deltaPm = Math.trunc(Number(raw.deltaPm));
+  }
+  if (raw.deltaPe !== undefined && raw.deltaPe !== null && Number.isFinite(Number(raw.deltaPe))) {
+    ajuste.deltaPe = Math.trunc(Number(raw.deltaPe));
+  }
   if (raw.pvAtual !== undefined && raw.pvAtual !== null && Number.isFinite(Number(raw.pvAtual))) {
     ajuste.pvAtual = Math.trunc(Number(raw.pvAtual));
+  }
+  if (raw.pmAtual !== undefined && raw.pmAtual !== null && Number.isFinite(Number(raw.pmAtual))) {
+    ajuste.pmAtual = Math.trunc(Number(raw.pmAtual));
+  }
+  if (raw.peAtual !== undefined && raw.peAtual !== null && Number.isFinite(Number(raw.peAtual))) {
+    ajuste.peAtual = Math.trunc(Number(raw.peAtual));
   }
   if (Array.isArray(raw.condicoes)) {
     ajuste.condicoes = normalizarListaStringsUnicas(raw.condicoes).slice(0, 30);

@@ -1,21 +1,27 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Alert,
-  Modal,
+  Platform,
   ScrollView,
   StyleSheet,
   Text,
-  TextInput,
   TouchableOpacity,
-  TouchableWithoutFeedback,
   useWindowDimensions,
   View,
 } from 'react-native';
 import { User } from 'firebase/auth';
 import { PainelMesa } from '../components/PainelMesa';
+import {
+  ModalAjusteRecursos,
+  RecursoAjustavelKey,
+} from '../components/ModalAjusteRecursos';
 import { ModalCondicoes } from '../components/ModalCondicoes';
+import { ModalDetalheCondicao } from '../components/ModalDetalheCondicao';
 import { ModalGerenciarMesa } from '../components/ModalGerenciarMesa';
-import { ModalInspecionarFicha } from '../components/ModalInspecionarFicha';
+import {
+  InspecionarFichaConteudo,
+  ModalInspecionarFicha,
+} from '../components/ModalInspecionarFicha';
 import { FichaPersonagem, formatarModificador } from '../models/ficha';
 import {
   MesaCampanha,
@@ -40,6 +46,8 @@ export interface PainelMestreScreenProps {
   estadoConexao: EstadoConexaoSessao;
   membrosAoVivo: MembroSessao[];
   rolagensAoVivo: RolagemSessao[];
+  entrouEmTimestampSessao?: number | null;
+  rolagemLocalAnimacao?: RolagemSessao | null;
   usuarioAtual: User | null;
   fichasLocais?: FichaPersonagem[];
   preferenciaAnimacao: PreferenciaAnimacaoDados;
@@ -57,8 +65,11 @@ export interface PainelMestreScreenProps {
   onVoltarHome: () => void;
   onSairDaSessao: () => void;
   onRegistrarAtividade: () => void;
+  rolagensNaoLidas?: number;
+  onVisualizarLog?: () => void;
   idsRolagensAnimadasRef?: React.MutableRefObject<Set<string>>;
   onBottomSheetMesaVisivelChange?: (visivel: boolean) => void;
+  onModalInspecaoVisivelChange?: (visivel: boolean) => void;
 }
 
 function calcularPorcentagem(atual: number, maximo: number): number {
@@ -79,6 +90,8 @@ export const PainelMestreScreen: React.FC<PainelMestreScreenProps> = ({
   estadoConexao,
   membrosAoVivo,
   rolagensAoVivo,
+  entrouEmTimestampSessao = null,
+  rolagemLocalAnimacao = null,
   usuarioAtual,
   fichasLocais = [],
   preferenciaAnimacao,
@@ -86,7 +99,6 @@ export const PainelMestreScreen: React.FC<PainelMestreScreenProps> = ({
   somAtivo = true,
   onAlterarSomAtivo,
   onAnimarRolagemLocal,
-  onRolarRapido,
   onEnviarRolagem,
   onIniciarSessao,
   onEncerrarSessao,
@@ -96,14 +108,17 @@ export const PainelMestreScreen: React.FC<PainelMestreScreenProps> = ({
   onVoltarHome,
   onSairDaSessao,
   onRegistrarAtividade,
+  rolagensNaoLidas = 0,
+  onVisualizarLog,
   idsRolagensAnimadasRef,
   onBottomSheetMesaVisivelChange,
+  onModalInspecaoVisivelChange,
 }) => {
   const { width } = useWindowDimensions();
   const isDesktop = width >= 900;
   const colunasGrid = width >= 1380 ? 3 : width >= 900 ? 2 : 1;
 
-  const [abaMobile, setAbaMobile] = useState<'jogadores' | 'mesa'>('jogadores');
+  const [abaMobile, setAbaMobile] = useState<'jogadores' | 'mesa' | 'ficha'>('jogadores');
   const [painelLateralRecolhido, setPainelLateralRecolhido] = useState(false);
   const [codigoCopiado, setCodigoCopiado] = useState(false);
   const [carregandoStatus, setCarregandoStatus] = useState(false);
@@ -111,18 +126,33 @@ export const PainelMestreScreen: React.FC<PainelMestreScreenProps> = ({
   // Modal sob demanda de visualização da ficha completa do jogador (modo somente leitura)
   const [membroInspecionado, setMembroInspecionado] = useState<MembroSessao | null>(null);
 
-  // Modal de confirmação rápida para Dano / Cura no PV de um jogador
-  const [membroAjustePv, setMembroAjustePv] = useState<MembroSessao | null>(null);
-  const [deltaPvInput, setDeltaPvInput] = useState<string>('5');
+  // Modal de ajuste rápido de recursos (PV / PM / PE) de um jogador
+  const [membroAjusteRecurso, setMembroAjusteRecurso] = useState<{
+    membro: MembroSessao;
+    recursoInicial: RecursoAjustavelKey;
+  } | null>(null);
   const [aplicandoPv, setAplicandoPv] = useState(false);
 
-  // Modal de gestão de condições de combate de um jogador
+  // Modal de gestão e detalhe de condições de combate de um jogador
   const [membroCondicoes, setMembroCondicoes] = useState<MembroSessao | null>(null);
   const [salvandoCondicoes, setSalvandoCondicoes] = useState(false);
+  const [condicaoDetalhe, setCondicaoDetalhe] = useState<{
+    membro: MembroSessao;
+    nome: string;
+  } | null>(null);
   const [modalGerenciarAberto, setModalGerenciarAberto] = useState(false);
 
+  useEffect(() => {
+    onModalInspecaoVisivelChange?.(Boolean(membroInspecionado) && isDesktop);
+    return () => {
+      onModalInspecaoVisivelChange?.(false);
+    };
+  }, [membroInspecionado, isDesktop, onModalInspecaoVisivelChange]);
+
+  // Mestre nunca ocupa slot de jogador na grade do grupo
+  const membrosJogadores = membrosAoVivo.filter((m) => m.uid !== mesaAtiva.mestreUid);
   const sessaoAoVivo = mesaAtiva.status === 'ao_vivo' && estadoConexao === 'conectado';
-  const membrosOnline = membrosAoVivo.filter((m) => ehMembroOnlineEfetivo(m)).length;
+  const membrosOnline = membrosJogadores.filter((m) => ehMembroOnlineEfetivo(m)).length;
 
   const handleCopiarCodigo = async () => {
     onRegistrarAtividade();
@@ -147,10 +177,12 @@ export const PainelMestreScreen: React.FC<PainelMestreScreenProps> = ({
         await onIniciarSessao();
       }
     } catch (err: any) {
-      Alert.alert(
-        'Erro ao Alterar Sessão',
-        err?.message || 'Não foi possível atualizar o status da sessão.'
-      );
+      const msg = err?.message || 'Não foi possível atualizar o status da sessão.';
+      if (Platform.OS === 'web' && typeof window !== 'undefined' && typeof window.alert === 'function') {
+        window.alert(`Erro ao Alterar Sessão\n\n${msg}`);
+      } else {
+        Alert.alert('Erro ao Alterar Sessão', msg);
+      }
     } finally {
       setCarregandoStatus(false);
     }
@@ -159,40 +191,90 @@ export const PainelMestreScreen: React.FC<PainelMestreScreenProps> = ({
   const handleVerFichaMembro = (membro: MembroSessao) => {
     onRegistrarAtividade();
     setMembroInspecionado(membro);
+    if (!isDesktop) {
+      setAbaMobile('ficha');
+    }
   };
 
-  const handleAbrirAjustePv = (membro: MembroSessao, valorInicial = 5) => {
+  const handleFecharFichaInspecionada = () => {
+    setMembroInspecionado(null);
+    if (abaMobile === 'ficha') {
+      setAbaMobile('jogadores');
+    }
+  };
+
+  const handleAbrirAjusteRecurso = (
+    membro: MembroSessao,
+    recursoInicial: RecursoAjustavelKey = 'pv'
+  ) => {
     onRegistrarAtividade();
-    setMembroAjustePv(membro);
-    setDeltaPvInput(String(Math.abs(valorInicial)));
+    setMembroAjusteRecurso({ membro, recursoInicial });
   };
 
-  const handleAplicarDeltaPv = async (membro: MembroSessao, delta: number) => {
+  const handleAplicarDeltaRecurso = async (
+    membro: MembroSessao,
+    recurso: RecursoAjustavelKey,
+    delta: number
+  ) => {
     if (!Number.isFinite(delta) || delta === 0 || aplicandoPv) return;
     onRegistrarAtividade();
     setAplicandoPv(true);
     try {
       const agora = Date.now();
       const deltaInt = Math.trunc(delta);
-      const novoPv = Math.max(-999, Math.min(membro.pvMax + 999, membro.pvAtual + deltaInt));
-      await atualizarResumoMembroSessao(mesaAtiva.id, membro.uid, {
-        ...membro,
-        pvAtual: novoPv,
-        atualizadoEm: agora,
-        ajusteMestre: {
-          id: `mestre-pv-${agora}-${Math.random().toString(36).slice(2, 7)}`,
-          tipo: 'pv',
-          deltaPv: deltaInt,
+      const idAjuste = `mestre-${recurso}-${agora}-${Math.random().toString(36).slice(2, 7)}`;
+
+      if (recurso === 'pm') {
+        const novoPm = Math.max(0, Math.min(membro.pmMax + 999, membro.pmAtual + deltaInt));
+        await atualizarResumoMembroSessao(mesaAtiva.id, membro.uid, {
+          ...membro,
+          pmAtual: novoPm,
+          atualizadoEm: agora,
+          ajusteMestre: {
+            id: idAjuste,
+            tipo: 'pm',
+            deltaPm: deltaInt,
+            pmAtual: novoPm,
+            criadoEm: agora,
+          },
+        });
+      } else if (recurso === 'pe') {
+        const novoPe = Math.max(0, Math.min(membro.peMax + 999, membro.peAtual + deltaInt));
+        await atualizarResumoMembroSessao(mesaAtiva.id, membro.uid, {
+          ...membro,
+          peAtual: novoPe,
+          atualizadoEm: agora,
+          ajusteMestre: {
+            id: idAjuste,
+            tipo: 'pe',
+            deltaPe: deltaInt,
+            peAtual: novoPe,
+            criadoEm: agora,
+          },
+        });
+      } else {
+        const novoPv = Math.max(-999, Math.min(membro.pvMax + 999, membro.pvAtual + deltaInt));
+        await atualizarResumoMembroSessao(mesaAtiva.id, membro.uid, {
+          ...membro,
           pvAtual: novoPv,
-          criadoEm: agora,
-        },
-      });
-      setMembroAjustePv(null);
+          atualizadoEm: agora,
+          ajusteMestre: {
+            id: idAjuste,
+            tipo: 'pv',
+            deltaPv: deltaInt,
+            pvAtual: novoPv,
+            criadoEm: agora,
+          },
+        });
+      }
+      setMembroAjusteRecurso(null);
     } catch (err: any) {
-      Alert.alert(
-        'Erro ao Atualizar PV',
-        err?.message || 'Não foi possível ajustar o PV deste personagem.'
-      );
+      const msg = err?.message || 'Não foi possível ajustar o recurso deste personagem.';
+      if (Platform.OS === 'web' && typeof window !== 'undefined' && typeof window.alert === 'function') {
+        window.alert(`Erro ao Atualizar Recurso\n\n${msg}`);
+      } else {
+        Alert.alert('Erro ao Atualizar Recurso', msg);
+      }
     } finally {
       setAplicandoPv(false);
     }
@@ -217,23 +299,15 @@ export const PainelMestreScreen: React.FC<PainelMestreScreenProps> = ({
       });
       setMembroCondicoes(null);
     } catch (err: any) {
-      Alert.alert(
-        'Erro ao Atualizar Condições',
-        err?.message || 'Não foi possível atualizar as condições deste personagem.'
-      );
+      const msg = err?.message || 'Não foi possível atualizar as condições deste personagem.';
+      if (Platform.OS === 'web' && typeof window !== 'undefined' && typeof window.alert === 'function') {
+        window.alert(`Erro ao Atualizar Condições\n\n${msg}`);
+      } else {
+        Alert.alert('Erro ao Atualizar Condições', msg);
+      }
     } finally {
       setSalvandoCondicoes(false);
     }
-  };
-
-  const handleConfirmarModalPv = async (sinal: 1 | -1) => {
-    if (!membroAjustePv) return;
-    const valor = Math.abs(Number.parseInt(deltaPvInput, 10) || 0);
-    if (valor <= 0) {
-      Alert.alert('Valor Inválido', 'Informe um número maior que zero.');
-      return;
-    }
-    await handleAplicarDeltaPv(membroAjustePv, sinal * valor);
   };
 
   const handleConfirmarLimparLog = async () => {
@@ -285,8 +359,13 @@ export const PainelMestreScreen: React.FC<PainelMestreScreenProps> = ({
 
         {/* Barras de Recursos: PV, PM e PE */}
         <View style={styles.barsContainer}>
-          {/* PV */}
-          <View style={styles.barBlock}>
+          {/* PV (toque para ajustar) */}
+          <TouchableOpacity
+            style={styles.barBlock}
+            onPress={() => sessaoAoVivo && handleAbrirAjusteRecurso(membro, 'pv')}
+            disabled={!sessaoAoVivo}
+            activeOpacity={0.8}
+          >
             <View style={styles.barHeaderRow}>
               <Text style={styles.barTitlePv}>❤️ PV</Text>
               <Text style={styles.barNumbers}>
@@ -304,10 +383,15 @@ export const PainelMestreScreen: React.FC<PainelMestreScreenProps> = ({
                 ]}
               />
             </View>
-          </View>
+          </TouchableOpacity>
 
-          {/* PM */}
-          <View style={styles.barBlock}>
+          {/* PM (toque para ajustar) */}
+          <TouchableOpacity
+            style={styles.barBlock}
+            onPress={() => sessaoAoVivo && handleAbrirAjusteRecurso(membro, 'pm')}
+            disabled={!sessaoAoVivo}
+            activeOpacity={0.8}
+          >
             <View style={styles.barHeaderRow}>
               <Text style={styles.barTitlePm}>✨ PM</Text>
               <Text style={styles.barNumbers}>
@@ -322,10 +406,15 @@ export const PainelMestreScreen: React.FC<PainelMestreScreenProps> = ({
                 ]}
               />
             </View>
-          </View>
+          </TouchableOpacity>
 
-          {/* PE */}
-          <View style={styles.barBlock}>
+          {/* PE (toque para ajustar) */}
+          <TouchableOpacity
+            style={styles.barBlock}
+            onPress={() => sessaoAoVivo && handleAbrirAjusteRecurso(membro, 'pe')}
+            disabled={!sessaoAoVivo}
+            activeOpacity={0.8}
+          >
             <View style={styles.barHeaderRow}>
               <Text style={styles.barTitlePe}>⚡ PE</Text>
               <Text style={styles.barNumbers}>
@@ -340,7 +429,7 @@ export const PainelMestreScreen: React.FC<PainelMestreScreenProps> = ({
                 ]}
               />
             </View>
-          </View>
+          </TouchableOpacity>
         </View>
 
         {/* Resistências & Percepção */}
@@ -363,58 +452,94 @@ export const PainelMestreScreen: React.FC<PainelMestreScreenProps> = ({
           </View>
         </View>
 
-        {/* Condições / Buffs ativos */}
+        {/* Condições / Buffs ativos (toque no chip para abrir tooltip da regra) */}
         {membro.condicoes.length > 0 && (
-          <TouchableOpacity
-            style={styles.condicoesWrap}
-            onPress={() => {
-              if (!sessaoAoVivo) return;
-              onRegistrarAtividade();
-              setMembroCondicoes(membro);
-            }}
-            disabled={!sessaoAoVivo}
-            activeOpacity={0.8}
-          >
+          <View style={styles.condicoesWrap}>
             {membro.condicoes.map((cond) => (
-              <View key={`${membro.uid}-${cond}`} style={styles.condicaoTag}>
+              <TouchableOpacity
+                key={`${membro.uid}-${cond}`}
+                style={styles.condicaoTag}
+                onPress={() => {
+                  onRegistrarAtividade();
+                  setCondicaoDetalhe({ membro, nome: cond });
+                }}
+                activeOpacity={0.75}
+                accessibilityLabel={`Ver regra da condição ${cond}`}
+              >
                 <Text style={styles.condicaoTagText}>⚠️ {cond}</Text>
-              </View>
+              </TouchableOpacity>
             ))}
-          </TouchableOpacity>
+          </View>
         )}
 
-        {/* Ações do Mestre: Dano/Cura Rápida no PV + Condições + Ver Ficha */}
+        {/* Ações do Mestre: Controles rápidos separados (- PV + vermelho e - PM + azul) + Condições + Ver Ficha */}
         <View style={styles.cardFooterRow}>
           <View style={styles.pvQuickRow}>
-            <TouchableOpacity
-              style={styles.btnPvMinus}
-              onPress={() => handleAplicarDeltaPv(membro, -1)}
-              disabled={aplicandoPv || !sessaoAoVivo}
-              activeOpacity={0.8}
-              accessibilityLabel={`Aplicar 1 de dano em ${membro.nomePersonagem}`}
-            >
-              <Text style={styles.btnPvMinusText}>−1</Text>
-            </TouchableOpacity>
+            {/* Controle rápido de PV (Vermelho) */}
+            <View style={styles.pvQuickCapsule}>
+              <TouchableOpacity
+                style={styles.btnRecursoStepPv}
+                onPress={() => handleAplicarDeltaRecurso(membro, 'pv', -1)}
+                disabled={aplicandoPv || !sessaoAoVivo}
+                activeOpacity={0.75}
+                accessibilityLabel={`Aplicar 1 de dano em ${membro.nomePersonagem}`}
+              >
+                <Text style={styles.btnRecursoStepPvText}>−</Text>
+              </TouchableOpacity>
 
-            <TouchableOpacity
-              style={styles.btnPvAjuste}
-              onPress={() => handleAbrirAjustePv(membro, 5)}
-              disabled={aplicandoPv || !sessaoAoVivo}
-              activeOpacity={0.8}
-              accessibilityLabel={`Aplicar dano ou cura em ${membro.nomePersonagem}`}
-            >
-              <Text style={styles.btnPvAjusteText}>± PV</Text>
-            </TouchableOpacity>
+              <TouchableOpacity
+                style={styles.btnRecursoCenterPv}
+                onPress={() => handleAbrirAjusteRecurso(membro, 'pv')}
+                disabled={aplicandoPv || !sessaoAoVivo}
+                activeOpacity={0.8}
+                accessibilityLabel={`Ajustar PV de ${membro.nomePersonagem}`}
+              >
+                <Text style={styles.btnRecursoCenterText}>PV</Text>
+              </TouchableOpacity>
 
-            <TouchableOpacity
-              style={styles.btnPvPlus}
-              onPress={() => handleAplicarDeltaPv(membro, 1)}
-              disabled={aplicandoPv || !sessaoAoVivo}
-              activeOpacity={0.8}
-              accessibilityLabel={`Curar 1 PV em ${membro.nomePersonagem}`}
-            >
-              <Text style={styles.btnPvPlusText}>+1</Text>
-            </TouchableOpacity>
+              <TouchableOpacity
+                style={styles.btnRecursoStepPv}
+                onPress={() => handleAplicarDeltaRecurso(membro, 'pv', 1)}
+                disabled={aplicandoPv || !sessaoAoVivo}
+                activeOpacity={0.75}
+                accessibilityLabel={`Curar 1 PV em ${membro.nomePersonagem}`}
+              >
+                <Text style={styles.btnRecursoStepPvText}>+</Text>
+              </TouchableOpacity>
+            </View>
+
+            {/* Controle rápido de PM (Azul) */}
+            <View style={styles.pmQuickCapsule}>
+              <TouchableOpacity
+                style={styles.btnRecursoStepPm}
+                onPress={() => handleAplicarDeltaRecurso(membro, 'pm', -1)}
+                disabled={aplicandoPv || !sessaoAoVivo}
+                activeOpacity={0.75}
+                accessibilityLabel={`Gastar 1 PM de ${membro.nomePersonagem}`}
+              >
+                <Text style={styles.btnRecursoStepPmText}>−</Text>
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                style={styles.btnRecursoCenterPm}
+                onPress={() => handleAbrirAjusteRecurso(membro, 'pm')}
+                disabled={aplicandoPv || !sessaoAoVivo}
+                activeOpacity={0.8}
+                accessibilityLabel={`Ajustar PM de ${membro.nomePersonagem}`}
+              >
+                <Text style={styles.btnRecursoCenterText}>PM</Text>
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                style={styles.btnRecursoStepPm}
+                onPress={() => handleAplicarDeltaRecurso(membro, 'pm', 1)}
+                disabled={aplicandoPv || !sessaoAoVivo}
+                activeOpacity={0.75}
+                accessibilityLabel={`Restaurar 1 PM de ${membro.nomePersonagem}`}
+              >
+                <Text style={styles.btnRecursoStepPmText}>+</Text>
+              </TouchableOpacity>
+            </View>
 
             <TouchableOpacity
               style={styles.btnCondicoesMestre}
@@ -466,14 +591,14 @@ export const PainelMestreScreen: React.FC<PainelMestreScreenProps> = ({
     >
       <View style={styles.sectionTopBar}>
         <View>
-          <Text style={styles.sectionTitle}>🛡️ Grupo na Mesa ({membrosAoVivo.length})</Text>
+          <Text style={styles.sectionTitle}>🛡️ Grupo na Mesa ({membrosJogadores.length})</Text>
           <Text style={styles.sectionSubtitle}>
             🟢 {membrosOnline} online agora • Atualização em tempo real
           </Text>
         </View>
       </View>
 
-      {membrosAoVivo.length === 0 ? (
+      {membrosJogadores.length === 0 ? (
         <View style={styles.emptyPartyCard}>
           <Text style={styles.emptyPartyTitle}>Aguardando jogadores entrarem na mesa</Text>
           <Text style={styles.emptyPartyDesc}>
@@ -494,7 +619,7 @@ export const PainelMestreScreen: React.FC<PainelMestreScreenProps> = ({
         </View>
       ) : (
         <View style={[styles.playersGrid, isDesktop && styles.playersGridDesktop]}>
-          {membrosAoVivo.map(renderCardJogador)}
+          {membrosJogadores.map(renderCardJogador)}
         </View>
       )}
     </ScrollView>
@@ -505,7 +630,7 @@ export const PainelMestreScreen: React.FC<PainelMestreScreenProps> = ({
       mesaAtiva={mesaAtiva}
       papelNaMesa="mestre"
       estadoConexao={estadoConexao}
-      membrosAoVivo={membrosAoVivo}
+      membrosAoVivo={membrosJogadores}
       rolagensAoVivo={rolagensAoVivo}
       usuarioAtual={usuarioAtual}
       ocultarCabecalho={true}
@@ -523,6 +648,8 @@ export const PainelMestreScreen: React.FC<PainelMestreScreenProps> = ({
       onRecolher={isDesktop ? () => setPainelLateralRecolhido(true) : undefined}
       onRegistrarAtividade={onRegistrarAtividade}
       onInspecionarFichaMembro={handleVerFichaMembro}
+      rolagensNaoLidas={rolagensNaoLidas}
+      onVisualizarLog={onVisualizarLog}
     />
   );
 
@@ -629,6 +756,13 @@ export const PainelMestreScreen: React.FC<PainelMestreScreenProps> = ({
             >
               <Text style={styles.expandSidebarArrow}>«</Text>
               <Text style={styles.expandSidebarIcon}>🎲</Text>
+              {rolagensNaoLidas > 0 && (
+                <View style={styles.unreadBadgeSidebar}>
+                  <Text style={styles.unreadBadgeText}>
+                    {rolagensNaoLidas > 9 ? '9+' : rolagensNaoLidas}
+                  </Text>
+                </View>
+              )}
               <Text style={styles.expandSidebarLabel}>Mesa</Text>
             </TouchableOpacity>
           ) : (
@@ -666,8 +800,11 @@ export const PainelMestreScreen: React.FC<PainelMestreScreenProps> = ({
                   styles.mobileSwitchText,
                   abaMobile === 'jogadores' && styles.mobileSwitchTextActive,
                 ]}
+                numberOfLines={1}
               >
-                👥 Jogadores ({membrosAoVivo.length})
+                {membroInspecionado
+                  ? `👥 Grupo (${membrosJogadores.length})`
+                  : `👥 Jogadores (${membrosJogadores.length})`}
               </Text>
             </TouchableOpacity>
 
@@ -682,114 +819,144 @@ export const PainelMestreScreen: React.FC<PainelMestreScreenProps> = ({
               }}
               activeOpacity={0.8}
             >
-              <Text
+              <View style={styles.mobileSwitchLabelRow}>
+                <Text
+                  style={[
+                    styles.mobileSwitchText,
+                    abaMobile === 'mesa' && styles.mobileSwitchTextActive,
+                  ]}
+                  numberOfLines={1}
+                >
+                  {membroInspecionado
+                    ? `🎲 Log (${rolagensAoVivo.length})`
+                    : `🎲 Escudo & Log (${rolagensAoVivo.length})`}
+                </Text>
+                {abaMobile !== 'mesa' && rolagensNaoLidas > 0 && (
+                  <View style={styles.unreadBadgeInline}>
+                    <Text style={styles.unreadBadgeText}>
+                      {rolagensNaoLidas > 9 ? '9+' : rolagensNaoLidas}
+                    </Text>
+                  </View>
+                )}
+              </View>
+            </TouchableOpacity>
+
+            {membroInspecionado && (
+              <View
                 style={[
-                  styles.mobileSwitchText,
-                  abaMobile === 'mesa' && styles.mobileSwitchTextActive,
+                  styles.mobileSwitchBtnFichaWrap,
+                  abaMobile === 'ficha' && styles.mobileSwitchBtnActive,
                 ]}
               >
-                🎲 Escudo & Log ({rolagensAoVivo.length})
-              </Text>
-            </TouchableOpacity>
+                <TouchableOpacity
+                  style={styles.mobileSwitchBtnFichaMain}
+                  onPress={() => {
+                    onRegistrarAtividade();
+                    setAbaMobile('ficha');
+                  }}
+                  activeOpacity={0.8}
+                >
+                  <Text
+                    style={[
+                      styles.mobileSwitchText,
+                      abaMobile === 'ficha' && styles.mobileSwitchTextActive,
+                    ]}
+                    numberOfLines={1}
+                  >
+                    👁️ {membroInspecionado.nomePersonagem}
+                  </Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  style={styles.mobileSwitchBtnFichaClose}
+                  onPress={handleFecharFichaInspecionada}
+                  activeOpacity={0.75}
+                  hitSlop={{ top: 8, bottom: 8, left: 6, right: 8 }}
+                  accessibilityLabel={`Fechar aba da ficha de ${membroInspecionado.nomePersonagem}`}
+                >
+                  <Text style={styles.mobileSwitchBtnFichaCloseText}>✕</Text>
+                </TouchableOpacity>
+              </View>
+            )}
           </View>
 
-          {abaMobile === 'jogadores' ? renderPainelJogadores() : painelMesaIntegrado}
+          {abaMobile === 'jogadores' ? (
+            renderPainelJogadores()
+          ) : abaMobile === 'mesa' ? (
+            painelMesaIntegrado
+          ) : membroInspecionado ? (
+            <View style={styles.mobileFichaEmbutidaWrap}>
+              <InspecionarFichaConteudo
+                membro={membroInspecionado}
+                fichasLocais={fichasLocais}
+                usuarioAtual={usuarioAtual}
+                mesaAtiva={mesaAtiva}
+                papelNaMesa="mestre"
+                estadoConexao={estadoConexao}
+                membrosAoVivo={membrosJogadores}
+                rolagensAoVivo={rolagensAoVivo}
+                entrouEmTimestampSessao={entrouEmTimestampSessao}
+                rolagemLocalAnimacao={rolagemLocalAnimacao}
+                preferenciaAnimacao={preferenciaAnimacao}
+                onAlterarPreferenciaAnimacao={onAlterarPreferenciaAnimacao}
+                somAtivo={somAtivo}
+                onAlterarSomAtivo={onAlterarSomAtivo}
+                onAnimarRolagemLocal={onAnimarRolagemLocal}
+                onEnviarRolagemSessao={onEnviarRolagem}
+                onIniciarSessao={onIniciarSessao}
+                onEncerrarSessao={onEncerrarSessao}
+                onLimparLogSessao={handleConfirmarLimparLog}
+                onReconectarSessao={onReconectar}
+                onSairDaSessao={onSairDaSessao}
+                onRegistrarAtividadeSessao={onRegistrarAtividade}
+                rolagensNaoLidas={rolagensNaoLidas}
+                onVisualizarLog={onVisualizarLog}
+                idsRolagensAnimadasRef={idsRolagensAnimadasRef}
+                onBottomSheetMesaVisivelChange={onBottomSheetMesaVisivelChange}
+                onExportarFicha={onExportarFicha}
+                onFechar={handleFecharFichaInspecionada}
+                modoEmbutido={true}
+              />
+            </View>
+          ) : (
+            renderPainelJogadores()
+          )}
         </View>
       )}
 
-      {/* Modal de Ajuste Rápido de Dano / Cura no PV do Jogador */}
-      <Modal
-        visible={!!membroAjustePv}
-        transparent
-        animationType="fade"
-        onRequestClose={() => setMembroAjustePv(null)}
-      >
-        <TouchableWithoutFeedback onPress={() => setMembroAjustePv(null)}>
-          <View style={styles.modalOverlay}>
-            <TouchableWithoutFeedback>
-              <View style={styles.modalCard}>
-                <View style={styles.modalHeader}>
-                  <Text style={styles.modalTitle}>
-                    ❤️ Ajustar PV — {membroAjustePv?.nomePersonagem}
-                  </Text>
-                </View>
-                <View style={styles.modalBody}>
-                  <Text style={styles.modalPvResumo}>
-                    PV Atual:{' '}
-                    <Text style={styles.modalPvDestaque}>
-                      {membroAjustePv?.pvAtual} / {membroAjustePv?.pvMax}
-                    </Text>
-                  </Text>
+      {/* Modal Reutilizável de Ajuste de Recursos (PV / PM / PE) */}
+      <ModalAjusteRecursos
+        alvo={
+          membroAjusteRecurso
+            ? {
+                nome: membroAjusteRecurso.membro.nomePersonagem,
+                pvAtual: membroAjusteRecurso.membro.pvAtual,
+                pvMax: membroAjusteRecurso.membro.pvMax,
+                pmAtual: membroAjusteRecurso.membro.pmAtual,
+                pmMax: membroAjusteRecurso.membro.pmMax,
+                peAtual: membroAjusteRecurso.membro.peAtual,
+                peMax: membroAjusteRecurso.membro.peMax,
+              }
+            : null
+        }
+        recursoInicial={membroAjusteRecurso?.recursoInicial ?? 'pv'}
+        aplicando={aplicandoPv}
+        onAplicarDelta={(recurso, delta) => {
+          if (!membroAjusteRecurso) return;
+          return handleAplicarDeltaRecurso(membroAjusteRecurso.membro, recurso, delta);
+        }}
+        onFechar={() => setMembroAjusteRecurso(null)}
+      />
 
-                  <View style={styles.presetsRow}>
-                    {[1, 5, 10, 15, 20].map((val) => (
-                      <TouchableOpacity
-                        key={val}
-                        style={[
-                          styles.presetChip,
-                          deltaPvInput === String(val) && styles.presetChipActive,
-                        ]}
-                        onPress={() => setDeltaPvInput(String(val))}
-                        activeOpacity={0.8}
-                      >
-                        <Text
-                          style={[
-                            styles.presetChipText,
-                            deltaPvInput === String(val) && styles.presetChipTextActive,
-                          ]}
-                        >
-                          {val}
-                        </Text>
-                      </TouchableOpacity>
-                    ))}
-                  </View>
-
-                  <TextInput
-                    style={styles.modalPvInput}
-                    value={deltaPvInput}
-                    onChangeText={(txt) => setDeltaPvInput(txt.replace(/[^0-9]/g, ''))}
-                    keyboardType="numeric"
-                    placeholder="Quantidade de PV"
-                    placeholderTextColor={COLORS.textSecondary}
-                  />
-
-                  <View style={styles.modalPvActionsRow}>
-                    <TouchableOpacity
-                      style={styles.btnAplicarDano}
-                      onPress={() => handleConfirmarModalPv(-1)}
-                      disabled={aplicandoPv}
-                      activeOpacity={0.85}
-                    >
-                      <Text style={styles.btnAplicarDanoText}>
-                        ⚔️ Aplicar Dano (−{deltaPvInput || '0'})
-                      </Text>
-                    </TouchableOpacity>
-
-                    <TouchableOpacity
-                      style={styles.btnAplicarCura}
-                      onPress={() => handleConfirmarModalPv(1)}
-                      disabled={aplicandoPv}
-                      activeOpacity={0.85}
-                    >
-                      <Text style={styles.btnAplicarCuraText}>
-                        💚 Aplicar Cura (+{deltaPvInput || '0'})
-                      </Text>
-                    </TouchableOpacity>
-                  </View>
-
-                  <TouchableOpacity
-                    style={styles.btnModalCancelar}
-                    onPress={() => setMembroAjustePv(null)}
-                    activeOpacity={0.8}
-                  >
-                    <Text style={styles.btnModalCancelarText}>Cancelar</Text>
-                  </TouchableOpacity>
-                </View>
-              </View>
-            </TouchableWithoutFeedback>
-          </View>
-        </TouchableWithoutFeedback>
-      </Modal>
+      {/* Tooltip / Detalhe da Regra Oficial da Condição */}
+      <ModalDetalheCondicao
+        nomeCondicao={condicaoDetalhe?.nome ?? null}
+        onFechar={() => setCondicaoDetalhe(null)}
+        onEditarCondicoes={
+          condicaoDetalhe && sessaoAoVivo
+            ? () => setMembroCondicoes(condicaoDetalhe.membro)
+            : undefined
+        }
+      />
 
       {/* Modal de Condições de Combate do Jogador (Mestre) */}
       <ModalCondicoes
@@ -817,22 +984,23 @@ export const PainelMestreScreen: React.FC<PainelMestreScreenProps> = ({
         />
       )}
 
-      {/* Modal sob demanda de Inspeção de Ficha Completa em Modo Somente Leitura (sem desconectar o Mestre) */}
+      {/* Modal sob demanda de Inspeção de Ficha Completa no Desktop (no mobile, abre embutido na 3ª aba da Mesa) */}
       <ModalInspecionarFicha
-        membro={membroInspecionado}
+        membro={isDesktop ? membroInspecionado : null}
         fichasLocais={fichasLocais}
         usuarioAtual={usuarioAtual}
         mesaAtiva={mesaAtiva}
         papelNaMesa="mestre"
         estadoConexao={estadoConexao}
-        membrosAoVivo={membrosAoVivo}
+        membrosAoVivo={membrosJogadores}
         rolagensAoVivo={rolagensAoVivo}
+        entrouEmTimestampSessao={entrouEmTimestampSessao}
+        rolagemLocalAnimacao={rolagemLocalAnimacao}
         preferenciaAnimacao={preferenciaAnimacao}
         onAlterarPreferenciaAnimacao={onAlterarPreferenciaAnimacao}
         somAtivo={somAtivo}
         onAlterarSomAtivo={onAlterarSomAtivo}
         onAnimarRolagemLocal={onAnimarRolagemLocal}
-        onRolarRapido={onRolarRapido}
         onEnviarRolagemSessao={onEnviarRolagem}
         onIniciarSessao={onIniciarSessao}
         onEncerrarSessao={onEncerrarSessao}
@@ -840,10 +1008,12 @@ export const PainelMestreScreen: React.FC<PainelMestreScreenProps> = ({
         onReconectarSessao={onReconectar}
         onSairDaSessao={onSairDaSessao}
         onRegistrarAtividadeSessao={onRegistrarAtividade}
+        rolagensNaoLidas={rolagensNaoLidas}
+        onVisualizarLog={onVisualizarLog}
         idsRolagensAnimadasRef={idsRolagensAnimadasRef}
         onBottomSheetMesaVisivelChange={onBottomSheetMesaVisivelChange}
         onExportarFicha={onExportarFicha}
-        onFechar={() => setMembroInspecionado(null)}
+        onFechar={handleFecharFichaInspecionada}
       />
     </View>
   );
@@ -1068,6 +1238,7 @@ const styles = StyleSheet.create({
   mobileSwitchBtn: {
     flex: 1,
     paddingVertical: 10,
+    paddingHorizontal: 6,
     alignItems: 'center',
     borderBottomWidth: 3,
     borderBottomColor: 'transparent',
@@ -1077,12 +1248,48 @@ const styles = StyleSheet.create({
   },
   mobileSwitchText: {
     color: '#D6C7B2',
-    fontSize: 13,
+    fontSize: 12.5,
     fontWeight: '600',
+    flexShrink: 1,
   },
   mobileSwitchTextActive: {
     color: COLORS.gold,
     fontWeight: 'bold',
+  },
+  mobileSwitchBtnFichaWrap: {
+    flex: 1.15,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderBottomWidth: 3,
+    borderBottomColor: 'transparent',
+    paddingLeft: 6,
+    paddingRight: 4,
+    gap: 2,
+  },
+  mobileSwitchBtnFichaMain: {
+    flex: 1,
+    paddingVertical: 10,
+    alignItems: 'center',
+    justifyContent: 'center',
+    minWidth: 0,
+  },
+  mobileSwitchBtnFichaClose: {
+    width: 20,
+    height: 20,
+    borderRadius: 10,
+    backgroundColor: 'rgba(255, 255, 255, 0.16)',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  mobileSwitchBtnFichaCloseText: {
+    color: COLORS.white,
+    fontSize: 10,
+    fontWeight: 'bold',
+  },
+  mobileFichaEmbutidaWrap: {
+    flex: 1,
+    backgroundColor: COLORS.background,
   },
   playersScroll: {
     flex: 1,
@@ -1311,6 +1518,7 @@ const styles = StyleSheet.create({
   },
   cardFooterRow: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: 8,
@@ -1320,47 +1528,68 @@ const styles = StyleSheet.create({
   },
   pvQuickRow: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
-    gap: 4,
+    gap: 6,
   },
-  btnPvMinus: {
-    backgroundColor: 'rgba(179, 38, 30, 0.12)',
+  pvQuickCapsule: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderRadius: 7,
     borderWidth: 1,
     borderColor: COLORS.danger,
-    borderRadius: 6,
+    backgroundColor: 'rgba(179, 38, 30, 0.08)',
+    overflow: 'hidden',
+  },
+  pmQuickCapsule: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderRadius: 7,
+    borderWidth: 1,
+    borderColor: '#2563EB',
+    backgroundColor: 'rgba(37, 99, 235, 0.08)',
+    overflow: 'hidden',
+  },
+  btnRecursoStepPv: {
     paddingHorizontal: 8,
     paddingVertical: 5,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
-  btnPvMinusText: {
+  btnRecursoStepPvText: {
     color: COLORS.danger,
     fontWeight: 'bold',
-    fontSize: 12,
+    fontSize: 13,
   },
-  btnPvAjuste: {
-    backgroundColor: COLORS.surfaceVariant,
-    borderWidth: 1,
-    borderColor: COLORS.border,
-    borderRadius: 6,
+  btnRecursoCenterPv: {
+    backgroundColor: COLORS.danger,
     paddingHorizontal: 8,
     paddingVertical: 5,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
-  btnPvAjusteText: {
-    color: COLORS.primary,
-    fontWeight: 'bold',
-    fontSize: 12,
-  },
-  btnPvPlus: {
-    backgroundColor: 'rgba(46, 107, 62, 0.12)',
-    borderWidth: 1,
-    borderColor: COLORS.success,
-    borderRadius: 6,
+  btnRecursoStepPm: {
     paddingHorizontal: 8,
     paddingVertical: 5,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
-  btnPvPlusText: {
-    color: COLORS.success,
+  btnRecursoStepPmText: {
+    color: '#1D4ED8',
     fontWeight: 'bold',
-    fontSize: 12,
+    fontSize: 13,
+  },
+  btnRecursoCenterPm: {
+    backgroundColor: '#2563EB',
+    paddingHorizontal: 8,
+    paddingVertical: 5,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  btnRecursoCenterText: {
+    color: COLORS.white,
+    fontWeight: 'bold',
+    fontSize: 11.5,
   },
   btnVerFicha: {
     backgroundColor: COLORS.primary,
@@ -1557,6 +1786,35 @@ const styles = StyleSheet.create({
   btnGerenciarHeaderText: {
     color: COLORS.white,
     fontSize: 13,
+    fontWeight: 'bold',
+  },
+  mobileSwitchLabelRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 5,
+  },
+  unreadBadgeSidebar: {
+    backgroundColor: COLORS.danger,
+    borderRadius: 10,
+    minWidth: 18,
+    height: 18,
+    paddingHorizontal: 4,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  unreadBadgeInline: {
+    backgroundColor: COLORS.danger,
+    borderRadius: 9,
+    minWidth: 17,
+    height: 17,
+    paddingHorizontal: 4,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  unreadBadgeText: {
+    color: COLORS.white,
+    fontSize: 10,
     fontWeight: 'bold',
   },
 });

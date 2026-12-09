@@ -235,7 +235,7 @@ export interface ResultadoAplicacaoAjusteMestre {
 export function aplicarAjusteMestreNaFicha(
   ficha: FichaPersonagem,
   ajuste: AjusteMestreMembro,
-  membroRemoto?: Pick<MembroSessao, 'pvAtual' | 'condicoes'>,
+  membroRemoto?: Pick<MembroSessao, 'pvAtual' | 'pmAtual' | 'peAtual' | 'condicoes'>,
   agora: number = Date.now()
 ): ResultadoAplicacaoAjusteMestre {
   const timestamp = Math.max(agora, ajuste.criadoEm || 0);
@@ -276,6 +276,104 @@ export function aplicarAjusteMestreNaFicha(
       limpas.length === 0
         ? '👑 Mestre removeu todas as suas condições.'
         : `👑 Mestre atualizou suas condições: ${limpas.join(', ')}`;
+
+    return { fichaAtualizada, mudou, mensagem };
+  }
+
+  if (ajuste.tipo === 'pm') {
+    const pmAtualLocal = Number.isFinite(ficha.pmAtual) ? Math.trunc(ficha.pmAtual) : 0;
+    const pmAlvo =
+      typeof ajuste.pmAtual === 'number' && Number.isFinite(ajuste.pmAtual)
+        ? Math.trunc(ajuste.pmAtual)
+        : typeof membroRemoto?.pmAtual === 'number' && Number.isFinite(membroRemoto.pmAtual)
+        ? Math.trunc(membroRemoto.pmAtual)
+        : pmAtualLocal;
+    const mudou = pmAlvo !== pmAtualLocal;
+    const delta =
+      typeof ajuste.deltaPm === 'number' && Number.isFinite(ajuste.deltaPm)
+        ? Math.trunc(ajuste.deltaPm)
+        : pmAlvo - pmAtualLocal;
+
+    const fichaAtualizada: FichaPersonagem = mudou
+      ? { ...ficha, pmAtual: pmAlvo, atualizadoEm: timestamp, updatedAt: timestamp }
+      : ficha;
+
+    const mensagem =
+      delta < 0
+        ? `👑 Mestre aplicou −${Math.abs(delta)} PM (PM atual: ${pmAlvo})`
+        : delta > 0
+        ? `👑 Mestre restaurou +${delta} PM (PM atual: ${pmAlvo})`
+        : `👑 Mestre ajustou seu PM para ${pmAlvo}`;
+
+    return { fichaAtualizada, mudou, mensagem };
+  }
+
+  if (ajuste.tipo === 'pe') {
+    const peAtualLocal = Number.isFinite(ficha.peAtual) ? Math.trunc(Number(ficha.peAtual)) : 0;
+    const peAlvo =
+      typeof ajuste.peAtual === 'number' && Number.isFinite(ajuste.peAtual)
+        ? Math.trunc(ajuste.peAtual)
+        : typeof membroRemoto?.peAtual === 'number' && Number.isFinite(membroRemoto.peAtual)
+        ? Math.trunc(membroRemoto.peAtual)
+        : peAtualLocal;
+    const mudou = peAlvo !== peAtualLocal;
+    const delta =
+      typeof ajuste.deltaPe === 'number' && Number.isFinite(ajuste.deltaPe)
+        ? Math.trunc(ajuste.deltaPe)
+        : peAlvo - peAtualLocal;
+
+    const fichaAtualizada: FichaPersonagem = mudou
+      ? { ...ficha, peAtual: peAlvo, atualizadoEm: timestamp, updatedAt: timestamp }
+      : ficha;
+
+    const mensagem =
+      delta < 0
+        ? `👑 Mestre aplicou −${Math.abs(delta)} PE (PE atual: ${peAlvo})`
+        : delta > 0
+        ? `👑 Mestre restaurou +${delta} PE (PE atual: ${peAlvo})`
+        : `👑 Mestre ajustou seu PE para ${peAlvo}`;
+
+    return { fichaAtualizada, mudou, mensagem };
+  }
+
+  if (ajuste.tipo === 'recursos') {
+    const partes: string[] = [];
+    let mudou = false;
+    const proxima: FichaPersonagem = { ...ficha };
+
+    if (typeof ajuste.pvAtual === 'number' && Number.isFinite(ajuste.pvAtual)) {
+      const pvAlvo = Math.trunc(ajuste.pvAtual);
+      if (pvAlvo !== ficha.pvAtual) {
+        proxima.pvAtual = pvAlvo;
+        mudou = true;
+      }
+      partes.push(`PV: ${pvAlvo}`);
+    }
+    if (typeof ajuste.pmAtual === 'number' && Number.isFinite(ajuste.pmAtual)) {
+      const pmAlvo = Math.trunc(ajuste.pmAtual);
+      if (pmAlvo !== ficha.pmAtual) {
+        proxima.pmAtual = pmAlvo;
+        mudou = true;
+      }
+      partes.push(`PM: ${pmAlvo}`);
+    }
+    if (typeof ajuste.peAtual === 'number' && Number.isFinite(ajuste.peAtual)) {
+      const peAlvo = Math.trunc(ajuste.peAtual);
+      if (peAlvo !== (Number(ficha.peAtual) || 0)) {
+        proxima.peAtual = peAlvo;
+        mudou = true;
+      }
+      partes.push(`PE: ${peAlvo}`);
+    }
+
+    const fichaAtualizada: FichaPersonagem = mudou
+      ? { ...proxima, atualizadoEm: timestamp, updatedAt: timestamp }
+      : ficha;
+
+    const mensagem =
+      partes.length > 0
+        ? `👑 Mestre ajustou seus recursos (${partes.join(' • ')})`
+        : '👑 Mestre atualizou seus recursos.';
 
     return { fichaAtualizada, mudou, mensagem };
   }
@@ -787,19 +885,22 @@ export class SessaoAtivaManager {
     const geracaoEntrada = this.conexaoGeracao;
 
     let fichaVinculadaId: string | null = null;
-    let fichaParaSincronizar: FichaPersonagem | null = opcoes?.fichaSelecionada ?? null;
+    let fichaParaSincronizar: FichaPersonagem | null =
+      papel === 'jogador' ? opcoes?.fichaSelecionada ?? null : null;
 
-    if (fichaParaSincronizar && !fichaParaSincronizar.isCompartilhadaComigo) {
-      fichaVinculadaId = fichaParaSincronizar.id;
-      await salvarUltimaFichaDaSessao(mesa.id, fichaParaSincronizar.id, this.storage);
-    } else if (papel === 'jogador') {
-      fichaVinculadaId = await obterUltimaFichaDaSessao(mesa.id, this.storage);
-      if (fichaVinculadaId && Array.isArray(opcoes?.fichasLocais)) {
-        const encontrada = opcoes.fichasLocais.find(
-          (f) => f.id === fichaVinculadaId && !f.isCompartilhadaComigo
-        );
-        if (encontrada) {
-          fichaParaSincronizar = encontrada;
+    if (papel === 'jogador') {
+      if (fichaParaSincronizar && !fichaParaSincronizar.isCompartilhadaComigo) {
+        fichaVinculadaId = fichaParaSincronizar.id;
+        await salvarUltimaFichaDaSessao(mesa.id, fichaParaSincronizar.id, this.storage);
+      } else {
+        fichaVinculadaId = await obterUltimaFichaDaSessao(mesa.id, this.storage);
+        if (fichaVinculadaId && Array.isArray(opcoes?.fichasLocais)) {
+          const encontrada = opcoes.fichasLocais.find(
+            (f) => f.id === fichaVinculadaId && !f.isCompartilhadaComigo
+          );
+          if (encontrada) {
+            fichaParaSincronizar = encontrada;
+          }
         }
       }
     }
@@ -880,15 +981,14 @@ export class SessaoAtivaManager {
       throw new Error('Apenas o Mestre da mesa pode iniciar a sessão.');
     }
 
-    let mesaAlvo = mesa;
-    if (mesa.status !== 'ao_vivo') {
-      await this.service.alterarStatusSessao(mesa.id, 'ao_vivo');
-      mesaAlvo = {
-        ...mesa,
-        status: 'ao_vivo',
-        atualizadaEm: this.timers.now(),
-      };
-    }
+    const agora = this.timers.now();
+    await this.service.alterarStatusSessao(mesa.id, 'ao_vivo');
+    const mesaAlvo: MesaCampanha = {
+      ...mesa,
+      status: 'ao_vivo',
+      atualizadaEm: agora,
+      ultimaSessaoEm: agora,
+    };
 
     await this.entrarNaSessao(mesaAlvo);
   }
@@ -1039,7 +1139,13 @@ export class SessaoAtivaManager {
   public async vincularFichaNaSessao(ficha: FichaPersonagem): Promise<void> {
     const mesa = this.estado.mesaAtiva;
     const user = this.usuarioAtual;
-    if (!mesa || !ficha || ficha.isCompartilhadaComigo) {
+    if (
+      !mesa ||
+      !ficha ||
+      ficha.isCompartilhadaComigo ||
+      this.estado.papelNaMesa === 'mestre' ||
+      (user?.uid && mesa.mestreUid === user.uid)
+    ) {
       return;
     }
 
@@ -1142,6 +1248,8 @@ export class SessaoAtivaManager {
     if (
       !mesa ||
       !user?.uid ||
+      this.estado.papelNaMesa !== 'jogador' ||
+      mesa.mestreUid === user.uid ||
       this.estado.estadoConexao !== 'conectado' ||
       !this.estado.fichaVinculadaId ||
       ficha.isCompartilhadaComigo ||
@@ -1200,6 +1308,8 @@ export class SessaoAtivaManager {
       !mesa ||
       !user?.uid ||
       !fichaAlvo ||
+      this.estado.papelNaMesa !== 'jogador' ||
+      mesa.mestreUid === user.uid ||
       this.estado.estadoConexao !== 'conectado' ||
       !this.estado.fichaVinculadaId ||
       fichaAlvo.isCompartilhadaComigo ||

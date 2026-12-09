@@ -231,7 +231,12 @@ export const ListaFichasScreen: React.FC<Props> = ({
           await onEntrarMesa(mesa, null);
         }
       } catch (err: any) {
-        Alert.alert('Erro na Mesa', err?.message || 'Não foi possível abrir a mesa.');
+        const msg = err?.message || 'Não foi possível abrir a mesa.';
+        if (Platform.OS === 'web' && typeof window !== 'undefined' && typeof window.alert === 'function') {
+          window.alert(`Erro na Mesa\n\n${msg}`);
+        } else {
+          Alert.alert('Erro na Mesa', msg);
+        }
       } finally {
         setAcaoMesaEmAndamento(false);
       }

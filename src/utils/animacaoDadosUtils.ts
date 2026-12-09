@@ -29,6 +29,7 @@ export interface SolicitacaoRolagemRapida {
   origem: string;
   formula: string;
   secreta?: boolean;
+  personagemNome?: string;
 }
 
 export const STORAGE_KEY_PREFERENCIA_ANIMACAO_DADOS =

@@ -26,6 +26,7 @@ import { NovaRolagemSessaoInput } from '../services/sessionService';
 import { COLORS } from '../theme/colors';
 import { copiarOuCompartilharCodigoMesa } from '../utils/copiarCodigoMesa';
 import { ModalCondicoes } from './ModalCondicoes';
+import { ModalDetalheCondicao } from './ModalDetalheCondicao';
 import { ModalVisibilidadeFicha } from './ModalVisibilidadeFicha';
 import {
   MAX_DADOS_POR_ROLAGEM,
@@ -74,6 +75,8 @@ export interface PainelMesaProps {
   onInspecionarFichaMembro?: (membro: MembroSessao) => void;
   fichasDisponiveis?: FichaPersonagem[];
   onTrocarFichaNaSessao?: (novaFicha: FichaPersonagem) => Promise<void> | void;
+  rolagensNaoLidas?: number;
+  onVisualizarLog?: () => void;
 }
 
 function formatarHoraCurta(timestamp: number): string {
@@ -127,6 +130,8 @@ export const PainelMesa: React.FC<PainelMesaProps> = ({
   onInspecionarFichaMembro,
   fichasDisponiveis = [],
   onTrocarFichaNaSessao,
+  rolagensNaoLidas = 0,
+  onVisualizarLog,
 }) => {
   const [abaAtiva, setAbaAtiva] = useState<AbaPainelMesa>(abaInicial);
   useEffect(() => {
@@ -147,6 +152,21 @@ export const PainelMesa: React.FC<PainelMesaProps> = ({
   const [salvandoVisibilidade, setSalvandoVisibilidade] = useState<boolean>(false);
   const [modalTrocarFichaAberto, setModalTrocarFichaAberto] = useState<boolean>(false);
   const [trocandoFicha, setTrocandoFicha] = useState<boolean>(false);
+  const [condicaoDetalhe, setCondicaoDetalhe] = useState<{
+    nome: string;
+    podeEditar: boolean;
+  } | null>(null);
+
+  const ultimoTimestampRolagem = useMemo(
+    () => rolagensAoVivo.reduce((max, r) => Math.max(max, Number(r.criadoEm) || 0), 0),
+    [rolagensAoVivo]
+  );
+
+  useEffect(() => {
+    if (abaAtiva === 'log') {
+      onVisualizarLog?.();
+    }
+  }, [abaAtiva, ultimoTimestampRolagem, onVisualizarLog]);
 
   const totalDadosBandeja = useMemo(
     () => Object.values(bandeja).reduce((acc, qtd) => acc + (qtd || 0), 0),
@@ -350,17 +370,19 @@ export const PainelMesa: React.FC<PainelMesaProps> = ({
     }
   };
 
-  const membrosOnline = membrosAoVivo.filter((m) => ehMembroOnlineEfetivo(m)).length;
+  const membrosJogadores = useMemo(
+    () => membrosAoVivo.filter((m) => m.uid !== mesaAtiva.mestreUid),
+    [membrosAoVivo, mesaAtiva.mestreUid]
+  );
+  const membrosOnline = membrosJogadores.filter((m) => ehMembroOnlineEfetivo(m)).length;
   const membroProprio = useMemo(
-    () => (usuarioAtual?.uid ? membrosAoVivo.find((m) => m.uid === usuarioAtual.uid) ?? null : null),
-    [membrosAoVivo, usuarioAtual?.uid]
+    () =>
+      usuarioAtual?.uid ? membrosJogadores.find((m) => m.uid === usuarioAtual.uid) ?? null : null,
+    [membrosJogadores, usuarioAtual?.uid]
   );
   const colegasParaVisibilidade = useMemo(
-    () =>
-      membrosAoVivo.filter(
-        (m) => m.uid !== usuarioAtual?.uid && m.uid !== mesaAtiva.mestreUid
-      ),
-    [membrosAoVivo, usuarioAtual?.uid, mesaAtiva.mestreUid]
+    () => membrosJogadores.filter((m) => m.uid !== usuarioAtual?.uid),
+    [membrosJogadores, usuarioAtual?.uid]
   );
 
   const obterRotuloVisibilidade = (membro: MembroSessao): string => {
@@ -487,9 +509,21 @@ export const PainelMesa: React.FC<PainelMesaProps> = ({
           onPress={() => handleTrocarAba('log')}
           activeOpacity={0.8}
         >
-          <Text style={[styles.miniTabText, abaAtiva === 'log' && styles.miniTabTextActive]}>
-            📜 Log ({rolagensAoVivo.length})
-          </Text>
+          <View style={styles.miniTabLabelRow}>
+            <Text
+              style={[styles.miniTabText, abaAtiva === 'log' && styles.miniTabTextActive]}
+              numberOfLines={1}
+            >
+              📜 Log ({rolagensAoVivo.length})
+            </Text>
+            {abaAtiva !== 'log' && rolagensNaoLidas > 0 && (
+              <View style={styles.unreadBadgeMini}>
+                <Text style={styles.unreadBadgeMiniText}>
+                  {rolagensNaoLidas > 9 ? '9+' : rolagensNaoLidas}
+                </Text>
+              </View>
+            )}
+          </View>
         </TouchableOpacity>
 
         <TouchableOpacity
@@ -884,7 +918,9 @@ export const PainelMesa: React.FC<PainelMesaProps> = ({
                   <View style={styles.rollAuthorCol}>
                     <Text style={styles.rollCharName} numberOfLines={1}>
                       {item.autorUid === mesaAtiva.mestreUid
-                        ? '👑 Mestre'
+                        ? item.personagemNome && item.personagemNome !== 'Mestre'
+                          ? `👑 ${item.personagemNome}`
+                          : '👑 Mestre'
                         : item.personagemNome || item.autorNome}
                     </Text>
                     <Text style={styles.rollMetaText} numberOfLines={1}>
@@ -967,7 +1003,7 @@ export const PainelMesa: React.FC<PainelMesaProps> = ({
         >
           <View style={styles.grupoResumoRow}>
             <Text style={styles.grupoResumoText}>
-              🟢 {membrosOnline} online de {membrosAoVivo.length} vinculado(s)
+              🟢 {membrosOnline} online de {membrosJogadores.length} vinculado(s)
             </Text>
 
             {papelNaMesa === 'jogador' &&
@@ -989,7 +1025,7 @@ export const PainelMesa: React.FC<PainelMesaProps> = ({
               )}
           </View>
 
-          {membrosAoVivo.length === 0 ? (
+          {membrosJogadores.length === 0 ? (
             <View style={styles.emptyBox}>
               <Text style={styles.emptyTitle}>Nenhum personagem vinculado ainda</Text>
               <Text style={styles.emptyDesc}>
@@ -998,7 +1034,7 @@ export const PainelMesa: React.FC<PainelMesaProps> = ({
               </Text>
             </View>
           ) : (
-            membrosAoVivo.map((membro) => {
+            membrosJogadores.map((membro) => {
               const pctPv = calcularPorcentagemBarra(membro.pvAtual, membro.pvMax);
               const pctPm = calcularPorcentagemBarra(membro.pmAtual, membro.pmMax);
               const pctPe = calcularPorcentagemBarra(membro.peAtual, membro.peMax);
@@ -1107,9 +1143,21 @@ export const PainelMesa: React.FC<PainelMesaProps> = ({
                   {(membro.condicoes.length > 0 || (ehProprioMembro && onAtualizarCondicoes)) && (
                     <View style={styles.condicoesRow}>
                       {membro.condicoes.map((cond) => (
-                        <View key={`${membro.uid}-${cond}`} style={styles.condicaoChip}>
+                        <TouchableOpacity
+                          key={`${membro.uid}-${cond}`}
+                          style={styles.condicaoChip}
+                          onPress={() => {
+                            onRegistrarAtividade?.();
+                            setCondicaoDetalhe({
+                              nome: cond,
+                              podeEditar: Boolean(ehProprioMembro && onAtualizarCondicoes),
+                            });
+                          }}
+                          activeOpacity={0.75}
+                          accessibilityLabel={`Ver regra da condição ${cond}`}
+                        >
                           <Text style={styles.condicaoChipText}>⚠️ {cond}</Text>
-                        </View>
+                        </TouchableOpacity>
                       ))}
                       {ehProprioMembro && onAtualizarCondicoes && (
                         <TouchableOpacity
@@ -1290,6 +1338,16 @@ export const PainelMesa: React.FC<PainelMesaProps> = ({
           onFechar={() => setModalCondicoesAberto(false)}
         />
       )}
+
+      <ModalDetalheCondicao
+        nomeCondicao={condicaoDetalhe?.nome ?? null}
+        onFechar={() => setCondicaoDetalhe(null)}
+        onEditarCondicoes={
+          condicaoDetalhe?.podeEditar && onAtualizarCondicoes
+            ? () => setModalCondicoesAberto(true)
+            : undefined
+        }
+      />
     </View>
   );
 };
@@ -2292,6 +2350,26 @@ const styles = StyleSheet.create({
   trocarFichaAtualText: {
     color: COLORS.white,
     fontSize: 10.5,
+    fontWeight: 'bold',
+  },
+  miniTabLabelRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 4,
+  },
+  unreadBadgeMini: {
+    backgroundColor: COLORS.danger,
+    borderRadius: 9,
+    minWidth: 17,
+    height: 17,
+    paddingHorizontal: 4,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  unreadBadgeMiniText: {
+    color: COLORS.white,
+    fontSize: 10,
     fontWeight: 'bold',
   },
 });

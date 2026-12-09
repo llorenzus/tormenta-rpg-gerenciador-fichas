@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import {
   ActivityIndicator,
+  KeyboardAvoidingView,
   Modal,
+  Platform,
   ScrollView,
   StyleSheet,
   Text,
@@ -191,7 +193,10 @@ export const ModalGerenciarMesa: React.FC<ModalGerenciarMesaProps> = ({
       onRequestClose={onFechar}
     >
       <TouchableWithoutFeedback onPress={onFechar}>
-        <View style={styles.overlay}>
+        <KeyboardAvoidingView
+          style={styles.overlay}
+          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        >
           <TouchableWithoutFeedback>
             <View style={styles.card}>
               <View style={styles.header}>
@@ -208,7 +213,11 @@ export const ModalGerenciarMesa: React.FC<ModalGerenciarMesaProps> = ({
                 </TouchableOpacity>
               </View>
 
-              <ScrollView style={styles.bodyScroll} contentContainerStyle={styles.bodyContent}>
+              <ScrollView
+                style={styles.bodyScroll}
+                contentContainerStyle={styles.bodyContent}
+                keyboardShouldPersistTaps="handled"
+              >
                 {feedback && (
                   <View
                     style={[
@@ -434,7 +443,7 @@ export const ModalGerenciarMesa: React.FC<ModalGerenciarMesaProps> = ({
               </ScrollView>
             </View>
           </TouchableWithoutFeedback>
-        </View>
+        </KeyboardAvoidingView>
       </TouchableWithoutFeedback>
     </Modal>
   );

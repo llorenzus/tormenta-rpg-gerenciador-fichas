@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
@@ -11,6 +11,7 @@ import {
   StyleSheet,
   Text,
   TouchableOpacity,
+  useWindowDimensions,
   View,
 } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -63,6 +64,7 @@ import {
 } from './src/models/ficha';
 import { FichaDetalheScreen } from './src/screens/FichaDetalheScreen';
 import { AbaHomeKey, ListaFichasScreen } from './src/screens/ListaFichasScreen';
+import { MesaJogadorMobileScreen } from './src/screens/MesaJogadorMobileScreen';
 import { PainelMestreScreen } from './src/screens/PainelMestreScreen';
 import { TelaInicialScreen } from './src/screens/TelaInicialScreen';
 import {
@@ -70,6 +72,7 @@ import {
   MembroSessao,
   RolagemSessao,
   VisibilidadeFichaSessao,
+  contarRolagensNaoLidas,
   normalizarVisibilidadeFicha,
 } from './src/models/sessao';
 import {
@@ -117,6 +120,8 @@ const obterNomeJogadorAtual = (user: User | null): string => {
 };
 
 export default function App() {
+  const { width: windowWidth } = useWindowDimensions();
+  const isDesktopLayout = windowWidth >= 850;
   const [iniciado, setIniciado] = useState(false);
   const [verificandoAuth, setVerificandoAuth] = useState(true);
   const [fichas, setFichas] = useState<FichaPersonagem[]>([]);
@@ -137,10 +142,14 @@ export default function App() {
   const [rolagemLocalAnimacao, setRolagemLocalAnimacao] =
     useState<RolagemSessao | null>(null);
   const [bottomSheetMesaAbertoMobile, setBottomSheetMesaAbertoMobile] = useState(false);
+  const [modalInspecaoMestreAberto, setModalInspecaoMestreAberto] = useState(false);
   const [avisoAjusteMestre, setAvisoAjusteMestre] = useState<string | null>(null);
+  const [ultimoLogVistoEm, setUltimoLogVistoEm] = useState<number>(0);
 
   // Gerenciador global de Sessão Online ativa com as 3 travas de economia de cota
   const sessaoAtiva = useSessaoAtiva(usuarioAtual);
+  const rolagensAoVivoRef = useRef<RolagemSessao[]>([]);
+  rolagensAoVivoRef.current = sessaoAtiva.rolagensAoVivo;
   const ultimoToqueAtividadeRef = useRef<number>(0);
   const idsRolagensAnimadasRef = useRef<Set<string>>(new Set());
   const idsAjustesMestreVistosRef = useRef<Set<string>>(new Set());
@@ -536,6 +545,36 @@ export default function App() {
     usuarioAtual?.uid,
   ]);
 
+  // Controle 100% local (custo zero no Firestore) do contador de rolagens não lidas no Log
+  useEffect(() => {
+    if (!sessaoAtiva.mesaAtiva?.id) {
+      setUltimoLogVistoEm(0);
+      return;
+    }
+    setUltimoLogVistoEm(sessaoAtiva.entrouEmTimestamp ?? Date.now());
+  }, [sessaoAtiva.mesaAtiva?.id, sessaoAtiva.entrouEmTimestamp]);
+
+  const handleMarcarLogVisualizado = useCallback(() => {
+    const maiorTimestampRolagem = rolagensAoVivoRef.current.reduce(
+      (max, r) => Math.max(max, Number(r.criadoEm) || 0),
+      0
+    );
+    const novoMarco = Math.max(Date.now(), maiorTimestampRolagem);
+    setUltimoLogVistoEm((prev) => (novoMarco > prev ? novoMarco : prev));
+  }, []);
+
+  const rolagensNaoLidas = sessaoAtiva.mesaAtiva
+    ? contarRolagensNaoLidas(
+        sessaoAtiva.rolagensAoVivo,
+        ultimoLogVistoEm,
+        usuarioAtual?.uid
+      )
+    : 0;
+
+  const membrosJogadoresAoVivo = sessaoAtiva.mesaAtiva
+    ? sessaoAtiva.membrosAoVivo.filter((m) => m.uid !== sessaoAtiva.mesaAtiva!.mestreUid)
+    : [];
+
   const handleRegistrarInteracaoSessao = () => {
     if (sessaoAtiva.estadoConexao !== 'conectado') return;
     const agora = Date.now();
@@ -696,8 +735,9 @@ export default function App() {
     mesa: MesaCampanha,
     fichaSelecionada?: FichaPersonagem | null
   ) => {
-    let fichaAlvo = fichaSelecionada ?? null;
-    if (fichaAlvo && !fichaAlvo.isCompartilhadaComigo && mesa.mestreUid !== usuarioAtual?.uid) {
+    const ehMestreDaMesa = Boolean(usuarioAtual?.uid && mesa.mestreUid === usuarioAtual.uid);
+    let fichaAlvo = ehMestreDaMesa ? null : fichaSelecionada ?? null;
+    if (fichaAlvo && !fichaAlvo.isCompartilhadaComigo && !ehMestreDaMesa) {
       const { fichaAtualizada } = await sincronizarAcessoFichaNaMesa(
         fichaAlvo,
         mesa,
@@ -710,22 +750,25 @@ export default function App() {
 
     await sessaoAtiva.entrarNaSessao(mesa, {
       fichaSelecionada: fichaAlvo,
-      fichasLocais: fichas,
+      fichasLocais: ehMestreDaMesa ? [] : fichas,
     });
 
     // Caso entrou restaurando a última ficha salva localmente, garante acesso automático ao Mestre
-    if (!fichaAlvo && mesa.mestreUid !== usuarioAtual?.uid) {
+    if (!fichaAlvo && !ehMestreDaMesa) {
       const ultimaId = await sessaoAtiva.obterUltimaFichaSalva(mesa.id);
       const restaurada = ultimaId
         ? fichas.find((f) => f.id === ultimaId && !f.isCompartilhadaComigo) ?? null
         : null;
       if (restaurada) {
+        fichaAlvo = restaurada;
         void sincronizarAcessoFichaNaMesa(restaurada, mesa, 'mestre', [], true);
       }
     }
 
-    if (fichaAlvo && !fichaAlvo.isCompartilhadaComigo) {
-      setPainelMesaStandaloneAberto(false);
+    if (!ehMestreDaMesa && fichaAlvo && !fichaAlvo.isCompartilhadaComigo) {
+      // No mobile, abre SEMPRE na tela da Mesa primeiro (com aba "Minha Ficha" a 1 toque);
+      // no desktop, abre direto o Split View 70/30 (Ficha + Mesa lado a lado).
+      setPainelMesaStandaloneAberto(!isDesktopLayout);
       abrirFichaComNomeJogador(fichaAlvo);
     } else {
       setPainelMesaStandaloneAberto(true);
@@ -737,9 +780,10 @@ export default function App() {
     fichaSelecionada?: FichaPersonagem | null
   ): Promise<MesaCampanha> => {
     const mesa = await sessaoAtiva.entrarNaSessaoPorCodigo(codigo, fichaSelecionada);
+    const ehMestreDaMesa = Boolean(usuarioAtual?.uid && mesa.mestreUid === usuarioAtual.uid);
 
-    let fichaAlvo = fichaSelecionada ?? null;
-    if (fichaAlvo && !fichaAlvo.isCompartilhadaComigo && mesa.mestreUid !== usuarioAtual?.uid) {
+    let fichaAlvo = ehMestreDaMesa ? null : fichaSelecionada ?? null;
+    if (fichaAlvo && !fichaAlvo.isCompartilhadaComigo && !ehMestreDaMesa) {
       const { fichaAtualizada } = await sincronizarAcessoFichaNaMesa(
         fichaAlvo,
         mesa,
@@ -750,8 +794,8 @@ export default function App() {
       fichaAlvo = fichaAtualizada;
     }
 
-    if (fichaAlvo && !fichaAlvo.isCompartilhadaComigo) {
-      setPainelMesaStandaloneAberto(false);
+    if (!ehMestreDaMesa && fichaAlvo && !fichaAlvo.isCompartilhadaComigo) {
+      setPainelMesaStandaloneAberto(!isDesktopLayout);
       abrirFichaComNomeJogador(fichaAlvo);
     } else {
       setPainelMesaStandaloneAberto(true);
@@ -779,10 +823,10 @@ export default function App() {
       sessaoAtiva.registrarAtividade();
     }
 
-    if (sessaoAtiva.fichaVinculadaId) {
+    if (sessaoAtiva.papelNaMesa === 'jogador' && sessaoAtiva.fichaVinculadaId) {
       const fichaVinculada = fichas.find((f) => f.id === sessaoAtiva.fichaVinculadaId);
       if (fichaVinculada) {
-        setPainelMesaStandaloneAberto(false);
+        setPainelMesaStandaloneAberto(!isDesktopLayout);
         abrirFichaComNomeJogador(fichaVinculada);
         return;
       }
@@ -799,7 +843,14 @@ export default function App() {
 
   const handleTrocarFichaNaSessao = async (novaFicha: FichaPersonagem) => {
     const mesa = sessaoAtiva.mesaAtiva;
-    if (!mesa || novaFicha.isCompartilhadaComigo) return;
+    if (
+      !mesa ||
+      novaFicha.isCompartilhadaComigo ||
+      sessaoAtiva.papelNaMesa === 'mestre' ||
+      mesa.mestreUid === usuarioAtual?.uid
+    ) {
+      return;
+    }
 
     let fichaFinal = novaFicha;
     if (mesa.mestreUid !== usuarioAtual?.uid) {
@@ -814,7 +865,7 @@ export default function App() {
     }
 
     await sessaoAtiva.vincularFichaNaSessao(fichaFinal);
-    setPainelMesaStandaloneAberto(false);
+    setPainelMesaStandaloneAberto(!isDesktopLayout);
     abrirFichaComNomeJogador(fichaFinal);
   };
 
@@ -891,9 +942,10 @@ export default function App() {
     const autorNome =
       obterNomeJogadorAtual(user) || fichaAberta?.jogador?.trim() || 'Jogador';
     const personagemNome =
-      sessaoAtiva.papelNaMesa === 'mestre'
+      solicitacao.personagemNome?.trim() ||
+      (sessaoAtiva.papelNaMesa === 'mestre'
         ? 'Mestre'
-        : fichaAberta?.nomePersonagem?.trim() || autorNome;
+        : fichaAberta?.nomePersonagem?.trim() || autorNome);
     const agora = Date.now();
 
     if (
@@ -1527,8 +1579,24 @@ export default function App() {
           <BannerEstadoConexaoSessao
             mesaAtiva={sessaoAtiva.mesaAtiva}
             estadoConexao={sessaoAtiva.estadoConexao}
+            ehMestre={sessaoAtiva.papelNaMesa === 'mestre'}
             avisoSessao={sessaoAtiva.avisoSessao}
             onReconectar={() => {
+              if (
+                sessaoAtiva.papelNaMesa === 'mestre' &&
+                sessaoAtiva.estadoConexao === 'encerrada_mestre' &&
+                sessaoAtiva.mesaAtiva
+              ) {
+                sessaoAtiva.iniciarSessaoComoMestre(sessaoAtiva.mesaAtiva).catch((err: any) => {
+                  const msg = err?.message || 'Não foi possível retomar a sessão.';
+                  if (Platform.OS === 'web' && typeof window !== 'undefined' && typeof window.alert === 'function') {
+                    window.alert(`Erro ao Retomar Sessão\n\n${msg}`);
+                  } else {
+                    Alert.alert('Erro ao Retomar Sessão', msg);
+                  }
+                });
+                return;
+              }
               sessaoAtiva.reconectar().catch(() => {});
             }}
             onSairDaSessao={handleSairDaSessao}
@@ -1553,8 +1621,12 @@ export default function App() {
           <PainelMestreScreen
             mesaAtiva={sessaoAtiva.mesaAtiva}
             estadoConexao={sessaoAtiva.estadoConexao}
-            membrosAoVivo={sessaoAtiva.membrosAoVivo}
+            membrosAoVivo={membrosJogadoresAoVivo}
             rolagensAoVivo={sessaoAtiva.rolagensAoVivo}
+            entrouEmTimestampSessao={sessaoAtiva.entrouEmTimestamp}
+            rolagemLocalAnimacao={rolagemLocalAnimacao}
+            rolagensNaoLidas={rolagensNaoLidas}
+            onVisualizarLog={handleMarcarLogVisualizado}
             usuarioAtual={usuarioAtual}
             fichasLocais={fichas}
             preferenciaAnimacao={preferenciaAnimacao}
@@ -1578,6 +1650,76 @@ export default function App() {
             onRegistrarAtividade={sessaoAtiva.registrarAtividade}
             idsRolagensAnimadasRef={idsRolagensAnimadasRef}
             onBottomSheetMesaVisivelChange={setBottomSheetMesaAbertoMobile}
+            onModalInspecaoVisivelChange={setModalInspecaoMestreAberto}
+          />
+        ) : painelMesaStandaloneAberto &&
+          sessaoAtiva.mesaAtiva &&
+          sessaoAtiva.papelNaMesa === 'jogador' &&
+          !isDesktopLayout ? (
+          <MesaJogadorMobileScreen
+            mesaAtiva={sessaoAtiva.mesaAtiva}
+            estadoConexao={sessaoAtiva.estadoConexao}
+            membrosAoVivo={membrosJogadoresAoVivo}
+            rolagensAoVivo={sessaoAtiva.rolagensAoVivo}
+            entrouEmTimestampSessao={sessaoAtiva.entrouEmTimestamp}
+            rolagemLocalAnimacao={rolagemLocalAnimacao}
+            usuarioAtual={usuarioAtual}
+            fichaVinculada={
+              fichaAberta &&
+              !fichaAberta.isCompartilhadaComigo &&
+              fichaAberta.id === sessaoAtiva.fichaVinculadaId
+                ? fichaAberta
+                : sessaoAtiva.fichaVinculadaId
+                ? fichas.find(
+                    (f) => f.id === sessaoAtiva.fichaVinculadaId && !f.isCompartilhadaComigo
+                  ) ?? null
+                : null
+            }
+            fichasDisponiveis={fichas}
+            preferenciaAnimacao={preferenciaAnimacao}
+            onAlterarPreferenciaAnimacao={handleAlterarPreferenciaAnimacao}
+            somAtivo={somDadosAtivo}
+            onAlterarSomAtivo={handleAlterarSomDados}
+            onAnimarRolagemLocal={setRolagemLocalAnimacao}
+            onRolarRapido={handleRolarRapido}
+            onEnviarRolagem={sessaoAtiva.enviarRolagemNaSessao}
+            onReconectar={sessaoAtiva.reconectar}
+            onSairDaSessao={handleSairDaSessao}
+            onVoltarHome={() => {
+              setPainelMesaStandaloneAberto(false);
+              void handleVoltarDaFicha();
+            }}
+            onRegistrarAtividade={sessaoAtiva.registrarAtividade}
+            onAtualizarFicha={handleAtualizarFicha}
+            onSalvarManual={handleSalvarManual}
+            onExportarFicha={handleExportarFicha}
+            onAtualizarCondicoes={
+              sessaoAtiva.fichaVinculadaId
+                ? (novas) => {
+                    const alvo =
+                      (fichaAberta && fichaAberta.id === sessaoAtiva.fichaVinculadaId
+                        ? fichaAberta
+                        : fichas.find(
+                            (f) =>
+                              f.id === sessaoAtiva.fichaVinculadaId && !f.isCompartilhadaComigo
+                          )) ?? null;
+                    if (!alvo || alvo.isCompartilhadaComigo) return;
+                    handleAtualizarFicha({
+                      ...alvo,
+                      condicoes: novas.length > 0 ? novas : undefined,
+                      atualizadoEm: Date.now(),
+                      updatedAt: Date.now(),
+                    });
+                  }
+                : undefined
+            }
+            onAlterarVisibilidadeFicha={
+              sessaoAtiva.fichaVinculadaId ? handleAlterarVisibilidadeFicha : undefined
+            }
+            onTrocarFichaNaSessao={handleTrocarFichaNaSessao}
+            rolagensNaoLidas={rolagensNaoLidas}
+            onVisualizarLog={handleMarcarLogVisualizado}
+            idsRolagensAnimadasRef={idsRolagensAnimadasRef}
           />
         ) : fichaAberta ? (
           <FichaDetalheScreen
@@ -1587,7 +1729,7 @@ export default function App() {
             mesaAtiva={sessaoAtiva.mesaAtiva}
             papelNaMesa={sessaoAtiva.papelNaMesa}
             estadoConexaoSessao={sessaoAtiva.estadoConexao}
-            membrosAoVivo={sessaoAtiva.membrosAoVivo}
+            membrosAoVivo={membrosJogadoresAoVivo}
             rolagensAoVivo={sessaoAtiva.rolagensAoVivo}
             entrouEmTimestampSessao={sessaoAtiva.entrouEmTimestamp}
             rolagemLocalAnimacao={rolagemLocalAnimacao}
@@ -1617,6 +1759,8 @@ export default function App() {
             onTrocarFichaNaSessao={
               sessaoAtiva.papelNaMesa === 'jogador' ? handleTrocarFichaNaSessao : undefined
             }
+            rolagensNaoLidas={rolagensNaoLidas}
+            onVisualizarLog={handleMarcarLogVisualizado}
             idsRolagensAnimadasRef={idsRolagensAnimadasRef}
             onBottomSheetMesaVisivelChange={setBottomSheetMesaAbertoMobile}
             onChange={handleAtualizarFicha}
@@ -1651,10 +1795,11 @@ export default function App() {
           />
         )}
 
-        {/* Visão dedicada da Mesa Online em modal apenas para espectador (jogador sem ficha aberta) */}
+        {/* Visão dedicada da Mesa Online em modal apenas para espectador no Desktop (no Mobile usa MesaJogadorMobileScreen) */}
         <Modal
           visible={
             appLiberado &&
+            isDesktopLayout &&
             painelMesaStandaloneAberto &&
             !!sessaoAtiva.mesaAtiva &&
             sessaoAtiva.papelNaMesa !== 'mestre'
@@ -1668,8 +1813,10 @@ export default function App() {
                 mesaAtiva={sessaoAtiva.mesaAtiva}
                 papelNaMesa={sessaoAtiva.papelNaMesa ?? 'jogador'}
                 estadoConexao={sessaoAtiva.estadoConexao}
-                membrosAoVivo={sessaoAtiva.membrosAoVivo}
+                membrosAoVivo={membrosJogadoresAoVivo}
                 rolagensAoVivo={sessaoAtiva.rolagensAoVivo}
+                rolagensNaoLidas={rolagensNaoLidas}
+                onVisualizarLog={handleMarcarLogVisualizado}
                 usuarioAtual={usuarioAtual}
                 fichaAtual={fichaAberta}
                 modoCompacto={true}
@@ -1737,7 +1884,7 @@ export default function App() {
                 }
               />
             )}
-            {painelMesaStandaloneAberto && sessaoAtiva.papelNaMesa !== 'mestre' && (
+            {isDesktopLayout && painelMesaStandaloneAberto && sessaoAtiva.papelNaMesa !== 'mestre' && (
               <OverlayAnimacaoDados
                 rolagensSessao={sessaoAtiva.rolagensAoVivo}
                 entrouEmTimestamp={sessaoAtiva.entrouEmTimestamp}
@@ -1760,7 +1907,7 @@ export default function App() {
           mesaAtiva={sessaoAtiva.mesaAtiva}
           papelNaMesa={sessaoAtiva.papelNaMesa ?? 'jogador'}
           estadoConexao={sessaoAtiva.estadoConexao}
-          membrosAoVivo={sessaoAtiva.membrosAoVivo}
+          membrosAoVivo={membrosJogadoresAoVivo}
           rolagensAoVivo={sessaoAtiva.rolagensAoVivo}
           entrouEmTimestampSessao={sessaoAtiva.entrouEmTimestamp}
           rolagemLocalAnimacao={rolagemLocalAnimacao}
@@ -1769,7 +1916,6 @@ export default function App() {
           somAtivo={somDadosAtivo}
           onAlterarSomAtivo={handleAlterarSomDados}
           onAnimarRolagemLocal={setRolagemLocalAnimacao}
-          onRolarRapido={handleRolarRapido}
           onEnviarRolagemSessao={sessaoAtiva.enviarRolagemNaSessao}
           onIniciarSessao={() =>
             sessaoAtiva.mesaAtiva
@@ -1781,6 +1927,8 @@ export default function App() {
           onReconectarSessao={sessaoAtiva.reconectar}
           onSairDaSessao={handleSairDaSessao}
           onRegistrarAtividadeSessao={sessaoAtiva.registrarAtividade}
+          rolagensNaoLidas={rolagensNaoLidas}
+          onVisualizarLog={handleMarcarLogVisualizado}
           idsRolagensAnimadasRef={idsRolagensAnimadasRef}
           onBottomSheetMesaVisivelChange={setBottomSheetMesaAbertoMobile}
           onExportarFicha={handleExportarFicha}
@@ -1788,8 +1936,10 @@ export default function App() {
         />
 
         {/* Overlay global não-intrusivo de animação de dados (pointerEvents="box-none") */}
-        {!(painelMesaStandaloneAberto && sessaoAtiva.papelNaMesa !== 'mestre') &&
-          !bottomSheetMesaAbertoMobile && (
+        {!(isDesktopLayout && painelMesaStandaloneAberto && sessaoAtiva.papelNaMesa !== 'mestre') &&
+          !bottomSheetMesaAbertoMobile &&
+          !membroInspecionadoNaMesa &&
+          !modalInspecaoMestreAberto && (
           <OverlayAnimacaoDados
             rolagensSessao={sessaoAtiva.rolagensAoVivo}
             entrouEmTimestamp={sessaoAtiva.entrouEmTimestamp}

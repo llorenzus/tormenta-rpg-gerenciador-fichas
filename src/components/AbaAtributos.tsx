@@ -40,6 +40,7 @@ import { BarraDeProgressoRecurso } from './BarraDeProgressoRecurso';
 import { CampoInteiro, SecaoHeader, StepperValor } from './CommonInput';
 import { ModalBuffsTemporarios } from './ModalBuffsTemporarios';
 import { ModalCondicoes } from './ModalCondicoes';
+import { ModalDetalheCondicao } from './ModalDetalheCondicao';
 
 interface Props {
   ficha: FichaPersonagem;
@@ -50,6 +51,7 @@ interface Props {
 export const AbaAtributos: React.FC<Props> = ({ ficha, onChange, onRolarRapido }) => {
   const [modalBuffsAberto, setModalBuffsAberto] = useState(false);
   const [modalCondicoesAberto, setModalCondicoesAberto] = useState(false);
+  const [condicaoDetalheNome, setCondicaoDetalheNome] = useState<string | null>(null);
   const condicoesAtivas = obterCondicoesFicha(ficha);
   const { width: windowWidth } = useWindowDimensions();
   const [larguraContainer, setLarguraContainer] = useState(windowWidth);
@@ -1018,9 +1020,18 @@ export const AbaAtributos: React.FC<Props> = ({ ficha, onChange, onRolarRapido }
             {condicoesAtivas.length > 0 ? (
               <View style={styles.condicoesChipsPreview}>
                 {condicoesAtivas.map((cond) => (
-                  <View key={cond} style={styles.condicaoChipInline}>
+                  <TouchableOpacity
+                    key={cond}
+                    style={styles.condicaoChipInline}
+                    onPress={(e) => {
+                      e.stopPropagation?.();
+                      setCondicaoDetalheNome(cond);
+                    }}
+                    activeOpacity={0.75}
+                    accessibilityLabel={`Ver regra da condição ${cond}`}
+                  >
                     <Text style={styles.condicaoChipInlineText}>{cond}</Text>
-                  </View>
+                  </TouchableOpacity>
                 ))}
               </View>
             ) : (
@@ -1127,6 +1138,12 @@ export const AbaAtributos: React.FC<Props> = ({ ficha, onChange, onRolarRapido }
           setModalCondicoesAberto(false);
         }}
         onFechar={() => setModalCondicoesAberto(false)}
+      />
+
+      <ModalDetalheCondicao
+        nomeCondicao={condicaoDetalheNome}
+        onFechar={() => setCondicaoDetalheNome(null)}
+        onEditarCondicoes={() => setModalCondicoesAberto(true)}
       />
     </ScrollView>
   );

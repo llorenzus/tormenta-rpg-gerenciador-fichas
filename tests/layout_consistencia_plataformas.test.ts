@@ -283,7 +283,35 @@ describe('Consistência de Layout, Temas e Plataformas (Android / Windows)', () 
     assert.ok(mestreSrc.includes('ModalInspecionarFicha'), 'PainelMestre deve abrir ficha sob demanda via ModalInspecionarFicha');
     assert.ok(inspecionarSrc.includes('somenteLeitura={true}'), 'ModalInspecionarFicha deve abrir FichaDetalheScreen em modo somente leitura');
     assert.ok(inspecionarSrc.includes('observarFichaPorIdSobDemanda'), 'ModalInspecionarFicha deve usar leitura sob demanda');
-    assert.ok(mestreSrc.includes('Aplicar Dano') && mestreSrc.includes('Aplicar Cura'), 'PainelMestre deve suportar ajuste rápido de PV');
+    assert.ok(inspecionarSrc.includes('<OverlayAnimacaoDados'), 'ModalInspecionarFicha deve montar OverlayAnimacaoDados acima do modal para não esconder dados do Mestre');
+    assert.strictEqual(inspecionarSrc.includes('onRolarRapido={'), false, 'ModalInspecionarFicha não deve permitir rolar dados pela ficha de outro jogador');
+    assert.ok(fichaSrc.includes('const onRolarRapidoEfetivo = isReadOnly ? undefined : onRolarRapido'), 'FichaDetalheScreen deve desabilitar rolagens 1-toque em modo somente leitura');
+    assert.ok(inspecionarSrc.includes('rotuloVoltar="← Mesa"'), 'ModalInspecionarFicha deve exibir botão voltar contextual "← Mesa"');
+    assert.ok(mestreSrc.includes('InspecionarFichaConteudo') && mestreSrc.includes('modoEmbutido={true}'), 'PainelMestre mobile deve abrir ficha inspecionada na 3ª aba dinâmica sem esconder a mesa');
+    assert.ok(mestreSrc.includes('pvQuickCapsule') && mestreSrc.includes('pmQuickCapsule'), 'PainelMestre deve separar controles rápidos de PV (vermelho) e PM (azul)');
+    assert.ok(mestreSrc.includes('ModalAjusteRecursos'), 'PainelMestre deve usar ModalAjusteRecursos para PV/PM/PE');
+    const modalRecursosSrc = fs.readFileSync(
+      path.resolve(__dirname, '../src/components/ModalAjusteRecursos.tsx'),
+      'utf8'
+    );
+    assert.ok(
+      modalRecursosSrc.includes('Aplicar Dano') && modalRecursosSrc.includes('Aplicar Cura'),
+      'ModalAjusteRecursos deve suportar ajuste rápido de PV'
+    );
+    assert.ok(
+      modalRecursosSrc.includes('Gastar') && modalRecursosSrc.includes('Restaurar'),
+      'ModalAjusteRecursos deve suportar ajuste rápido de PM e PE'
+    );
+    const abaAtributosSrc = fs.readFileSync(
+      path.resolve(__dirname, '../src/components/AbaAtributos.tsx'),
+      'utf8'
+    );
+    assert.ok(painelSrc.includes('ModalDetalheCondicao'), 'PainelMesa deve exibir detalhe de regra ao tocar condição');
+    assert.ok(mestreSrc.includes('ModalDetalheCondicao'), 'PainelMestre deve exibir detalhe de regra ao tocar condição');
+    assert.ok(abaAtributosSrc.includes('ModalDetalheCondicao'), 'AbaAtributos deve exibir detalhe de regra ao tocar condição');
+    assert.ok(painelSrc.includes('rolagensNaoLidas'), 'PainelMesa deve exibir badge de rolagens não lidas na aba Log');
+    assert.ok(fichaSrc.includes('fabMesaUnreadBadge') && fichaSrc.includes('desktopMesaUnreadBadge'), 'FichaDetalheScreen deve exibir badge de atividade não lida no FAB mobile e na faixa recolhida desktop');
+    assert.ok(mestreSrc.includes('rolagensNaoLidas'), 'PainelMestre deve exibir badge de atividade não lida');
     assert.ok(painelSrc.includes('Rolagem Secreta (Escudo do Mestre)'), 'PainelMesa deve destacar toggle Escudo do Mestre');
     assert.ok(painelSrc.includes('ModalVisibilidadeFicha'), 'PainelMesa deve incluir controle opt-in de visibilidade da ficha');
     assert.ok(painelSrc.includes('onTrocarFichaNaSessao'), 'PainelMesa deve permitir troca de ficha dentro da sessão');
@@ -294,6 +322,17 @@ describe('Consistência de Layout, Temas e Plataformas (Android / Windows)', () 
     assert.strictEqual(homeSrc.includes("abaAtiva === 'compartilhados'"), false, 'Home não deve mais exibir aba Compartilhados');
     const appSrc = fs.readFileSync(path.resolve(__dirname, '../App.tsx'), 'utf8');
     assert.ok(appSrc.includes('PainelMestreScreen'), 'App.tsx deve integrar PainelMestreScreen');
+    assert.ok(appSrc.includes('MesaJogadorMobileScreen'), 'App.tsx deve integrar MesaJogadorMobileScreen para abrir na Mesa primeiro no mobile');
+    const mesaJogadorSrc = fs.readFileSync(
+      path.resolve(__dirname, '../src/screens/MesaJogadorMobileScreen.tsx'),
+      'utf8'
+    );
+    assert.ok(
+      mesaJogadorSrc.includes("useState<AbaMesaJogadorMobile>('mesa')") &&
+        mesaJogadorSrc.includes('🎲 Mesa') &&
+        mesaJogadorSrc.includes('modoEmbutido={true}'),
+      'MesaJogadorMobileScreen deve abrir primeiro na Mesa com aba Minha Ficha e Colega embutidas'
+    );
     assert.strictEqual(appSrc.includes('observarFichasCompartilhadasComigo'), false, 'App.tsx não deve manter listener global permanente de fichas compartilhadas');
   });
 });

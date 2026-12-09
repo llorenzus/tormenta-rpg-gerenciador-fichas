@@ -356,16 +356,35 @@ export function prepararPayloadResumoMembro(
         : agora;
 
     if (idAjuste) {
+      const tipoAjuste =
+        rawAjuste.tipo === 'pm' ||
+        rawAjuste.tipo === 'pe' ||
+        rawAjuste.tipo === 'recursos' ||
+        rawAjuste.tipo === 'condicoes'
+          ? rawAjuste.tipo
+          : 'pv';
       const ajusteLimpo: Record<string, unknown> = {
         id: idAjuste,
-        tipo: rawAjuste.tipo === 'condicoes' ? 'condicoes' : 'pv',
+        tipo: tipoAjuste,
         criadoEm: criadoEmAjuste,
       };
       if (rawAjuste.deltaPv !== undefined && Number.isFinite(Number(rawAjuste.deltaPv))) {
         ajusteLimpo.deltaPv = Math.trunc(Number(rawAjuste.deltaPv));
       }
+      if (rawAjuste.deltaPm !== undefined && Number.isFinite(Number(rawAjuste.deltaPm))) {
+        ajusteLimpo.deltaPm = Math.trunc(Number(rawAjuste.deltaPm));
+      }
+      if (rawAjuste.deltaPe !== undefined && Number.isFinite(Number(rawAjuste.deltaPe))) {
+        ajusteLimpo.deltaPe = Math.trunc(Number(rawAjuste.deltaPe));
+      }
       if (rawAjuste.pvAtual !== undefined && Number.isFinite(Number(rawAjuste.pvAtual))) {
         ajusteLimpo.pvAtual = Math.trunc(Number(rawAjuste.pvAtual));
+      }
+      if (rawAjuste.pmAtual !== undefined && Number.isFinite(Number(rawAjuste.pmAtual))) {
+        ajusteLimpo.pmAtual = Math.trunc(Number(rawAjuste.pmAtual));
+      }
+      if (rawAjuste.peAtual !== undefined && Number.isFinite(Number(rawAjuste.peAtual))) {
+        ajusteLimpo.peAtual = Math.trunc(Number(rawAjuste.peAtual));
       }
       if (Array.isArray(rawAjuste.condicoes)) {
         const vistos = new Set<string>();
@@ -603,7 +622,8 @@ export async function entrarMesaPorCodigo(
   );
 
   let membro: MembroSessao | undefined;
-  if (fichaSelecionada) {
+  // Apenas jogadores vinculam personagem próprio à mesa; o Mestre não ocupa slot de jogador
+  if (fichaSelecionada && mesa.mestreUid !== uid) {
     const resumoMembro = extrairResumoMembroDaFicha(
       fichaSelecionada,
       uid,
@@ -686,16 +706,32 @@ export async function alterarStatusSessao(
   exigirFirebaseConfigurado();
 
   const agora = Date.now();
-  const payload: Record<string, unknown> = {
+  const payloadBase: Record<string, unknown> = {
     status: statusValido,
     atualizadaEm: agora,
   };
-  if (statusValido === 'ao_vivo') {
-    payload.ultimaSessaoEm = agora;
-  }
+  const payloadCompleto: Record<string, unknown> =
+    statusValido === 'ao_vivo'
+      ? { ...payloadBase, ultimaSessaoEm: agora }
+      : payloadBase;
 
   const sessionRef = doc(db, 'sessions', idSessao);
-  await updateDoc(sessionRef, payload);
+  try {
+    await updateDoc(sessionRef, payloadCompleto);
+  } catch (err: any) {
+    const code = String(err?.code || '').toLowerCase();
+    const msg = String(err?.message || '').toLowerCase();
+    const isPermissionError =
+      code.includes('permission-denied') || msg.includes('insufficient permissions');
+
+    // Fallback de compatibilidade caso firestore.rules em produção ainda não tenha sido
+    // republicado com o campo opcional `ultimaSessaoEm`.
+    if (statusValido === 'ao_vivo' && isPermissionError) {
+      await updateDoc(sessionRef, payloadBase);
+      return;
+    }
+    throw err;
+  }
 }
 
 /**

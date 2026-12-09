@@ -74,6 +74,7 @@ export const BannerSessaoAtivaHome: React.FC<BannerSessaoAtivaHomeProps> = ({
 interface BannerEstadoConexaoSessaoProps {
   mesaAtiva: MesaCampanha | null;
   estadoConexao: EstadoConexaoSessao;
+  ehMestre?: boolean;
   avisoSessao?: string | null;
   onReconectar: () => void;
   onSairDaSessao: () => void;
@@ -88,6 +89,7 @@ interface BannerEstadoConexaoSessaoProps {
 export const BannerEstadoConexaoSessao: React.FC<BannerEstadoConexaoSessaoProps> = ({
   mesaAtiva,
   estadoConexao,
+  ehMestre = false,
   avisoSessao,
   onReconectar,
   onSairDaSessao,
@@ -133,9 +135,13 @@ export const BannerEstadoConexaoSessao: React.FC<BannerEstadoConexaoSessaoProps>
             onPress={onReconectar}
             activeOpacity={0.8}
             accessibilityRole="button"
-            accessibilityLabel="Reconectar à sessão"
+            accessibilityLabel={
+              ehMestre && isEncerradaMestre ? 'Retomar sessão como Mestre' : 'Reconectar à sessão'
+            }
           >
-            <Text style={styles.btnReconectarText}>Reconectar</Text>
+            <Text style={styles.btnReconectarText}>
+              {ehMestre && isEncerradaMestre ? '▶️ Retomar Sessão' : 'Reconectar'}
+            </Text>
           </TouchableOpacity>
 
           <TouchableOpacity

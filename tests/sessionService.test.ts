@@ -193,6 +193,28 @@ describe('sessionService.ts - Sanitização de Payloads para Firestore', () => {
       pvAtual: 15,
       criadoEm: 1700000100000,
     });
+
+    const payloadComAjustePm = prepararPayloadResumoMembro(
+      'uid-jogador-2',
+      {
+        pmAtual: 6,
+        ajusteMestre: {
+          id: 'mestre-pm-124',
+          tipo: 'pm',
+          deltaPm: -4,
+          pmAtual: 6,
+          criadoEm: 1700000100500,
+        },
+      },
+      1700000100500
+    );
+    assert.deepStrictEqual(payloadComAjustePm.ajusteMestre, {
+      id: 'mestre-pm-124',
+      tipo: 'pm',
+      deltaPm: -4,
+      pmAtual: 6,
+      criadoEm: 1700000100500,
+    });
   });
 
   it('prepararPayloadRolagemSessao deve validar limites de dados, truncar textos e eliminar undefined', () => {
@@ -445,5 +467,7 @@ describe('sessionService.ts - Validação de Parâmetros e Garantias Arquitetura
     assert.ok(rulesSource.includes('function isSelfLeavingSession('));
     assert.ok(rulesSource.includes("'codigoConvite'"));
     assert.ok(rulesSource.includes("'ultimaSessaoEm'"));
+    assert.ok(rulesSource.includes("data.ajusteMestre.tipo in ['pv', 'pm', 'pe', 'recursos', 'condicoes']"));
+    assert.ok(rulesSource.includes('memberUid != get(/databases/$(database)/documents/sessions/$(sessionId)).data.mestreUid'));
   });
 });

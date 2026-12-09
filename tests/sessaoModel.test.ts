@@ -11,6 +11,7 @@ import {
 } from '../src/models/ficha';
 import {
   TIMEOUT_PRESENCA_OBSOLETA_MS,
+  contarRolagensNaoLidas,
   ehMembroOnlineEfetivo,
   extrairResumoMembroDaFicha,
   gerarCodigoConvite,
@@ -20,6 +21,7 @@ import {
   normalizarRolagemSessao,
   podeVerFichaDoMembro,
 } from '../src/models/sessao';
+import { buscarRegraCondicao } from '../src/data/regras';
 import { MAX_DADOS_POR_ROLAGEM } from '../src/utils/diceRoller';
 
 function criarFichaExemplo(): FichaPersonagem {
@@ -319,5 +321,87 @@ describe('sessao.ts - Modelos e Normalizadores da Sessão Online', () => {
       visibilidadeFicha: 'grupo' as const,
     };
     assert.strictEqual(podeVerFichaDoMembro(grupo, 'uid-colega-2', 'uid-mestre'), true);
+  });
+
+  it('normalizarMembroSessao deve preservar ajusteMestre para PM e PE', () => {
+    const agora = 1_700_000_000_000;
+    const membroPm = normalizarMembroSessao(
+      {
+        uid: 'u1',
+        ajusteMestre: {
+          id: 'mestre-pm-1',
+          tipo: 'pm',
+          deltaPm: -3,
+          pmAtual: 7,
+          criadoEm: agora,
+        },
+      },
+      'u1'
+    );
+    assert.deepStrictEqual(membroPm.ajusteMestre, {
+      id: 'mestre-pm-1',
+      tipo: 'pm',
+      deltaPm: -3,
+      pmAtual: 7,
+      criadoEm: agora,
+    });
+
+    const membroPe = normalizarMembroSessao(
+      {
+        uid: 'u1',
+        ajusteMestre: {
+          id: 'mestre-pe-1',
+          tipo: 'pe',
+          deltaPe: 1,
+          peAtual: 4,
+          criadoEm: agora,
+        },
+      },
+      'u1'
+    );
+    assert.deepStrictEqual(membroPe.ajusteMestre, {
+      id: 'mestre-pe-1',
+      tipo: 'pe',
+      deltaPe: 1,
+      peAtual: 4,
+      criadoEm: agora,
+    });
+  });
+
+  it('contarRolagensNaoLidas deve ignorar rolagens próprias e anteriores ao marco local', () => {
+    const baseRoll = {
+      autorNome: 'Alguém',
+      personagemNome: 'Herói',
+      origem: 'Teste',
+      formula: '1d20',
+      dados: [{ lados: 20, resultado: 10, sinal: 1 as const }],
+      modificador: 0,
+      total: 10,
+      critico: false,
+      falhaCritica: false,
+      secreta: false,
+    };
+
+    const rolagens = [
+      { ...baseRoll, id: 'r1', autorUid: 'uid-outro', criadoEm: 1000 }, // antiga
+      { ...baseRoll, id: 'r2', autorUid: 'uid-eu', criadoEm: 1500 }, // própria
+      { ...baseRoll, id: 'r3', autorUid: 'uid-outro', criadoEm: 2000 }, // nova de colega
+      { ...baseRoll, id: 'r4', autorUid: 'uid-mestre', criadoEm: 2500 }, // nova do mestre
+    ];
+
+    assert.strictEqual(contarRolagensNaoLidas(rolagens, 1000, 'uid-eu'), 2);
+    assert.strictEqual(contarRolagensNaoLidas(rolagens, 2500, 'uid-eu'), 0);
+    assert.strictEqual(contarRolagensNaoLidas(rolagens, 1000, null), 3);
+  });
+
+  it('buscarRegraCondicao deve localizar regras oficiais ignorando acento/caixa e retornar null para personalizadas', () => {
+    const abalado = buscarRegraCondicao('abalado');
+    assert.ok(abalado && abalado.nome.toLowerCase() === 'abalado' && abalado.descricao.length > 10);
+
+    const caido = buscarRegraCondicao('Caido');
+    assert.ok(caido && caido.descricao.length > 10);
+
+    assert.strictEqual(buscarRegraCondicao('Maldição Inventada da Campanha'), null);
+    assert.strictEqual(buscarRegraCondicao(''), null);
   });
 });

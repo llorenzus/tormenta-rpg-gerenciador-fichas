@@ -106,12 +106,16 @@ interface Props {
   onInspecionarFichaMembro?: (membro: MembroSessao) => void;
   fichasDisponiveis?: FichaPersonagem[];
   onTrocarFichaNaSessao?: (novaFicha: FichaPersonagem) => Promise<void> | void;
+  rolagensNaoLidas?: number;
+  onVisualizarLog?: () => void;
   idsRolagensAnimadasRef?: React.MutableRefObject<Set<string>>;
   onBottomSheetMesaVisivelChange?: (visivel: boolean) => void;
   onChange: (nova: FichaPersonagem) => void;
   onSalvarManual: () => Promise<boolean> | boolean;
   onExportar: () => void;
   onVoltar: () => void;
+  rotuloVoltar?: string;
+  modoEmbutido?: boolean;
 }
 
 const STORAGE_KEY_ORDEM_PREFERIDA = '@trpg_ordem_abas_preferida';
@@ -145,12 +149,16 @@ export const FichaDetalheScreen: React.FC<Props> = ({
   onInspecionarFichaMembro,
   fichasDisponiveis = [],
   onTrocarFichaNaSessao,
+  rolagensNaoLidas = 0,
+  onVisualizarLog,
   idsRolagensAnimadasRef,
   onBottomSheetMesaVisivelChange,
   onChange,
   onSalvarManual,
   onExportar,
   onVoltar,
+  rotuloVoltar = '← Fichas',
+  modoEmbutido = false,
 }) => {
   const { width } = useWindowDimensions();
   const isDesktop = width >= 850;
@@ -473,6 +481,10 @@ export const FichaDetalheScreen: React.FC<Props> = ({
     .join(' • ');
 
   // Renderizador centralizado do conteúdo de qualquer aba por chave
+  // Em modo somente leitura (inspeção de ficha de outro jogador pelo Mestre ou colegas),
+  // bloqueia rolagens 1-toque para impedir rolar dados em nome de outro jogador.
+  const onRolarRapidoEfetivo = isReadOnly ? undefined : onRolarRapido;
+
   const renderConteudoAba = (chave: AbaKey) => {
     let conteudo = null;
     switch (chave) {
@@ -484,7 +496,7 @@ export const FichaDetalheScreen: React.FC<Props> = ({
           <AbaAtributos
             ficha={ficha}
             onChange={handleSafeChange}
-            onRolarRapido={onRolarRapido}
+            onRolarRapido={onRolarRapidoEfetivo}
           />
         );
         break;
@@ -493,7 +505,7 @@ export const FichaDetalheScreen: React.FC<Props> = ({
           <AbaPericias
             ficha={ficha}
             onChange={handleSafeChange}
-            onRolarRapido={onRolarRapido}
+            onRolarRapido={onRolarRapidoEfetivo}
           />
         );
         break;
@@ -517,7 +529,7 @@ export const FichaDetalheScreen: React.FC<Props> = ({
           <AbaEquipamentos
             ficha={ficha}
             onChange={handleSafeChange}
-            onRolarRapido={onRolarRapido}
+            onRolarRapido={onRolarRapidoEfetivo}
           />
         );
         break;
@@ -537,7 +549,7 @@ export const FichaDetalheScreen: React.FC<Props> = ({
             <Text style={styles.bannerReadOnlyAbaText}>
               Ficha em modo somente leitura (Dono:{' '}
               <Text style={styles.bannerReadOnlyAbaBold}>{ficha.donoNome || 'Outro Jogador'}</Text>
-              ). Edição desabilitada.
+              ). Edição e rolagens diretas desabilitadas.
             </Text>
           </View>
         )}
@@ -706,128 +718,181 @@ export const FichaDetalheScreen: React.FC<Props> = ({
       style={styles.container}
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
-      {/* Top Bar Responsiva */}
-      <View style={[styles.topBar, isDesktop ? styles.topBarDesktop : styles.topBarMobile]}>
-        <View style={[styles.topBarContent, isDesktop && styles.desktopMaxWidth]}>
-          <TouchableOpacity style={styles.backBtn} onPress={onVoltar} activeOpacity={0.8}>
-            <Text style={styles.backBtnText}>← Fichas</Text>
-          </TouchableOpacity>
-
-          <View style={styles.titleCol}>
-            <View style={styles.titleWithBadgeRow}>
-              <Text style={styles.titleText} numberOfLines={1} ellipsizeMode="tail">
-                {ficha.nomePersonagem?.trim() || 'Ficha de Personagem'}
-              </Text>
-              {isReadOnly && (
-                <View style={styles.badgeReadOnlyHeader}>
-                  <Text style={styles.badgeReadOnlyHeaderText} numberOfLines={1}>
-                    👁️ Somente Leitura (Dono: {ficha.donoNome || 'Outro Jogador'})
-                  </Text>
-                </View>
-              )}
-            </View>
-            <Text style={styles.subtitleText} numberOfLines={1} ellipsizeMode="tail">
-              {isDesktop
-                ? subtituloDesktop || 'Tormenta RPG'
-                : `${pvTexto} • PM ${ficha.pmAtual}/${ficha.pmTotal} • CA ${caTotal}`}
+      {/* Top Bar Responsiva (ou barra compacta quando embutida dentro da aba da Mesa no mobile) */}
+      {modoEmbutido ? (
+        <View style={styles.embutidoInfoBar}>
+          <View style={styles.embutidoInfoTextCol}>
+            <Text style={styles.embutidoInfoTitle} numberOfLines={1}>
+              {isReadOnly ? '👁️' : '🛡️'} {ficha.nomePersonagem?.trim() || 'Ficha de Personagem'}
+            </Text>
+            <Text style={styles.embutidoInfoSub} numberOfLines={1}>
+              {pvTexto} • PM {ficha.pmAtual}/{ficha.pmTotal} • CA {caTotal}
             </Text>
           </View>
-
-          {isDesktop ? (
-            <View style={styles.topRightActions}>
-              {/* Botão discreto no cabeçalho para conectar ou ver/alternar status da mesa */}
-              {(sessaoOnlineAtiva || (usuarioAtual && onAbrirMesas)) && (
+          <View style={styles.embutidoInfoActions}>
+            {!isReadOnly ? (
+              <>
                 <TouchableOpacity
-                  style={[
-                    styles.mesaHeaderBtn,
-                    sessaoOnlineAtiva &&
-                      (estadoConexaoSessao === 'conectado'
-                        ? styles.mesaHeaderBtnConectada
-                        : styles.mesaHeaderBtnPausada),
-                  ]}
+                  style={styles.embutidoBtnSave}
+                  onPress={handleSalvarClick}
+                  activeOpacity={0.8}
+                >
+                  <Text style={styles.embutidoBtnSaveText}>Salvar</Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  style={styles.embutidoBtnMenu}
+                  onPress={() => setMenuMobileFichaAberto(true)}
+                  activeOpacity={0.8}
+                  accessibilityRole="button"
+                  accessibilityLabel="Abrir menu da ficha"
+                >
+                  <Text style={styles.embutidoBtnMenuText}>☰</Text>
+                </TouchableOpacity>
+              </>
+            ) : (
+              <>
+                <TouchableOpacity
+                  style={styles.embutidoBtnExport}
+                  onPress={onExportar}
+                  activeOpacity={0.8}
+                >
+                  <Text style={styles.embutidoBtnExportText}>Exportar</Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  style={styles.embutidoBtnClose}
+                  onPress={onVoltar}
+                  activeOpacity={0.8}
+                  accessibilityLabel="Fechar ficha inspecionada"
+                >
+                  <Text style={styles.embutidoBtnCloseText}>✕</Text>
+                </TouchableOpacity>
+              </>
+            )}
+          </View>
+        </View>
+      ) : (
+        <View style={[styles.topBar, isDesktop ? styles.topBarDesktop : styles.topBarMobile]}>
+          <View style={[styles.topBarContent, isDesktop && styles.desktopMaxWidth]}>
+            <TouchableOpacity style={styles.backBtn} onPress={onVoltar} activeOpacity={0.8}>
+              <Text style={styles.backBtnText}>{rotuloVoltar}</Text>
+            </TouchableOpacity>
+
+            <View style={styles.titleCol}>
+              <View style={styles.titleWithBadgeRow}>
+                <Text style={styles.titleText} numberOfLines={1} ellipsizeMode="tail">
+                  {ficha.nomePersonagem?.trim() || 'Ficha de Personagem'}
+                </Text>
+                {isReadOnly && (
+                  <View style={styles.badgeReadOnlyHeader}>
+                    <Text style={styles.badgeReadOnlyHeaderText} numberOfLines={1}>
+                      👁️ Somente Leitura (Dono: {ficha.donoNome || 'Outro Jogador'})
+                    </Text>
+                  </View>
+                )}
+              </View>
+              <Text style={styles.subtitleText} numberOfLines={1} ellipsizeMode="tail">
+                {isDesktop
+                  ? subtituloDesktop || 'Tormenta RPG'
+                  : `${pvTexto} • PM ${ficha.pmAtual}/${ficha.pmTotal} • CA ${caTotal}`}
+              </Text>
+            </View>
+
+            {isDesktop ? (
+              <View style={styles.topRightActions}>
+                {/* Botão discreto no cabeçalho para conectar ou ver/alternar status da mesa */}
+                {(sessaoOnlineAtiva || (usuarioAtual && onAbrirMesas)) && (
+                  <TouchableOpacity
+                    style={[
+                      styles.mesaHeaderBtn,
+                      sessaoOnlineAtiva &&
+                        (estadoConexaoSessao === 'conectado'
+                          ? styles.mesaHeaderBtnConectada
+                          : styles.mesaHeaderBtnPausada),
+                    ]}
+                    onPress={() => {
+                      if (sessaoOnlineAtiva) {
+                        onRegistrarAtividadeSessao?.();
+                        setPainelMesaRecolhidoDesktop((prev) => !prev);
+                      } else {
+                        onAbrirMesas?.();
+                      }
+                    }}
+                    activeOpacity={0.8}
+                    accessibilityLabel={
+                      sessaoOnlineAtiva
+                        ? 'Abrir ou recolher painel da mesa online'
+                        : 'Conectar a uma mesa online'
+                    }
+                  >
+                    <Text style={styles.mesaHeaderBtnText}>
+                      {sessaoOnlineAtiva
+                        ? estadoConexaoSessao === 'conectado'
+                          ? '🟢 Mesa'
+                          : '⏸️ Mesa'
+                        : '🎲 Mesa'}
+                    </Text>
+                  </TouchableOpacity>
+                )}
+
+                <TouchableOpacity
+                  style={styles.compendioTopBtn}
                   onPress={() => {
-                    if (sessaoOnlineAtiva) {
-                      onRegistrarAtividadeSessao?.();
-                      setPainelMesaRecolhidoDesktop((prev) => !prev);
+                    if (Platform.OS === 'web') {
+                      abrirCompendioEmJanelaSeparada();
                     } else {
-                      onAbrirMesas?.();
+                      setCompendioGeralAberto(true);
                     }
                   }}
                   activeOpacity={0.8}
-                  accessibilityLabel={
-                    sessaoOnlineAtiva
-                      ? 'Abrir ou recolher painel da mesa online'
-                      : 'Conectar a uma mesa online'
-                  }
                 >
-                  <Text style={styles.mesaHeaderBtnText}>
-                    {sessaoOnlineAtiva
-                      ? estadoConexaoSessao === 'conectado'
-                        ? '🟢 Mesa'
-                        : '⏸️ Mesa'
-                      : '🎲 Mesa'}
+                  <Text style={styles.compendioTopBtnText}>📖 Compêndio</Text>
+                </TouchableOpacity>
+
+                {/* Botão para Ativar/Desativar Split View no Desktop */}
+                <TouchableOpacity
+                  style={[styles.splitBtn, splitAtivo && styles.splitBtnActive]}
+                  onPress={handleToggleSplit}
+                  activeOpacity={0.8}
+                >
+                  <Text style={[styles.splitBtnText, splitAtivo && styles.splitBtnTextActive]}>
+                    {splitAtivo ? '✕ Fechar Divisão' : '◫ Dividir Tela'}
                   </Text>
                 </TouchableOpacity>
-              )}
 
-              <TouchableOpacity
-                style={styles.compendioTopBtn}
-                onPress={() => {
-                  if (Platform.OS === 'web') {
-                    abrirCompendioEmJanelaSeparada();
-                  } else {
-                    setCompendioGeralAberto(true);
-                  }
-                }}
-                activeOpacity={0.8}
-              >
-                <Text style={styles.compendioTopBtnText}>📖 Compêndio</Text>
-              </TouchableOpacity>
-
-              {/* Botão para Ativar/Desativar Split View no Desktop */}
-              <TouchableOpacity
-                style={[styles.splitBtn, splitAtivo && styles.splitBtnActive]}
-                onPress={handleToggleSplit}
-                activeOpacity={0.8}
-              >
-                <Text style={[styles.splitBtnText, splitAtivo && styles.splitBtnTextActive]}>
-                  {splitAtivo ? '✕ Fechar Divisão' : '◫ Dividir Tela'}
-                </Text>
-              </TouchableOpacity>
-
-              <TouchableOpacity style={styles.exportBtn} onPress={onExportar} activeOpacity={0.8}>
-                <Text style={styles.exportBtnText}>Exportar</Text>
-              </TouchableOpacity>
-
-              {!isReadOnly && (
-                <TouchableOpacity style={styles.saveBtn} onPress={handleSalvarClick} activeOpacity={0.8}>
-                  <Text style={styles.saveBtnText}>Salvar</Text>
+                <TouchableOpacity style={styles.exportBtn} onPress={onExportar} activeOpacity={0.8}>
+                  <Text style={styles.exportBtnText}>Exportar</Text>
                 </TouchableOpacity>
-              )}
-            </View>
-          ) : (
-            <View style={styles.topRightActions}>
-              {!isReadOnly && (
-                <TouchableOpacity style={styles.saveBtn} onPress={handleSalvarClick} activeOpacity={0.8}>
-                  <Text style={styles.saveBtnText}>Salvar</Text>
-                </TouchableOpacity>
-              )}
-              <TouchableOpacity
-                style={styles.btnMenuHamburgerFicha}
-                onPress={() => setMenuMobileFichaAberto(true)}
-                activeOpacity={0.8}
-                accessibilityRole="button"
-                accessibilityLabel="Abrir menu da ficha"
-              >
-                <Text style={styles.btnMenuHamburgerFichaText}>☰</Text>
-                {sessaoOnlineAtiva && estadoConexaoSessao === 'conectado' && (
-                  <View style={styles.hamburgerDotOnline} />
+
+                {!isReadOnly && (
+                  <TouchableOpacity style={styles.saveBtn} onPress={handleSalvarClick} activeOpacity={0.8}>
+                    <Text style={styles.saveBtnText}>Salvar</Text>
+                  </TouchableOpacity>
                 )}
-              </TouchableOpacity>
-            </View>
-          )}
+              </View>
+            ) : (
+              <View style={styles.topRightActions}>
+                {!isReadOnly && (
+                  <TouchableOpacity style={styles.saveBtn} onPress={handleSalvarClick} activeOpacity={0.8}>
+                    <Text style={styles.saveBtnText}>Salvar</Text>
+                  </TouchableOpacity>
+                )}
+                <TouchableOpacity
+                  style={styles.btnMenuHamburgerFicha}
+                  onPress={() => setMenuMobileFichaAberto(true)}
+                  activeOpacity={0.8}
+                  accessibilityRole="button"
+                  accessibilityLabel="Abrir menu da ficha"
+                >
+                  <Text style={styles.btnMenuHamburgerFichaText}>☰</Text>
+                  {sessaoOnlineAtiva && estadoConexaoSessao === 'conectado' && (
+                    <View style={styles.hamburgerDotOnline} />
+                  )}
+                </TouchableOpacity>
+              </View>
+            )}
+          </View>
         </View>
-      </View>
+      )}
 
       {/* Corpo da Ficha: Mobile (1 Coluna) vs Desktop (Split View Redimensionável ou 1 Coluna) */}
       {!isDesktop ? (
@@ -835,8 +900,8 @@ export const FichaDetalheScreen: React.FC<Props> = ({
         <View style={styles.mobileBody}>
           {renderTabBar(abaMobile, setAbaMobile)}
 
-          {/* Faixa fina recolhível (~32px) com PV dos colegas — visível SOMENTE em sessão ativa */}
-          {sessaoOnlineAtiva && (
+          {/* Faixa fina recolhível (~32px) com PV dos colegas — visível SOMENTE em sessão ativa fora do modo embutido */}
+          {sessaoOnlineAtiva && !modoEmbutido && (
             <View style={styles.mobileGrupoStripWrap}>
               {faixaGrupoRecolhidaMobile ? (
                 <TouchableOpacity
@@ -925,20 +990,31 @@ export const FichaDetalheScreen: React.FC<Props> = ({
             {renderConteudoAba(abaMobile)}
           </View>
 
-          {/* Botão flutuante discreto 🎲 no canto inferior direito — SOMENTE em sessão ativa */}
-          {sessaoOnlineAtiva && (
+          {/* Botão flutuante discreto 🎲 no canto inferior direito — SOMENTE em sessão ativa fora do modo embutido */}
+          {sessaoOnlineAtiva && !modoEmbutido && (
             <TouchableOpacity
               style={styles.fabMesaMobile}
               onPress={() => {
                 onRegistrarAtividadeSessao?.();
-                setAbaBottomSheetMesa('rolar');
+                setAbaBottomSheetMesa(rolagensNaoLidas > 0 ? 'log' : 'rolar');
                 setBottomSheetMesaAberto(true);
               }}
               activeOpacity={0.85}
               accessibilityRole="button"
-              accessibilityLabel="Abrir painel da mesa online"
+              accessibilityLabel={
+                rolagensNaoLidas > 0
+                  ? `Abrir painel da mesa online (${rolagensNaoLidas} novas rolagens)`
+                  : 'Abrir painel da mesa online'
+              }
             >
               <Text style={styles.fabMesaMobileIcon}>🎲</Text>
+              {!bottomSheetMesaAberto && rolagensNaoLidas > 0 && (
+                <View style={styles.fabMesaUnreadBadge}>
+                  <Text style={styles.fabMesaUnreadBadgeText}>
+                    {rolagensNaoLidas > 9 ? '9+' : rolagensNaoLidas}
+                  </Text>
+                </View>
+              )}
             </TouchableOpacity>
           )}
         </View>
@@ -1024,11 +1100,22 @@ export const FichaDetalheScreen: React.FC<Props> = ({
                   setPainelMesaRecolhidoDesktop(false);
                 }}
                 activeOpacity={0.85}
-                accessibilityLabel="Expandir painel da mesa online"
+                accessibilityLabel={
+                  rolagensNaoLidas > 0
+                    ? `Expandir painel da mesa online (${rolagensNaoLidas} novas rolagens)`
+                    : 'Expandir painel da mesa online'
+                }
               >
                 <Text style={styles.desktopMesaExpandIcon}>«</Text>
                 <Text style={styles.desktopMesaExpandDice}>🎲</Text>
                 <Text style={styles.desktopMesaExpandLabel}>Mesa</Text>
+                {rolagensNaoLidas > 0 && (
+                  <View style={styles.desktopMesaUnreadBadge}>
+                    <Text style={styles.desktopMesaUnreadBadgeText}>
+                      {rolagensNaoLidas > 9 ? '9+' : rolagensNaoLidas}
+                    </Text>
+                  </View>
+                )}
               </TouchableOpacity>
             ) : (
               <View style={styles.desktopMesaSidebar}>
@@ -1038,6 +1125,8 @@ export const FichaDetalheScreen: React.FC<Props> = ({
                   estadoConexao={estadoConexaoSessao}
                   membrosAoVivo={membrosAoVivo}
                   rolagensAoVivo={rolagensAoVivo}
+                  rolagensNaoLidas={rolagensNaoLidas}
+                  onVisualizarLog={onVisualizarLog}
                   usuarioAtual={usuarioAtual}
                   fichaAtual={ficha}
                   preferenciaAnimacao={preferenciaAnimacao}
@@ -1074,7 +1163,7 @@ export const FichaDetalheScreen: React.FC<Props> = ({
       )}
 
       {/* Bottom Sheet Mobile (~60% altura) preservando a aba e posição de scroll da ficha por trás */}
-      {!isDesktop && sessaoOnlineAtiva && mesaAtiva && onEnviarRolagemSessao && (
+      {!isDesktop && !modoEmbutido && sessaoOnlineAtiva && mesaAtiva && onEnviarRolagemSessao && (
         <Modal
           visible={bottomSheetMesaAberto}
           transparent
@@ -1096,6 +1185,8 @@ export const FichaDetalheScreen: React.FC<Props> = ({
                 estadoConexao={estadoConexaoSessao}
                 membrosAoVivo={membrosAoVivo}
                 rolagensAoVivo={rolagensAoVivo}
+                rolagensNaoLidas={rolagensNaoLidas}
+                onVisualizarLog={onVisualizarLog}
                 usuarioAtual={usuarioAtual}
                 fichaAtual={ficha}
                 abaInicial={abaBottomSheetMesa}
@@ -1724,6 +1815,23 @@ const styles = StyleSheet.create({
     fontSize: 10,
     fontWeight: 'bold',
   },
+  desktopMesaUnreadBadge: {
+    marginTop: 4,
+    minWidth: 20,
+    height: 20,
+    borderRadius: 10,
+    paddingHorizontal: 5,
+    backgroundColor: COLORS.danger,
+    borderWidth: 1,
+    borderColor: COLORS.gold,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  desktopMesaUnreadBadgeText: {
+    color: COLORS.white,
+    fontSize: 10,
+    fontWeight: 'bold',
+  },
   mobileGrupoStripWrap: {
     backgroundColor: COLORS.surfaceVariant,
     borderBottomWidth: 1,
@@ -1818,6 +1926,25 @@ const styles = StyleSheet.create({
   },
   fabMesaMobileIcon: {
     fontSize: 22,
+  },
+  fabMesaUnreadBadge: {
+    position: 'absolute',
+    top: -4,
+    right: -4,
+    minWidth: 20,
+    height: 20,
+    borderRadius: 10,
+    paddingHorizontal: 5,
+    backgroundColor: COLORS.danger,
+    borderWidth: 1.5,
+    borderColor: COLORS.white,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  fabMesaUnreadBadgeText: {
+    color: COLORS.white,
+    fontSize: 10,
+    fontWeight: 'bold',
   },
   bottomSheetOverlay: {
     flex: 1,
@@ -1947,5 +2074,88 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '700',
     color: COLORS.primary,
+  },
+  embutidoInfoBar: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 8,
+    backgroundColor: COLORS.surfaceVariant,
+    borderBottomWidth: 1,
+    borderBottomColor: COLORS.border,
+    paddingHorizontal: 12,
+    paddingVertical: 7,
+  },
+  embutidoInfoTextCol: {
+    flex: 1,
+    minWidth: 0,
+  },
+  embutidoInfoTitle: {
+    fontSize: 13.5,
+    fontWeight: 'bold',
+    color: COLORS.primaryDark,
+  },
+  embutidoInfoSub: {
+    fontSize: 11.5,
+    color: COLORS.textSecondary,
+    marginTop: 1,
+  },
+  embutidoInfoActions: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+  },
+  embutidoBtnExport: {
+    backgroundColor: COLORS.surface,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    borderRadius: 6,
+    paddingHorizontal: 9,
+    paddingVertical: 5,
+  },
+  embutidoBtnExportText: {
+    fontSize: 11.5,
+    fontWeight: '700',
+    color: COLORS.primary,
+  },
+  embutidoBtnSave: {
+    backgroundColor: COLORS.gold,
+    borderRadius: 6,
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+  },
+  embutidoBtnSaveText: {
+    fontSize: 11.5,
+    fontWeight: 'bold',
+    color: '#1F1A17',
+  },
+  embutidoBtnMenu: {
+    width: 30,
+    height: 28,
+    borderRadius: 6,
+    backgroundColor: COLORS.primary,
+    borderWidth: 1,
+    borderColor: COLORS.gold,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  embutidoBtnMenuText: {
+    color: COLORS.white,
+    fontSize: 15,
+    fontWeight: 'bold',
+    lineHeight: 17,
+  },
+  embutidoBtnClose: {
+    width: 28,
+    height: 28,
+    borderRadius: 6,
+    backgroundColor: COLORS.primary,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  embutidoBtnCloseText: {
+    color: COLORS.white,
+    fontSize: 13,
+    fontWeight: 'bold',
   },
 });

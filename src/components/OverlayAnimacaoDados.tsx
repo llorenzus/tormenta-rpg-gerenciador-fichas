@@ -550,7 +550,9 @@ export const OverlayAnimacaoDados: React.FC<OverlayAnimacaoDadosProps> = ({
               <Text style={styles.personagemNome} numberOfLines={1}>
                 🎲{' '}
                 {mestreUid && rolagemAtual.autorUid === mestreUid
-                  ? 'Mestre'
+                  ? rolagemAtual.personagemNome && rolagemAtual.personagemNome !== 'Mestre'
+                    ? rolagemAtual.personagemNome
+                    : 'Mestre'
                   : rolagemAtual.personagemNome || rolagemAtual.autorNome}
               </Text>
               <Text style={styles.origemTexto} numberOfLines={1}>
