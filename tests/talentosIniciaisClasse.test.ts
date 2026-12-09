@@ -37,6 +37,18 @@ describe('talentosIniciaisClasse - Sincronização Automática da 1ª Classe', (
       'Vontade de Ferro',
     ]);
 
+    const xama = getClassePorNome('Xamã')!;
+    assert.ok(xama, 'Classe Xamã deve ser encontrada por nome');
+    assert.deepStrictEqual(extrairNomesTalentosIniciaisDaClasse(xama), [
+      'Usar Armaduras Leves',
+      'Usar Armaduras Médias',
+      'Usar Armas Simples',
+      'Usar Escudos',
+      'Fortitude Maior',
+      'Vontade de Ferro',
+      'Senso da Natureza',
+    ]);
+
     // Guerreiro Escolástico: "Não recebe Usar Armaduras (pesadas)"
     const talentosEsc = extrairNomesTalentosIniciaisDaClasse(guerreiroEscolastico);
     assert.strictEqual(talentosEsc.includes('Usar Armaduras Leves'), true);
@@ -153,8 +165,8 @@ describe('talentosIniciaisClasse - Sincronização Automática da 1ª Classe', (
   });
 });
 
-describe('Ajustes de UX e Layout (Menu Hambúrguer, Borda Branca, Mestre, PE e Compêndio)', () => {
-  it('deve validar menu hambúrguer mobile, borda branca nas abas da Home, título Mestre, remoção de PE e filtros com wrap', () => {
+describe('Ajustes de UX e Layout (Menu Hambúrguer, Abas Nítidas, Mestre, PE e Compêndio)', () => {
+  it('deve validar menu hambúrguer mobile, abas da Home sem texto borrado, título Mestre, remoção de PE e filtros com wrap', () => {
     const homeSrc = fs.readFileSync(
       path.resolve(__dirname, '../src/screens/ListaFichasScreen.tsx'),
       'utf8'
@@ -177,7 +189,15 @@ describe('Ajustes de UX e Layout (Menu Hambúrguer, Borda Branca, Mestre, PE e C
     );
 
     assert.ok(homeSrc.includes('btnMenuHamburger'), 'ListaFichasScreen deve ter menu hambúrguer no mobile');
-    assert.ok(homeSrc.includes("textShadowColor: '#FFFFFF'"), 'Abas iniciais da Home devem ter borda branca nas letras');
+    assert.strictEqual(
+      homeSrc.includes("textShadowColor: '#FFFFFF'"),
+      false,
+      'Abas iniciais da Home não devem usar sombra branca desfocada no texto'
+    );
+    assert.ok(
+      homeSrc.includes("color: '#FFEAA7'"),
+      'Aba ativa da Home deve usar alto contraste nítido no texto'
+    );
     assert.ok(fichaSrc.includes('btnMenuHamburgerFicha'), 'FichaDetalheScreen deve ter menu hambúrguer no mobile');
     assert.ok(painelSrc.includes("item.autorUid === mesaAtiva.mestreUid"), 'Log de rolagens deve exibir Mestre quando autor for o Mestre');
     assert.strictEqual(
@@ -186,5 +206,16 @@ describe('Ajustes de UX e Layout (Menu Hambúrguer, Borda Branca, Mestre, PE e C
       'AbaHabilidadesClasse não deve mais exibir Pontos de Energia (PE)'
     );
     assert.ok(compendioSrc.includes('styles.chipsWrap'), 'CompendioModal deve usar chipsWrap com flexWrap para não cortar filtros');
+    assert.strictEqual(
+      compendioSrc.includes('Todos os Níveis'),
+      false,
+      'CompendioModal não deve exibir o filtro Todos os Níveis em Magias'
+    );
+    assert.ok(
+      compendioSrc.includes('CATEGORIAS_TALENTO_COMPENDIO') &&
+        compendioSrc.includes('TIPOS_EQUIPAMENTO_COMPENDIO') &&
+        compendioSrc.includes('TIPOS_REGRA_COMPENDIO'),
+      'CompendioModal deve obrigar filtros específicos em Talentos, Equipamentos e Regras'
+    );
   });
 });

@@ -709,6 +709,12 @@ export function calcularPmInicialTexto(
     return Math.max(0, base + mod);
   }
 
+  // Valor numérico fixo sem modificador de atributo (ex: "4" de Magia da Alma)
+  const fixoMatch = pmInicial.trim().match(/^(\d+)$/);
+  if (fixoMatch) {
+    return Math.max(0, parseInt(fixoMatch[1], 10));
+  }
+
   return 0;
 }
 

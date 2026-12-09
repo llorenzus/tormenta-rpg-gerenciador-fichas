@@ -1769,24 +1769,22 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     borderBottomWidth: 3,
     borderBottomColor: 'transparent',
+    borderTopLeftRadius: 8,
+    borderTopRightRadius: 8,
   },
   mainTabBtnActive: {
     borderBottomColor: COLORS.gold,
+    backgroundColor: 'rgba(255, 255, 255, 0.1)',
   },
   mainTabText: {
     fontSize: 14,
-    fontWeight: '700',
-    color: '#F5E6D3',
-    textShadowColor: '#FFFFFF',
-    textShadowOffset: { width: 0, height: 0 },
-    textShadowRadius: 2,
+    fontWeight: '600',
+    color: '#F5EFE6',
+    letterSpacing: 0.2,
   },
   mainTabTextActive: {
-    color: COLORS.gold,
-    fontWeight: 'bold',
-    textShadowColor: '#FFFFFF',
-    textShadowOffset: { width: 0, height: 0 },
-    textShadowRadius: 2.5,
+    color: '#FFEAA7',
+    fontWeight: '700',
   },
   // Estilos de ficha compartilhada e badges
   fichaCardShared: {

@@ -1,0 +1,169 @@
+[
+  {
+    "id": "itens_monstruosos_regras_gerais",
+    "nome": "Itens Monstruosos (Regras Gerais)",
+    "tipo": "Itens Monstruosos",
+    "subtipo": "Regra Geral",
+    "descricao": "Receitas consagradas de armeiros, druidas e xamãs de Arton que transformam escamas, carapaças, peles, tendões, chifres, cascos e ossos de criaturas mortas em versões extremamente eficazes de itens normais.",
+    "detalhes": "• Conservação: Itens monstruosos só podem ser feitos com as carcaças das criaturas em bom estado de conservação.\n• Matéria-Prima e Preço: Cada receita especifica os materiais exigidos da criatura e o preço final (ou acréscimo sobre o item base).",
+    "livroFonte": "Manual do Combate"
+  },
+  {
+    "id": "item_monstruoso_arma_dente_dragao",
+    "nome": "Arma de Dente de Dragão",
+    "tipo": "Itens Monstruosos",
+    "subtipo": "Arma Monstruosa",
+    "preco": "Arma + 10.000 TO",
+    "descricao": "Esculpida como peça única a partir de um dente de dragão, resultando em uma arma sem emendas, muito dura, leve e afiada.",
+    "detalhes": "• Tamanho da Arma (para criatura Média): Dente de dragão Médio gera arma leve; Grande gera arma de uma mão; Enorme gera arma de duas mãos (em geral um dragão tem apenas 2 dentes adequados).\n• Efeito: Concede +2 em jogadas de ataque e dano, e causa +3 pontos de dano de energia do mesmo tipo do dragão.\n• Material: Um dente de dragão e kit de artesão encantado (custo de 500 TO).\n• Preço: Preço da arma + 10.000 TO.",
+    "livroFonte": "Manual do Combate"
+  },
+  {
+    "id": "item_monstruoso_armaduras_tamanhos",
+    "nome": "Armaduras Monstruosas (Regras e Tamanhos)",
+    "tipo": "Itens Monstruosos",
+    "subtipo": "Armadura Monstruosa",
+    "descricao": "Carcaças de monstros podem ser usadas para fabricar couro batido, gibão de peles, couraça e cota de talas, mantendo CA, Destreza máxima e penalidade normais, mas com efeitos adicionais.",
+    "detalhes": "• Tabela por Tamanho do Monstro (Couro batido | Gibão/Couraça | Cota de talas):\n  - Monstro Médio: Pequena | Mínima | —\n  - Monstro Grande: Média | Pequena | Mínima\n  - Monstro Enorme: Grande | Média | Pequena\n  - Monstro Descomunal: Enorme | Grande | Média\n  - Monstro Colossal: Descomunal | Enorme | Grande\n• Múltiplas Carcaças: Cada monstro adicional aumenta em 1 a categoria de tamanho máxima fornecida (ex.: dois monstros Grandes geram uma couraça para criatura Média). O inverso também vale (um monstro Grande gera duas couraças para criaturas Mínimas).",
+    "livroFonte": "Manual do Combate"
+  },
+  {
+    "id": "item_monstruoso_armaduras_carcacas",
+    "nome": "Armaduras Monstruosas (Efeitos por Carcaça)",
+    "tipo": "Itens Monstruosos",
+    "subtipo": "Tabela de Carcaças",
+    "descricao": "Efeitos adicionais e acréscimos de preço conforme o monstro cuja carcaça é usada na confecção da armadura monstruosa.",
+    "detalhes": "• Basilisco (+200 TO): +5 em testes de Atletismo para nadar.\n• Cão do inferno (+500 TO): Resistência a fogo 5.\n• Couatl (+1.000 TO): Resistência a magia +2.\n• Dragões (+1.000 TO): Resistência a energia 5 por categoria* (correspondente ao tipo do dragão).\n• Gárgula (+2.000 TO): Redução de dano 2.\n• Kraken (+1.500 TO): +1 em Constituição por categoria*.\n• Mantícora (+800 TO): +1 nas jogadas de dano corpo-a-corpo.\n• Medusa (+750 TO): Imunidade a petrificação.\n• Quimera (+1.000 TO): +1 em testes de resistência.\n• Urso-coruja (+1.500 TO): +1 em Força por categoria*.\n• Verme púrpura (+1.000 TO): +1 em CA.\n• Warg (+200 TO): +2 em testes de Intimidação (apenas couro batido).\n• Wyvern (+750 TO): Imunidade a venenos.\n*Armaduras leves contam como categoria 1, médias como categoria 2 e pesadas como categoria 3.",
+    "livroFonte": "Manual do Combate"
+  },
+  {
+    "id": "item_monstruoso_armadura_draconica",
+    "nome": "Armadura Completa Dracônica",
+    "tipo": "Itens Monstruosos",
+    "subtipo": "Armadura Monstruosa Especial",
+    "preco": "Sem preço (rumores > 100.000 TO)",
+    "descricao": "A única exceção de armadura mais pesada que cota de talas feita a partir de monstros: confeccionada com as escamas e o couro endurecido de um dragão Colossal.",
+    "detalhes": "• Estatísticas: CA +11, bônus máximo de Destreza +4 e penalidade de armadura -2.\n• Poderes: Resistência a energia 20 contra o tipo de energia do dragão e +2 em Carisma.\n• Aprimoramentos: Ainda pode receber aprimoramentos mundanos (obra-prima, sob medida, etc.).\n• Material: Exige um único dragão Colossal para uma criatura Média (não é possível misturar escamas de mais de um dragão, pois a energia arcana interfere e anula os poderes).\n• Valor: Assim como uma obra de arte única, não tem preço de mercado fixo (rumores citam leilões em Vectora acima de 100.000 TO).",
+    "livroFonte": "Manual do Combate"
+  },
+  {
+    "id": "item_monstruoso_capa_manticora",
+    "nome": "Capa de Mantícora",
+    "tipo": "Itens Monstruosos",
+    "subtipo": "Acessório Monstruoso",
+    "preco": "1.200 TO",
+    "descricao": "Capa negra feita com as asas de morcego de uma mantícora (para usuário de tamanho Médio ou Pequeno).",
+    "detalhes": "• Efeito: Concede +1 em CA e +2 em testes de Furtividade.\n• Material: Duas asas de mantícora.\n• Preço: 1.200 TO.",
+    "livroFonte": "Manual do Combate"
+  },
+  {
+    "id": "item_monstruoso_capa_tigre_hyninn",
+    "nome": "Capa de Tigre-de-Hyninn",
+    "tipo": "Itens Monstruosos",
+    "subtipo": "Acessório Monstruoso",
+    "preco": "18.000 TO",
+    "descricao": "Capa de aparência inquietante e cor indefinida feita com o couro de um tigre-de-Hyninn.",
+    "detalhes": "• Efeito: O usuário pode gastar uma ação de movimento por rodada para receber camuflagem (20% de chance de erro em ataques).\n• Material: Couro de um tigre-de-Hyninn.\n• Preço: 18.000 TO.",
+    "livroFonte": "Manual do Combate"
+  },
+  {
+    "id": "item_monstruoso_chicote_ferrugem",
+    "nome": "Chicote de Monstro da Ferrugem",
+    "tipo": "Itens Monstruosos",
+    "subtipo": "Arma Monstruosa",
+    "preco": "20.000 TO",
+    "descricao": "Arma exótica feita a partir da antena de um monstro da ferrugem, com as mesmas propriedades de um chicote comum.",
+    "detalhes": "• Efeito: Se usada para desarmar uma arma metálica com sucesso, o usuário da arma deve fazer um teste de Reflexos (CD igual ao resultado da jogada de ataque) ou a arma será destruída, corroída até virar pó.\n• Material: Antena de um monstro da ferrugem.\n• Preço: 20.000 TO.",
+    "livroFonte": "Manual do Combate"
+  },
+  {
+    "id": "item_monstruoso_chifre_unicornio",
+    "nome": "Chifre de Unicórnio",
+    "tipo": "Itens Monstruosos",
+    "subtipo": "Arma Monstruosa",
+    "preco": "30.000 TO",
+    "descricao": "Arma marcial de uma mão imbuída de poder mágico curativo. Arrancar o chifre de um unicórnio é um ato terrivelmente maligno.",
+    "detalhes": "• Estatísticas: Arma marcial de uma mão, dano 1d8, crítico x3, perfuração, peso 2kg, bônus mágico +3 em jogadas de ataque e dano.\n• Magias: Possui 10 PM (recuperados a cada manhã) que podem ser usados para lançar curar ferimentos leves, curar ferimentos graves, remover doenças e remover veneno.\n• Material: Um chifre de unicórnio.\n• Preço: 30.000 TO.",
+    "livroFonte": "Manual do Combate"
+  },
+  {
+    "id": "item_monstruoso_clava_osso_gigante",
+    "nome": "Clava/Tacape de Osso de Gigante",
+    "tipo": "Itens Monstruosos",
+    "subtipo": "Arma Monstruosa",
+    "preco": "900 TO (clava) / 1.200 TO (tacape)",
+    "descricao": "Arma pesada, resistente e brutal feita a partir de um osso de gigante de qualquer tipo.",
+    "detalhes": "• Requisito e Efeito: Para usar esta arma, o personagem deve ter o talento Ataque Poderoso, e todo ataque feito com ela deve usar Ataque Poderoso; em compensação, o talento causa +6 pontos de dano em vez dos +4 normais.\n• Material: Um osso de gigante.\n• Preço: 900 TO (clava) ou 1.200 TO (tacape).",
+    "livroFonte": "Manual do Combate"
+  },
+  {
+    "id": "item_monstruoso_clava_tendriculo",
+    "nome": "Clava com Espinhos de Tendrículo",
+    "tipo": "Itens Monstruosos",
+    "subtipo": "Arma Monstruosa",
+    "preco": "2.500 TO",
+    "descricao": "Clava de madeira comum cravejada de espinhos pontiagudos feitos com os dentes de um tendrículo.",
+    "detalhes": "• Efeito: Concede +2 em jogadas de dano e aumenta a margem de ameaça em 2 pontos (para 18-20).\n• Material: Dentes de um tendrículo.\n• Preço: 2.500 TO.",
+    "livroFonte": "Manual do Combate"
+  },
+  {
+    "id": "item_monstruoso_dente_verme_purpura",
+    "nome": "Dente de Verme Púrpura",
+    "tipo": "Itens Monstruosos",
+    "subtipo": "Arma Monstruosa",
+    "preco": "1.500 TO (adaga) / 3.000 TO (espada curta)",
+    "descricao": "Dentes brancos de cerca de 20cm limpos e afiados para servir como adagas ou espadas curtas para criaturas Médias.",
+    "detalhes": "• Efeito: Concede +1 nas jogadas de ataque, +1 nas jogadas de dano e +1 na margem de ameaça.\n• Manutenção: Deve permanecer em local morno (perto do corpo/barriga), ou torna-se quebradiço e vira pó.\n• Material: Um dente de verme púrpura e kit de artesão.\n• Preço: 1.500 TO (adaga) ou 3.000 TO (espada curta).",
+    "livroFonte": "Manual do Combate"
+  },
+  {
+    "id": "item_monstruoso_elmo_couatl",
+    "nome": "Elmo de Couatl",
+    "tipo": "Itens Monstruosos",
+    "subtipo": "Acessório Monstruoso",
+    "preco": "18.000 TO",
+    "descricao": "Elmo feito a partir do crânio de um couatl e enfeitado com suas penas (para usuário de tamanho Médio).",
+    "detalhes": "• Efeito: Concede telepatia à vontade, como a magia de mesmo nome, mas somente para criaturas não hostis.\n• Material: Uma cabeça de couatl.\n• Preço: 18.000 TO.",
+    "livroFonte": "Manual do Combate"
+  },
+  {
+    "id": "item_monstruoso_elmo_grifo",
+    "nome": "Elmo de Grifo",
+    "tipo": "Itens Monstruosos",
+    "subtipo": "Acessório Monstruoso",
+    "preco": "500 TO",
+    "descricao": "Elmo feito a partir do crânio de um grifo e enfeitado com suas penas e pelos (para usuário de tamanho Médio).",
+    "detalhes": "• Efeito: Concede +2 em testes de Intimidar e Percepção.\n• Material: Uma cabeça de grifo.\n• Preço: 500 TO.",
+    "livroFonte": "Manual do Combate"
+  },
+  {
+    "id": "item_monstruoso_escudo_ente",
+    "nome": "Escudo de Ente",
+    "tipo": "Itens Monstruosos",
+    "subtipo": "Escudo Monstruoso",
+    "preco": "1.500 TO (leve) / 2.500 TO (pesado)",
+    "descricao": "Escudo resistente feito com a casca de um ente, frequentemente apresentando musgos e pequenas trepadeiras.",
+    "detalhes": "• Efeito: Concede +1 adicional em CA e +2 em testes de atropelar.\n• Material: Casca de um ente.\n• Preço: 1.500 TO (escudo leve) ou 2.500 TO (escudo pesado).",
+    "livroFonte": "Manual do Combate"
+  },
+  {
+    "id": "item_monstruoso_pinca_canceronte",
+    "nome": "Pinça de Canceronte",
+    "tipo": "Itens Monstruosos",
+    "subtipo": "Arma Monstruosa",
+    "preco": "1.100 TO",
+    "descricao": "Arma feita com um pedaço da pinça de um canceronte, versátil para esmagar ou cortar.",
+    "detalhes": "• Efeito: Pode ser usada como martelo de guerra (parte rombuda) ou espada (parte serrilhada), concedendo +1 em jogadas de ataque e dano.\n• Material: Uma pinça de canceronte.\n• Preço: 1.100 TO.",
+    "livroFonte": "Manual do Combate"
+  },
+  {
+    "id": "item_monstruoso_veste_teia_aranha",
+    "nome": "Veste de Teia de Aranha (Receita)",
+    "tipo": "Itens Monstruosos",
+    "subtipo": "Armadura Monstruosa",
+    "preco": "3.000 TO",
+    "descricao": "Roupa cinza escura feita a partir das teias de uma aranha gigante: leve, maleável, silenciosa e dura como aço.",
+    "detalhes": "• Estatísticas: Conta como armadura leve, CA +4, bônus máximo de Destreza +8, penalidade de armadura 0 e +4 em testes de Furtividade.\n• Material: Uma aranha gigante capturada com vida para produzir teia.\n• Preço: 3.000 TO.",
+    "livroFonte": "Manual do Combate"
+  }
+]

@@ -24,6 +24,8 @@ import {
   converterManobraParaItem,
   EquipamentoData,
   equipamentos,
+  isEquipamentoArma,
+  isEquipamentoArmaduraOuEscudo,
   ESCOLAS_MAGIA,
   filtrarClasses,
   filtrarEquipamentos,
@@ -108,12 +110,26 @@ interface Props {
   standalone?: boolean;
 }
 
+const CATEGORIAS_TALENTO_COMPENDIO: CategoriaTalento[] = CATEGORIAS_TALENTO.filter(
+  (c): c is CategoriaTalento => c !== 'Todas'
+);
+
+const TIPOS_EQUIPAMENTO_COMPENDIO: TipoEquipamento[] = TIPOS_EQUIPAMENTO.filter(
+  (t): t is TipoEquipamento => t !== 'Todos'
+);
+
+type TipoRegraCompendio = Exclude<TipoRegraFiltro, 'Todas'>;
+
+const TIPOS_REGRA_COMPENDIO: TipoRegraCompendio[] = TIPOS_REGRA.filter(
+  (t): t is TipoRegraCompendio => t !== 'Todas'
+);
+
 export const CompendioModal: React.FC<Props> = ({
   visivel,
   onFechar,
   abaInicial = 'talentos',
   nivelFiltroInicial = null,
-  categoriaInicial = 'Todas',
+  categoriaInicial = 'Combate',
   fichaAtual,
   onAtualizarFichaAtual,
   onAdicionarTalentoAFicha,
@@ -138,15 +154,19 @@ export const CompendioModal: React.FC<Props> = ({
     return () => clearTimeout(timer);
   }, [busca]);
 
-  // Filtros de Talentos
-  const [categoriaSel, setCategoriaSel] = useState<CategoriaTalento | 'Todas'>(
-    categoriaInicial
+  // Filtros de Talentos (filtro obrigatório)
+  const [categoriaSel, setCategoriaSel] = useState<CategoriaTalento>(
+    categoriaInicial && categoriaInicial !== 'Todas'
+      ? categoriaInicial
+      : CATEGORIAS_TALENTO_COMPENDIO[0]
   );
   const [apenasRequisitosCumpridos, setApenasRequisitosCumpridos] = useState(false);
   const [talentoDetalheModal, setTalentoDetalheModal] = useState<TalentoData | null>(null);
 
-  // Filtros de Magias
-  const [nivelSel, setNivelSel] = useState<number | null>(nivelFiltroInicial);
+  // Filtros de Magias (nível obrigatório)
+  const [nivelSel, setNivelSel] = useState<number>(
+    nivelFiltroInicial !== null && nivelFiltroInicial !== undefined ? nivelFiltroInicial : 0
+  );
   const [tipoMagiaSel, setTipoMagiaSel] = useState<'Todas' | 'Arcana' | 'Divina'>('Todas');
   const [escolaSel, setEscolaSel] = useState<string>('Todas');
 
@@ -157,14 +177,18 @@ export const CompendioModal: React.FC<Props> = ({
   const [tipoClasseSel, setTipoClasseSel] = useState<'Todas' | 'Basica' | 'Prestigio'>('Todas');
   const [manualClasseSel, setManualClasseSel] = useState<string>('Todos');
 
-  // Filtros de Equipamentos
-  const [tipoEquipSel, setTipoEquipSel] = useState<'Todos' | TipoEquipamento>('Todos');
+  // Filtros de Equipamentos (filtro obrigatório)
+  const [tipoEquipSel, setTipoEquipSel] = useState<TipoEquipamento>(
+    TIPOS_EQUIPAMENTO_COMPENDIO[0]
+  );
 
   // Filtros de Manobras (Posturas e Golpes)
   const [tipoManobraSel, setTipoManobraSel] = useState<'Todas' | 'Postura' | 'Golpe Marcial'>('Todas');
 
-  // Filtros de Regras (Condições, Pontos de Ação, Armas Mágicas)
-  const [tipoRegraSel, setTipoRegraSel] = useState<TipoRegraFiltro>('Todas');
+  // Filtros de Regras (filtro obrigatório)
+  const [tipoRegraSel, setTipoRegraSel] = useState<TipoRegraCompendio>(
+    TIPOS_REGRA_COMPENDIO[0]
+  );
   const [bonusArmaMagicaSel, setBonusArmaMagicaSel] = useState<string>('Todos');
 
   // Controle de cards expandidos
@@ -177,8 +201,16 @@ export const CompendioModal: React.FC<Props> = ({
   React.useEffect(() => {
     if (visivel) {
       setAbaAtiva(abaInicial);
-      if (nivelFiltroInicial !== undefined) setNivelSel(nivelFiltroInicial);
-      if (categoriaInicial !== undefined) setCategoriaSel(categoriaInicial);
+      if (nivelFiltroInicial !== null && nivelFiltroInicial !== undefined) {
+        setNivelSel(nivelFiltroInicial);
+      } else {
+        setNivelSel(0);
+      }
+      if (categoriaInicial && categoriaInicial !== 'Todas') {
+        setCategoriaSel(categoriaInicial);
+      } else {
+        setCategoriaSel(CATEGORIAS_TALENTO_COMPENDIO[0]);
+      }
     }
   }, [visivel, abaInicial, nivelFiltroInicial, categoriaInicial]);
 
@@ -350,10 +382,10 @@ export const CompendioModal: React.FC<Props> = ({
           return;
         } else if (onAtualizarFichaAtual) {
           const eq = item as EquipamentoData;
-          if (eq.tipo === 'Arma') {
+          if (isEquipamentoArma(eq)) {
             const novaArma = converterArmaParaItem(eq);
             onAtualizarFichaAtual({ ...fichaAtual, armas: [...fichaAtual.armas, novaArma] });
-          } else if (eq.tipo === 'Armadura' || eq.tipo === 'Escudo') {
+          } else if (isEquipamentoArmaduraOuEscudo(eq)) {
             const novaArmadura = converterArmaduraParaItem(eq);
             onAtualizarFichaAtual({ ...fichaAtual, armaduras: [...fichaAtual.armaduras, novaArmadura] });
           } else {
@@ -690,7 +722,7 @@ export const CompendioModal: React.FC<Props> = ({
           {abaAtiva === 'talentos' && (
             <View style={styles.filtrosContainer}>
               <View style={styles.chipsWrap}>
-                {CATEGORIAS_TALENTO.map((cat) => (
+                {CATEGORIAS_TALENTO_COMPENDIO.map((cat) => (
                   <TouchableOpacity
                     key={cat}
                     style={[styles.chip, categoriaSel === cat && styles.chipAtivo]}
@@ -739,19 +771,6 @@ export const CompendioModal: React.FC<Props> = ({
             <View style={styles.filtrosContainer}>
               <View style={styles.magiaFiltrosCol}>
                 <View style={styles.chipsWrap}>
-                  <TouchableOpacity
-                    style={[styles.chip, nivelSel === null && styles.chipAtivo]}
-                    onPress={() => setNivelSel(null)}
-                  >
-                    <Text
-                      style={[
-                        styles.chipText,
-                        nivelSel === null && styles.chipTextAtivo,
-                      ]}
-                    >
-                      Todos os Níveis
-                    </Text>
-                  </TouchableOpacity>
                   {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((lvl) => (
                     <TouchableOpacity
                       key={lvl}
@@ -896,7 +915,7 @@ export const CompendioModal: React.FC<Props> = ({
           {abaAtiva === 'equipamentos' && (
             <View style={styles.filtrosContainer}>
               <View style={styles.chipsWrap}>
-                {TIPOS_EQUIPAMENTO.map((tipo) => (
+                {TIPOS_EQUIPAMENTO_COMPENDIO.map((tipo) => (
                   <TouchableOpacity
                     key={tipo}
                     style={[
@@ -954,7 +973,7 @@ export const CompendioModal: React.FC<Props> = ({
           {abaAtiva === 'regras' && (
             <View style={styles.filtrosContainer}>
               <View style={styles.chipsWrap}>
-                {TIPOS_REGRA.map((tipo) => (
+                {TIPOS_REGRA_COMPENDIO.map((tipo) => (
                   <TouchableOpacity
                     key={tipo}
                     style={[
@@ -1609,6 +1628,19 @@ export const CompendioModal: React.FC<Props> = ({
                           </View>
                         ) : null}
 
+                        {(item.periciasIniciais || (item.periciasDeClasse && item.periciasDeClasse.length > 0)) ? (
+                          <View style={styles.proficienciasBox}>
+                            <Text style={styles.beneficioLabel}>
+                              Perícias de Classe{item.periciasIniciais ? ` (${item.periciasIniciais})` : ''}:
+                            </Text>
+                            {item.periciasDeClasse && item.periciasDeClasse.length > 0 ? (
+                              <Text style={styles.beneficioTexto}>
+                                {item.periciasDeClasse.join(', ')}.
+                              </Text>
+                            ) : null}
+                          </View>
+                        ) : null}
+
                         <Text style={styles.secaoTituloInterno}>
                           Habilidades de Classe:
                         </Text>
@@ -1675,11 +1707,13 @@ export const CompendioModal: React.FC<Props> = ({
                               {item.tipo}
                             </Text>
                           </View>
-                          <View style={styles.badgeCategoria}>
-                            <Text style={styles.badgeCategoriaText}>
-                              {item.categoria}
-                            </Text>
-                          </View>
+                          {item.categoria && item.categoria !== item.tipo && (
+                            <View style={styles.badgeCategoria}>
+                              <Text style={styles.badgeCategoriaText}>
+                                {item.categoria}
+                              </Text>
+                            </View>
+                          )}
                           <View style={styles.badgeLivro}>
                             <Text style={styles.badgeLivroText}>
                               {item.livroFonte}
@@ -1695,7 +1729,7 @@ export const CompendioModal: React.FC<Props> = ({
                         <Text style={styles.cardItemNome}>{item.nome}</Text>
 
                         {/* Estatísticas resumidas de acordo com o tipo */}
-                        {item.tipo === 'Arma' && (
+                        {isEquipamentoArma(item) && (
                           <Text style={styles.cardItemResumo}>
                             Dano: <Text style={styles.negrito}>{item.dano}</Text>{' '}
                             ({item.tipoDano}) • Crítico:{' '}
@@ -1703,10 +1737,11 @@ export const CompendioModal: React.FC<Props> = ({
                             {item.alcance && item.alcance !== '—'
                               ? ` • Alcance: ${item.alcance}`
                               : ' • Corpo a corpo'}
+                            {item.tipo === 'Artefato' ? ' • Item único' : ''}
                           </Text>
                         )}
 
-                        {(item.tipo === 'Armadura' || item.tipo === 'Escudo') && (
+                        {isEquipamentoArmaduraOuEscudo(item) && (
                           <Text style={styles.cardItemResumo}>
                             CA: <Text style={styles.negrito}>+{item.bonusCa}</Text>
                             {item.destrezaMaxima !== undefined && item.destrezaMaxima !== null
@@ -1715,12 +1750,32 @@ export const CompendioModal: React.FC<Props> = ({
                             {item.penalidadeArmadura
                               ? ` • Penalidade: ${item.penalidadeArmadura}`
                               : ' • Sem penalidade'}
+                            {item.tipo === 'Artefato' ? ' • Item único' : ''}
                           </Text>
                         )}
 
-                        {item.tipo === 'Item Geral' && (
+                        {(item.tipo === 'Item Geral' ||
+                          item.tipo === 'Item Alquímico' ||
+                          item.tipo === 'Item Mágico' ||
+                          item.tipo === 'Simbionte' ||
+                          (item.tipo === 'Objeto Litúrgico' && !isEquipamentoArma(item))) && (
                           <Text style={styles.cardItemResumo}>
                             Preço: {item.preco || '—'} • Peso: {item.peso || '—'}
+                            {item.cdOficio !== undefined ? ` • CD Alquimia: ${item.cdOficio}` : ''}
+                            {item.bonusCa !== undefined ? ` • CA: +${item.bonusCa}` : ''}
+                          </Text>
+                        )}
+
+                        {item.tipo === 'Implante' && (
+                          <Text style={styles.cardItemResumo}>
+                            Preço: {item.preco || '—'}
+                            {item.bonusCa !== undefined ? ` • CA: +${item.bonusCa}` : ''}
+                          </Text>
+                        )}
+
+                        {item.tipo === 'Artefato' && !isEquipamentoArma(item) && !isEquipamentoArmaduraOuEscudo(item) && (
+                          <Text style={styles.cardItemResumo}>
+                            Item único (sem valor de compra) • Peso: {item.peso || '—'}
                           </Text>
                         )}
                       </View>
@@ -1753,7 +1808,9 @@ export const CompendioModal: React.FC<Props> = ({
                           numberOfLines={2}
                         >
                           {item.descricao ||
-                            `Preço: ${item.preco} • Peso: ${item.peso}`}
+                            (item.tipo === 'Artefato'
+                              ? `Item único • Peso: ${item.peso || '—'}`
+                              : `Preço: ${item.preco || '—'} • Peso: ${item.peso || '—'}`)}
                         </Text>
                         <Text style={styles.toqueMaisText}>
                           Toque para ver detalhes ▼
@@ -1765,8 +1822,14 @@ export const CompendioModal: React.FC<Props> = ({
                       <View style={styles.cardItemExpandido}>
                         <View style={styles.equipGridParametros}>
                           <View style={styles.magiaParamItem}>
-                            <Text style={styles.paramLabel}>Preço:</Text>
-                            <Text style={styles.paramVal}>{item.preco || '—'}</Text>
+                            <Text style={styles.paramLabel}>
+                              {item.tipo === 'Artefato' ? 'Valor:' : 'Preço:'}
+                            </Text>
+                            <Text style={styles.paramVal}>
+                              {item.tipo === 'Artefato'
+                                ? 'Item único (sem valor de compra)'
+                                : (item.preco || '—')}
+                            </Text>
                           </View>
                           <View style={styles.magiaParamItem}>
                             <Text style={styles.paramLabel}>Peso:</Text>
@@ -1808,7 +1871,34 @@ export const CompendioModal: React.FC<Props> = ({
                               </Text>
                             </View>
                           ) : null}
+                          {item.custoMateriaPrima ? (
+                            <View style={styles.magiaParamItem}>
+                              <Text style={styles.paramLabel}>Matéria-Prima:</Text>
+                              <Text style={styles.paramVal}>{item.custoMateriaPrima}</Text>
+                            </View>
+                          ) : null}
+                          {item.tempoFabricacao ? (
+                            <View style={styles.magiaParamItem}>
+                              <Text style={styles.paramLabel}>Fabricação:</Text>
+                              <Text style={styles.paramVal}>{item.tempoFabricacao}</Text>
+                            </View>
+                          ) : null}
+                          {item.cdOficio !== undefined ? (
+                            <View style={styles.magiaParamItem}>
+                              <Text style={styles.paramLabel}>CD Ofício (alquimia):</Text>
+                              <Text style={styles.paramVal}>{item.cdOficio}</Text>
+                            </View>
+                          ) : null}
                         </View>
+
+                        {item.preRequisitos ? (
+                          <View style={styles.beneficioBox}>
+                            <Text style={styles.beneficioLabel}>Pré-requisitos:</Text>
+                            <Text style={styles.beneficioTexto}>
+                              {item.preRequisitos}
+                            </Text>
+                          </View>
+                        ) : null}
 
                         {item.descricao ? (
                           <View style={styles.beneficioBox}>

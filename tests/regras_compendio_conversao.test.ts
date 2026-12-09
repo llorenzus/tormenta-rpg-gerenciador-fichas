@@ -15,13 +15,20 @@ import {
   filtrarManobras,
   filtrarRegras,
   normalizarTexto,
+  calcularSugestoesClasses,
+  MANUAIS_CLASSES,
+  TIPOS_EQUIPAMENTO,
+  getTalentoPorId,
+  getEquipamentoPorId,
+  isEquipamentoArma,
+  isEquipamentoArmaduraOuEscudo,
   MagiaData,
   TalentoData,
   EquipamentoData,
   PosturaData,
   GolpeMarcialData,
 } from '../src/data';
-import { obterHabilidadesMagicasArma } from '../src/models/ficha';
+import { criarNovaFichaPadrao, obterHabilidadesMagicasArma } from '../src/models/ficha';
 
 describe('Conversões e Consultas do Compêndio (TRPG)', () => {
   it('deve converter Magia para item da ficha respeitando custo de PM e descrição', () => {
@@ -292,10 +299,150 @@ describe('Conversões e Consultas do Compêndio (TRPG)', () => {
     assert.strictEqual(classesMoreania.length >= 1, true);
     assert.ok(classesMoreania.some((c) => c.nome === 'Artífice'));
 
+    assert.strictEqual(
+      (MANUAIS_CLASSES as readonly string[]).includes('Conteúdo Adicional'),
+      true
+    );
+    const classesAdicionais = filtrarClasses('', 'Todas', 'Conteúdo Adicional');
+    assert.strictEqual(classesAdicionais.length >= 1, true);
+    assert.strictEqual(
+      classesAdicionais.every((c) => c.livroFonte.includes('Conteúdo Adicional')),
+      true
+    );
+    assert.ok(classesAdicionais.some((c) => c.nome === 'Xamã'));
+
     // Raças por manual
     const racasBasico = filtrarRacas('', 'Manual Básico');
     assert.strictEqual(racasBasico.length > 0, true);
     assert.strictEqual(racasBasico.every((r) => r.livroFonte.includes('Manual Básico')), true);
+  });
+
+  it('deve conter a classe Xamã (Conteúdo Adicional: Dragão Brasil 138) com totens, caminhos e cálculos corretos', () => {
+    const encontradas = filtrarClasses('Xamã');
+    const xama = encontradas.find((c) => c.id === 'xama');
+    assert.ok(xama, 'Classe Xamã deve existir no compêndio');
+    assert.strictEqual(xama.livroFonte, 'Conteúdo Adicional: Dragão Brasil 138');
+    assert.strictEqual(xama.tipo, 'Basica');
+    assert.strictEqual(xama.pvInicial, 16);
+    assert.strictEqual(xama.pvPorNivel, 4);
+    assert.strictEqual(xama.pmInicial, '5 + mod. Sabedoria');
+    assert.strictEqual(xama.pmPorNivel, 3);
+    assert.strictEqual(xama.bba, '3/4 por nível');
+    assert.strictEqual(xama.preRequisitos, 'Nenhum.');
+    assert.strictEqual(xama.periciasIniciais, '4 + mod. Inteligência');
+    assert.strictEqual(xama.periciasDeClasse?.length, 8);
+
+    const totemHab = xama.habilidades.find((h) => h.nome === 'Totem Xamânico');
+    assert.ok(totemHab, 'Habilidade Totem Xamânico deve existir');
+    const totensEsperados = [
+      'Calcinante (fogo)',
+      'Elemental do Fogo (fogo)',
+      'Labareda (fogo)',
+      'Magma Líquido (fogo)',
+      'Aterramento (ar)',
+      'Capacitor (ar)',
+      'Elemental da Tempestade (ar)',
+      'Rajada de Vento (ar)',
+      'Maré de Magia (água)',
+      'Ressonância (água)',
+      'Torrente Curativa (água)',
+      'Vínculo Espiritual (água)',
+      'Elemental da Terra (terra)',
+      'Prisão Terrena (terra)',
+      'Muralha Terrana (terra)',
+      'Sísmico (terra)',
+    ];
+    for (const totem of totensEsperados) {
+      assert.ok(totemHab.descricao.includes(totem), `Totem "${totem}" deve constar na descrição`);
+    }
+
+    const nomesHabs = xama.habilidades.map((h) => h.nome);
+    assert.ok(nomesHabs.includes('Mestre dos Elementos'));
+    assert.ok(nomesHabs.includes('Xamanismo (Lobo Espiritual)'));
+    assert.ok(nomesHabs.includes('Caminho dos Elementos'));
+    assert.ok(nomesHabs.includes('Xamanismo (Caminhar sobre a Água)'));
+    assert.ok(nomesHabs.includes('Xamanismo (Visão Distante)'));
+    assert.ok(nomesHabs.includes('Xamanismo (Revocação Astral)'));
+    assert.ok(nomesHabs.includes('Xamanismo (Reencarnação)'));
+
+    const fichaXama = criarNovaFichaPadrao();
+    fichaXama.constituicao = 14; // +2
+    fichaXama.sabedoria = 16; // +3
+    fichaXama.classes = [{ id: 'c-xama', nome: 'Xamã', nivel: 5 }];
+    const derivados = calcularSugestoesClasses(fichaXama);
+    assert.ok(derivados, 'Sugestões de classe devem ser calculadas para Xamã');
+    // PV: (16+2) + 4*(4+2) = 18 + 24 = 42
+    assert.strictEqual(derivados.pvTotal, 42);
+    // PM: (5+3) + 4*3 = 8 + 12 = 20
+    assert.strictEqual(derivados.pmTotal, 20);
+    // BBA 3/4 no 5º nível: floor(5 * 0.75) = 3
+    assert.strictEqual(derivados.bba, 3);
+  });
+
+  it('deve conter a classe de prestígio Cavaleiro da Morte (Conteúdo Adicional: Dragão Brasil 138) com disciplinas e cálculo de PM fixo', () => {
+    const prestigiosAdicionais = filtrarClasses('', 'Prestigio', 'Conteúdo Adicional');
+    const cavaleiro = prestigiosAdicionais.find((c) => c.id === 'cavaleiro_da_morte');
+    assert.ok(cavaleiro, 'Cavaleiro da Morte deve aparecer em Prestígio + Conteúdo Adicional');
+    assert.strictEqual(cavaleiro.livroFonte, 'Conteúdo Adicional: Dragão Brasil 138');
+    assert.strictEqual(cavaleiro.tipo, 'Prestigio');
+    assert.strictEqual(cavaleiro.pvPorNivel, 3);
+    assert.strictEqual(cavaleiro.pmInicial, '4');
+    assert.strictEqual(cavaleiro.pmPorNivel, 2);
+    assert.strictEqual(cavaleiro.bba, '1 por nível (total)');
+
+    const nomesHabs = cavaleiro.habilidades.map((h) => h.nome);
+    for (const habEsperada of [
+      'Magia da Alma',
+      'Golpe da Morte',
+      'Reerguido',
+      'Disciplina da Necrópole',
+      'Garra da Morte',
+      'Disciplina da Necrópole (4º nível)',
+      'Corcel da Morte',
+      'Disciplina da Necrópole (6º nível)',
+      'Andar do Espectro',
+      'Disciplina da Necrópole (8º nível)',
+      'Zona Antimagia',
+      'Disciplina da Necrópole (10º nível)',
+    ]) {
+      assert.ok(nomesHabs.includes(habEsperada), `Habilidade "${habEsperada}" deve existir`);
+    }
+
+    const textoCompletoHabs = cavaleiro.habilidades.map((h) => h.descricao).join('\n');
+    for (const poder of [
+      'Golpe Gélido',
+      'Impacto Uivante',
+      'Inverno Impiedoso',
+      'Fortitude Gélida',
+      'Sopro da Serpe Gélida',
+      'Peste Sanguínea',
+      'Sangue Fervente',
+      'Sorvessangue',
+      'Escudo de Sangue',
+      'Purgatório',
+      'Reviver Morto',
+      'Ataque Supurante',
+      'Morte e Decomposição',
+      'Eclosão',
+    ]) {
+      assert.ok(textoCompletoHabs.includes(poder), `Poder de disciplina "${poder}" deve constar`);
+    }
+
+    // Multiclasse Guerreiro 5 / Cavaleiro da Morte 3 (CON 14 = +2)
+    const fichaMulti = criarNovaFichaPadrao();
+    fichaMulti.constituicao = 14; // +2
+    fichaMulti.classes = [
+      { id: 'c-guerreiro', nome: 'Guerreiro', nivel: 5 },
+      { id: 'c-dk', nome: 'Cavaleiro da Morte', nivel: 3 },
+    ];
+    const derivados = calcularSugestoesClasses(fichaMulti);
+    assert.ok(derivados, 'Sugestões de classe devem ser calculadas para multiclasse');
+    // PV Guerreiro 5: (20+2) + 4*(5+2) = 22 + 28 = 50; Cavaleiro da Morte 3: 3*(3+2) = 15 -> Total 65
+    assert.strictEqual(derivados.pvTotal, 65);
+    // PM Cavaleiro da Morte 3: 4 inicial + 2*2 = 8 PM
+    assert.strictEqual(derivados.pmTotal, 8);
+    // BBA: Guerreiro 5 (+5) + Cavaleiro da Morte 3 (+3) = +8
+    assert.strictEqual(derivados.bba, 8);
   });
 
   it('deve manter listagens ordenadas em ordem alfabética', () => {
@@ -328,6 +475,94 @@ describe('Conversões e Consultas do Compêndio (TRPG)', () => {
     const armasBonus2 = filtrarRegras('', 'Armas Mágicas', '+2');
     assert.strictEqual(armasBonus2.length > 0, true);
     assert.strictEqual(armasBonus2.every((r) => (r.bonusEquivalente || '').includes('+2')), true);
+
+    const pesquisaMagias = filtrarRegras('', 'Pesquisa de Magias');
+    assert.strictEqual(pesquisaMagias.length, 3);
+    assert.ok(pesquisaMagias.some((r) => r.id === 'pesquisa_magias_regras_gerais'));
+    assert.ok(pesquisaMagias.some((r) => r.id === 'pesquisa_magias_biblioteca_arcana'));
+
+    const conjuntosBardos = filtrarRegras('', 'Conjuntos de Bardos');
+    assert.strictEqual(conjuntosBardos.length, 6);
+    assert.ok(conjuntosBardos.some((r) => r.id === 'conjunto_bardo_agressivo'));
+    assert.ok(conjuntosBardos.some((r) => r.id === 'conjunto_bardo_esoterico'));
+
+    const aprimoramentos = filtrarRegras('', 'Aprimoramentos');
+    assert.strictEqual(aprimoramentos.length, 20);
+    assert.ok(aprimoramentos.some((r) => r.id === 'aprimoramento_arma_precisa'));
+    assert.ok(aprimoramentos.some((r) => r.id === 'aprimoramento_selada'));
+    assert.ok(aprimoramentos.some((r) => r.id === 'fabricacao_avancada_cds'));
+
+    const itensMonstruosos = filtrarRegras('', 'Itens Monstruosos');
+    assert.strictEqual(itensMonstruosos.length, 17);
+    assert.ok(itensMonstruosos.some((r) => r.id === 'item_monstruoso_armadura_draconica'));
+    assert.ok(itensMonstruosos.some((r) => r.id === 'item_monstruoso_chifre_unicornio'));
+
+    const riqueza = filtrarRegras('', 'Riqueza e Comércio');
+    assert.strictEqual(riqueza.length, 3);
+    assert.ok(riqueza.some((r) => r.id === 'dinheiro_inicial_niveis'));
+
+    const regrasEquip = filtrarRegras('', 'Regras de Equipamento');
+    assert.strictEqual(regrasEquip.length, 7);
+    assert.ok(regrasEquip.some((r) => r.id === 'armas_proficiencia_grupos'));
+    assert.ok(regrasEquip.some((r) => r.id === 'armas_qualidades_critico_distancia'));
+    assert.ok(regrasEquip.some((r) => r.id === 'armaduras_e_escudos_proficiencia'));
+    assert.ok(regrasEquip.some((r) => r.id === 'armaduras_qualidades'));
+    assert.ok(regrasEquip.some((r) => r.id === 'pecas_obra_prima'));
+
+    const regrasMagias = filtrarRegras('', 'Regras de Magias');
+    assert.strictEqual(regrasMagias.length, 12);
+    assert.ok(regrasMagias.some((r) => r.id === 'magias_conhecidas'));
+    assert.ok(regrasMagias.some((r) => r.id === 'pontos_de_magia_conjuracao'));
+    assert.ok(regrasMagias.some((r) => r.id === 'magia_e_armaduras_falha_arcana'));
+    assert.ok(regrasMagias.some((r) => r.id === 'testes_de_resistencia_magias'));
+
+    const regrasItensMagicos = filtrarRegras('', 'Regras de Itens Mágicos');
+    assert.strictEqual(regrasItensMagicos.length, 11);
+    assert.ok(regrasItensMagicos.some((r) => r.id === 'itens_magicos_limites_e_destruicao'));
+    assert.ok(regrasItensMagicos.some((r) => r.id === 'pocoes_regras_e_tabela'));
+    assert.ok(regrasItensMagicos.some((r) => r.id === 'pergaminhos_arcanos_tabelas'));
+    assert.ok(regrasItensMagicos.some((r) => r.id === 'varinhas_regras_e_tabela'));
+
+    const materiais = filtrarRegras('', 'Materiais Especiais');
+    assert.strictEqual(materiais.length, 7);
+    assert.ok(materiais.some((r) => r.id === 'material_especial_aco_rubi'));
+    assert.ok(materiais.some((r) => r.id === 'material_especial_mitral'));
+    assert.ok(materiais.some((r) => r.id === 'materiais_especiais_tabela_precos'));
+
+    const couraca = getEquipamentoPorId('couraca');
+    assert.ok(couraca);
+    assert.strictEqual(couraca.penalidadeArmadura, -4);
+    assert.strictEqual(isEquipamentoArmaduraOuEscudo(couraca), true);
+
+    const acidoConc = getEquipamentoPorId('acido_concentrado');
+    assert.ok(acidoConc);
+    assert.strictEqual(acidoConc.tipo, 'Item Alquímico');
+    assert.strictEqual(acidoConc.cdOficio, 20);
+
+    const poderesArmas = filtrarRegras('', 'Armas Mágicas');
+    assert.ok(poderesArmas.some((r) => r.id === 'poder_escudo_animado'));
+    assert.ok(poderesArmas.some((r) => r.id === 'poder_armadura_fortificacao_pesada'));
+    assert.ok(poderesArmas.some((r) => r.id === 'poder_armadura_sombria_maior'));
+
+    const linguaFlamejante = getEquipamentoPorId('arma_magica_lingua_flamejante');
+    assert.ok(linguaFlamejante);
+    assert.strictEqual(isEquipamentoArma(linguaFlamejante), true);
+
+    const armaduraCelestial = getEquipamentoPorId('armadura_magica_armadura_celestial');
+    assert.ok(armaduraCelestial);
+    assert.strictEqual(isEquipamentoArmaduraOuEscudo(armaduraCelestial), true);
+
+    const escudoDoSol = getEquipamentoPorId('escudo_magico_escudo_do_sol');
+    assert.ok(escudoDoSol);
+    assert.strictEqual(isEquipamentoArmaduraOuEscudo(escudoDoSol), true);
+
+    const holyAvenger = getEquipamentoPorId('artefato_holy_avenger');
+    assert.ok(holyAvenger);
+    assert.strictEqual(isEquipamentoArma(holyAvenger), true);
+
+    const shorder = getEquipamentoPorId('artefato_shorder');
+    assert.ok(shorder);
+    assert.strictEqual(isEquipamentoArmaduraOuEscudo(shorder), true);
   });
 
   it('deve refletir adição e posterior exclusão de itens da ficha sem falsos positivos', () => {
@@ -356,5 +591,69 @@ describe('Conversões e Consultas do Compêndio (TRPG)', () => {
 
     // O status deve voltar para falso (botão volta para + Adicionar vermelho)
     assert.strictEqual(checarPossuiTalento(listaTalentos, 'Ataque Poderoso'), false);
+  });
+
+  it('deve suportar tipos Item Mágico, Simbionte, Artefato e Implante no filtro de equipamentos e manter novos talentos sem duplicata', () => {
+    assert.strictEqual(TIPOS_EQUIPAMENTO.includes('Item Alquímico'), true);
+    assert.strictEqual(TIPOS_EQUIPAMENTO.includes('Item Mágico'), true);
+    assert.strictEqual(TIPOS_EQUIPAMENTO.includes('Objeto Litúrgico'), true);
+    assert.strictEqual(TIPOS_EQUIPAMENTO.includes('Simbionte'), true);
+    assert.strictEqual(TIPOS_EQUIPAMENTO.includes('Artefato'), true);
+    assert.strictEqual(TIPOS_EQUIPAMENTO.includes('Implante'), true);
+
+    const objetosLiturgicos = filtrarEquipamentos('', 'Objeto Litúrgico');
+    assert.strictEqual(objetosLiturgicos.length, 20);
+    assert.strictEqual(objetosLiturgicos.every((e) => e.tipo === 'Objeto Litúrgico'), true);
+    const espadaJustica = objetosLiturgicos.find((e) => e.id === 'objeto_liturgico_espada_da_justica');
+    assert.ok(espadaJustica, 'Espada da Justiça deve existir');
+    assert.strictEqual(isEquipamentoArma(espadaJustica), true);
+    const caldeiraoVida = objetosLiturgicos.find((e) => e.id === 'objeto_liturgico_caldeirao_da_vida');
+    assert.ok(caldeiraoVida, 'Caldeirão da Vida deve existir');
+    assert.strictEqual(isEquipamentoArma(caldeiraoVida), false);
+
+    const itensAlquimicos = filtrarEquipamentos('', 'Item Alquímico');
+    assert.strictEqual(itensAlquimicos.length >= 14, true);
+    assert.strictEqual(itensAlquimicos.every((e) => e.tipo === 'Item Alquímico'), true);
+    const aguaCong = itensAlquimicos.find((e) => e.id === 'agua_congelante');
+    assert.ok(aguaCong, 'Água Congelante deve existir');
+    assert.strictEqual(aguaCong.cdOficio, 15);
+    assert.strictEqual(aguaCong.custoMateriaPrima, '3 TO');
+
+    const itensMagicos = filtrarEquipamentos('', 'Item Mágico');
+    assert.strictEqual(itensMagicos.length >= 17, true);
+    assert.strictEqual(itensMagicos.every((e) => e.tipo === 'Item Mágico'), true);
+    assert.ok(itensMagicos.some((e) => e.id === 'tunica_da_fe'));
+    assert.ok(itensMagicos.some((e) => e.id === 'anel_contramagica'));
+    assert.strictEqual(itensMagicos.some((e) => e.id === 'traje_de_frio'), false);
+
+    const simbiontes = filtrarEquipamentos('', 'Simbionte');
+    assert.strictEqual(simbiontes.length, 9);
+    assert.strictEqual(simbiontes.every((e) => e.tipo === 'Simbionte'), true);
+    assert.ok(simbiontes.some((e) => e.id === 'simbionte_bioarmadura'));
+    assert.ok(simbiontes.some((e) => e.id === 'simbionte_visorg'));
+    assert.ok(simbiontes.some((e) => e.id === 'simbionte_gigante_rubro'));
+
+    const artefatos = filtrarEquipamentos('', 'Artefato');
+    assert.strictEqual(artefatos.length >= 8, true);
+    assert.strictEqual(artefatos.every((e) => e.tipo === 'Artefato' && !e.preco), true);
+    assert.ok(artefatos.some((e) => e.id === 'chapeu_da_conjuracao_imprevisivel'));
+    const ruina = artefatos.find((e) => e.id === 'ruina_da_civilizacao');
+    assert.ok(ruina, 'Artefato Ruína da Civilização deve existir');
+    assert.strictEqual(isEquipamentoArma(ruina), true);
+    const escudoAzgher = artefatos.find((e) => e.id === 'escudo_de_azgher');
+    assert.ok(escudoAzgher, 'Artefato Escudo de Azgher deve existir');
+    assert.strictEqual(isEquipamentoArmaduraOuEscudo(escudoAzgher), true);
+    assert.strictEqual(converterArmaduraParaItem(escudoAzgher).tipo, 'ESCUDO');
+
+    const implantes = filtrarEquipamentos('', 'Implante');
+    assert.strictEqual(implantes.length, 10);
+    assert.strictEqual(implantes.every((e) => e.tipo === 'Implante' && Boolean(e.preRequisitos)), true);
+    assert.ok(implantes.some((e) => e.id === 'implante_braco_de_ogro'));
+    assert.ok(implantes.some((e) => e.id === 'implante_tentaculos_com_garras'));
+
+    assert.ok(getTalentoPorId('coragem_total'), 'Talento Coragem Total deve existir');
+    assert.ok(getTalentoPorId('realizar_implante'), 'Talento Realizar Implante deve existir');
+    assert.ok(getTalentoPorId('cura_gentil'), 'Talento Cura Gentil deve ser mantido');
+    assert.strictEqual(getTalentoPorId('cura_gentil_talento'), undefined, 'Duplicata cura_gentil_talento deve ser removida');
   });
 });

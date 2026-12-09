@@ -1,0 +1,29 @@
+[
+  {
+    "id": "pesquisa_magias_regras_gerais",
+    "nome": "Pesquisando Magias (Regras Gerais)",
+    "tipo": "Pesquisa de Magias",
+    "subtipo": "Procedimento e Custos",
+    "descricao": "Um arcano pode aumentar seu conhecimento de magia através de pesquisa, aprendendo novas técnicas para seu arsenal. Isso exige uma biblioteca arcana de categoria adequada, tempo para pesquisar, recursos para gastar com materiais de pesquisa e aprovação do mestre.",
+    "detalhes": "• Tempo de Pesquisa: 2 semanas × nível da magia (ex.: 6 semanas para uma magia de 3º nível).\n• Custo em Materiais: 500 TO × nível da magia (ex.: 1.500 TO para uma magia de 3º nível).\n• Teste de Perícia: Identificar Magia contra CD 10 + (5 × nível da magia) (ex.: CD 25 para uma magia de 3º nível).\n• Sucesso: O arcano aprende a magia em questão.\n• Falha: Deve começar de novo, gastando mais uma vez o tempo e os materiais (cada falha anterior concede +1 cumulativo no teste de Identificar Magia até que seja bem-sucedido).\n• Exemplo: Um arcano que deseja pesquisar Lâmina Afiada (magia de 3º nível) precisa de uma biblioteca de 4ª categoria, gasta 6 semanas e 1.500 TO e realiza um teste de Identificar Magia contra CD 25.",
+    "livroFonte": "Manual do Arcano"
+  },
+  {
+    "id": "pesquisa_magias_modificadores",
+    "nome": "Pesquisa de Magias: Modificadores no Teste",
+    "tipo": "Pesquisa de Magias",
+    "subtipo": "Modificadores de Identificar Magia",
+    "descricao": "Condições que concedem modificadores ao teste de Identificar Magia durante a pesquisa de novas magias.",
+    "detalhes": "• Ajuda de um Mestre (+4): Não precisa ser necessariamente o seu mestre (se é que você tem ou teve um), apenas um arcano com três ou mais níveis de classe acima de você.\n• Ajuda de um Aprendiz (+1): Se você já possui um aprendiz (pelo talento Liderança ou outra habilidade), ele pode ajudá-lo nas tarefas mais simples e tediosas da pesquisa.\n• Bancada de Alquimia (+1 a +4): Útil para realizar testes e experimentar com componentes. Seu bônus depende de sua categoria.\n• Falha Anterior (+1 cumulativo): Cada falha anterior na pesquisa concede um modificador de +1 cumulativo no teste de Identificar Magia até que você seja bem-sucedido.",
+    "livroFonte": "Manual do Arcano"
+  },
+  {
+    "id": "pesquisa_magias_biblioteca_arcana",
+    "nome": "Biblioteca Arcana (Categorias e Custos)",
+    "tipo": "Pesquisa de Magias",
+    "subtipo": "Estrutura de Pesquisa",
+    "descricao": "Tabela de categorias de Biblioteca Arcana, definindo o nível máximo de magia que pode ser pesquisada, bônus concedido, valor de compra e custo de manutenção.",
+    "detalhes": "• 5ª Categoria: Pesquisa magias de até 2º nível | Bônus: — | Valor de Compra: 1.000 TO | Manutenção: —\n• 4ª Categoria: Pesquisa magias de até 4º nível | Bônus: +1 em testes de Ofício (alquimia) | Valor de Compra: 4.000 TO | Manutenção: 30 TO\n• 3ª Categoria: Pesquisa magias de até 6º nível | Bônus: +2 em testes de Ofício (alquimia) | Valor de Compra: 9.000 TO | Manutenção: 60 TO\n• 2ª Categoria: Pesquisa magias de até 8º nível | Bônus: +3 em testes de Ofício (alquimia) | Valor de Compra: 16.000 TO | Manutenção: 150 TO\n• 1ª Categoria: Pesquisa magias de até 9º nível | Bônus: +4 em testes de Ofício (alquimia) | Valor de Compra: 25.000 TO | Manutenção: 300 TO",
+    "livroFonte": "Manual do Arcano"
+  }
+]

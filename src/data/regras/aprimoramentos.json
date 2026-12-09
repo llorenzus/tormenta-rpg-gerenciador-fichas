@@ -1,0 +1,199 @@
+[
+  {
+    "id": "aprimoramentos_regras_gerais",
+    "nome": "Aprimoramentos para Armas e Armaduras (Regras Gerais)",
+    "tipo": "Aprimoramentos",
+    "subtipo": "Regra Geral",
+    "descricao": "Modificações mundanas confeccionadas por grandes artesãos para melhorar armas, armaduras e escudos sem recorrer à magia.",
+    "detalhes": "• Não cumulatividade: Bônus por aprimoramentos não são cumulativos entre si ou com magia — assim, uma espada longa magistral (+2 ataque) encantada com +1 mágico fornece +2 nas jogadas de ataque e +1 nas jogadas de dano.\n• Fabricação: Cada aprimoramento acrescenta um custo adicional ao preço do item e um modificador na CD do teste de Ofício correspondente.\n• Restrição: Uma arma não pode ser Precisa e Maciça ao mesmo tempo.",
+    "livroFonte": "Manual do Combate"
+  },
+  {
+    "id": "aprimoramento_arma_obra_prima",
+    "nome": "Obra-prima (Arma)",
+    "tipo": "Aprimoramentos",
+    "subtipo": "Aprimoramentos para Armas",
+    "preco": "+300 TO",
+    "descricao": "Arma confeccionada com acabamento superior (como descrito no Capítulo 7 de Tormenta RPG).",
+    "detalhes": "• Efeito: +1 nas jogadas de ataque.\n• Preço adicional: +300 TO.\n• Modificador na CD de Ofício: +5.",
+    "livroFonte": "Manual do Combate"
+  },
+  {
+    "id": "aprimoramento_arma_brutal",
+    "nome": "Brutal",
+    "tipo": "Aprimoramentos",
+    "subtipo": "Aprimoramentos para Armas",
+    "preco": "+600 TO",
+    "descricao": "Rebarbas, espinhos e até mesmo lâminas adicionais compõem uma arma brutal.",
+    "detalhes": "• Efeito: +1 nas rolagens de dano.\n• Preço adicional: +600 TO.\n• Modificador na CD de Ofício: +5.",
+    "livroFonte": "Manual do Combate"
+  },
+  {
+    "id": "aprimoramento_arma_equilibrada",
+    "nome": "Equilibrada",
+    "tipo": "Aprimoramentos",
+    "subtipo": "Aprimoramentos para Armas",
+    "preco": "+600 TO",
+    "descricao": "Uma arma equilibrada é forjada com os materiais mais leves possíveis, para facilitar movimentos complexos.",
+    "detalhes": "• Efeito: +2 em testes de manobras (desarmar, separar, etc.).\n• Preço adicional: +600 TO.\n• Modificador na CD de Ofício: +5.",
+    "livroFonte": "Manual do Combate"
+  },
+  {
+    "id": "aprimoramento_arma_magistral",
+    "nome": "Magistral",
+    "tipo": "Aprimoramentos",
+    "subtipo": "Aprimoramentos para Armas",
+    "preco": "+900 TO",
+    "descricao": "Confeccionada por um mestre, esta peça provavelmente é sua maior criação, o trabalho de uma vida.",
+    "detalhes": "• Efeito: +2 nas jogadas de ataque.\n• Preço adicional: +900 TO.\n• Modificador na CD de Ofício: +10.",
+    "livroFonte": "Manual do Combate"
+  },
+  {
+    "id": "aprimoramento_arma_precisa",
+    "nome": "Precisa",
+    "tipo": "Aprimoramentos",
+    "subtipo": "Aprimoramentos para Armas",
+    "preco": "+1.500 TO",
+    "descricao": "Cuidado especial foi tomado ao temperar o aço desta arma, para que seu fio se mantenha sempre como uma navalha.",
+    "detalhes": "• Efeito: A margem de ameaça da arma aumenta em 1 ponto.\n• Restrição: Uma arma não pode ser precisa e maciça.\n• Preço adicional: +1.500 TO.\n• Modificador na CD de Ofício: +10.",
+    "livroFonte": "Manual do Combate"
+  },
+  {
+    "id": "aprimoramento_arma_macica",
+    "nome": "Maciça",
+    "tipo": "Aprimoramentos",
+    "subtipo": "Aprimoramentos para Armas",
+    "preco": "+3.000 TO",
+    "descricao": "A arma foi feita com material denso, fazendo com que seus golpes tenham impacto terrível.",
+    "detalhes": "• Efeito: O multiplicador de crítico da arma aumenta em 1 ponto.\n• Restrição: Uma arma não pode ser maciça e precisa.\n• Preço adicional: +3.000 TO.\n• Modificador na CD de Ofício: +15.",
+    "livroFonte": "Manual do Combate"
+  },
+  {
+    "id": "aprimoramento_espinhos_escudo",
+    "nome": "Espinhos no Escudo",
+    "tipo": "Aprimoramentos",
+    "subtipo": "Aprimoramentos para Armaduras e Escudos",
+    "preco": "+50 TO",
+    "descricao": "Modificação que adiciona espinhos metálicos à face do escudo para ataques contundentes e perfurantes.",
+    "detalhes": "• Efeito: Aumenta o dano de um ataque com escudo em uma categoria (escudo leve passa a causar 1d6 pontos de dano e escudo pesado passa a causar 1d8 pontos de dano).\n• Preço adicional: +50 TO.\n• Modificador na CD de Ofício: +5.",
+    "livroFonte": "Manual do Combate"
+  },
+  {
+    "id": "aprimoramento_espinhos_armadura",
+    "nome": "Espinhos na Armadura",
+    "tipo": "Aprimoramentos",
+    "subtipo": "Aprimoramentos para Armaduras e Escudos",
+    "preco": "+300 TO",
+    "descricao": "Uma armadura coberta de espinhos afiados para punir oponentes em combate corpo a corpo cerrado.",
+    "detalhes": "• Efeito: Se o usuário agarrar ou for agarrado por uma criatura, causa dano de perfuração nesta criatura igual ao seu modificador de Força (quando a manobra é feita e no início de cada turno do personagem enquanto ela for mantida).\n• Preço adicional: +300 TO.\n• Modificador na CD de Ofício: +5.",
+    "livroFonte": "Manual do Combate"
+  },
+  {
+    "id": "aprimoramento_armadura_obra_prima",
+    "nome": "Obra-prima (Armadura/Escudo)",
+    "tipo": "Aprimoramentos",
+    "subtipo": "Aprimoramentos para Armaduras e Escudos",
+    "preco": "+300 TO",
+    "descricao": "Armadura ou escudo confeccionado com acabamento superior (como descrito no Capítulo 7 de Tormenta RPG).",
+    "detalhes": "• Efeito: Diminui a penalidade de armadura em 1.\n• Preço adicional: +300 TO.\n• Modificador na CD de Ofício: +5.",
+    "livroFonte": "Manual do Combate"
+  },
+  {
+    "id": "aprimoramento_reforcada",
+    "nome": "Reforçada",
+    "tipo": "Aprimoramentos",
+    "subtipo": "Aprimoramentos para Armaduras e Escudos",
+    "preco": "+600 TO",
+    "descricao": "Placas adicionais, uma camada extra de cota de malha ou acolchoamento e proteção dobrada nas juntas e áreas vulneráveis.",
+    "detalhes": "• Efeito: Concede +1 na CA, mas sua penalidade por armadura ou escudo aumenta em +2. Pode ser combinada com Sob Medida para amenizar as penalidades.\n• Preço adicional: +600 TO.\n• Modificador na CD de Ofício: +5.",
+    "livroFonte": "Manual do Combate"
+  },
+  {
+    "id": "aprimoramento_sob_medida",
+    "nome": "Sob Medida",
+    "tipo": "Aprimoramentos",
+    "subtipo": "Aprimoramentos para Armaduras e Escudos",
+    "preco": "+900 TO",
+    "descricao": "Armadura ou escudo que passou por um período extenso de ajustes e refinamento, adequando-se com perfeição ao corpo de um único usuário.",
+    "detalhes": "• Efeito: Reduz a penalidade por armadura em -2, mas apenas para o usuário específico (para outros, comporta-se como um item comum).\n• Preço adicional: +900 TO.\n• Modificador na CD de Ofício: +10.",
+    "livroFonte": "Manual do Combate"
+  },
+  {
+    "id": "aprimoramento_delicada",
+    "nome": "Delicada",
+    "tipo": "Aprimoramentos",
+    "subtipo": "Aprimoramentos para Armaduras e Escudos",
+    "preco": "+1.500 TO",
+    "descricao": "Apenas os materiais mais leves foram usados nesta armadura ou escudo, com placas na espessura mínima necessária para oferecer proteção.",
+    "detalhes": "• Efeito: Aumenta o bônus máximo por Destreza em +2.\n• Preço adicional: +1.500 TO.\n• Modificador na CD de Ofício: +10.",
+    "livroFonte": "Manual do Combate"
+  },
+  {
+    "id": "aprimoramento_polida",
+    "nome": "Polida",
+    "tipo": "Aprimoramentos",
+    "subtipo": "Aprimoramentos para Armaduras e Escudos",
+    "preco": "+1.500 TO",
+    "descricao": "Armadura ou escudo feito com metais reluzentes cuja luz refletida ofusca os inimigos no início da luta.",
+    "detalhes": "• Efeito: Em ambientes iluminados, fornece um bônus de +2 na CA, mas apenas na primeira rodada de combate (após isso, os inimigos se acostumam ao reflexo).\n• Preço adicional: +1.500 TO.\n• Modificador na CD de Ofício: +10.",
+    "livroFonte": "Manual do Combate"
+  },
+  {
+    "id": "aprimoramento_selada",
+    "nome": "Selada",
+    "tipo": "Aprimoramentos",
+    "subtipo": "Aprimoramentos para Armaduras e Escudos",
+    "preco": "+3.000 TO",
+    "descricao": "Armadura forjada de forma a proteger todo o corpo do usuário, sem deixar espaço para nem mesmo um alfinete.",
+    "detalhes": "• Efeito: Fornece um bônus de +1 nos testes de resistência.\n• Restrição: Só pode ser aplicado em armaduras pesadas.\n• Preço adicional: +3.000 TO.\n• Modificador na CD de Ofício: +15.",
+    "livroFonte": "Manual do Combate"
+  },
+  {
+    "id": "aprimoramento_banhado_a_ouro",
+    "nome": "Banhado a Ouro",
+    "tipo": "Aprimoramentos",
+    "subtipo": "Outros Aprimoramentos",
+    "preco": "+1.000 TO",
+    "descricao": "Uma modificação favorita dos nobres pomposos ou aventureiros que acabaram de enriquecer.",
+    "detalhes": "• Efeito: Concede um bônus de +2 em testes de Diplomacia. Contudo, o mestre pode mudar este bônus para uma penalidade de -2 caso o personagem interaja com pessoas que desprezam tal ostentação. Também pode atrair a cobiça de ladrões.\n• Preço adicional: +1.000 TO.\n• Modificador na CD de Ofício: +5.",
+    "livroFonte": "Manual do Combate"
+  },
+  {
+    "id": "aprimoramento_cravejado_de_joias",
+    "nome": "Cravejado de Joias",
+    "tipo": "Aprimoramentos",
+    "subtipo": "Outros Aprimoramentos",
+    "preco": "+3.000 TO",
+    "descricao": "É fácil ser persuadido por alguém opulento e orgulhoso o bastante para ostentar um item cravejado de joias.",
+    "detalhes": "• Efeito: Concede um bônus de +2 em testes de Enganação. Ainda mais que um item banhado a ouro, pode atrair a cobiça de ladrões.\n• Preço adicional: +3.000 TO.\n• Modificador na CD de Ofício: +5.",
+    "livroFonte": "Manual do Combate"
+  },
+  {
+    "id": "aprimoramento_macabro",
+    "nome": "Macabro",
+    "tipo": "Aprimoramentos",
+    "subtipo": "Outros Aprimoramentos",
+    "preco": "+300 TO",
+    "descricao": "Um item macabro é pintado com sangue seco, esculpido na forma de uma caveira ou decorado com pedaços de orelhas, dedos e olhos.",
+    "detalhes": "• Efeito: Concede um bônus de +2 em testes de Intimidar, mas impõe uma penalidade de -2 em testes de Diplomacia.\n• Preço adicional: +300 TO.\n• Modificador na CD de Ofício: +5.",
+    "livroFonte": "Manual do Combate"
+  },
+  {
+    "id": "fabricacao_avancada_cds",
+    "nome": "Fabricação Avançada de Itens (CDs e Requisitos)",
+    "tipo": "Aprimoramentos",
+    "subtipo": "Fabricação Avançada (Ofício)",
+    "descricao": "Tabela de CDs de Ofício e requisitos adicionais para fabricar armas, armaduras, escudos, aprimoramentos, armas tecnológicas e itens monstruosos (Capítulo 4 de Tormenta RPG).",
+    "detalhes": "• Arma simples: CD 15 | Requisitos: —\n• Arma marcial: CD 20 | Requisitos: —\n• Arma exótica: CD 25 | Requisitos: —\n• Arma tecnológica: CD 25 | Requisitos: Criar Obra-Prima, treinado em Conhecimento (engenharia).\n• Item monstruoso: CD 25 | Requisitos: Criar Obra-Prima, treinado em Conhecimento (natureza).\n• Armadura leve, escudo leve: CD 15 | Requisitos: —\n• Armadura média, escudo pesado: CD 20 | Requisitos: —\n• Armadura pesada: CD 25 | Requisitos: —\n• Aprimoramento: CD somada conforme tabela de aprimoramentos (* +5, +10 ou +15) | Requisitos: Criar Obra-Prima.",
+    "livroFonte": "Manual do Combate"
+  },
+  {
+    "id": "fabricacao_avancada_fatores",
+    "nome": "Fabricação Avançada de Itens (Modificadores e Estrutura)",
+    "tipo": "Aprimoramentos",
+    "subtipo": "Fabricação Avançada (Ofício)",
+    "descricao": "Modificadores aplicáveis ao teste de Ofício conforme ferramentas, oficina, ajudantes, prazo e auxílio mágico.",
+    "detalhes": "• Fabricar o item na metade do tempo (-5): O custo não muda.\n• Não possui ferramentas (-5).\n• Possui ferramentas (+0): Custo 30 TO.\n• Possui ferramentas de boa qualidade (+2): Custo 80 TO.\n• Possui oficina (+4): Custo 1.000 TO, cumulativo com o bônus por ferramentas (veja Valkaria: Cidade sob a Deusa).\n• Possui ajudante (+2): Custo 10 TO por semana.\n• Possui ajudante mestre (+5): Custo 100 TO por semana.\n• Possui acesso a magia (+4): Magias como esquentar metal, esfriar metal, moldar madeira, moldar pedra, metamorfosear objetos e telecinesia (o conjurador deve trabalhar com o artesão durante todo o período de fabricação).",
+    "livroFonte": "Manual do Combate"
+  }
+]
