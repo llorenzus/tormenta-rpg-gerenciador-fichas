@@ -656,4 +656,41 @@ describe('Conversões e Consultas do Compêndio (TRPG)', () => {
     assert.ok(getTalentoPorId('cura_gentil'), 'Talento Cura Gentil deve ser mantido');
     assert.strictEqual(getTalentoPorId('cura_gentil_talento'), undefined, 'Duplicata cura_gentil_talento deve ser removida');
   });
+
+  it('deve filtrar armas por categoria/empunhadura, armaduras/escudos por peso e buscar por nome em todos os equipamentos', () => {
+    assert.strictEqual(TIPOS_EQUIPAMENTO.includes('Armadilha'), true);
+    const armadilhas = filtrarEquipamentos('', 'Armadilha');
+    assert.strictEqual(armadilhas.length, 13);
+
+    const simples = filtrarEquipamentos('', 'Arma', { categoriaArma: 'Simples' });
+    const marciais = filtrarEquipamentos('', 'Arma', { categoriaArma: 'Marcial' });
+    const exoticas = filtrarEquipamentos('', 'Arma', { categoriaArma: 'Exótica' });
+    assert.ok(simples.length > 0 && simples.every((e) => e.categoria === 'Simples'));
+    assert.ok(marciais.length > 0 && marciais.every((e) => e.categoria === 'Marcial'));
+    assert.ok(exoticas.length > 0 && exoticas.every((e) => e.categoria === 'Exótica'));
+
+    const umaMao = filtrarEquipamentos('', 'Arma', { empunhaduraArma: 'Uma mão' });
+    const duasMaos = filtrarEquipamentos('', 'Arma', { empunhaduraArma: 'Duas mãos' });
+    const aDistancia = filtrarEquipamentos('', 'Arma', { empunhaduraArma: 'À Distância' });
+    assert.ok(umaMao.length > 0 && umaMao.every((e) => e.empunhadura === 'Uma mão'));
+    assert.ok(duasMaos.length > 0 && duasMaos.every((e) => e.empunhadura === 'Duas mãos'));
+    assert.ok(aDistancia.length > 0 && aDistancia.every((e) => (e.empunhadura || '').includes('Distância')));
+
+    const armLeve = filtrarEquipamentos('', 'Armadura', { categoriaArmadura: 'Leve' });
+    const armMedia = filtrarEquipamentos('', 'Armadura', { categoriaArmadura: 'Média' });
+    const armPesada = filtrarEquipamentos('', 'Armadura', { categoriaArmadura: 'Pesada' });
+    assert.ok(armLeve.length > 0 && armLeve.every((e) => e.categoria === 'Leve'));
+    assert.ok(armMedia.length > 0 && armMedia.every((e) => e.categoria === 'Média'));
+    assert.ok(armPesada.length > 0 && armPesada.every((e) => e.categoria === 'Pesada'));
+
+    const escLeve = filtrarEquipamentos('', 'Escudo', { categoriaArmadura: 'Leve' });
+    const escPesado = filtrarEquipamentos('', 'Escudo', { categoriaArmadura: 'Pesada' });
+    assert.ok(escLeve.length > 0 && escLeve.every((e) => e.categoria === 'Leve'));
+    assert.ok(escPesado.length > 0 && escPesado.every((e) => e.categoria === 'Pesado'));
+
+    const buscaGlobal = filtrarEquipamentos('Arapuca', 'Todos');
+    assert.ok(buscaGlobal.some((e) => e.id === 'armadilha_arapuca'));
+    const buscaArmadura = filtrarEquipamentos('Cota de Malha', 'Todos');
+    assert.ok(buscaArmadura.some((e) => e.tipo === 'Armadura'));
+  });
 });

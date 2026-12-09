@@ -243,16 +243,7 @@ export const filtrarTalentos = ({
       if (!normTermo) return true;
 
       const nomeNorm = normalizarTexto(t.nome);
-      const descNorm = normalizarTexto(t.descricao);
-      const benefNorm = normalizarTexto(t.beneficio);
-      const reqNorm = normalizarTexto(t.preRequisitos);
-
-      return (
-        nomeNorm.includes(normTermo) ||
-        benefNorm.includes(normTermo) ||
-        descNorm.includes(normTermo) ||
-        reqNorm.includes(normTermo)
-      );
+      return nomeNorm.includes(normTermo);
     })
     .sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
 };
@@ -297,9 +288,7 @@ export const filtrarMagias = ({
       if (!normTermo) return true;
 
       const nomeNorm = normalizarTexto(m.nome);
-      const descNorm = normalizarTexto(m.descricao);
-
-      return nomeNorm.includes(normTermo) || descNorm.includes(normTermo);
+      return nomeNorm.includes(normTermo);
     })
     .sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
 };
@@ -320,9 +309,7 @@ export const filtrarRacas = (termo = '', manual = 'Todos'): RacaData[] => {
       if (!normTermo) return true;
 
       const nomeNorm = normalizarTexto(r.nome);
-      const descNorm = normalizarTexto(r.descricao);
-      const traçosNorm = r.tracosRaciais.map((t) => normalizarTexto(t.nome + ' ' + t.descricao)).join(' ');
-      return nomeNorm.includes(normTermo) || descNorm.includes(normTermo) || traçosNorm.includes(normTermo);
+      return nomeNorm.includes(normTermo);
     })
     .sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
 };
@@ -347,34 +334,100 @@ export const filtrarClasses = (
       if (!normTermo) return true;
 
       const nomeNorm = normalizarTexto(c.nome);
-      const descNorm = normalizarTexto(c.descricao);
-      const habsNorm = c.habilidades.map((h) => normalizarTexto(h.nome + ' ' + h.descricao)).join(' ');
-      return nomeNorm.includes(normTermo) || descNorm.includes(normTermo) || habsNorm.includes(normTermo);
+      return nomeNorm.includes(normTermo);
     })
     .sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
 };
 
+export const CATEGORIAS_ARMA = [
+  'Todas',
+  'Simples',
+  'Marcial',
+  'Exótica',
+  'Tecnológica',
+  'Munição',
+  'Arma Mágica',
+] as const;
+
+export type CategoriaArmaFiltro = (typeof CATEGORIAS_ARMA)[number];
+
+export const EMPUNHADURAS_ARMA = [
+  'Todas',
+  'Leve',
+  'Uma mão',
+  'Duas mãos',
+  'Dupla',
+  'À Distância',
+] as const;
+
+export type EmpunhaduraArmaFiltro = (typeof EMPUNHADURAS_ARMA)[number];
+
+export const CATEGORIAS_ARMADURA_ESCUDO = [
+  'Todas',
+  'Leve',
+  'Média',
+  'Pesada',
+] as const;
+
+export type CategoriaArmaduraEscudoFiltro = (typeof CATEGORIAS_ARMADURA_ESCUDO)[number];
+
+export interface FiltrosEquipamentoOpcoes {
+  categoriaArma?: CategoriaArmaFiltro;
+  empunhaduraArma?: EmpunhaduraArmaFiltro;
+  categoriaArmadura?: CategoriaArmaduraEscudoFiltro;
+}
+
 export const filtrarEquipamentos = (
   termo = '',
-  tipo: 'Todos' | TipoEquipamento = 'Todos'
+  tipo: 'Todos' | TipoEquipamento = 'Todos',
+  opcoes: FiltrosEquipamentoOpcoes = {}
 ): EquipamentoData[] => {
   const normTermo = normalizarTexto(termo);
+  const {
+    categoriaArma = 'Todas',
+    empunhaduraArma = 'Todas',
+    categoriaArmadura = 'Todas',
+  } = opcoes;
 
   return equipamentos
     .filter((e) => {
       if (tipo !== 'Todos' && e.tipo !== tipo) return false;
+
+      if (tipo === 'Arma') {
+        if (
+          categoriaArma !== 'Todas' &&
+          normalizarTexto(e.categoria) !== normalizarTexto(categoriaArma)
+        ) {
+          return false;
+        }
+        if (empunhaduraArma !== 'Todas') {
+          const empNorm = normalizarTexto(e.empunhadura || '');
+          const filtroEmpNorm = normalizarTexto(empunhaduraArma);
+          if (filtroEmpNorm === 'a distancia') {
+            if (!empNorm.includes('distancia')) return false;
+          } else if (empNorm !== filtroEmpNorm) {
+            return false;
+          }
+        }
+      }
+
+      if (
+        (tipo === 'Armadura' || tipo === 'Escudo') &&
+        categoriaArmadura !== 'Todas'
+      ) {
+        const catNorm = normalizarTexto(e.categoria);
+        const filtroCatNorm = normalizarTexto(categoriaArmadura);
+        if (filtroCatNorm === 'pesada') {
+          if (catNorm !== 'pesada' && catNorm !== 'pesado') return false;
+        } else if (catNorm !== filtroCatNorm) {
+          return false;
+        }
+      }
+
       if (!normTermo) return true;
 
       const nomeNorm = normalizarTexto(e.nome);
-      const descNorm = normalizarTexto(e.descricao);
-      const catNorm = normalizarTexto(e.categoria);
-      const reqNorm = normalizarTexto(e.preRequisitos || '');
-      return (
-        nomeNorm.includes(normTermo) ||
-        descNorm.includes(normTermo) ||
-        catNorm.includes(normTermo) ||
-        reqNorm.includes(normTermo)
-      );
+      return nomeNorm.includes(normTermo);
     })
     .sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
 };
@@ -503,16 +556,7 @@ export const filtrarRegras = (
       if (!normTermo) return true;
 
       const nomeNorm = normalizarTexto(r.nome);
-      const descNorm = normalizarTexto(r.descricao);
-      const detNorm = r.detalhes ? normalizarTexto(r.detalhes) : '';
-      const subNorm = r.subtipo ? normalizarTexto(r.subtipo) : '';
-
-      return (
-        nomeNorm.includes(normTermo) ||
-        descNorm.includes(normTermo) ||
-        detNorm.includes(normTermo) ||
-        subNorm.includes(normTermo)
-      );
+      return nomeNorm.includes(normTermo);
     })
     .sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
 };
@@ -524,11 +568,7 @@ export const filtrarCondicoes = (termo = ''): CondicaoData[] => {
   }
 
   return condicoes
-    .filter((c) => {
-      const nomeNorm = normalizarTexto(c.nome);
-      const descNorm = normalizarTexto(c.descricao);
-      return nomeNorm.includes(normTermo) || descNorm.includes(normTermo);
-    })
+    .filter((c) => normalizarTexto(c.nome).includes(normTermo))
     .sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
 };
 
@@ -548,13 +588,7 @@ export const filtrarManobras = (
       if (!normTermo) return true;
 
       const nomeNorm = normalizarTexto(m.nome);
-      const descNorm = normalizarTexto(m.descricao);
-      const efeitoNorm = normalizarTexto(m.efeito);
-      return (
-        nomeNorm.includes(normTermo) ||
-        descNorm.includes(normTermo) ||
-        efeitoNorm.includes(normTermo)
-      );
+      return nomeNorm.includes(normTermo);
     })
     .sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
 };
