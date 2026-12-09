@@ -39,6 +39,8 @@ import {
   converterTalentoParaItem,
   converterManobraParaItem,
   EquipamentoData,
+  isEquipamentoArma,
+  isEquipamentoArmaduraOuEscudo,
   MagiaData,
   RacaData,
   TalentoData,
@@ -317,10 +319,10 @@ export const FichaDetalheScreen: React.FC<Props> = ({
   };
 
   const handleAdicionarEquipamento = (equip: EquipamentoData) => {
-    if (equip.tipo === 'Arma') {
+    if (isEquipamentoArma(equip)) {
       const novaArma = converterArmaParaItem(equip);
       handleSafeChange({ ...ficha, armas: [...ficha.armas, novaArma] });
-    } else if (equip.tipo === 'Armadura' || equip.tipo === 'Escudo') {
+    } else if (isEquipamentoArmaduraOuEscudo(equip)) {
       const novaArmadura = converterArmaduraParaItem(equip);
       handleSafeChange({ ...ficha, armaduras: [...ficha.armaduras, novaArmadura] });
     } else {

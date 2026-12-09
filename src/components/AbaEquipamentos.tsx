@@ -14,6 +14,8 @@ import {
   converterArmaduraParaItem,
   converterItemGeralParaItem,
   EquipamentoData,
+  isEquipamentoArma,
+  isEquipamentoArmaduraOuEscudo,
 } from '../data';
 import {
   ArmaItem,
@@ -101,10 +103,10 @@ export const AbaEquipamentos: React.FC<Props> = ({ ficha, onChange, onRolarRapid
   };
 
   const handleAdicionarEquipamentoCompendio = (equip: EquipamentoData) => {
-    if (equip.tipo === 'Arma') {
+    if (isEquipamentoArma(equip)) {
       const novaArma = converterArmaParaItem(equip);
       onChange({ ...ficha, armas: [...ficha.armas, novaArma] });
-    } else if (equip.tipo === 'Armadura' || equip.tipo === 'Escudo') {
+    } else if (isEquipamentoArmaduraOuEscudo(equip)) {
       const novaArmadura = converterArmaduraParaItem(equip);
       onChange({ ...ficha, armaduras: [...ficha.armaduras, novaArmadura] });
     } else {

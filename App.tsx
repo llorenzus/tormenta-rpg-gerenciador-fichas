@@ -42,6 +42,8 @@ import {
   converterTalentoParaItem,
   converterManobraParaItem,
   EquipamentoData,
+  isEquipamentoArma,
+  isEquipamentoArmaduraOuEscudo,
   MagiaData,
   RacaData,
   TalentoData,
@@ -1028,7 +1030,7 @@ export default function App() {
       }
     } else {
       const equip = item as EquipamentoData;
-      if (equip.tipo === 'Arma') {
+      if (isEquipamentoArma(equip)) {
         const existe = (alvo.armas || []).some(
           (a) => limpo(a.nome) === nomeLimpo || a.nome.trim().toLowerCase() === nomeNorm
         );
@@ -1047,7 +1049,7 @@ export default function App() {
             armas: [...alvo.armas, novaArma],
           };
         }
-      } else if (equip.tipo === 'Armadura' || equip.tipo === 'Escudo') {
+      } else if (isEquipamentoArmaduraOuEscudo(equip)) {
         const existe = (alvo.armaduras || []).some(
           (a) => limpo(a.nome) === nomeLimpo || a.nome.trim().toLowerCase() === nomeNorm
         );

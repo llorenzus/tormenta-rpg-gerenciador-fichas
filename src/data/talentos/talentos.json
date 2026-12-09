@@ -3972,7 +3972,7 @@
   {
     "id": "criar_armas_armaduras_magicas",
     "nome": "Criar Armas e Armaduras Mágicas",
-    "categoria": "Criação de Item",
+    "categoria": "Magia",
     "preRequisitos": "Capacidade de lançar magias arcanas ou divinas, nível de conjurador 5º.",
     "beneficio": "Você pode fabricar qualquer arma, escudo ou armadura mágica cujo bônus numérico ou poderes você conheça ou tenha acesso. A criação consome metade do preço de mercado em matérias-primas e 1/25 do preço em XP.",
     "descricao": "Você aprendeu os segredos para forjar o metal e a madeira com essências mágicas permanentes de proteção e destruição.",
@@ -3981,7 +3981,7 @@
   {
     "id": "preparar_pocoes",
     "nome": "Preparar Poções",
-    "categoria": "Criação de Item",
+    "categoria": "Magia",
     "preRequisitos": "Capacidade de lançar magias arcanas ou divinas, nível de conjurador 1º.",
     "beneficio": "Você pode criar poções de qualquer magia de até 3º nível que você conheça e que tenha como alvo uma ou mais criaturas ou objetos. A poção custa metade do preço de mercado em ingredientes e 1/25 do preço em XP.",
     "descricao": "Você domina a arte da destilação mística, engarrafando encantamentos em elixires líquidos prontos para serem ingeridos.",
@@ -3990,7 +3990,7 @@
   {
     "id": "criar_varinhas",
     "nome": "Criar Varinhas",
-    "categoria": "Criação de Item",
+    "categoria": "Magia",
     "preRequisitos": "Capacidade de lançar magias arcanas ou divinas, nível de conjurador 5º.",
     "beneficio": "Você pode fabricar varinhas contendo qualquer magia de até 4º nível que conheça. A varinha é criada com 50 cargas completas, custando metade do preço de mercado em ouro e 1/25 em XP.",
     "descricao": "Você canaliza energias arcanas em pequenas varinhas de madeiras nobres, ossos ou cristais para descarregar feitiços rápidos.",
@@ -3999,7 +3999,7 @@
   {
     "id": "criar_itens_maravilhosos",
     "nome": "Criar Itens Maravilhosos",
-    "categoria": "Criação de Item",
+    "categoria": "Magia",
     "preRequisitos": "Capacidade de lançar magias arcanas ou divinas, nível de conjurador 3º.",
     "beneficio": "Você pode criar qualquer item maravilhoso místico (amuletos, anéis, mantos, botas, elmos, bolsas mágicas, etc.). A confecção consome metade do preço de mercado em materiais e 1/25 em XP.",
     "descricao": "Você é um artífice consumado dos grandes artefatos utilitários e vestimentas encantadas que moldam a vida dos aventureiros.",
@@ -4008,7 +4008,7 @@
   {
     "id": "criar_bastoes",
     "nome": "Criar Bastões",
-    "categoria": "Criação de Item",
+    "categoria": "Magia",
     "preRequisitos": "Capacidade de lançar magias arcanas ou divinas, nível de conjurador 9º.",
     "beneficio": "Você pode fabricar bastões mágicos com poderes metamágicos ou utilitários contínuos ao custo de metade do valor de mercado e 1/25 em XP.",
     "descricao": "Você infunde bastões nobres com capacidades metamágicas e auras de controle sustentado.",
@@ -4017,7 +4017,7 @@
   {
     "id": "criar_cajados",
     "nome": "Criar Cajados",
-    "categoria": "Criação de Item",
+    "categoria": "Magia",
     "preRequisitos": "Capacidade de lançar magias arcanas ou divinas, nível de conjurador 12º.",
     "beneficio": "Você pode forjar cajados arcanos poderosos que contêm múltiplas magias com cargas partilhadas. O custo é metade do preço em matérias-primas e 1/25 em XP.",
     "descricao": "O ápice da criação mágica: canalizar feitiços de alto poder em um cajado mestre que ressoa com a alma do conjurador.",
@@ -4067,15 +4067,6 @@
     "beneficio": "Ao tentar anular uma magia com contramágica, você não precisa usar a mesma magia: pode usar qualquer magia da mesma escola que seja de mesmo nível ou superior.",
     "descricao": "Você domina as correntes de cada escola arcana, quebrando o fluxo místico do rival com qualquer fórmula correspondente.",
     "livroFonte": "Manual do Arcano"
-  },
-  {
-    "id": "cura_gentil_talento",
-    "nome": "Cura Gentil [Poder Concedido]",
-    "categoria": "Poderes Concedidos",
-    "preRequisitos": "Carisma 13, tendência Bondosa, devoto de Lena ou Marah.",
-    "beneficio": "Você adiciona seu modificador de Carisma aos pontos de vida restaurados por suas magias de cura (ex.: Carisma +2 cura 1d8+3 com curar ferimentos leves).",
-    "descricao": "Sua compaixão e bondade genuína reforçam o efeito curativo de suas orações.",
-    "livroFonte": "Guia da Trilogia"
   },
   {
     "id": "discurso_conciliador",
@@ -4246,6 +4237,213 @@
     "preRequisitos": "Destruir o mal como habilidade de classe, devoto de Azgher, Khalmyr ou Thyatis.",
     "beneficio": "Você pode usar a habilidade Destruir o Mal duas vezes adicionais por dia.",
     "descricao": "Sua cruzada contra as trevas queima com combustível sagrado abundante.",
+    "livroFonte": "Guia da Trilogia"
+  },
+  {
+    "id": "coragem_total",
+    "nome": "Coragem Total [Poder Concedido]",
+    "categoria": "Poderes Concedidos",
+    "preRequisitos": "Devoto de Lin-Wu, Keenn, Khalmyr, Tauron ou Valkaria.",
+    "beneficio": "Você é imune a efeitos de medo, mágicos ou não. Especial: este talento não afeta fobias raciais, como o medo de altura dos centauros e minotauros.",
+    "descricao": "Você não teme nada. Nem seus inimigos, nem o desconhecido, nem a morte.",
+    "livroFonte": "Guia da Trilogia"
+  },
+  {
+    "id": "realizar_implante",
+    "nome": "Realizar Implante [Magia]",
+    "categoria": "Magia",
+    "preRequisitos": "Treinado em Cura, capacidade de lançar magias arcanas de 3º nível.",
+    "beneficio": "Você pode realizar uma cirurgia para enxertar um implante (em geral uma parte de uma criatura monstruosa) em um paciente. A cirurgia dura um dia, e você precisa de um laboratório equipado (no valor de pelo menos 1.000 TO). Ao fim do dia, deve fazer um teste de Cura contra CD 25 e um teste de Identificar Magia contra CD 20. Caso seja bem-sucedido, você conseguiu realizar o implante. O procedimento é parcialmente mágico e consome 20 PM. Após a cirurgia, o paciente deve fazer um teste estendido de Fortitude (CD 20, três sucessos exigidos), com um teste por dia. Se for bem-sucedido, seu corpo aceita o implante, e ele agora pode usar seus poderes normalmente. Se falhar, o corpo rejeita o implante, que deve ser removido ou apodrecerá e causará uma doença grave. Em geral, os pacientes ficam sob observação, em uma clínica, até que este período passe.",
+    "descricao": "Através de processos misteriosos e complexos, você pode enxertar partes monstruosas em pacientes voluntários.",
+    "livroFonte": "Guia da Trilogia"
+  },
+  {
+    "id": "anatomia_insana_poder_concedido",
+    "nome": "Anatomia Insana [Poder Concedido]",
+    "categoria": "Poderes Concedidos",
+    "preRequisitos": "Devoto de Nimb.",
+    "beneficio": "Você tem 25% de chance de ignorar o dano adicional de um acerto crítico ou ataque furtivo.",
+    "descricao": "A loucura não distorceu apenas sua mente, mas também sua carne. Seus órgãos internos não ficam exatamente onde deveriam, o que torna um pouco mais difícil atingi-lo em um ponto vital.",
+    "livroFonte": "Guia da Trilogia"
+  },
+  {
+    "id": "magia_oculta",
+    "nome": "Magia Oculta [Poder Concedido]",
+    "categoria": "Poderes Concedidos",
+    "preRequisitos": "Devoto de Nimb ou Wynna.",
+    "beneficio": "Com uma ação de movimento, você pode fazer um teste de Vontade (CD 15). Se for bem-sucedido, aplica o talento Potencializar Magia a uma magia que lançar na próxima rodada. A cada vez que você utiliza este talento no mesmo dia, a CD do teste de Vontade aumenta em +5.",
+    "descricao": "Você pode se concentrar em sua divindade e aumentar o poder de suas magias.",
+    "livroFonte": "Guia da Trilogia"
+  },
+  {
+    "id": "poder_oculto",
+    "nome": "Poder Oculto [Poder Concedido]",
+    "categoria": "Poderes Concedidos",
+    "preRequisitos": "Devoto de Nimb.",
+    "beneficio": "Uma vez por dia, como uma ação livre, você recebe +4 em Força, Destreza ou Constituição (escolhido aleatoriamente). Este efeito dura 1 minuto.",
+    "descricao": "Você pode invocar a força, rapidez ou vigor dos loucos.",
+    "livroFonte": "Guia da Trilogia"
+  },
+  {
+    "id": "poder_oculto_aprimorado",
+    "nome": "Poder Oculto Aprimorado [Poder Concedido]",
+    "categoria": "Poderes Concedidos",
+    "preRequisitos": "Poder Oculto.",
+    "beneficio": "O bônus que você recebe utilizando o talento Poder Oculto aumenta para +8.",
+    "descricao": "A loucura de Nimb pode torná-lo ainda mais forte, rápido ou resistente.",
+    "livroFonte": "Guia da Trilogia"
+  },
+  {
+    "id": "transmissao_da_loucura",
+    "nome": "Transmissão da Loucura [Poder Concedido]",
+    "categoria": "Poderes Concedidos",
+    "preRequisitos": "Devoto de Nimb.",
+    "beneficio": "Você pode lançar confusão uma vez por dia (CD igual a 10 + metade do seu nível + mod. Car).",
+    "descricao": "Você pode contagiar outros com sua insanidade.",
+    "livroFonte": "Guia da Trilogia"
+  },
+  {
+    "id": "golpista",
+    "nome": "Golpista [Perícia]",
+    "categoria": "Perícia",
+    "preRequisitos": "Enganação 8 graduações, Impostor.",
+    "beneficio": "Você pode utilizar a habilidade de música de bardo fascinar, usando Enganação no lugar de Atuação. Caso consiga fascinar um alvo, pode usar nele a habilidade de música de bardo sugestão, substituindo Atuação por Enganação. Você pode usar cada um destes efeitos uma vez por dia.",
+    "descricao": "Você é um tipo especial de ladrão — quando rouba, suas vítimas lhe agradecem e comentam sobre sua gentileza!",
+    "livroFonte": "Guia da Trilogia"
+  },
+  {
+    "id": "disfarce_ilusorio",
+    "nome": "Disfarce Ilusório [Poder Concedido]",
+    "categoria": "Poderes Concedidos",
+    "preRequisitos": "Devoto de Hyninn.",
+    "beneficio": "Você pode lançar transformação momentânea uma vez por dia.",
+    "descricao": "Quem serve ao Deus dos Ladrões tem mil faces.",
+    "livroFonte": "Guia da Trilogia"
+  },
+  {
+    "id": "forma_de_macaco",
+    "nome": "Forma de Macaco [Poder Concedido]",
+    "categoria": "Poderes Concedidos",
+    "preRequisitos": "Devoto de Hyninn, capacidade de lançar magias divinas de 2º nível.",
+    "beneficio": "Três vezes por dia, você pode se transformar em um macaco, um animal Mínimo (+2 em jogadas de ataque e classe de armadura, +8 em Furtividade) com deslocamento de escalada 9m. Na forma de macaco você não pode lançar magias, a menos que seja capaz de fazê-lo sem usar componentes verbais. A transformação dura quanto tempo você desejar, mas é interrompida caso você ataque alguém ou sofra dano.",
+    "descricao": "Você pode se transformar em um pequeno macaco.",
+    "livroFonte": "Guia da Trilogia"
+  },
+  {
+    "id": "fuga",
+    "nome": "Fuga [Poder Concedido]",
+    "categoria": "Poderes Concedidos",
+    "preRequisitos": "Devoto de Hyninn, treinado em Enganação, Sorrateiro.",
+    "beneficio": "Como uma ação completa, você pode fazer um teste de Enganação (resistido pelo teste de Intuição do adversário com maior bônus nessa perícia). Em caso de sucesso, você cria uma distração que permite que você e seus aliados fujam da batalha de maneira espetacular. Você e quaisquer aliados a até 6 metros são afetados pela magia porta dimensional. A porta leva para o local seguro mais próximo, a critério do mestre.",
+    "descricao": "Quando a situação é desesperadora, você consegue providenciar uma retirada estratégica.",
+    "livroFonte": "Guia da Trilogia"
+  },
+  {
+    "id": "talento_ladino",
+    "nome": "Talento Ladino [Poder Concedido]",
+    "categoria": "Poderes Concedidos",
+    "preRequisitos": "Devoto de Hyninn.",
+    "beneficio": "Você se torna treinado em duas perícias da lista de perícias de classe do ladino.",
+    "descricao": "Você conhece os truques dos ladrões.",
+    "livroFonte": "Guia da Trilogia"
+  },
+  {
+    "id": "ventriloquismo",
+    "nome": "Ventriloquismo [Poder Concedido]",
+    "categoria": "Poderes Concedidos",
+    "preRequisitos": "Devoto de Hyninn.",
+    "beneficio": "Você pode lançar ventriloquismo à vontade.",
+    "descricao": "Você sabe projetar sua voz.",
+    "livroFonte": "Guia da Trilogia"
+  },
+  {
+    "id": "paranoia_saudavel",
+    "nome": "Paranoia Saudável [Combate]",
+    "categoria": "Combate",
+    "preRequisitos": "Treinado em Intuição.",
+    "beneficio": "Você pode usar a perícia Intuição no lugar de Iniciativa. Além disso, se você sofrer um ataque enquanto está surpreendido, tem direito a um teste de Intuição contra CD 20. Se for bem-sucedido, não fica desprevenido — você já esperava ser atacado, mesmo que não pudesse ver os atacantes!",
+    "descricao": "Você sabe que \"eles\" estão atrás de você, e não pretende ser pego desprevenido.",
+    "livroFonte": "Guia da Trilogia"
+  },
+  {
+    "id": "teoria_da_conspiracao",
+    "nome": "Teoria da Conspiração [Perícia]",
+    "categoria": "Perícia",
+    "preRequisitos": "Nenhum.",
+    "beneficio": "Sempre que você fizer um teste de Identificar Magia, Intuição ou Obter Informação, pode fazer um teste de Conhecimento (qualquer) como uma ação livre. O teste de Conhecimento conta como uma ação de prestar ajuda (Tormenta RPG, página 81) para você mesmo no teste de perícia.",
+    "descricao": "\"Thormy\" tem seis letras. Há seis Dragões-Reis. Coincidência? Ou isso é o que eles querem que você pense?",
+    "livroFonte": "Guia da Trilogia"
+  },
+  {
+    "id": "fisgar",
+    "nome": "Fisgar [Poder Concedido]",
+    "categoria": "Poderes Concedidos",
+    "preRequisitos": "Devoto de Irione.",
+    "beneficio": "Uma vez por dia, você pode lançar uma versão modificada de enfeitiçar pessoa. Funciona exatamente como a magia arcana de mesmo nome, mas não consome PM. Além disso, você pode fazer um teste de qualquer perícia baseada em Carisma (não apenas Diplomacia) para convencer uma vítima sob efeito da magia.",
+    "descricao": "Basta uma piscadela ou um risinho para que as pessoas se joguem aos seus pés.",
+    "livroFonte": "Guia da Trilogia"
+  },
+  {
+    "id": "guardei_para_voce",
+    "nome": "Guardei para Você [Poder Concedido]",
+    "categoria": "Poderes Concedidos",
+    "preRequisitos": "Devoto de Mauziell.",
+    "beneficio": "Você pode recuperar um objeto perdido, destruído ou roubado de uma outra criatura. Isto funciona apenas uma vez por criatura (em toda a sua vida), e apenas com objetos físicos — não com sentimentos ou conceitos imateriais, como a própria deusa é capaz de fazer. É necessário que o objeto tenha pertencido à criatura algum dia. De todas as outras formas, trate este efeito como um desejo limitado, mas sem gasto de XP e dinheiro.",
+    "descricao": "Os devotos da Deusa das Avós sempre recolhem os brinquedos de seus netos distraídos.",
+    "livroFonte": "Guia da Trilogia"
+  },
+  {
+    "id": "chumbo_grosso",
+    "nome": "Chumbo Grosso [Poder Concedido]",
+    "categoria": "Poderes Concedidos",
+    "preRequisitos": "Devoto de Garth.",
+    "beneficio": "A sua margem de ameaça de acerto crítico com quaisquer armas de pólvora aumenta em 1 ponto. Este efeito é cumulativo com quaisquer outros que afetem a margem de ameaça, mas é aplicado por último.",
+    "descricao": "Para seus inimigos, a morte tem cheiro de pólvora.",
+    "livroFonte": "Guia da Trilogia"
+  },
+  {
+    "id": "forca_da_amizade",
+    "nome": "Força da Amizade [Poder Concedido]",
+    "categoria": "Poderes Concedidos",
+    "preRequisitos": "Devoto de Artaphan.",
+    "beneficio": "Você concede e recebe o dobro de bônus com a ação prestar ajuda (Tormenta RPG, página 81).",
+    "descricao": "Você sabe que, sem nossos amigos, não somos nada.",
+    "livroFonte": "Guia da Trilogia"
+  },
+  {
+    "id": "garras_do_dragao",
+    "nome": "Garras do Dragão [Poder Concedido]",
+    "categoria": "Poderes Concedidos",
+    "preRequisitos": "Devoto de Allihanna, Kallyadranoch ou Megalokk.",
+    "beneficio": "Você recebe dois ataques naturais de garras, que causam dano equivalente a uma adaga própria para seu tamanho (1d4 para uma criatura Média). Você pode fazer dois ataques de garras com uma ação padrão, mas se fizer isso sofre uma penalidade de -4 em todas as jogadas de ataque.",
+    "descricao": "Suas mãos tornam-se garras.",
+    "livroFonte": "Guia da Trilogia"
+  },
+  {
+    "id": "magica_do_dragao",
+    "nome": "Mágica do Dragão [Poder Concedido]",
+    "categoria": "Poderes Concedidos",
+    "preRequisitos": "Devoto de Kallyadranoch ou Wynna; qualquer talento metamágico.",
+    "beneficio": "Uma vez por dia, você pode aplicar um talento metamágico a uma magia sem precisar pagar pelo custo extra em PM.",
+    "descricao": "Sua magia é fortificada pelo poder dracônico.",
+    "livroFonte": "Guia da Trilogia"
+  },
+  {
+    "id": "servos_do_dragao",
+    "nome": "Servos do Dragão [Poder Concedido]",
+    "categoria": "Poderes Concedidos",
+    "preRequisitos": "Devoto de Kallyadranoch; Carisma 15; personagem de 4º nível.",
+    "beneficio": "Com uma ação padrão, você pode conjurar um número de kobolds igual a seu nível multiplicado por seu bônus de Carisma. Então, um clérigo de 5º nível com Carisma 18 (+4) conjura 20 kobolds. Os kobolds surgem em qualquer ponto a até 9m, à sua escolha (de arbustos, buracos no chão, atrás dos móveis) e permanecem até serem destruídos ou dispensados pelo conjurador, quando então desaparecem sem deixar vestígios. Os kobolds têm as mesmas estatísticas vistas em Tormenta RPG (página 276). Eles são leais a você, falam seu idioma e seguem suas ordens, incluindo lutar até a morte. Você pode usar este talento um número de vezes por dia igual a seu modificador de Carisma (mas não pode conjurar novos kobolds até que todos os antigos tenham sumido).",
+    "descricao": "Kobolds estão por toda parte. Você pode invocá-los como servos.",
+    "livroFonte": "Guia da Trilogia"
+  },
+  {
+    "id": "sopro_do_dragao",
+    "nome": "Sopro do Dragão [Poder Concedido]",
+    "categoria": "Poderes Concedidos",
+    "preRequisitos": "Devoto de Kallyadranoch; personagem de 10º nível.",
+    "beneficio": "Você recebe um ataque de sopro que causa 1d6 pontos de dano por nível. Esse sopro tem a forma de um cone de fogo, frio, ácido ou energia negativa de 9m; ou uma linha de ácido ou eletricidade (como a magia relâmpago) de 18m. Um teste de Reflexos (CD 10 + metade de seu nível + seu bônus de Constituição) reduz o dano à metade. Usar o sopro é uma ação padrão, e ele pode ser usado uma vez por dia para cada ponto de seu bônus de Constituição (mínimo 1). Especial: você pode escolher Sopro do Dragão outra vez para mais utilizações diárias (iguais a seu bônus de Constituição). Você não pode escolher um tipo de sopro diferente do primeiro.",
+    "descricao": "Você pode expelir uma baforada de energia elemental.",
     "livroFonte": "Guia da Trilogia"
   }
 ]

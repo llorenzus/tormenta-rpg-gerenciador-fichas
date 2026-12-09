@@ -488,46 +488,6 @@
     "livroFonte": "Tormenta RPG / TSRD"
   },
   {
-    "id": "poder_dolorosa",
-    "nome": "Dolorosa",
-    "tipo": "Armas Mágicas",
-    "subtipo": "Poder Especial de Arma Corpo a Corpo",
-    "bonusEquivalente": "+1 de bônus",
-    "descricao": "A arma possui serrilhas cruéis ou ganchos místicos que causam ferimentos profundos e hemorragias persistentes.",
-    "detalhes": "Ao acertar um ataque com esta arma, o alvo sofre 1d4 de dano de sangramento contínuo no início de cada um de seus turnos. O sangramento cessa com um teste de Cura CD 15 ou qualquer efeito de magia de cura.",
-    "livroFonte": "Manual do Arcano"
-  },
-  {
-    "id": "poder_drenante",
-    "nome": "Drenante",
-    "tipo": "Armas Mágicas",
-    "subtipo": "Poder Especial de Arma Corpo a Corpo",
-    "bonusEquivalente": "+2 de bônus",
-    "descricao": "A arma ressoa com energias de drenagem espiritual que sugam a energia vital e mística de seus oponentes.",
-    "detalhes": "Ao confirmar um acerto crítico contra uma criatura com capacidade mágica, a arma drena 1 Ponto de Magia (PM) do alvo e transfere imediatamente para a reserva de PM do usuário (não pode ultrapassar o máximo normal do usuário).",
-    "livroFonte": "Manual do Arcano"
-  },
-  {
-    "id": "poder_impaciente",
-    "nome": "Impaciente",
-    "tipo": "Armas Mágicas",
-    "subtipo": "Poder Especial de Arma",
-    "bonusEquivalente": "+1 de bônus",
-    "descricao": "A arma pulsa com agilidade sobrenatural e anseia pelo combate antes mesmo de qualquer outro combatente reagir.",
-    "detalhes": "Enquanto a arma estiver na bainha ou empunhada, o portador recebe um bônus de +2 em jogadas de Iniciativa e pode sacar ou embainhar a arma como uma ação livre imediata.",
-    "livroFonte": "Manual do Arcano"
-  },
-  {
-    "id": "poder_primitiva",
-    "nome": "Primitiva",
-    "tipo": "Armas Mágicas",
-    "subtipo": "Poder Especial de Arma Corpo a Corpo",
-    "bonusEquivalente": "+1 de bônus",
-    "descricao": "Feita com ossos afiados, dentes de feras e ligada aos espíritos da selvageria pura de Arton.",
-    "detalhes": "Causa +2 pontos de dano adicionais. Se o usuário estiver em estado de Fúria (ou sob efeitos similares de ferocidade), o bônus de dano aumenta para +4.",
-    "livroFonte": "Manual do Arcano"
-  },
-  {
     "id": "poder_celebre",
     "nome": "Célebre",
     "tipo": "Armas Mágicas",
@@ -586,5 +546,259 @@
     "descricao": "Esta espada curta tradicional de Tamu-ra costuma ser entregue ao Executor Imperial — ou, em raríssimos casos, a outros guerreiros valorosos. A wakizashi da morte tem apenas +1 de bônus numérico, mas seu poder real é muito mais impressionante.",
     "detalhes": "• Qualquer criatura inteligente que veja seu reflexo na lâmina da wakizashi irá enxergar o momento de sua própria morte, vendo a si mesma \"de fora\".\n• Um personagem que enxergue sua morte tem um bônus de +2 em CA e testes de resistência em qualquer combate antes do momento fatídico.\n• No encontro que levará à sua morte, sofre -4 em CA e testes de resistência, e todos os acertos contra ele são considerados críticos. Tudo conspira para que a profecia se cumpra.\n• Aura poderosa.",
     "livroFonte": "Guia da Trilogia"
+  },
+  {
+    "id": "poder_armadura_distrativa",
+    "nome": "Poder Especial: Distrativa",
+    "tipo": "Armas Mágicas",
+    "subtipo": "Armaduras e Escudos",
+    "bonusEquivalente": "+2",
+    "descricao": "Uma armadura com este poder tem algum elemento chamativo, cômico ou sedutor (muito colorida ou reveladora), distraindo todos ao redor.",
+    "detalhes": "• O primeiro inimigo que atacar o usuário da armadura em cada combate deve ser bem-sucedido em um teste de Vontade (CD 15 + modificador de Carisma do usuário) ou ficará pasmo por uma rodada (acontece apenas no primeiro ataque de cada combate).\n• Além disso, uma vez por dia, o usuário pode fazer uma pose (ação padrão) para fascinar todas as criaturas inteligentes num raio de 9m por um minuto (Vontade CD 20 + mod. Car anula).\n• Aura moderada. Preço +2 de bônus.",
+    "livroFonte": "Manual do Malandro"
+  },
+  {
+    "id": "poder_reluzente",
+    "nome": "Poder Especial: Reluzente",
+    "tipo": "Armas Mágicas",
+    "subtipo": "Armas, Armaduras e Escudos",
+    "bonusEquivalente": "+1",
+    "descricao": "Um escudo, arma ou armadura encantado com este poder está sempre limpo e brilhante, como se recém tivesse sido polido — mesmo após sair do Pântano dos Juncos.",
+    "detalhes": "• Uma vez por dia, como uma ação padrão, pode ser usado para gerar uma luz clara e ofuscante que cega todos os inimigos em um raio de 6m por 1d4 rodadas.\n• Aura tênue; Criar Armas e Armaduras Mágicas, luz do dia; Preço +1 de bônus.",
+    "livroFonte": "Manual do Devoto"
+  },
+  {
+    "id": "poder_escudo_animado",
+    "nome": "Poder Especial: Animado",
+    "tipo": "Armas Mágicas",
+    "subtipo": "Escudos",
+    "bonusEquivalente": "+2",
+    "descricao": "Com um comando, este escudo flutua próximo de seu portador, fornecendo proteção como se estivesse sendo empunhado, mas liberando ambas as mãos. Um mesmo personagem só pode ser protegido por um escudo e ainda sofre todas as penalidades normais por usar um escudo (como penalidade de armadura).",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "poder_escudo_apanhador_de_flechas",
+    "nome": "Poder Especial: Apanhador de Flechas",
+    "tipo": "Armas Mágicas",
+    "subtipo": "Escudos",
+    "bonusEquivalente": "+1",
+    "descricao": "Ataques à distância são atraídos para este escudo, que fornece +2 na classe de armadura contra esses ataques. Além disso, qualquer ataque à distância realizado contra um alvo a até 1,5m do usuário do escudo é desviado para ele.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "poder_armadura_camuflagem",
+    "nome": "Poder Especial: Camuflagem",
+    "tipo": "Armas Mágicas",
+    "subtipo": "Armaduras",
+    "bonusEquivalente": "+1",
+    "descricao": "Com um comando, a armadura adquire a aparência de uma roupa comum, mantendo suas propriedades (bônus na CA, penalidade de armadura, peso...) quando camuflada. Apenas a magia Visão da Verdade revela a armadura disfarçada.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "poder_escudo_cegante",
+    "nome": "Poder Especial: Cegante",
+    "tipo": "Armas Mágicas",
+    "subtipo": "Escudos",
+    "bonusEquivalente": "+1",
+    "descricao": "Com um comando, este escudo emite lampejos de luz brilhante. Todas as criaturas a até 6m devem ser bem-sucedidas em um teste de Reflexos (CD 14) ou ficarão cegas por 1d4 rodadas. Pode ser usado duas vezes por dia.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "poder_armadura_controlar_mortos_vivos",
+    "nome": "Poder Especial: Controlar Mortos-Vivos",
+    "tipo": "Armas Mágicas",
+    "subtipo": "Armaduras e Escudos",
+    "bonusEquivalente": "+4 (armadura) / +3 (escudo)",
+    "descricao": "O usuário desta armadura ou escudo pode lançar Controlar Mortos-Vivos (Vontade CD 20 anula) uma vez por dia. Itens com este poder parecem feitos de ossos.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "poder_escudo_deflexao_de_flechas",
+    "nome": "Poder Especial: Deflexão de Flechas",
+    "tipo": "Armas Mágicas",
+    "subtipo": "Escudos",
+    "bonusEquivalente": "+2",
+    "descricao": "O usuário recebe o talento Desviar Objetos. Caso já o possua, recebe +5 em testes de Reflexos para evitar ataques.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "poder_armadura_escorregadia",
+    "nome": "Poder Especial: Escorregadia",
+    "tipo": "Armas Mágicas",
+    "subtipo": "Armaduras",
+    "bonusEquivalente": "+1",
+    "descricao": "Uma armadura com este poder parece estar sempre coberta de óleo levemente gorduroso. Fornece +5 em testes de Acrobacia para arte da fuga.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "poder_armadura_escorregadia_aprimorada",
+    "nome": "Poder Especial: Escorregadia Aprimorada",
+    "tipo": "Armas Mágicas",
+    "subtipo": "Armaduras",
+    "bonusEquivalente": "+2",
+    "descricao": "Como Escorregadia, mas fornece um bônus de +10 em testes de Acrobacia para arte da fuga.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "poder_armadura_escorregadia_maior",
+    "nome": "Poder Especial: Escorregadia Maior",
+    "tipo": "Armas Mágicas",
+    "subtipo": "Armaduras",
+    "bonusEquivalente": "+3",
+    "descricao": "Como Escorregadia, mas fornece um bônus de +15 em testes de Acrobacia para arte da fuga.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "poder_escudo_esmagamento",
+    "nome": "Poder Especial: Esmagamento",
+    "tipo": "Armas Mágicas",
+    "subtipo": "Escudos",
+    "bonusEquivalente": "+1",
+    "descricao": "Este escudo, quando usado para ataques, é tratado como uma arma +1. Além disso, inflige dano como se fosse duas categorias de tamanho maior.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "poder_armadura_forma_eterea",
+    "nome": "Poder Especial: Forma Etérea",
+    "tipo": "Armas Mágicas",
+    "subtipo": "Armaduras",
+    "bonusEquivalente": "+4",
+    "descricao": "Com um comando, o usuário desta armadura torna-se etéreo (como a magia Passeio Etéreo). Este poder pode ser usado uma vez por dia.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "poder_armadura_fortificacao_leve",
+    "nome": "Poder Especial: Fortificação Leve",
+    "tipo": "Armas Mágicas",
+    "subtipo": "Armaduras e Escudos",
+    "bonusEquivalente": "+1",
+    "descricao": "Uma armadura ou escudo com este poder protege os pontos vitais do usuário. Quando ele é atingido por um acerto crítico, há 25% de chance de que o acerto crítico seja anulado (e tratado como um ataque normal).",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "poder_armadura_fortificacao_moderada",
+    "nome": "Poder Especial: Fortificação Moderada",
+    "tipo": "Armas Mágicas",
+    "subtipo": "Armaduras e Escudos",
+    "bonusEquivalente": "+3 (armadura) / +2 (escudo)",
+    "descricao": "Como Fortificação Leve, mas com 75% de chance de anular um acerto crítico.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "poder_armadura_fortificacao_pesada",
+    "nome": "Poder Especial: Fortificação Pesada",
+    "tipo": "Armas Mágicas",
+    "subtipo": "Armaduras e Escudos",
+    "bonusEquivalente": "+5",
+    "descricao": "Como Fortificação Leve, mas com 100% de chance de anular um acerto crítico.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "poder_armadura_invulnerabilidade",
+    "nome": "Poder Especial: Invulnerabilidade",
+    "tipo": "Armas Mágicas",
+    "subtipo": "Armaduras",
+    "bonusEquivalente": "+3",
+    "descricao": "O usuário desta armadura recebe redução de dano 5/mágica.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "poder_escudo_reflexao",
+    "nome": "Poder Especial: Reflexão",
+    "tipo": "Armas Mágicas",
+    "subtipo": "Escudos",
+    "bonusEquivalente": "+4",
+    "descricao": "Este escudo parece um espelho. Uma vez por dia, como uma ação livre, pode ser usado para refletir uma magia de volta a seu conjurador (como Reverter Magia).",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "poder_armadura_resistencia_a_energia",
+    "nome": "Poder Especial: Resistência a Energia",
+    "tipo": "Armas Mágicas",
+    "subtipo": "Armaduras e Escudos",
+    "bonusEquivalente": "+2",
+    "descricao": "Uma armadura ou escudo com este poder fornece resistência 10 a um tipo de energia (1d6: 1 Ácido, 2 Eletricidade, 3 Fogo, 4 Frio, 5 Sônico, 6 Energia Negativa).",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "poder_armadura_resistencia_a_energia_aprimorada",
+    "nome": "Poder Especial: Resistência a Energia Aprimorada",
+    "tipo": "Armas Mágicas",
+    "subtipo": "Armaduras e Escudos",
+    "bonusEquivalente": "+3",
+    "descricao": "Como Resistência a Energia, mas fornece resistência 20 ao tipo de energia escolhido.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "poder_armadura_resistencia_a_energia_maior",
+    "nome": "Poder Especial: Resistência a Energia Maior",
+    "tipo": "Armas Mágicas",
+    "subtipo": "Armaduras e Escudos",
+    "bonusEquivalente": "+5",
+    "descricao": "Como Resistência a Energia, mas fornece resistência 30 ao tipo de energia escolhido.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "poder_armadura_resistencia_a_magia",
+    "nome": "Poder Especial: Resistência a Magia",
+    "tipo": "Armas Mágicas",
+    "subtipo": "Armaduras e Escudos",
+    "bonusEquivalente": "+2",
+    "descricao": "Uma armadura ou escudo com este poder fornece +2 nos testes de resistência do usuário contra magia.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "poder_armadura_resistencia_a_magia_aprimorada",
+    "nome": "Poder Especial: Resistência a Magia Aprimorada",
+    "tipo": "Armas Mágicas",
+    "subtipo": "Armaduras e Escudos",
+    "bonusEquivalente": "+3",
+    "descricao": "Como Resistência a Magia, mas fornece +4 nos testes de resistência contra magia.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "poder_armadura_resistencia_a_magia_maior",
+    "nome": "Poder Especial: Resistência a Magia Maior",
+    "tipo": "Armas Mágicas",
+    "subtipo": "Armaduras e Escudos",
+    "bonusEquivalente": "+5",
+    "descricao": "Como Resistência a Magia, mas fornece +6 nos testes de resistência contra magia.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "poder_armadura_sombria",
+    "nome": "Poder Especial: Sombria",
+    "tipo": "Armas Mágicas",
+    "subtipo": "Armaduras",
+    "bonusEquivalente": "+1",
+    "descricao": "Uma armadura com este poder é escura, fosca e bem lubrificada, de modo que não faz barulho. Fornece +5 em testes de Furtividade.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "poder_armadura_sombria_aprimorada",
+    "nome": "Poder Especial: Sombria Aprimorada",
+    "tipo": "Armas Mágicas",
+    "subtipo": "Armaduras",
+    "bonusEquivalente": "+2",
+    "descricao": "Como Sombria, mas fornece +10 em testes de Furtividade.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "poder_armadura_sombria_maior",
+    "nome": "Poder Especial: Sombria Maior",
+    "tipo": "Armas Mágicas",
+    "subtipo": "Armaduras",
+    "bonusEquivalente": "+3",
+    "descricao": "Como Sombria, mas fornece +15 em testes de Furtividade.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "poder_armadura_toque_espectral",
+    "nome": "Poder Especial: Toque Espectral (Armadura/Escudo)",
+    "tipo": "Armas Mágicas",
+    "subtipo": "Armaduras e Escudos",
+    "bonusEquivalente": "+3",
+    "descricao": "Esta armadura ou escudo parece quase translúcido, e aplica seu bônus na classe de armadura mesmo contra ataques de criaturas incorpóreas. Criaturas incorpóreas podem usar armaduras ou escudos de toque espectral como se fossem corpóreas.",
+    "livroFonte": "Manual Básico"
   }
 ]
