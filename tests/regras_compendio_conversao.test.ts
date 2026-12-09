@@ -627,10 +627,11 @@ describe('Conversões e Consultas do Compêndio (TRPG)', () => {
     assert.strictEqual(itensMagicos.some((e) => e.id === 'traje_de_frio'), false);
 
     const simbiontes = filtrarEquipamentos('', 'Simbionte');
-    assert.strictEqual(simbiontes.length, 8);
+    assert.strictEqual(simbiontes.length, 9);
     assert.strictEqual(simbiontes.every((e) => e.tipo === 'Simbionte'), true);
     assert.ok(simbiontes.some((e) => e.id === 'simbionte_bioarmadura'));
     assert.ok(simbiontes.some((e) => e.id === 'simbionte_visorg'));
+    assert.ok(simbiontes.some((e) => e.id === 'simbionte_gigante_rubro'));
 
     const artefatos = filtrarEquipamentos('', 'Artefato');
     assert.strictEqual(artefatos.length >= 8, true);

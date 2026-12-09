@@ -7327,5 +7327,63 @@
     "peso": "0,5kg",
     "descricao": "Absorve impurezas; ao purificar líquidos, anula todos os venenos e impurezas, tornando qualquer líquido totalmente seguro para beber. Armaduras polidas com este óleo ficam brilhantes como um espelho.",
     "livroFonte": "Manual do Arcano"
+  },
+  {
+    "id": "simbionte_gigante_rubro",
+    "nome": "Simbionte: Gigante Rubro",
+    "tipo": "Simbionte",
+    "categoria": "Simbionte",
+    "preco": "82.000 TO",
+    "bonusCa": 8,
+    "destrezaMaxima": "Ilimitada",
+    "penalidadeArmadura": 0,
+    "peso": "0kg",
+    "descricao": "Simbionte que, em sua forma natural, lembra uma aranha com um grande olho central metálico e longas patas-tentáculos que abraçam o torso do hospedeiro, metamorfoseando-se em um exoesqueleto monstruoso cor-de-sangue. Suas habilidades básicas estão sempre ativas, enquanto seu poder total é liberado com níveis na classe de prestígio Senhor do Gigante Rubro. O hospedeiro pode abandonar o exoesqueleto por curtos períodos (1 rodada completa para sair ou retornar), sofrendo 1 ponto de dano de Constituição + 1 ponto por hora de afastamento, curável apenas retornando ao gigante (recupera 1 ponto de Constituição por hora). Efeitos da simbiose: aumenta o hospedeiro em uma categoria de tamanho (Pequeno para Médio, Médio para Grande, Grande para Enorme; não aceita hospedeiros menores que Pequeno ou maiores que Grande), ajustando ataque, CA, alcance natural, dano desarmado, Esconder-se e manobras; concede +4 em Força e Constituição e +8 de bônus de armadura natural na CA; concede dois ataques de garras (1d6 para Médio, 1d8 para Grande e 2d6 para Enorme); o hospedeiro não precisa comer, beber, dormir ou respirar, mas também não pode ingerir poções; fica estável automaticamente caso reduzido a menos de 0 PV; não pode usar armaduras de qualquer tipo nem itens mágicos que precisem ser vestidos.",
+    "livroFonte": "Conteúdo Adicional"
+  },
+  {
+    "id": "autogiro",
+    "nome": "Autogiro",
+    "tipo": "Item Geral",
+    "categoria": "Veículo e Condução",
+    "preco": "350 TO",
+    "peso": "—",
+    "descricao": "Aeronave goblin que lembra uma pequena canoa com mastro central e vários \"remos\" alongados girando em altíssima velocidade no topo. Mede 4,5m de diâmetro e transporta apenas um piloto de tamanho Pequeno com pouca carga. Exige uma ação completa e teste de Ofício (pilotagem) CD 15 para decolar ou pousar. No ar, viaja a 50km/h (deslocamento 15m em combate). O piloto é considerado sob cobertura e pode realizar manobras de Cavalgar usando Ofício (pilotagem). Estatísticas: tamanho Grande, CA 8 (+ mod. Destreza do piloto), RD 8 e 30 PV.",
+    "livroFonte": "Manual das Raças"
+  },
+  {
+    "id": "demoiselle",
+    "nome": "Demoiselle",
+    "tipo": "Item Geral",
+    "categoria": "Veículo e Condução",
+    "preco": "300 TO",
+    "peso": "—",
+    "descricao": "Engenho voador goblin com grandes asas de morcego (envergadura de 4,5m) que à distância lembra um dragão. Transporta um único piloto de tamanho Pequeno com pouca carga. Exige uma ação completa e teste de Ofício (pilotagem) CD 12 para decolar ou pousar. No ar, viaja a 60km/h (deslocamento 18m em combate). O piloto é considerado sob cobertura e pode realizar manobras de Cavalgar usando Ofício (pilotagem). Estatísticas: tamanho Grande, CA 8 (+ mod. Destreza do piloto), RD 2 e 80 PV.",
+    "livroFonte": "Manual das Raças"
+  },
+  {
+    "id": "dirigivel",
+    "nome": "Dirigível",
+    "tipo": "Item Geral",
+    "categoria": "Veículo e Condução",
+    "preco": "550 TO",
+    "peso": "—",
+    "descricao": "Versão maior e mais manobrável do balão goblin, em formato de charuto gigantesco com sistemas próprios de propulsão, reduzindo em CD -10 os testes de Ofício (baloeiro) para pilotá-lo (no demais, segue as regras do balão goblin). Sua gôndola sólida oferece cobertura a até seis passageiros de tamanho Médio, mas os dois pilotos de tamanho Pequeno (piloto e copiloto que presta ajuda) ficam expostos em assentos acima, do lado de fora. Estatísticas: tamanho Descomunal, CA 2 (+ mod. Destreza do piloto), RD 5 e 120 PV.",
+    "livroFonte": "Manual das Raças"
+  },
+  {
+    "id": "acoite_finntroll",
+    "nome": "Açoite Finntroll",
+    "tipo": "Arma",
+    "categoria": "Exótica",
+    "preco": "20 TO",
+    "dano": "1d8",
+    "critico": "x2",
+    "alcance": "—",
+    "peso": "2,5kg",
+    "tipoDano": "Corte",
+    "empunhadura": "Uma mão",
+    "descricao": "Feito com tiras de couro com farpas de aço nas pontas, o açoite finntroll é tanto arma quanto instrumento de tortura. Uma criatura atingida pelo açoite deve fazer um teste de Fortitude (CD 10 + dano recebido); se falhar, sofre uma penalidade de -2 em todas as jogadas e testes durante a próxima rodada, devido à dor.",
+    "livroFonte": "Manual das Raças"
   }
 ]
