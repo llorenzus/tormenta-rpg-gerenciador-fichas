@@ -9722,37 +9722,62 @@
     "id": "aeronauta_goblin",
     "nome": "Aeronauta Goblin",
     "tipo": "Prestigio",
-    "pvInicial": 14,
+    "pvInicial": 0,
     "pvPorNivel": 3,
-    "pmPorNivel": 1,
+    "pmPorNivel": 0,
     "bba": "3/4 por nível (médio)",
-    "preRequisitos": "Raça Goblin, Pilotagem 8 graduações, Ofício (engenhoqueiro) 8 graduações, Foco em Perícia (Pilotagem).",
-    "proficiencias": "Armas de fogo, armas simples, nenhuma armadura.",
-    "descricao": "Engenhoqueiro goblin louco e destemido que pilota balões zepelins, asas-deltas e foguetes improvisados bombardeando inimigos dos céus.",
-    "livroFonte": "Manual do Malandro / TSRD",
+    "preRequisitos": "Raça: Goblin. Perícias: Conhecimento (geografia) 6 graduações e Ofício (baloeiro ou piloto) 6 graduações. Especial: deve possuir um balão goblin ou outra aeronave.",
+    "proficiencias": "",
+    "descricao": "",
+    "livroFonte": "Manual das Raças",
     "habilidades": [
       {
         "nivel": 1,
-        "nome": "Piloto Audaz",
-        "descricao": "Soma modificador de Inteligência em testes de Pilotagem e acrobacias aéreas."
+        "nome": "Combate Aéreo (+1)",
+        "descricao": "O aeronauta goblin sabe se virar contra inimigos nas alturas. Você recebe +1 nas jogadas de ataque e dano quando está a bordo de uma aeronave. Este bônus aumenta para +2 no 3º nível e para +3 no 5º nível."
+      },
+      {
+        "nivel": 1,
+        "nome": "Manobras Defensivas",
+        "descricao": "Às vezes, mais importante que preservar a própria vida é proteger seu veículo — afinal, se ele cair, você pode virar mingau! Quando está pilotando, você soma seu nível nesta classe à CA da aeronave.\nAlém disso, uma vez por rodada, como uma reação, você pode executar uma manobra radical para impedir que seu veículo seja atingido: faça um teste de Ofício (baloeiro ou piloto). Se o resultado for maior que a jogada de ataque do oponente, você evita o ataque."
       },
       {
         "nivel": 2,
-        "nome": "Bombardeio Aéreo",
-        "descricao": "Arremessa bombas alquímicas dos céus com dobro do alcance e bônus de +2 nas jogadas de ataque."
+        "nome": "Cabeça nas Nuvens (+2)",
+        "descricao": "O aeronauta goblin se sente em casa enquanto voa. No 2º nível, você recebe um bônus de +2 em testes de perícia quando está a bordo de uma aeronave. Este bônus aumenta para +4 no 4º nível."
       },
       {
         "nivel": 3,
-        "nome": "Gambiarra de Fuga",
-        "descricao": "Se sua máquina voadora for destruída, ativa paraquedas improvisado ou asa-delta automática sofrendo 0 de dano de queda."
+        "nome": "Combate Aéreo (+2)",
+        "descricao": "Seu bônus nas jogadas de ataque e dano a bordo de uma aeronave aumenta para +2."
+      },
+      {
+        "nivel": 3,
+        "nome": "Duro na Queda",
+        "descricao": "Por mais que você saiba pilotar, acidentes acontecem — mas você aprendeu a estar pronto para eles. A partir do 3º nível, você recebe apenas metade do dano por quedas."
+      },
+      {
+        "nivel": 4,
+        "nome": "Cabeça nas Nuvens (+4)",
+        "descricao": "Seu bônus em testes de perícia a bordo de uma aeronave aumenta para +4."
       },
       {
         "nivel": 5,
-        "nome": "Zepelim da Destruição",
-        "descricao": "Constrói seu próprio balão motorizado equipado com canhões de pólvora e lançadores de granadas."
+        "nome": "Combate Aéreo (+3)",
+        "descricao": "Seu bônus nas jogadas de ataque e dano a bordo de uma aeronave aumenta para +3."
+      },
+      {
+        "nivel": 5,
+        "nome": "\"Estou bem, pessoal!\"",
+        "descricao": "No 5º nível, você já despencou tantas vezes que se tornou extraordinariamente resistente a quedas. Você recebe dano mínimo por quedas (por exemplo, 3 em 3d6)."
+      },
+      {
+        "nivel": 5,
+        "nome": "Senhor das Nuvens",
+        "descricao": "No 5º nível, o aeronauta está tão habituado a voar que opera melhor nos céus que pessoas comuns no solo! Você pode realizar uma ação padrão extra por rodada quando está a bordo de uma aeronave."
       }
     ],
-    "pmInicial": "Conforme classe conjuradora prévia (+1 PM/nível)"
+    "pmInicial": "0"
   },
   {
     "id": "samurai_executor",
@@ -13325,6 +13350,776 @@
         "nivel": 10,
         "nome": "Mente Alienígena",
         "descricao": "No 10º nível, a mente do hospedeiro se funde com o próprio gigante. Tentar ler ou estudar a sua mente exige um teste de Vontade (CD 10 + metade de seu nível de personagem). Em caso de falha, a vítima sofre o mesmo efeito da magia confusão."
+      }
+    ],
+    "pmInicial": "0"
+  },
+  {
+    "id": "campeao_das_guildas",
+    "nome": "Campeão das Guildas",
+    "tipo": "Prestigio",
+    "pvInicial": 0,
+    "pvPorNivel": 4,
+    "pmPorNivel": 0,
+    "bba": "3/4 por nível (médio)",
+    "preRequisitos": "Raça: Anão. Perícias: treinado em Ofício (armeiro), Ofício (cervejeiro), Ofício (ferreiro) e Ofício (minerador). Especial: 5º nível de personagem.",
+    "proficiencias": "",
+    "descricao": "",
+    "livroFonte": "Manual das Raças",
+    "habilidades": [
+      {
+        "nivel": 1,
+        "nome": "Dádivas das Guildas",
+        "descricao": "O campeão das guildas conhece técnicas secretas de cada uma das principais guildas de Doherimm. O campeão recebe uma dádiva por nível, à sua escolha — mas só pode escolher uma dádiva se já tiver as dádivas anteriores da mesma guilda.\n\nGuilda dos Armeiros:\n• Primeira dádiva: você recebe um kit exclusivo de armeiro, que pesa 1 kg. Com ele, pode gastar uma ação completa para aplicar melhorias temporárias a uma única arma, fornecendo +1 em suas jogadas de ataque durante um minuto.\n• Segunda dádiva: como o anterior, mas também inclui +2 nas jogadas de dano.\n• Terceira dádiva: como o anterior, mas você também fornece à arma propriedades de um material especial à sua escolha (ex.: adamante, mitral, etc.). Propriedades de materiais especiais não são cumulativas.\n\nGuilda dos Cervejeiros:\n• Primeira dádiva: você recebe um kit exclusivo de cervejeiro, que pesa 1 kg. Com ele, pode gastar um dia de trabalho para produzir uma cerveja especial com os mesmos efeitos de uma poção de curar ferimentos sérios. A poção perde suas propriedades caso não seja consumida em uma semana (estoque máximo de seis cervejas a qualquer momento).\n• Segunda dádiva: como o anterior, mas você também pode produzir poções de heroísmo.\n• Terceira dádiva: como o anterior, mas você também pode produzir poções de heroísmo maior.\n\nGuilda dos Ferreiros:\n• Primeira dádiva: você recebe Conforto do Aço como um talento adicional.\n• Segunda dádiva: quando você estiver usando armadura média ou pesada, e/ou escudo pesado, um acerto crítico contra você causa dano multiplicado normalmente, mas qualquer arma não mágica de material comum se quebra.\n• Terceira dádiva: quando você estiver usando armadura média ou pesada, e/ou escudo pesado, recebe metade do bônus de CA destas peças como RD (sem incluir bônus mágicos ou de qualquer outro tipo). Por exemplo, uma armadura completa (CA +8) fornece RD 4.\n\nGuilda dos Mineradores:\n• Primeira dádiva: você recebe +4 em testes de Sobrevivência para não se perder em subterrâneos, e em testes de resistência contra perigos e armadilhas subterrâneas (buracos, desmoronamentos...).\n• Segunda dádiva: para cada dia no subterrâneo, você pode fazer um teste de Ofício (minerador). Você recolhe gemas ou metais preciosos com valor em TO igual ao resultado do teste. Você só pode usar esta habilidade em lugares distantes, perigosos ou inexplorados (masmorras).\n• Terceira dádiva: você pode lançar moldar pedra um número de vezes por dia igual ao seu modificador de Sabedoria."
+      },
+      {
+        "nivel": 1,
+        "nome": "Respeito dos Anões",
+        "descricao": "O povo anão respeita um campeão das guildas como se fosse um membro da alta nobreza. Você recebe +4 em testes de Carisma e perícias baseadas em Carisma contra anões."
+      },
+      {
+        "nivel": 2,
+        "nome": "Dádivas das Guildas",
+        "descricao": "Você escolhe uma nova dádiva das guildas, respeitando a ordem progressiva (1ª, 2ª e 3ª dádiva) dentro de cada guilda."
+      },
+      {
+        "nivel": 3,
+        "nome": "Dádivas das Guildas",
+        "descricao": "Você escolhe uma nova dádiva das guildas, respeitando a ordem progressiva (1ª, 2ª e 3ª dádiva) dentro de cada guilda."
+      },
+      {
+        "nivel": 4,
+        "nome": "Dádivas das Guildas",
+        "descricao": "Você escolhe uma nova dádiva das guildas, respeitando a ordem progressiva (1ª, 2ª e 3ª dádiva) dentro de cada guilda."
+      },
+      {
+        "nivel": 5,
+        "nome": "Dádivas das Guildas",
+        "descricao": "Você escolhe uma nova dádiva das guildas, respeitando a ordem progressiva (1ª, 2ª e 3ª dádiva) dentro de cada guilda."
+      },
+      {
+        "nivel": 6,
+        "nome": "Dádivas das Guildas",
+        "descricao": "Você escolhe uma nova dádiva das guildas, respeitando a ordem progressiva (1ª, 2ª e 3ª dádiva) dentro de cada guilda."
+      },
+      {
+        "nivel": 7,
+        "nome": "Dádivas das Guildas",
+        "descricao": "Você escolhe uma nova dádiva das guildas, respeitando a ordem progressiva (1ª, 2ª e 3ª dádiva) dentro de cada guilda."
+      },
+      {
+        "nivel": 8,
+        "nome": "Dádivas das Guildas",
+        "descricao": "Você escolhe uma nova dádiva das guildas, respeitando a ordem progressiva (1ª, 2ª e 3ª dádiva) dentro de cada guilda."
+      },
+      {
+        "nivel": 9,
+        "nome": "Dádivas das Guildas",
+        "descricao": "Você escolhe uma nova dádiva das guildas, respeitando a ordem progressiva (1ª, 2ª e 3ª dádiva) dentro de cada guilda."
+      },
+      {
+        "nivel": 10,
+        "nome": "Dádivas das Guildas",
+        "descricao": "Você escolhe uma nova dádiva das guildas, respeitando a ordem progressiva (1ª, 2ª e 3ª dádiva) dentro de cada guilda."
+      }
+    ],
+    "pmInicial": "0"
+  },
+  {
+    "id": "cavaleiro_feerico",
+    "nome": "Cavaleiro Feérico",
+    "tipo": "Prestigio",
+    "pvInicial": 0,
+    "pvPorNivel": 5,
+    "pmPorNivel": 2,
+    "bba": "1 por nível (total)",
+    "preRequisitos": "Raça: Elfo. Perícias: treinado em Atuação, Cavalgar e Diplomacia. Talentos: Especialização em Arma (espada longa ou arco longo). Magias: capacidade de lançar magias arcanas de 2º nível. Especial: Música de bardo.",
+    "proficiencias": "",
+    "descricao": "",
+    "livroFonte": "Manual das Raças",
+    "habilidades": [
+      {
+        "nivel": 1,
+        "nome": "Arte Élfica (Ataques)",
+        "descricao": "Mais que um combatente, o cavaleiro feérico é um artista da guerra e da magia. Quando você faz um ataque bem-sucedido, pode ativar uma música de bardo como uma ação livre — aliados e inimigos impressionam-se com sua técnica e deixam-se inspirar pelos segredos élficos que você conhece."
+      },
+      {
+        "nivel": 1,
+        "nome": "Magias",
+        "descricao": "Níveis de cavaleiro feérico acumulam-se com níveis de uma classe conjuradora arcana que o personagem já possua para propósitos de magias conhecidas e PM."
+      },
+      {
+        "nivel": 1,
+        "nome": "Música de Bardo",
+        "descricao": "Níveis de cavaleiro feérico acumulam-se com níveis de bardo para propósitos da habilidade música de bardo (músicas conhecidas, usos por dia e CD para resistir às músicas)."
+      },
+      {
+        "nivel": 2,
+        "nome": "Empatia Selvagem",
+        "descricao": "As criaturas da floresta respeitam o cavaleiro feérico. No 2º nível, você recebe a habilidade empatia selvagem do druida. Caso já tenha essa habilidade, recebe +4 em seus testes de Diplomacia para utilizá-la."
+      },
+      {
+        "nivel": 3,
+        "nome": "Arma da Floresta (+1)",
+        "descricao": "A partir do 3º nível, você pode gastar uma ação completa para invocar elementos naturais, como madeira, folhas ou pólen, que cobrem sua arma. A arma recebe um bônus mágico de +1 (ou aumenta seu bônus já existente em +1), ou um poder mágico com bônus de +1. Esta habilidade só pode ser usada em terrenos naturais. Caso você entre em uma cidade ou masmorra, a arma da floresta vai durar apenas mais um dia. O bônus (ou poder) mágico que a arma recebe aumenta para +2 no 6º nível, e para +3 no 9º nível."
+      },
+      {
+        "nivel": 4,
+        "nome": "Armadura da Floresta",
+        "descricao": "No 4º nível, o cavaleiro feérico passa a ser protegido pela natureza. Você recebe uma armadura completa, mas feita de madeira levíssima, folhas e flores. Ela não impõe nenhuma penalidade em perícias ou movimento, não tem bônus máximo de Destreza e não interfere com magias arcanas. Apenas você pode usar esta armadura — ela murcha e morre em instantes quando vestida por qualquer outra criatura. Se a armadura for destruída, outra nasce ao seu redor em 24 horas."
+      },
+      {
+        "nivel": 5,
+        "nome": "Arte Élfica (Magias)",
+        "descricao": "No 5º nível, sua conjuração arcana se torna tão inspiradora quanto sua técnica marcial. Você também pode ativar uma música de bardo como uma ação livre quando lança uma magia, bem-sucedida ou não."
+      },
+      {
+        "nivel": 5,
+        "nome": "Montaria Feérica",
+        "descricao": "Ao alcançar o 5º nível, o cavaleiro feérico recebe uma montaria especial, atraída por seu poder arcano e sua harmonia com a natureza. Esta montaria funciona da mesma forma que a montaria sagrada do paladino. Um paladino/cavaleiro feérico acumula seus níveis nas duas classes para determinar as habilidades de sua montaria. No entanto, a montaria do cavaleiro feérico não é um cavalo comum, mas um raro cavalo feérico — que difere dos demais pela cor exótica de seu pelo (esverdeado, azulado, dourado...) e por sua aparência etérea."
+      },
+      {
+        "nivel": 6,
+        "nome": "Arma da Floresta (+2)",
+        "descricao": "O bônus (ou poder) mágico concedido por Arma da Floresta aumenta para +2."
+      },
+      {
+        "nivel": 7,
+        "nome": "Armadura da Floresta Maior",
+        "descricao": "No 7º nível, você passa a somar seu bônus de Carisma na CA fornecida por sua armadura da floresta."
+      },
+      {
+        "nivel": 8,
+        "nome": "Montaria Feérica (Asas)",
+        "descricao": "No 8º nível desta classe de prestígio, sua montaria feérica recebe asas (de águia ou de borboleta) e pode voar com deslocamento de 30m."
+      },
+      {
+        "nivel": 9,
+        "nome": "Arma da Floresta (+3)",
+        "descricao": "O bônus (ou poder) mágico concedido por Arma da Floresta aumenta para +3."
+      },
+      {
+        "nivel": 10,
+        "nome": "Arte Élfica (Duas Músicas)",
+        "descricao": "No 10º nível, o cavaleiro feérico cria verdadeiras sinfonias com cada golpe ou feitiço. Você pode ativar até duas músicas de bardo como uma ação livre quando acerta um ataque ou lança uma magia."
+      }
+    ],
+    "pmInicial": "0"
+  },
+  {
+    "id": "engenhoqueiro_goblin",
+    "nome": "Engenhoqueiro Goblin",
+    "tipo": "Prestigio",
+    "pvInicial": 0,
+    "pvPorNivel": 2,
+    "pmPorNivel": 0,
+    "bba": "1/2 por nível (baixo)",
+    "preRequisitos": "Raça: Goblin. Perícias: Conhecimento (engenharia) 6 graduações e Ofício (engenhoqueiro) 6 graduações. Talentos: Foco em Perícia (Ofício [engenhoqueiro]).",
+    "proficiencias": "",
+    "descricao": "O engenhoqueiro goblin é o cientista louco extremo. Carregado de peças e ferramentas, ele consegue inventar, consertar ou improvisar máquinas fantásticas em pouquíssimo tempo, com uma rapidez que causa tonturas, ainda que seu desempenho seja precário — em geral funcionam apenas uma vez, ou durante poucos momentos. E ocasionalmente explodem. Mas seus inventos, quando dão certo, são maravilhosos!",
+    "livroFonte": "Manual das Raças",
+    "habilidades": [
+      {
+        "nivel": 1,
+        "nome": "Engenhocas (1º e 2º níveis)",
+        "descricao": "Você pode fabricar aparelhos capazes de simular os efeitos de magias arcanas ou divinas, mas de forma não mágica. Você começa com (1 + mod. Int) engenhocas; cada engenhoca imita o efeito de uma magia de 1º ou 2º nível, à sua escolha. Ativar uma engenhoca exige uma ação padrão e um teste de Ofício (engenhoqueiro) contra CD 15 + nível da magia. Em caso de sucesso, a engenhoca funciona da mesma forma que a magia (CD 10 + nível da magia + mod. Int para resistir). Se falhar, a engenhoca estraga e não pode voltar a ser utilizada até ser consertada (1 hora). Cada nova utilização da engenhoca no mesmo dia aumenta a dificuldade do teste de Ofício em CD +5.\nEngenhocas não podem ser dissipadas e funcionam em áreas de antimagia. Ativar uma engenhoca não o deixa desprevenido e o uso de armadura não interfere com engenhocas. Se simularem magias com componentes materiais, o custo deve ser pago a cada ativação.\nO número máximo de engenhocas que você pode carregar a qualquer momento é igual a seu nível de engenhoqueiro + seu modificador de Inteligência. Inventar uma nova engenhoca exige uma semana de trabalho e 100 TO x nível da magia."
+      },
+      {
+        "nivel": 2,
+        "nome": "Inventor de Campo",
+        "descricao": "No 2º nível, você aprende a encaixar engrenagens, misturar reagentes alquímicos e apertar parafusos de modo a criar invenções instantâneas e descartáveis. Escolha uma magia que você poderia emular com suas engenhocas, gaste uma ação completa e faça um teste de Ofício (engenhoqueiro) contra CD 10 + 5 por nível da magia. Se for bem-sucedido, você gera o efeito da magia escolhida. Você pode usar esta habilidade um número de vezes por dia igual ao seu bônus de Inteligência."
+      },
+      {
+        "nivel": 3,
+        "nome": "Modificação Maluca (1 modificação)",
+        "descricao": "No 3º nível, você pode aplicar uma modificação da lista a seguir a uma engenhoca que possua:\n• Efeito ampliado: a área do efeito da engenhoca é duplicada. Engenhocas sem área de efeito não são afetadas por esta modificação.\n• Efeito estendido: a duração do efeito da engenhoca é duplicada. Engenhocas com duração instantânea, permanente ou de concentração não são afetadas por esta modificação.\n• Efeito penetrante: a CD do teste de resistência contra a engenhoca aumenta em +2. Engenhocas sem efeitos que exigem um teste de resistência não são afetadas por esta modificação.\n• Efeito potente: todos os efeitos numéricos variáveis da engenhoca são aumentados em 50%. Engenhocas sem efeitos variáveis não são afetadas por esta modificação.\n• Efeito sutil: engenhocas são barulhentas e chamativas. Com esta modificação, entretanto, sua engenhoca é tão discreta quanto a adaga de um ladino. Uma criatura só saberá que você ativou a engenhoca se estiver olhando diretamente para você e for bem-sucedida em um teste de Percepção oposto a seu teste de Furtividade.\nVocê pode mudar a modificação escolhida, e qual engenhoca ela afeta, com um dia de trabalho. A cada três níveis, você recebe uma modificação adicional. Uma engenhoca pode ter mais de uma modificação, mas modificações iguais não se acumulam."
+      },
+      {
+        "nivel": 4,
+        "nome": "Engenhocas (3º e 4º níveis)",
+        "descricao": "A partir do 4º nível, você pode inventar engenhocas que simulam magias de 3º ou 4º níveis."
+      },
+      {
+        "nivel": 5,
+        "nome": "Aparato Ajudante",
+        "descricao": "No 5º nível, você constrói um item da lista a seguir (uma vez feita, esta escolha não pode ser mudada):\n• Autômato mecânico: um pequeno construto, provavelmente movido a corda ou vapor, que o auxilia em suas tarefas. Esta habilidade funciona como o familiar do mago, exceto pelo fato de que o familiar é um construto, não um animal.\n• Óculos de engenhoqueiro: par de óculos reforçados, ideal para lidar com invenções que podem explodir. Uma vez por dia, você pode usá-los para ativar uma engenhoca sem necessidade do teste de Ofício."
+      },
+      {
+        "nivel": 6,
+        "nome": "Modificação Maluca (2 modificações)",
+        "descricao": "Você recebe uma segunda modificação da lista de Modificação Maluca para aplicar em suas engenhocas."
+      },
+      {
+        "nivel": 7,
+        "nome": "Engenhocas (5º e 6º níveis)",
+        "descricao": "A partir do 7º nível, você pode inventar engenhocas que simulam magias de 5º ou 6º níveis."
+      },
+      {
+        "nivel": 8,
+        "nome": "Engenhoca de Estimação",
+        "descricao": "No 8º nível, você já usou uma de suas invenções tantas vezes que entende seus mecanismos como parte de você. Escolha uma engenhoca. Com a engenhoca escolhida, você recebe +10 em testes de Ofício (engenhoqueiro). Você pode mudar sua engenhoca de estimação com um dia de trabalho."
+      },
+      {
+        "nivel": 9,
+        "nome": "Modificação Maluca (3 modificações)",
+        "descricao": "Você recebe uma terceira modificação da lista de Modificação Maluca para aplicar em suas engenhocas."
+      },
+      {
+        "nivel": 10,
+        "nome": "Engenhocas (7º nível)",
+        "descricao": "No 10º nível, você pode construir engenhocas que simulam magias de 7º nível."
+      },
+      {
+        "nivel": 10,
+        "nome": "Mestre Engenhoqueiro",
+        "descricao": "No 10º nível, seu entendimento de engenhocas é total. Sua mente entende os mecanismos complexos com clareza insana, e seus dedos movem-se pelas alavancas, botões, engrenagens e válvulas com velocidade estonteante. Você pode ativar uma engenhoca como uma ação de movimento."
+      }
+    ],
+    "pmInicial": "0"
+  },
+  {
+    "id": "feitor_de_trolls",
+    "nome": "Feitor de Trolls",
+    "tipo": "Prestigio",
+    "pvInicial": 0,
+    "pvPorNivel": 2,
+    "pmPorNivel": 3,
+    "bba": "1/2 por nível (baixo)",
+    "preRequisitos": "Raça: Finntroll. Perícias: treinado em Intimidação. Talentos: Enfeitiçar Trolls. Magias: capacidade de lançar magias de 3º nível. Tendência: qualquer Leal.",
+    "proficiencias": "",
+    "descricao": "",
+    "livroFonte": "Manual das Raças",
+    "habilidades": [
+      {
+        "nivel": 1,
+        "nome": "Açoite Finntroll",
+        "descricao": "O feitor de trolls recebe Usar Arma Exótica (açoite finntroll) como um talento adicional. Ele também recebe uma destas armas sem custo.\nFeito com tiras de couro com farpas de aço nas pontas, o açoite finntroll é tanto arma quanto instrumento de tortura. Uma criatura atingida pelo açoite deve fazer um teste de Fortitude (CD 10 + dano recebido). Se falhar, sofre uma penalidade de -2 em todas as jogadas e testes durante a próxima rodada, devido à dor. (Arma Exótica de Uma Mão • Preço 20 TO • Dano 1d8 • Crítico x2 • Peso 2,5kg • Tipo corte.)"
+      },
+      {
+        "nivel": 1,
+        "nome": "Magias",
+        "descricao": "Níveis de feitor de trolls acumulam-se com níveis de uma classe conjuradora que o personagem já tenha para propósitos de magias conhecidas e PM."
+      },
+      {
+        "nivel": 1,
+        "nome": "Senhor dos Trolls",
+        "descricao": "Para o feitor de trolls, comandar essas criaturas é tão natural quanto respirar. Ele pode usar o talento Dominar Trolls à vontade, sem limite de usos diários."
+      },
+      {
+        "nivel": 2,
+        "nome": "Comando sem Voz",
+        "descricao": "Ao longo do tempo, os trolls começam a obedecer ao feitor sem precisar ouvir sua voz. A partir do 2º nível, o feitor de trolls pode dar ordens telepáticas a qualquer troll que esteja dominando. Esta habilidade tem alcance de 30m."
+      },
+      {
+        "nivel": 3,
+        "nome": "Invocar Trolls (M)",
+        "descricao": "A partir do 3º nível, o feitor de trolls pode invocar 1d4+1 trolls. Esta habilidade funciona como a magia invocar monstro, mas invoca apenas trolls, e pode ser usada um número de vezes por dia igual ao modificador de Carisma do feitor (mínimo 1).\nTrolls variantes que podem ser invocados e controlados:\n• Troll do Pântano: estatísticas padrão do Bestiário.\n• Ghillanin (subterrâneo): pele cinzenta mais dura (CA 21 em vez de 19), mas sofre 1 ponto de dano por rodada sob luz do sol (ou magia luz do sol) e perde sua cura acelerada nessas condições.\n• Glacioll (troll-do-gelo): imune a frio e absorve sua energia — ao ser atingido por ataque ou magia de frio, ganha PV (podendo exceder seu total) em vez de sofrer dano; para cada 10 PV ganhos, recebe +1 em ataque e dano (PV temporários e bônus cumulativos por 1 hora).\n• Vrakoll (aquático): respira debaixo d'água e tem deslocamento de natação 9m, mas em terra firme sofre penalidade de -1 nas jogadas de ataque e CA."
+      },
+      {
+        "nivel": 4,
+        "nome": "Potência Servil",
+        "descricao": "A partir do 4º nível, o feitor pode usar sua magia para fortalecer seus trolls. Como uma ação de movimento, pode gastar até 5 PM. Todos os trolls sob seu domínio recebem um bônus igual aos PM gastos em jogadas de ataque e dano, durante uma rodada."
+      },
+      {
+        "nivel": 5,
+        "nome": "Sacrifício dos Trolls",
+        "descricao": "No 5º nível, o domínio do feitor sobre seus trolls é total, a ponto de fazê-los sofrer ataques em seu lugar. Como uma reação, o feitor pode transferir para qualquer troll adjacente sob seu domínio qualquer ataque ou magia que receba. O troll ainda tem direito a qualquer teste de resistência permitido pelo ataque ou magia. Esta habilidade não tem limite de usos por rodada."
+      }
+    ],
+    "pmInicial": "0"
+  },
+  {
+    "id": "galhofeiro_halfling",
+    "nome": "Galhofeiro Halfling",
+    "tipo": "Prestigio",
+    "pvInicial": 0,
+    "pvPorNivel": 3,
+    "pmPorNivel": 0,
+    "bba": "3/4 por nível (médio)",
+    "preRequisitos": "Raça: Halfling. Perícias: treinado em Atuação e Enganação. Tendência: qualquer não Leal.",
+    "proficiencias": "",
+    "descricao": "",
+    "livroFonte": "Manual das Raças",
+    "habilidades": [
+      {
+        "nivel": 1,
+        "nome": "Ridicularizar (-2 de penalidade)",
+        "descricao": "Como uma ação padrão, você pode fazer um teste de Atuação oposto a um teste de Vontade de uma criatura a até 9m. Se for bem-sucedido, você ridiculariza o oponente, impondo um redutor de -2 em todas as suas jogadas e testes até o fim do combate (ou durante um minuto fora de combate).\nEsta habilidade funciona apenas contra criaturas inteligentes (Int 3 ou mais) capazes de entender seu idioma. Não há limite de usos. No entanto, quando uma vítima é bem-sucedida em seu teste de Vontade para resistir, as piadas do galhofeiro perdem a graça e não funcionam novamente até o fim do combate ou cena."
+      },
+      {
+        "nivel": 2,
+        "nome": "Mestre da Finta",
+        "descricao": "No 2º nível, e a cada três níveis subsequentes (5º e 8º), você recebe um entre os seguintes talentos, sem precisar satisfazer seus pré-requisitos: Foco em Perícia (Atuação ou Enganação), Fintar Aprimorado, Flerte Estratégico, Insulto Sagaz, Panache."
+      },
+      {
+        "nivel": 3,
+        "nome": "Charutos Flamejantes (8d6)",
+        "descricao": "No 3º nível, você adquire a habilidade de transformar os tradicionais charutos dos halflings em armas flamejantes. Com um charuto preparado com ervas conhecidas apenas pelos halflings e uma ação padrão, você pode soprar um cone de chamas com 6m. Todas as criaturas na área sofrem 8d6 pontos de dano por fogo (Reflexos, CD 10 + seu nível nesta classe + mod. Int, reduz à metade). Você pode soltar três baforadas com o mesmo charuto. Preparar um novo charuto exige uma hora de trabalho e ele fica inerte após 24 horas.\nSe outra criatura exceto o galhofeiro tentar fumar um destes charutos, existe 50% de chance por rodada de explosão, causando o mesmo dano ao fumante (sem direito a teste de Reflexos) e a todos a até 3m."
+      },
+      {
+        "nivel": 4,
+        "nome": "Ridicularizar (Fúria)",
+        "descricao": "A partir do 4º nível, além da penalidade normal de -2, a vítima ridicularizada também recebe as mesmas penalidades por estar em fúria (classe de armadura -2, não pode executar nenhuma ação que exija paciência ou concentração), sem receber nenhuma habilidade de fúria."
+      },
+      {
+        "nivel": 5,
+        "nome": "Mestre da Finta",
+        "descricao": "Você recebe um talento adicional da lista de Mestre da Finta, sem precisar cumprir seus pré-requisitos."
+      },
+      {
+        "nivel": 5,
+        "nome": "Flor na Lapela",
+        "descricao": "A partir do 5º nível, você dispõe de um \"aparato humorístico\" (uma flor que esguicha ácido, uma corneta estridente, uma bomba que salta do chapéu...). Escolha um tipo de energia (ácido, eletricidade, fogo, frio ou sônico) adequado. Uma vez por combate, quando recebe dano por um ataque corpo-a-corpo, você pode usar seu dispositivo para causar ao atacante a mesma quantidade de dano do tipo escolhido. Ninguém além de você é capaz de usá-lo; você pode construir outro aparato com um dia de trabalho em uma oficina."
+      },
+      {
+        "nivel": 6,
+        "nome": "Charutos Flamejantes Maior (12d6)",
+        "descricao": "No 6º nível, você aprimora sua mistura de fumo e reagentes explosivos. O charuto passa a causar 12d6 pontos de dano de fogo."
+      },
+      {
+        "nivel": 7,
+        "nome": "Ridicularizar (Nível Negativo)",
+        "descricao": "A partir do 7º nível, além de todos os efeitos anteriores, a vítima ridicularizada recebe um nível negativo. Esta habilidade é cumulativa — você pode fazer novos testes contra a mesma criatura para impor mais níveis negativos (mas não as outras penalidades). Como esta habilidade não é baseada em energia negativa, mesmo criaturas imunes a energia negativa podem ser afetadas. Estes níveis negativos desaparecem ao fim do dia."
+      },
+      {
+        "nivel": 8,
+        "nome": "Mestre da Finta",
+        "descricao": "Você recebe um talento adicional da lista de Mestre da Finta, sem precisar cumprir seus pré-requisitos."
+      },
+      {
+        "nivel": 9,
+        "nome": "Você é Engraçado!",
+        "descricao": "A partir do 9º nível, uma vez por combate, escolha um oponente que não tenha sido vítima de nenhuma de suas habilidades de classe. Como uma ação padrão, faça um teste de Enganação oposto ao teste de Vontade do oponente. Se for bem-sucedido, o oponente fica convencido de que você é apenas um brincalhão inocente, passando a protegê-lo e até voltando-se contra seus aliados (mesmo efeito de enfeitiçar pessoa). O efeito persiste até o fim do combate ou até a vítima receber qualquer dano seu ou de seus aliados."
+      },
+      {
+        "nivel": 10,
+        "nome": "Ridicularizar (Riso Histérico)",
+        "descricao": "No 10º nível, quando você usa sua habilidade de ridicularizar, todos os aliados da vítima devem fazer um teste de Vontade (CD 20 + mod. Car) ou são afetados por riso histérico."
+      }
+    ],
+    "pmInicial": "0"
+  },
+  {
+    "id": "guarda_costas_de_tauron",
+    "nome": "Guarda-Costas da Força",
+    "tipo": "Prestigio",
+    "pvInicial": 0,
+    "pvPorNivel": 6,
+    "pmPorNivel": 0,
+    "bba": "1 por nível (total)",
+    "preRequisitos": "Raça: Minotauro. BBA +5. Perícias: treinado em Iniciativa e Percepção. Tendência: qualquer Leal.",
+    "proficiencias": "",
+    "descricao": "",
+    "livroFonte": "Manual das Raças",
+    "habilidades": [
+      {
+        "nivel": 1,
+        "nome": "Protegido",
+        "descricao": "O Guarda-Costas da Força deve escolher um protegido, que pode ser um personagem jogador ou PdM (com aprovação do mestre). A única restrição é que o minotauro seja fisicamente mais forte que o protegido (deve ter Força e bônus base de ataque mais altos). Se em algum momento o minotauro deixar de satisfazer esse requisito, deve escolher outro protegido.\nExceto neste caso, o minotauro jamais pode desistir de um protegido. Se trair ou abandonar seu protegido por livre vontade, o guarda-costas perde suas habilidades de classe por um mês.\nSe o protegido morrer, além de perder suas habilidades por um mês, o Guarda-Costas da Força recebe dois níveis negativos — que persistem até o protegido ser ressuscitado. O guarda-costas pode acolher outro protegido, mas a vergonha da perda anterior (e os níveis negativos) ficam com ele para sempre."
+      },
+      {
+        "nivel": 1,
+        "nome": "Proteção Inspirada (+1)",
+        "descricao": "Sempre que está a até 9m de seu protegido, você recebe +1 em jogadas de ataque e dano. No 5º nível, este bônus aumenta para +2 e, no 9º nível, para +3."
+      },
+      {
+        "nivel": 2,
+        "nome": "Não Chegue Perto! (Bônus em Manobras)",
+        "descricao": "A partir do 2º nível, sempre que estiver adjacente a seu protegido, você recebe +4 em testes de manobras."
+      },
+      {
+        "nivel": 3,
+        "nome": "Sempre Alerta (Não Fica Desprevenido)",
+        "descricao": "A partir do 3º nível, você nunca fica desprevenido enquanto estiver adjacente ao seu protegido."
+      },
+      {
+        "nivel": 4,
+        "nome": "Fuga para a Segurança (Carregar Protegido)",
+        "descricao": "A partir do 4º nível, você recebe Portador da Segurança como talento adicional, mas pode carregar seu protegido com uma ação livre, e ele pode ser de tamanho Médio."
+      },
+      {
+        "nivel": 4,
+        "nome": "Não Fique Longe!",
+        "descricao": "A partir do 4º nível, você recebe uma ação de movimento extra por rodada — mas apenas para se aproximar de seu protegido."
+      },
+      {
+        "nivel": 5,
+        "nome": "Proteção Inspirada (+2)",
+        "descricao": "Seu bônus em jogadas de ataque e dano enquanto estiver a até 9m de seu protegido aumenta para +2."
+      },
+      {
+        "nivel": 5,
+        "nome": "Mente Leal",
+        "descricao": "A partir do 5º nível, você soma seu nível nesta classe a testes de Vontade contra encantamentos que o façam prejudicar seu protegido de qualquer forma (atacando-o, fugindo, revelando seus segredos...)."
+      },
+      {
+        "nivel": 6,
+        "nome": "Não Chegue Perto! (Alcance)",
+        "descricao": "A partir do 6º nível, sempre que estiver adjacente a seu protegido, seu alcance natural aumenta em 1,5m."
+      },
+      {
+        "nivel": 7,
+        "nome": "Sempre Alerta (Bônus em Iniciativa)",
+        "descricao": "A partir do 7º nível, você soma seu nível nesta classe em testes de Iniciativa enquanto estiver adjacente ao protegido."
+      },
+      {
+        "nivel": 8,
+        "nome": "Fuga para a Segurança (Sofrer Dano)",
+        "descricao": "A partir do 8º nível, enquanto carrega seu protegido, você recebe em seu lugar qualquer dano que o afetaria."
+      },
+      {
+        "nivel": 9,
+        "nome": "Dia e Noite",
+        "descricao": "A partir do 9º nível, você só precisa dormir uma hora por noite. Além disso, você pode dormir de armadura sem ficar fatigado."
+      },
+      {
+        "nivel": 9,
+        "nome": "Proteção Inspirada (+3)",
+        "descricao": "Seu bônus em jogadas de ataque e dano enquanto estiver a até 9m de seu protegido aumenta para +3."
+      },
+      {
+        "nivel": 10,
+        "nome": "Protetor Supremo",
+        "descricao": "No 10º nível, você se torna o guardião ideal. Enquanto está carregando seu protegido, você recebe RD 10."
+      }
+    ],
+    "pmInicial": "0"
+  },
+  {
+    "id": "improvisador_da_vida",
+    "nome": "Improvisador da Vida",
+    "tipo": "Prestigio",
+    "pvInicial": 0,
+    "pvPorNivel": 4,
+    "pmPorNivel": 0,
+    "bba": "1/2 por nível (baixo)",
+    "preRequisitos": "Raça: Humano. Perícias: Conhecimento (qualquer) 8 graduações e Ofício (qualquer) 8 graduações. Talentos: Diligente, Faz-Tudo.",
+    "proficiencias": "",
+    "descricao": "",
+    "livroFonte": "Manual das Raças",
+    "habilidades": [
+      {
+        "nivel": 1,
+        "nome": "Caminho da Vida",
+        "descricao": "O Improvisador da Vida nem sempre é devoto da Deusa da Vida, mas segue seus ensinamentos — porque eles levam a soluções mais engenhosas para os problemas. Você não pode causar dano a outras criaturas (mesmo mortos-vivos) com ataques ou magias. Se fizer isso, perde todas as suas habilidades de classe por uma semana. Você pode, contudo, enganar inimigos para que caiam em armadilhas, prendê-los, etc."
+      },
+      {
+        "nivel": 1,
+        "nome": "Metido Versátil (Classe Básica)",
+        "descricao": "Você pode gastar uma ação completa para ganhar, temporariamente, uma habilidade de classe de qualquer classe básica, exceto magias. Você pode ganhar apenas habilidades de nível igual ou inferior ao seu nível nesta classe de prestígio (por exemplo, para adquirir forma selvagem de druida de 5º nível, precisa de pelo menos 5 níveis de Improvisador da Vida). Uma habilidade adquirida assim dura até o fim do dia. Você pode fazer isso um número de vezes por dia igual ao seu modificador de Inteligência."
+      },
+      {
+        "nivel": 2,
+        "nome": "Cultura Inútil",
+        "descricao": "No 2º nível, você adquire a habilidade conhecimento de bardo. Caso já a possua, recebe +4 em todos os seus testes de Conhecimento."
+      },
+      {
+        "nivel": 2,
+        "nome": "Improviso Mundano",
+        "descricao": "No 2º nível, você não recebe mais nenhuma penalidade por fazer testes de perícias sem um kit próprio (por exemplo, Cura sem um kit de medicamentos, ou Ladinagem sem um kit de ladrão)."
+      },
+      {
+        "nivel": 3,
+        "nome": "Talentoso",
+        "descricao": "No 3º, 6º e 9º níveis desta classe de prestígio, você recebe um talento adicional. Além disso, sempre que receber um novo talento por esta habilidade, você pode trocar todos os outros talentos que tenha recebido por ela. A mudança é permanente até você receber esta habilidade de novo (ou seja, você pode mudar um talento uma vez no 6º nível, e dois talentos no 9º)."
+      },
+      {
+        "nivel": 4,
+        "nome": "Improviso Mágico (Um Minuto)",
+        "descricao": "No 4º nível, você pode fazer um teste de Inteligência (CD 10 + nível da magia) para usar tranqueiras que achou pelo caminho para simular o efeito de uma magia arcana ou divina de nível igual ou inferior a seu nível nesta classe. Independentemente do tempo de execução original da magia, usar esta habilidade exige um minuto (e se a magia exigir componentes materiais, você precisa pagar esse custo). Pode usar a habilidade quantas vezes quiser, mas para cada teste de Inteligência após o primeiro no mesmo dia, a dificuldade aumenta em CD +1."
+      },
+      {
+        "nivel": 5,
+        "nome": "Metido Versátil (Classe de Prestígio)",
+        "descricao": "A partir do 5º nível, você também pode escolher habilidades de classes de prestígio com Metido Versátil — mas, para estas, seus níveis de improvisador contam pela metade."
+      },
+      {
+        "nivel": 6,
+        "nome": "Talentoso",
+        "descricao": "Você recebe um novo talento adicional e pode trocar o talento anterior obtido por esta habilidade."
+      },
+      {
+        "nivel": 7,
+        "nome": "Soco Decisivo",
+        "descricao": "A partir do 7º nível, uma vez por dia, você pode fazer um ataque desarmado contra uma criatura viva, sem violar o Caminho da Vida. Apenas para este ataque, seu bônus base de ataque é igual ao seu nível de personagem. Se acertar, a vítima deve ser bem-sucedida em um teste de Fortitude (CD igual ao resultado da sua jogada de ataque). Se falhar, desmaia, ficando desacordada por 1d10 minutos. Criaturas imunes a acertos críticos também são imunes a esta habilidade."
+      },
+      {
+        "nivel": 8,
+        "nome": "Improviso Mágico (Ação Completa)",
+        "descricao": "A partir do 8º nível, usar Improviso Mágico exige apenas uma ação completa."
+      },
+      {
+        "nivel": 9,
+        "nome": "Talentoso",
+        "descricao": "Você recebe um novo talento adicional e pode trocar os dois talentos anteriores obtidos por esta habilidade."
+      },
+      {
+        "nivel": 10,
+        "nome": "Metido Versátil (Ação Livre)",
+        "descricao": "No 10º nível, sua capacidade de improvisação é total. Você pode usar Metido Versátil como uma ação livre."
+      }
+    ],
+    "pmInicial": "0"
+  },
+  {
+    "id": "mestre_dos_desejos",
+    "nome": "Mestre dos Desejos",
+    "tipo": "Prestigio",
+    "pvInicial": 0,
+    "pvPorNivel": 2,
+    "pmPorNivel": 3,
+    "bba": "1/2 por nível (baixo)",
+    "preRequisitos": "Raça: Qareen. Perícias: treinado em Intuição. Magias: capacidade de lançar magias arcanas de 3º nível.",
+    "proficiencias": "",
+    "descricao": "",
+    "livroFonte": "Manual das Raças",
+    "habilidades": [
+      {
+        "nivel": 1,
+        "nome": "Magias",
+        "descricao": "Níveis de mestre dos desejos acumulam-se com níveis de uma classe conjuradora arcana que o personagem já tenha para propósitos de magias conhecidas e PM."
+      },
+      {
+        "nivel": 1,
+        "nome": "Eu Quero Agora",
+        "descricao": "Você usa o desejo de seus aliados como oportunidade para agir. Um aliado pode usar uma ação padrão e pedir a você para lançar uma magia. Em termos de jogo, você lança a magia na iniciativa de seu aliado, usando a ação padrão dele (ele deixa de agir para que você o faça). Você ainda gasta pontos de magia (ou esquece a magia) de forma normal e ainda pode agir em sua própria iniciativa."
+      },
+      {
+        "nivel": 1,
+        "nome": "Pensamento Positivo (Testes de Resistência)",
+        "descricao": "Você recebe +1 em testes de resistência para cada aliado desejando seu sucesso em uma tarefa contínua ou missão (basta ao aliado estar presente, consciente e ciente de sua tarefa). O bônus máximo que você pode receber é igual a seu modificador de Carisma. Ativar esta habilidade é uma ação livre, seus efeitos duram uma cena ou combate, e ela pode ser usada até três vezes por dia."
+      },
+      {
+        "nivel": 2,
+        "nome": "Seu Desejo É uma Ordem (1/dia)",
+        "descricao": "A partir do 2º nível, uma vez por dia, você pode fazer com que um aliado role novamente uma jogada de ataque ou teste de perícia no qual tenha recém falhado. Você deve testemunhar a falha e estar a até 9m. No 5º e 9º níveis, você recebe utilizações diárias adicionais."
+      },
+      {
+        "nivel": 3,
+        "nome": "Cuidado com o que Deseja (1/dia)",
+        "descricao": "A partir do 3º nível, uma vez por dia, como uma reação, você pode fazer um ataque bem-sucedido de um inimigo a até 9m atingir outro inimigo, em vez de você ou um de seus aliados. O inimigo mais próximo é afetado pelo ataque; se não houver outro inimigo disponível, o próprio atacante é a vítima. Chegando ao 8º nível, você recebe mais uma utilização diária desta habilidade."
+      },
+      {
+        "nivel": 4,
+        "nome": "Pensamento Positivo (Testes de Perícia)",
+        "descricao": "A partir do 4º nível, a habilidade Pensamento Positivo também afeta testes de perícias."
+      },
+      {
+        "nivel": 5,
+        "nome": "Seu Desejo É uma Ordem (2/dia)",
+        "descricao": "Você recebe uma utilização diária adicional de Seu Desejo É uma Ordem (2/dia)."
+      },
+      {
+        "nivel": 6,
+        "nome": "Gênio da Lâmpada",
+        "descricao": "Ao atingir o 6º nível, você encontra ou fabrica um item (em geral uma lâmpada a óleo ou um anel) com o qual desenvolve uma ligação especial e deve confiá-lo a um aliado. Como uma ação padrão, o aliado pode ativar o item para fazer você surgir em um espaço adjacente a ele (role Iniciativa; você age a partir da próxima rodada). Você pode estar em qualquer lugar em Arton, mas não em outro Plano. Você não pode se recusar a aparecer — uma vez ativado o item, será transportado."
+      },
+      {
+        "nivel": 7,
+        "nome": "Eu Desejo Mais Desejos (Desejo Restrito)",
+        "descricao": "Chegando ao 7º nível, você pode lançar desejo restrito uma vez por semana, sem gastar PM."
+      },
+      {
+        "nivel": 8,
+        "nome": "Cuidado com o que Deseja (2/dia)",
+        "descricao": "Você recebe uma utilização diária adicional de Cuidado com o que Deseja (2/dia)."
+      },
+      {
+        "nivel": 9,
+        "nome": "Seu Desejo É uma Ordem (3/dia)",
+        "descricao": "Você recebe uma utilização diária adicional de Seu Desejo É uma Ordem (3/dia)."
+      },
+      {
+        "nivel": 10,
+        "nome": "Eu Desejo Mais Desejos (Desejo)",
+        "descricao": "Ao atingir o 10º nível desta classe de prestígio, você pode lançar desejo uma vez por semana, sem gastar PM."
+      }
+    ],
+    "pmInicial": "0"
+  },
+  {
+    "id": "predador_primal",
+    "nome": "Predador Primal",
+    "tipo": "Prestigio",
+    "pvInicial": 0,
+    "pvPorNivel": 6,
+    "pmPorNivel": 0,
+    "bba": "1 por nível (total)",
+    "preRequisitos": "BBA +5. Perícias: treinado em Sobrevivência. Talentos: Rastrear, Vitalidade. Especial: habilidade de classe Fúria.",
+    "proficiencias": "",
+    "descricao": "",
+    "livroFonte": "Manual das Raças",
+    "habilidades": [
+      {
+        "nivel": 1,
+        "nome": "Armas Naturais",
+        "descricao": "O predador primal adquire garras e presas, que causam dano conforme seu tamanho:\n• Médio: Garras 1d4, Mordida 1d6\n• Grande: Garras 1d6, Mordida 1d8\n• Enorme: Garras 1d8, Mordida 2d6\nO predador primal pode atacar com todas as suas armas naturais, mas, se fizer isso, sofre uma penalidade de -4 em todas as jogadas de ataque. Caso já possua essas armas naturais, recebe Arma Natural Aprimorada como um talento adicional."
+      },
+      {
+        "nivel": 1,
+        "nome": "Fera Irracional",
+        "descricao": "Para seguir o caminho do predador primal, é preciso abraçar a ignorância e a brutalidade. Você perde o treinamento em todas as perícias baseadas em Inteligência e Carisma (com exceção de Intimidação) e todos os talentos de uso de armas, armaduras ou escudos que possuía. Você não pode mais adquirir essas perícias ou talentos. O predador primal também se torna incapaz de falar, embora possa transmitir conceitos simples com gestos e grunhidos, e ainda consiga entender os idiomas que conhecia antes."
+      },
+      {
+        "nivel": 1,
+        "nome": "Físico Selvagem (+2)",
+        "descricao": "Dependendo apenas de seu físico, o predador primal desenvolve-o a níveis surpreendentes. Você recebe um bônus permanente de +2 em Força e Constituição. Esse bônus aumenta em +2 no 3º, 5º, 7º e 9º níveis."
+      },
+      {
+        "nivel": 1,
+        "nome": "Monstruoso",
+        "descricao": "O predador primal é considerado um monstro para efeito de satisfazer pré-requisitos. No entanto, ele ainda mantém seu tipo de criatura para todos os outros propósitos."
+      },
+      {
+        "nivel": 2,
+        "nome": "Faro",
+        "descricao": "No 2º nível, o predador primal adquire faro. Se já tinha essa habilidade, recebe Faro Aprimorado como talento adicional."
+      },
+      {
+        "nivel": 3,
+        "nome": "Físico Selvagem (+4)",
+        "descricao": "Seu bônus permanente em Força e Constituição aumenta para +4."
+      },
+      {
+        "nivel": 3,
+        "nome": "Fúria (+1/dia)",
+        "descricao": "No 3º, 6º e 9º níveis, o predador primal recebe um novo uso diário da habilidade Fúria."
+      },
+      {
+        "nivel": 4,
+        "nome": "Armadura Natural (+2)",
+        "descricao": "O couro do predador primal torna-se mais resistente, e formações ósseas dificultam ataques contra ele. No 4º nível, recebe um bônus de CA +2. No 8º nível, esse bônus aumenta para CA +4."
+      },
+      {
+        "nivel": 5,
+        "nome": "Físico Selvagem (+6)",
+        "descricao": "Seu bônus permanente em Força e Constituição aumenta para +6."
+      },
+      {
+        "nivel": 6,
+        "nome": "Fúria (+1/dia)",
+        "descricao": "Você recebe um uso diário adicional da habilidade Fúria."
+      },
+      {
+        "nivel": 7,
+        "nome": "Físico Selvagem (+8)",
+        "descricao": "Seu bônus permanente em Força e Constituição aumenta para +8."
+      },
+      {
+        "nivel": 8,
+        "nome": "Armadura Natural (+4)",
+        "descricao": "Seu bônus de Armadura Natural aumenta para CA +4."
+      },
+      {
+        "nivel": 9,
+        "nome": "Físico Selvagem (+10)",
+        "descricao": "Seu bônus permanente em Força e Constituição aumenta para +10."
+      },
+      {
+        "nivel": 9,
+        "nome": "Fúria (+1/dia)",
+        "descricao": "Você recebe um uso diário adicional da habilidade Fúria."
+      },
+      {
+        "nivel": 10,
+        "nome": "Físico de Dinossauro",
+        "descricao": "Chegando ao 10º nível, o predador primal aumenta uma categoria de tamanho. Essa mudança fornece +4 de Força e aumento no dano das armas e alcance natural, mas impõe penalidades nas jogadas de ataque, CA e testes de Furtividade (por exemplo, um personagem Médio que se torne Grande passa a causar 1d6 com garras e 1d8 com mordida, ocupar espaço de 3m, ter alcance natural de 3m e sofrer -1 em ataque e CA e -4 em Furtividade)."
+      }
+    ],
+    "pmInicial": "0"
+  },
+  {
+    "id": "terror_vivo",
+    "nome": "Terror Vivo",
+    "tipo": "Prestigio",
+    "pvInicial": 0,
+    "pvPorNivel": 4,
+    "pmPorNivel": 0,
+    "bba": "3/4 por nível (médio)",
+    "preRequisitos": "Raça: Lefou. Perícias: Intimidação 8 graduações. Talentos: três talentos da Tormenta quaisquer. Habilidade: Carisma 8 ou menos.",
+    "proficiencias": "",
+    "descricao": "",
+    "livroFonte": "Manual das Raças",
+    "habilidades": [
+      {
+        "nivel": 1,
+        "nome": "Carisma Nulo",
+        "descricao": "O terror vivo não tem mais um valor de Carisma. Ele não pode ser treinado em perícias que usam Carisma como habilidade-chave, perdendo quaisquer perícias que já tinha, exceto Intimidação. Para testes de Intimidação, em vez de seu modificador de Carisma, o terror vivo adiciona seu nível nesta classe de prestígio. O terror vivo não pode mais sofrer dano de Carisma. Para pré-requisitos ou habilidades, seu Carisma é considerado 0, e seu modificador, -5. Você falha automaticamente em testes de Carisma e testes de perícias baseadas em Carisma.\nApesar dessa limitação severa, o terror vivo agora pode adquirir talentos da Tormenta livremente, sem perder pontos de Carisma."
+      },
+      {
+        "nivel": 1,
+        "nome": "Monstruosidade",
+        "descricao": "Como uma ação de movimento, você pode aceitar dano em suas habilidades mentais restantes (Inteligência, Sabedoria) para aumentar suas habilidades físicas (Força, Destreza, Constituição) na mesma proporção (por exemplo, aceitando 3 pontos de dano em Int e Sab para receber For, Des e Con +3). O aumento de habilidades físicas dura até o fim do combate ou cena. O dano de habilidades mentais é recuperado de formas normais (1 ponto por dia, ou por magias como restauração). Você não pode aceitar dano que reduza qualquer habilidade a 0 ou menos."
+      },
+      {
+        "nivel": 2,
+        "nome": "Medo Irresistível",
+        "descricao": "A partir do 2º nível, o terror vivo se transforma em uma fonte de pesadelos aberrantes que vencem até a coragem divina. Seus testes de Intimidação ignoram bônus contra medo (como a inspiração do bardo ou a imunidade do paladino)."
+      },
+      {
+        "nivel": 2,
+        "nome": "Talento da Tormenta",
+        "descricao": "No 2º, 5º e 8º níveis, o terror vivo recebe um talento da Tormenta como talento adicional."
+      },
+      {
+        "nivel": 3,
+        "nome": "Ataque Corrosivo",
+        "descricao": "O terror vivo exala matéria vermelha. A partir do 3º nível, qualquer vítima de seus ataques corpo-a-corpo sofre, na rodada seguinte, dano de ácido igual a seu nível nesta classe de prestígio. Esta habilidade não é cumulativa (vários ataques bem-sucedidos na mesma rodada não aumentam o dano de ácido)."
+      },
+      {
+        "nivel": 3,
+        "nome": "Deformidade Súbita",
+        "descricao": "No 3º, 6º e 9º níveis, você recebe uma nova deformidade entre aquelas descritas nos traços raciais dos lefou."
+      },
+      {
+        "nivel": 4,
+        "nome": "Monstruosidade (RD)",
+        "descricao": "No 4º nível, ao usar Monstruosidade, você também recebe RD 1 para cada ponto de dano sofrido em habilidades mentais."
+      },
+      {
+        "nivel": 5,
+        "nome": "Medo Irresistível (Abalado)",
+        "descricao": "A partir do 5º nível, qualquer criatura intimidada por você também fica abalada (-2 em todas as jogadas e testes) enquanto estiver em sua presença."
+      },
+      {
+        "nivel": 5,
+        "nome": "Talento da Tormenta",
+        "descricao": "Você recebe um talento da Tormenta adicional."
+      },
+      {
+        "nivel": 6,
+        "nome": "Deformidade Súbita",
+        "descricao": "Você recebe uma nova deformidade entre aquelas descritas nos traços raciais dos lefou."
+      },
+      {
+        "nivel": 7,
+        "nome": "Cura Rubra",
+        "descricao": "A partir do 7º nível, você adquire um grotesco poder de cura que funciona apenas consigo mesmo ou com pacientes voluntários. Como uma ação padrão, o paciente deve fazer um teste de Vontade (CD 10): em caso de sucesso, recupera PV em quantidade igual à diferença entre a CD e o resultado de seu teste; se falhar, fica amedrontado demais e rejeita o procedimento, sem curar nada. Esta habilidade pode ser usada um número de vezes por dia igual ao seu nível nesta classe."
+      },
+      {
+        "nivel": 8,
+        "nome": "Monstruosidade (Bônus e RD Dobrados)",
+        "descricao": "No 8º nível, cada ponto de dano aceito em habilidades mentais com Monstruosidade aumenta suas habilidades físicas e RD em +2."
+      },
+      {
+        "nivel": 8,
+        "nome": "Talento da Tormenta",
+        "descricao": "Você recebe um talento da Tormenta adicional."
+      },
+      {
+        "nivel": 9,
+        "nome": "Deformidade Súbita",
+        "descricao": "Você recebe uma nova deformidade entre aquelas descritas nos traços raciais dos lefou."
+      },
+      {
+        "nivel": 9,
+        "nome": "Medo Irresistível (Apavorado)",
+        "descricao": "A partir do 9º nível, qualquer criatura intimidada por você também fica apavorada enquanto estiver em sua presença."
+      },
+      {
+        "nivel": 10,
+        "nome": "Quase Lefeu",
+        "descricao": "No 10º nível, o terror vivo se tornou quase um lefeu — ele está no limite entre este mundo e a Anticriação. O terror vivo adquire o modelo criatura da Tormenta. Sua tendência se mantém a mesma."
       }
     ],
     "pmInicial": "0"
