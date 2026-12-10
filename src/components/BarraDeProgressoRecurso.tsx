@@ -1,5 +1,7 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
+import { ThemeColors } from '../theme/colors';
+import { useTheme, useThemedStyles } from '../theme/ThemeContext';
 
 interface Props {
   atual: number;
@@ -18,6 +20,8 @@ export const BarraDeProgressoRecurso: React.FC<Props> = ({
   unidade,
   mostrarTexto = true,
 }) => {
+  const { colors: COLORS } = useTheme();
+  const styles = useThemedStyles(criarStyles);
   const maxSeguro = Math.max(1, max || 1);
   const atualSeguro = typeof atual === 'number' ? atual : 0;
   const pctCalculada = Math.round((atualSeguro / maxSeguro) * 100);
@@ -50,7 +54,7 @@ export const BarraDeProgressoRecurso: React.FC<Props> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const criarStyles = (COLORS: ThemeColors) => StyleSheet.create({
   container: {
     marginVertical: 4,
     width: '100%',
@@ -78,7 +82,7 @@ const styles = StyleSheet.create({
   textoAlerta: {
     fontSize: 10,
     fontWeight: 'bold',
-    color: '#D32F2F',
+    color: COLORS.dangerText,
     textTransform: 'uppercase',
   },
 });

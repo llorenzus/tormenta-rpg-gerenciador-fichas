@@ -14,7 +14,8 @@ import {
   MagiaData,
 } from '../data';
 import { FichaPersonagem, gerarId, MagiaItem } from '../models/ficha';
-import { COLORS } from '../theme/colors';
+import { ThemeColors } from '../theme/colors';
+import { useTheme, useThemedStyles } from '../theme/ThemeContext';
 import { BarraDeProgressoRecurso } from './BarraDeProgressoRecurso';
 import { CampoComSugestoes } from './CampoComSugestoes';
 import { CampoTexto } from './CommonInput';
@@ -28,6 +29,8 @@ interface Props {
 const NIVEIS_MAGIA = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
 
 export const AbaMagias: React.FC<Props> = ({ ficha, onChange }) => {
+  const { colors: COLORS } = useTheme();
+  const styles = useThemedStyles(criarStyles);
   const [compendioVisivel, setCompendioVisivel] = useState(false);
   const [compendioNivelFiltro, setCompendioNivelFiltro] = useState<number | null>(null);
   const [filtroNivelAba, setFiltroNivelAba] = useState<number | 'todas' | 'com_magias'>('todas');
@@ -374,7 +377,7 @@ export const AbaMagias: React.FC<Props> = ({ ficha, onChange }) => {
   );
 };
 
-const styles = StyleSheet.create({
+const criarStyles = (COLORS: ThemeColors) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: COLORS.background,
@@ -424,7 +427,7 @@ const styles = StyleSheet.create({
   pmLabel: {
     fontSize: 12,
     fontWeight: 'bold',
-    color: COLORS.primaryDark,
+    color: COLORS.accentDarkText,
     textTransform: 'uppercase',
   },
   pmValoresRow: {
@@ -436,7 +439,7 @@ const styles = StyleSheet.create({
   pmAtualText: {
     fontSize: 26,
     fontWeight: 'bold',
-    color: '#1B609E',
+    color: COLORS.infoText,
   },
   pmDivisorText: {
     fontSize: 20,
@@ -505,7 +508,7 @@ const styles = StyleSheet.create({
   cardHeaderTitle: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: COLORS.accentText,
   },
   cardHeaderSubtitle: {
     fontSize: 11,
@@ -585,7 +588,7 @@ const styles = StyleSheet.create({
   nivelMagiaTitulo: {
     fontSize: 14,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: COLORS.accentText,
   },
   badgeCustoPmFixo: {
     backgroundColor: 'rgba(30,136,229,0.14)',
@@ -596,7 +599,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
   },
   badgeCustoPmFixoText: {
-    color: '#1565C0',
+    color: COLORS.infoText,
     fontSize: 11,
     fontWeight: 'bold',
   },
@@ -613,7 +616,7 @@ const styles = StyleSheet.create({
     borderColor: COLORS.gold,
   },
   btnBuscarNivelText: {
-    color: '#8A6414',
+    color: COLORS.goldText,
     fontWeight: 'bold',
     fontSize: 11,
   },

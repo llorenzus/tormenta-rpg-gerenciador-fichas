@@ -16,7 +16,8 @@ import {
   PosturaData,
   GolpeMarcialData,
 } from '../data';
-import { COLORS } from '../theme/colors';
+import { ThemeColors } from '../theme/colors';
+import { useTheme, useThemedStyles } from '../theme/ThemeContext';
 
 export type ItemSugestaoCompendio =
   | TalentoData
@@ -45,6 +46,8 @@ export const CampoComSugestoes: React.FC<Props> = ({
   onAbrirCompendio,
   placeholder,
 }) => {
+  const { colors: COLORS } = useTheme();
+  const styles = useThemedStyles(criarStyles);
   const [focado, setFocado] = useState(false);
 
   // Calcula sugestões baseadas no texto digitado
@@ -142,7 +145,7 @@ export const CampoComSugestoes: React.FC<Props> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const criarStyles = (COLORS: ThemeColors) => StyleSheet.create({
   container: {
     marginBottom: 8,
     position: 'relative',
@@ -167,7 +170,7 @@ const styles = StyleSheet.create({
   },
   btnAbrirCompendioText: {
     fontSize: 11,
-    color: '#8A6414',
+    color: COLORS.goldText,
     fontWeight: 'bold',
   },
   inputRow: {
@@ -237,7 +240,7 @@ const styles = StyleSheet.create({
   },
   badgePreencherText: {
     fontSize: 11,
-    color: COLORS.primary,
+    color: COLORS.accentText,
     fontWeight: 'bold',
   },
 });

@@ -8,7 +8,8 @@ import {
   View,
 } from 'react-native';
 import { FichaPersonagem } from '../models/ficha';
-import { COLORS } from '../theme/colors';
+import { ThemeColors } from '../theme/colors';
+import { useTheme, useThemedStyles } from '../theme/ThemeContext';
 
 interface ModalExportarFichaProps {
   visivel: boolean;
@@ -31,6 +32,8 @@ export const ModalExportarFicha: React.FC<ModalExportarFichaProps> = ({
   onCompartilharJson,
   onImprimirDireto,
 }) => {
+  const { colors: COLORS } = useTheme();
+  const styles = useThemedStyles(criarStyles);
   if (!ficha) return null;
 
   const nomeExibicao = ficha.nomePersonagem?.trim() || 'Personagem';
@@ -161,7 +164,7 @@ export const ModalExportarFicha: React.FC<ModalExportarFichaProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const criarStyles = (COLORS: ThemeColors) => StyleSheet.create({
   overlay: {
     flex: 1,
     backgroundColor: 'rgba(0, 0, 0, 0.72)',
@@ -193,7 +196,7 @@ const styles = StyleSheet.create({
   headerTitle: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: COLORS.accentText,
     textTransform: 'uppercase',
     letterSpacing: 0.8,
   },
@@ -209,7 +212,7 @@ const styles = StyleSheet.create({
   sectionHeader: {
     fontSize: 11,
     fontWeight: 'bold',
-    color: COLORS.primaryDark,
+    color: COLORS.accentDarkText,
     marginBottom: 6,
     letterSpacing: 0.5,
     textTransform: 'uppercase',
@@ -226,7 +229,7 @@ const styles = StyleSheet.create({
     borderColor: COLORS.border,
   },
   optionBtnPrint: {
-    backgroundColor: '#FFF8E7',
+    backgroundColor: COLORS.warningBg,
     borderColor: COLORS.gold,
   },
   optionIconBox: {

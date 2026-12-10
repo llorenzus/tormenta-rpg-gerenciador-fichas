@@ -10,7 +10,8 @@ import {
   TouchableWithoutFeedback,
   View,
 } from 'react-native';
-import { COLORS } from '../theme/colors';
+import { ThemeColors } from '../theme/colors';
+import { useTheme, useThemedStyles } from '../theme/ThemeContext';
 import { InfoAtualizacao } from '../utils/updateChecker';
 
 interface Props {
@@ -20,6 +21,8 @@ interface Props {
 }
 
 export const ModalAtualizacao: React.FC<Props> = ({ visivel, info, onFechar }) => {
+  const { colors: COLORS } = useTheme();
+  const styles = useThemedStyles(criarStyles);
   if (!info) return null;
 
   const handleBaixar = async () => {
@@ -138,7 +141,7 @@ export const ModalAtualizacao: React.FC<Props> = ({ visivel, info, onFechar }) =
   );
 };
 
-const styles = StyleSheet.create({
+const criarStyles = (COLORS: ThemeColors) => StyleSheet.create({
   modalOverlay: {
     flex: 1,
     backgroundColor: 'rgba(0, 0, 0, 0.75)',
@@ -180,7 +183,7 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: COLORS.primaryDark,
+    color: COLORS.accentDarkText,
   },
   btnClose: {
     padding: 6,
@@ -222,7 +225,7 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
   badgeNova: {
-    backgroundColor: '#E8F5E9',
+    backgroundColor: COLORS.successBg,
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 8,
@@ -232,19 +235,19 @@ const styles = StyleSheet.create({
   },
   badgeLabelNova: {
     fontSize: 11,
-    color: '#2E7D32',
+    color: COLORS.successText,
     fontWeight: '600',
     textTransform: 'uppercase',
   },
   badgeValueNova: {
     fontSize: 14,
     fontWeight: 'bold',
-    color: '#1B5E20',
+    color: COLORS.successText,
   },
   releaseName: {
     fontSize: 15,
     fontWeight: '700',
-    color: COLORS.primary,
+    color: COLORS.accentText,
     textAlign: 'center',
     marginBottom: 10,
   },
@@ -260,7 +263,7 @@ const styles = StyleSheet.create({
   notesTitle: {
     fontSize: 12,
     fontWeight: 'bold',
-    color: COLORS.primaryDark,
+    color: COLORS.accentDarkText,
     marginBottom: 6,
   },
   notesScrollView: {
@@ -311,7 +314,7 @@ const styles = StyleSheet.create({
     borderColor: COLORS.border,
   },
   btnGithubText: {
-    color: COLORS.primaryDark,
+    color: COLORS.accentDarkText,
     fontSize: 12,
     fontWeight: '600',
   },

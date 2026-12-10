@@ -22,7 +22,8 @@ import {
   gerarId,
   HabilidadeOuTalento,
 } from '../models/ficha';
-import { COLORS } from '../theme/colors';
+import { ThemeColors } from '../theme/colors';
+import { useTheme, useThemedStyles } from '../theme/ThemeContext';
 import { CampoComSugestoes } from './CampoComSugestoes';
 import { CampoTexto } from './CommonInput';
 import { CompendioModal } from './CompendioModal';
@@ -33,6 +34,8 @@ interface Props {
 }
 
 export const AbaTalentos: React.FC<Props> = ({ ficha, onChange }) => {
+  const { colors: COLORS } = useTheme();
+  const styles = useThemedStyles(criarStyles);
   const [compendioVisivel, setCompendioVisivel] = useState(false);
   const [categoriaFiltro, setCategoriaFiltro] = useState<string>('Todas');
   const [buscaTalento, setBuscaTalento] = useState('');
@@ -194,7 +197,7 @@ export const AbaTalentos: React.FC<Props> = ({ ficha, onChange }) => {
                 value={buscaTalento}
                 onChangeText={setBuscaTalento}
                 placeholder="🔍 Filtrar talento por nome ou efeito..."
-                placeholderTextColor="#9D8E80"
+                placeholderTextColor={COLORS.placeholder}
               />
             </View>
           )}
@@ -310,7 +313,7 @@ export const AbaTalentos: React.FC<Props> = ({ ficha, onChange }) => {
   );
 };
 
-const styles = StyleSheet.create({
+const criarStyles = (COLORS: ThemeColors) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: COLORS.background,
@@ -386,7 +389,7 @@ const styles = StyleSheet.create({
   cardHeaderTitle: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: COLORS.accentText,
   },
   badgeQtd: {
     backgroundColor: 'rgba(200,157,60,0.18)',
@@ -397,7 +400,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
   },
   badgeQtdText: {
-    color: '#8A6414',
+    color: COLORS.goldText,
     fontSize: 11,
     fontWeight: 'bold',
   },
@@ -517,7 +520,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   btnRemoveText: {
-    color: COLORS.primary,
+    color: COLORS.accentText,
     fontSize: 16,
     fontWeight: 'bold',
   },

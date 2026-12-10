@@ -14,7 +14,8 @@ import { MesaCampanha, MembroSessao, RolagemSessao } from '../models/sessao';
 import { EstadoConexaoSessao, PapelNaMesa } from '../services/sessaoAtivaManager';
 import { NovaRolagemSessaoInput } from '../services/sessionService';
 import { observarFichaPorIdSobDemanda } from '../services/sharingService';
-import { COLORS } from '../theme/colors';
+import { ThemeColors } from '../theme/colors';
+import { useTheme, useThemedStyles } from '../theme/ThemeContext';
 import {
   PreferenciaAnimacaoDados,
 } from '../utils/animacaoDadosUtils';
@@ -90,6 +91,8 @@ export const InspecionarFichaConteudo: React.FC<ModalInspecionarFichaProps> = ({
   onFechar,
   modoEmbutido = false,
 }) => {
+  const { colors: COLORS } = useTheme();
+  const styles = useThemedStyles(criarStyles);
   const [fichaCarregada, setFichaCarregada] = useState<FichaPersonagem | null>(null);
   const [carregando, setCarregando] = useState(false);
   const [erroAcesso, setErroAcesso] = useState<string | null>(null);
@@ -245,6 +248,8 @@ export const InspecionarFichaConteudo: React.FC<ModalInspecionarFichaProps> = ({
  * encerrando o listener imediatamente ao fechar para economizar cota do Firestore.
  */
 export const ModalInspecionarFicha: React.FC<ModalInspecionarFichaProps> = (props) => {
+  const { colors: COLORS } = useTheme();
+  const styles = useThemedStyles(criarStyles);
   const [bottomSheetInternoAberto, setBottomSheetInternoAberto] = useState(false);
 
   return (
@@ -281,7 +286,7 @@ export const ModalInspecionarFicha: React.FC<ModalInspecionarFichaProps> = (prop
   );
 };
 
-const styles = StyleSheet.create({
+const criarStyles = (COLORS: ThemeColors) => StyleSheet.create({
   safeArea: {
     flex: 1,
     backgroundColor: COLORS.primaryDark,
@@ -307,7 +312,7 @@ const styles = StyleSheet.create({
   statusTitle: {
     fontSize: 17,
     fontWeight: 'bold',
-    color: COLORS.primaryDark,
+    color: COLORS.accentDarkText,
     textAlign: 'center',
   },
   loadingWrap: {

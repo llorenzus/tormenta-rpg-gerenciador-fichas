@@ -54,7 +54,8 @@ import {
   gerarId,
   HabilidadeOuTalento,
 } from '../models/ficha';
-import { COLORS } from '../theme/colors';
+import { ThemeColors } from '../theme/colors';
+import { useTheme, useThemedStyles } from '../theme/ThemeContext';
 import { sincronizarTalentosIniciaisDeClasse } from '../utils/talentosIniciaisClasse';
 import { abrirCompendioEmJanelaSeparada } from '../utils/janelaCompendio';
 import { OverlayAnimacaoDados } from '../components/OverlayAnimacaoDados';
@@ -160,6 +161,8 @@ export const FichaDetalheScreen: React.FC<Props> = ({
   rotuloVoltar = '← Fichas',
   modoEmbutido = false,
 }) => {
+  const { colors: COLORS, temaMeta, abrirSeletorTema } = useTheme();
+  const styles = useThemedStyles(criarStyles);
   const { width } = useWindowDimensions();
   const isDesktop = width >= 850;
   const isReadOnly = !!somenteLeitura || !!ficha.isCompartilhadaComigo;
@@ -836,6 +839,16 @@ export const FichaDetalheScreen: React.FC<Props> = ({
 
                 <TouchableOpacity
                   style={styles.compendioTopBtn}
+                  onPress={abrirSeletorTema}
+                  activeOpacity={0.8}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Alterar Tema (${temaMeta.nome})`}
+                >
+                  <Text style={styles.compendioTopBtnText}>🎨</Text>
+                </TouchableOpacity>
+
+                <TouchableOpacity
+                  style={styles.compendioTopBtn}
                   onPress={() => {
                     if (Platform.OS === 'web') {
                       abrirCompendioEmJanelaSeparada();
@@ -1317,6 +1330,20 @@ export const FichaDetalheScreen: React.FC<Props> = ({
                     style={styles.menuFichaItem}
                     onPress={() => {
                       setMenuMobileFichaAberto(false);
+                      abrirSeletorTema();
+                    }}
+                    activeOpacity={0.8}
+                  >
+                    <Text style={styles.menuFichaIcon}>🎨</Text>
+                    <Text style={styles.menuFichaItemText}>
+                      Tema: {temaMeta.nome}
+                    </Text>
+                  </TouchableOpacity>
+
+                  <TouchableOpacity
+                    style={styles.menuFichaItem}
+                    onPress={() => {
+                      setMenuMobileFichaAberto(false);
                       setModalReordenarAberto(true);
                     }}
                     activeOpacity={0.8}
@@ -1359,7 +1386,7 @@ export const FichaDetalheScreen: React.FC<Props> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const criarStyles = (COLORS: ThemeColors) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: COLORS.background,
@@ -1550,7 +1577,7 @@ const styles = StyleSheet.create({
     zIndex: 5,
   },
   tabScrollArrowText: {
-    color: COLORS.primary,
+    color: COLORS.accentText,
     fontSize: 12,
     fontWeight: 'bold',
   },
@@ -1560,7 +1587,7 @@ const styles = StyleSheet.create({
   },
   resizer: {
     width: 14,
-    backgroundColor: '#EAE1CF',
+    backgroundColor: COLORS.surfaceVariant,
     alignItems: 'center',
     justifyContent: 'center',
     cursor: 'col-resize' as any,
@@ -1571,7 +1598,7 @@ const styles = StyleSheet.create({
     zIndex: 10,
   },
   resizerActive: {
-    backgroundColor: '#DFD1B7',
+    backgroundColor: COLORS.border,
     borderColor: COLORS.gold,
   },
   resizerLine: {
@@ -1597,7 +1624,7 @@ const styles = StyleSheet.create({
   },
   resizerHandleDots: {
     fontSize: 13,
-    color: COLORS.primary,
+    color: COLORS.accentText,
     fontWeight: 'bold',
     lineHeight: 14,
   },
@@ -1626,7 +1653,7 @@ const styles = StyleSheet.create({
   paneIndicatorText: {
     fontSize: 11,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: COLORS.accentText,
   },
   tabItem: {
     paddingHorizontal: 12,
@@ -1655,11 +1682,11 @@ const styles = StyleSheet.create({
     color: COLORS.textSecondary,
   },
   tabTextActive: {
-    color: COLORS.primary,
+    color: COLORS.accentText,
     fontWeight: 'bold',
   },
   tabTextNoOutro: {
-    color: '#8A6414',
+    color: COLORS.goldText,
   },
   badgeOutroPainel: {
     backgroundColor: 'rgba(200,157,60,0.25)',
@@ -1669,7 +1696,7 @@ const styles = StyleSheet.create({
   },
   badgeOutroPainelText: {
     fontSize: 9.5,
-    color: '#8A6414',
+    color: COLORS.goldText,
     fontWeight: 'bold',
   },
   fixedTabOrganizarBtn: {
@@ -1703,7 +1730,7 @@ const styles = StyleSheet.create({
   tabTextOrganizar: {
     fontSize: 12,
     fontWeight: 'bold',
-    color: COLORS.primaryDark,
+    color: COLORS.accentDarkText,
   },
   btnFecharDivisao: {
     marginLeft: 10,
@@ -1730,7 +1757,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
-    backgroundColor: '#EFF6FF',
+    backgroundColor: COLORS.infoBg,
     borderWidth: 1,
     borderColor: '#93C5FD',
     borderRadius: 8,
@@ -1846,7 +1873,7 @@ const styles = StyleSheet.create({
   mobileGrupoCollapsedText: {
     fontSize: 11,
     fontWeight: '700',
-    color: COLORS.primary,
+    color: COLORS.accentText,
   },
   mobileGrupoStripRow: {
     height: 34,
@@ -1904,7 +1931,7 @@ const styles = StyleSheet.create({
   mobileGrupoToggleText: {
     fontSize: 10,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: COLORS.accentText,
   },
   fabMesaMobile: {
     position: 'absolute',
@@ -2063,7 +2090,7 @@ const styles = StyleSheet.create({
     paddingVertical: 11,
   },
   menuFichaItemMesaAtiva: {
-    backgroundColor: '#ECFDF5',
+    backgroundColor: COLORS.successBg,
     borderColor: COLORS.success,
   },
   menuFichaIcon: {
@@ -2073,7 +2100,7 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: 14,
     fontWeight: '700',
-    color: COLORS.primary,
+    color: COLORS.accentText,
   },
   embutidoInfoBar: {
     flexDirection: 'row',
@@ -2093,7 +2120,7 @@ const styles = StyleSheet.create({
   embutidoInfoTitle: {
     fontSize: 13.5,
     fontWeight: 'bold',
-    color: COLORS.primaryDark,
+    color: COLORS.accentDarkText,
   },
   embutidoInfoSub: {
     fontSize: 11.5,
@@ -2116,7 +2143,7 @@ const styles = StyleSheet.create({
   embutidoBtnExportText: {
     fontSize: 11.5,
     fontWeight: '700',
-    color: COLORS.primary,
+    color: COLORS.accentText,
   },
   embutidoBtnSave: {
     backgroundColor: COLORS.gold,

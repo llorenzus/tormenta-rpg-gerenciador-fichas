@@ -8,7 +8,8 @@ import {
   useWindowDimensions,
   View,
 } from 'react-native';
-import { COLORS } from '../theme/colors';
+import { ThemeColors } from '../theme/colors';
+import { useTheme, useThemedStyles } from '../theme/ThemeContext';
 import {
   AbaKey,
   AbaInfo,
@@ -35,6 +36,8 @@ export const ModalReordenarAbas: React.FC<Props> = ({
   onSalvarOrdem,
   onSalvarAbasOcultas,
 }) => {
+  const { colors: COLORS } = useTheme();
+  const styles = useThemedStyles(criarStyles);
   const { height: windowHeight } = useWindowDimensions();
   const [listaOrdem, setListaOrdem] = React.useState<AbaKey[]>(ordemAtual);
   const [ocultas, setOcultas] = React.useState<string[]>(abasOcultas || []);
@@ -241,7 +244,7 @@ export const ModalReordenarAbas: React.FC<Props> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const criarStyles = (COLORS: ThemeColors) => StyleSheet.create({
   overlay: {
     flex: 1,
     backgroundColor: 'rgba(0,0,0,0.65)',
@@ -279,7 +282,7 @@ const styles = StyleSheet.create({
   titulo: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: COLORS.accentText,
   },
   subtitulo: {
     fontSize: 12,
@@ -319,8 +322,8 @@ const styles = StyleSheet.create({
   },
   itemRowOculta: {
     opacity: 0.65,
-    backgroundColor: '#F9F6F0',
-    borderColor: '#E0D8C8',
+    backgroundColor: COLORS.surfaceSubtle,
+    borderColor: COLORS.border,
   },
   posicaoBadge: {
     width: 26,
@@ -336,7 +339,7 @@ const styles = StyleSheet.create({
   posicaoText: {
     fontSize: 11,
     fontWeight: 'bold',
-    color: '#8A6414',
+    color: COLORS.goldText,
   },
   posicaoTextOculta: {
     color: COLORS.textSecondary,
@@ -381,7 +384,7 @@ const styles = StyleSheet.create({
   badgeOcultaText: {
     fontSize: 9.5,
     fontWeight: 'bold',
-    color: '#C62828',
+    color: COLORS.dangerText,
   },
   abaSubText: {
     fontSize: 10.5,
@@ -409,10 +412,10 @@ const styles = StyleSheet.create({
   btnVisibilidadeText: {
     fontSize: 11,
     fontWeight: 'bold',
-    color: '#2E7D32',
+    color: COLORS.successText,
   },
   btnVisibilidadeTextOculta: {
-    color: '#C62828',
+    color: COLORS.dangerText,
   },
   botoesMoverRow: {
     flexDirection: 'row',

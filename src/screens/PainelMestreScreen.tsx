@@ -34,7 +34,8 @@ import {
   NovaRolagemSessaoInput,
   atualizarResumoMembroSessao,
 } from '../services/sessionService';
-import { COLORS } from '../theme/colors';
+import { ThemeColors } from '../theme/colors';
+import { useTheme, useThemedStyles } from '../theme/ThemeContext';
 import { copiarOuCompartilharCodigoMesa } from '../utils/copiarCodigoMesa';
 import {
   PreferenciaAnimacaoDados,
@@ -77,12 +78,12 @@ function calcularPorcentagem(atual: number, maximo: number): number {
   return Math.max(0, Math.min(100, Math.round((atual / maximo) * 100)));
 }
 
-function obterCorBarraPv(atual: number, maximo: number): string {
+function obterCorBarraPv(atual: number, maximo: number, colors: ThemeColors): string {
   const pct = calcularPorcentagem(atual, maximo);
   if (atual <= 0) return '#7F1D1D';
-  if (pct <= 25) return COLORS.danger;
+  if (pct <= 25) return colors.danger;
   if (pct <= 55) return '#D97706';
-  return COLORS.success;
+  return colors.success;
 }
 
 export const PainelMestreScreen: React.FC<PainelMestreScreenProps> = ({
@@ -114,6 +115,8 @@ export const PainelMestreScreen: React.FC<PainelMestreScreenProps> = ({
   onBottomSheetMesaVisivelChange,
   onModalInspecaoVisivelChange,
 }) => {
+  const { colors: COLORS, temaMeta, abrirSeletorTema } = useTheme();
+  const styles = useThemedStyles(criarStyles);
   const { width } = useWindowDimensions();
   const isDesktop = width >= 900;
   const colunasGrid = width >= 1380 ? 3 : width >= 900 ? 2 : 1;
@@ -378,7 +381,7 @@ export const PainelMestreScreen: React.FC<PainelMestreScreenProps> = ({
                   styles.barFill,
                   {
                     width: `${pctPv}%`,
-                    backgroundColor: obterCorBarraPv(membro.pvAtual, membro.pvMax),
+                    backgroundColor: obterCorBarraPv(membro.pvAtual, membro.pvMax, COLORS),
                   },
                 ]}
               />
@@ -721,6 +724,16 @@ export const PainelMestreScreen: React.FC<PainelMestreScreenProps> = ({
 
             <TouchableOpacity
               style={styles.btnGerenciarHeader}
+              onPress={abrirSeletorTema}
+              activeOpacity={0.8}
+              accessibilityRole="button"
+              accessibilityLabel={`Alterar Tema (${temaMeta.nome})`}
+            >
+              <Text style={styles.btnGerenciarHeaderText}>🎨</Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={styles.btnGerenciarHeader}
               onPress={() => {
                 onRegistrarAtividade();
                 setModalGerenciarAberto(true);
@@ -1019,7 +1032,7 @@ export const PainelMestreScreen: React.FC<PainelMestreScreenProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const criarStyles = (COLORS: ThemeColors) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: COLORS.background,
@@ -1310,7 +1323,7 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: COLORS.accentText,
   },
   sectionSubtitle: {
     fontSize: 12,
@@ -1329,7 +1342,7 @@ const styles = StyleSheet.create({
   emptyPartyTitle: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: COLORS.accentText,
     textAlign: 'center',
   },
   emptyPartyDesc: {
@@ -1340,7 +1353,7 @@ const styles = StyleSheet.create({
   },
   emptyPartyCode: {
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: COLORS.accentText,
   },
   btnCopiarGrande: {
     backgroundColor: COLORS.primary,
@@ -1407,7 +1420,7 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: 16,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: COLORS.accentText,
   },
   playerSubName: {
     fontSize: 11.5,
@@ -1431,7 +1444,7 @@ const styles = StyleSheet.create({
   caBadgeValue: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: COLORS.accentText,
   },
   barsContainer: {
     gap: 6,
@@ -1452,7 +1465,7 @@ const styles = StyleSheet.create({
   barTitlePm: {
     fontSize: 11.5,
     fontWeight: 'bold',
-    color: '#1D4ED8',
+    color: COLORS.infoText,
   },
   barTitlePe: {
     fontSize: 11.5,
@@ -1495,7 +1508,7 @@ const styles = StyleSheet.create({
   defenseVal: {
     fontSize: 13.5,
     fontWeight: 'bold',
-    color: COLORS.primaryDark,
+    color: COLORS.accentDarkText,
     marginTop: 1,
   },
   condicoesWrap: {
@@ -1504,7 +1517,7 @@ const styles = StyleSheet.create({
     gap: 5,
   },
   condicaoTag: {
-    backgroundColor: '#FEF3C7',
+    backgroundColor: COLORS.warningBg,
     borderWidth: 1,
     borderColor: '#D97706',
     borderRadius: 5,
@@ -1514,7 +1527,7 @@ const styles = StyleSheet.create({
   condicaoTagText: {
     fontSize: 11,
     fontWeight: '700',
-    color: '#78350F',
+    color: COLORS.warningText,
   },
   cardFooterRow: {
     flexDirection: 'row',
@@ -1575,7 +1588,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   btnRecursoStepPmText: {
-    color: '#1D4ED8',
+    color: COLORS.infoText,
     fontWeight: 'bold',
     fontSize: 13,
   },
@@ -1609,7 +1622,7 @@ const styles = StyleSheet.create({
     fontSize: 12,
   },
   btnVerFichaSecundarioText: {
-    color: COLORS.primary,
+    color: COLORS.accentText,
   },
   modalOverlay: {
     flex: 1,
@@ -1649,7 +1662,7 @@ const styles = StyleSheet.create({
   },
   modalPvDestaque: {
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: COLORS.accentText,
   },
   presetsRow: {
     flexDirection: 'row',
@@ -1761,7 +1774,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.primaryDark,
   },
   btnCondicoesMestre: {
-    backgroundColor: '#FEF3C7',
+    backgroundColor: COLORS.warningBg,
     borderWidth: 1,
     borderColor: '#D97706',
     paddingHorizontal: 8,
@@ -1771,7 +1784,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   btnCondicoesMestreText: {
-    color: '#92400E',
+    color: COLORS.warningTextStrong,
     fontSize: 12,
     fontWeight: 'bold',
   },

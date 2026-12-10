@@ -20,7 +20,8 @@ import {
   formatarModificador,
 } from '../models/ficha';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { COLORS } from '../theme/colors';
+import { ThemeColors } from '../theme/colors';
+import { useTheme, useThemedStyles } from '../theme/ThemeContext';
 import { ModalSobre } from '../components/ModalSobre';
 import { ModalGerenciarMesa } from '../components/ModalGerenciarMesa';
 import { BannerSessaoAtivaHome } from '../components/BannerSessaoAtiva';
@@ -107,6 +108,8 @@ export const ListaFichasScreen: React.FC<Props> = ({
 
   const [abaAtiva, setAbaAtiva] = useState<AbaHomeKey>(abaInicial);
   const [fichaParaExcluir, setFichaParaExcluir] = useState<FichaPersonagem | null>(null);
+  const { colors: COLORS, temaMeta, abrirSeletorTema } = useTheme();
+  const styles = useThemedStyles(criarStyles);
   const [sobreVisivel, setSobreVisivel] = useState(false);
   const [menuMobileAberto, setMenuMobileAberto] = useState(false);
 
@@ -369,6 +372,16 @@ export const ListaFichasScreen: React.FC<Props> = ({
                   </Text>
                 </TouchableOpacity>
               )}
+
+              <TouchableOpacity
+                style={[styles.btnAction, styles.btnSobreAction]}
+                onPress={abrirSeletorTema}
+                activeOpacity={0.8}
+                accessibilityRole="button"
+                accessibilityLabel={`Alterar Tema (${temaMeta.nome})`}
+              >
+                <Text style={styles.btnSobreActionText}>🎨</Text>
+              </TouchableOpacity>
 
               <TouchableOpacity
                 style={[styles.btnAction, styles.btnSobreAction]}
@@ -1229,6 +1242,20 @@ export const ListaFichasScreen: React.FC<Props> = ({
                     style={styles.menuItemRow}
                     onPress={() => {
                       setMenuMobileAberto(false);
+                      abrirSeletorTema();
+                    }}
+                    activeOpacity={0.8}
+                  >
+                    <Text style={styles.menuItemIcon}>🎨</Text>
+                    <Text style={styles.menuItemText}>
+                      Tema: {temaMeta.nome}
+                    </Text>
+                  </TouchableOpacity>
+
+                  <TouchableOpacity
+                    style={styles.menuItemRow}
+                    onPress={() => {
+                      setMenuMobileAberto(false);
                       setSobreVisivel(true);
                     }}
                     activeOpacity={0.8}
@@ -1283,7 +1310,7 @@ export const ListaFichasScreen: React.FC<Props> = ({
 };
 
 
-const styles = StyleSheet.create({
+const criarStyles = (COLORS: ThemeColors) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: COLORS.background,
@@ -1487,7 +1514,7 @@ const styles = StyleSheet.create({
   emptyTitle: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: COLORS.accentText,
     marginBottom: 8,
   },
   emptyDesc: {
@@ -1523,7 +1550,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   btnCompendioGrandeText: {
-    color: '#8A6414',
+    color: COLORS.goldText,
     fontWeight: 'bold',
     fontSize: 14,
   },
@@ -1537,7 +1564,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   btnImportarGrandeText: {
-    color: COLORS.primary,
+    color: COLORS.accentText,
     fontWeight: 'bold',
     fontSize: 15,
   },
@@ -1585,7 +1612,7 @@ const styles = StyleSheet.create({
   fichaNome: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: COLORS.accentText,
   },
   fichaSub: {
     fontSize: 13,
@@ -1606,7 +1633,7 @@ const styles = StyleSheet.create({
     borderColor: COLORS.border,
   },
   btnExportText: {
-    color: COLORS.primary,
+    color: COLORS.accentText,
     fontSize: 12,
     fontWeight: 'bold',
   },
@@ -1647,7 +1674,7 @@ const styles = StyleSheet.create({
   badgeValue: {
     fontSize: 13,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: COLORS.accentText,
   },
   desktopOpenHint: {
     marginTop: 10,
@@ -1669,12 +1696,12 @@ const styles = StyleSheet.create({
     padding: 20,
   },
   modalCard: {
-    backgroundColor: '#FAF6EE',
+    backgroundColor: COLORS.surface,
     borderRadius: 12,
     maxWidth: 440,
     width: '100%',
     borderWidth: 2,
-    borderColor: '#C43030',
+    borderColor: COLORS.danger,
     overflow: 'hidden',
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 4 },
@@ -1683,11 +1710,11 @@ const styles = StyleSheet.create({
     elevation: 8,
   },
   modalHeader: {
-    backgroundColor: '#8B1E1E',
+    backgroundColor: COLORS.primary,
     paddingVertical: 14,
     paddingHorizontal: 16,
     borderBottomWidth: 1,
-    borderBottomColor: '#6B1414',
+    borderBottomColor: COLORS.primaryDark,
   },
   modalTitulo: {
     fontSize: 17,
@@ -1701,18 +1728,18 @@ const styles = StyleSheet.create({
   },
   modalTexto: {
     fontSize: 15,
-    color: '#2C2416',
+    color: COLORS.text,
     lineHeight: 22,
     textAlign: 'center',
     marginBottom: 10,
   },
   modalNomeDestaque: {
     fontWeight: 'bold',
-    color: '#8B1E1E',
+    color: COLORS.accentText,
   },
   modalAviso: {
     fontSize: 12,
-    color: '#886B3E',
+    color: COLORS.goldText,
     textAlign: 'center',
     marginBottom: 20,
     fontStyle: 'italic',
@@ -1723,9 +1750,9 @@ const styles = StyleSheet.create({
   },
   btnModalCancelar: {
     flex: 1,
-    backgroundColor: '#EFE7D8',
+    backgroundColor: COLORS.surfaceVariant,
     borderWidth: 1,
-    borderColor: '#D4C4A8',
+    borderColor: COLORS.border,
     paddingVertical: 11,
     borderRadius: 8,
     alignItems: 'center',
@@ -1734,7 +1761,7 @@ const styles = StyleSheet.create({
   btnModalCancelarText: {
     fontSize: 14,
     fontWeight: 'bold',
-    color: '#5C4A28',
+    color: COLORS.text,
   },
   btnModalExcluir: {
     flex: 1,
@@ -1812,7 +1839,7 @@ const styles = StyleSheet.create({
     color: '#93C5FD',
   },
   badgeOwner: {
-    backgroundColor: '#FEF3C7',
+    backgroundColor: COLORS.warningBg,
     borderWidth: 1,
     borderColor: '#D97706',
     borderRadius: 4,
@@ -1823,10 +1850,10 @@ const styles = StyleSheet.create({
   badgeOwnerText: {
     fontSize: 11,
     fontWeight: 'bold',
-    color: '#78350F',
+    color: COLORS.warningText,
   },
   badgeCampanha: {
-    backgroundColor: '#F3E8FF',
+    backgroundColor: COLORS.purpleBg,
     borderWidth: 1,
     borderColor: '#9333EA',
     borderRadius: 4,
@@ -1837,7 +1864,7 @@ const styles = StyleSheet.create({
   badgeCampanhaText: {
     fontSize: 11,
     fontWeight: 'bold',
-    color: '#6B21A8',
+    color: COLORS.purpleText,
   },
   // Barra de filtro da aba compartilhados
   filterBarWrap: {
@@ -1972,7 +1999,7 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
   },
   btnAtualizarMesasText: {
-    color: COLORS.primary,
+    color: COLORS.accentText,
     fontWeight: '700',
     fontSize: 13,
   },
@@ -2048,7 +2075,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
   mesaRoleMestre: {
-    backgroundColor: '#FEF3C7',
+    backgroundColor: COLORS.warningBg,
     borderColor: COLORS.gold,
   },
   mesaRoleJogador: {
@@ -2067,22 +2094,22 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
   mesaStatusAoVivo: {
-    backgroundColor: '#DCFCE7',
+    backgroundColor: COLORS.successBg,
     borderColor: COLORS.success,
   },
   mesaStatusPausada: {
-    backgroundColor: '#F3F4F6',
-    borderColor: '#D1D5DB',
+    backgroundColor: COLORS.surfaceVariant,
+    borderColor: COLORS.border,
   },
   mesaStatusText: {
     fontSize: 11,
     fontWeight: 'bold',
   },
   mesaStatusTextAoVivo: {
-    color: '#166534',
+    color: COLORS.successText,
   },
   mesaStatusTextPausada: {
-    color: '#4B5563',
+    color: COLORS.textSecondary,
   },
   mesaConectadaBadge: {
     backgroundColor: COLORS.success,
@@ -2098,7 +2125,7 @@ const styles = StyleSheet.create({
   mesaNomeCard: {
     fontSize: 17,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: COLORS.accentText,
   },
   mesaMetaCard: {
     fontSize: 12.5,
@@ -2135,7 +2162,7 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
   },
   btnSecundarioMesaText: {
-    color: COLORS.primary,
+    color: COLORS.accentText,
     fontWeight: '700',
     fontSize: 12.5,
   },
@@ -2156,7 +2183,7 @@ const styles = StyleSheet.create({
   modalMesaLabel: {
     fontSize: 13,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: COLORS.accentText,
     marginBottom: 6,
   },
   modalMesaSubtitulo: {
@@ -2212,7 +2239,7 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   fichaSelectRowAtiva: {
-    backgroundColor: '#FFF8E7',
+    backgroundColor: COLORS.warningBg,
     borderColor: COLORS.gold,
     borderWidth: 1.5,
   },
@@ -2223,7 +2250,7 @@ const styles = StyleSheet.create({
   fichaSelectNome: {
     fontSize: 14,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: COLORS.accentText,
   },
   fichaSelectSub: {
     fontSize: 11.5,
@@ -2263,7 +2290,7 @@ const styles = StyleSheet.create({
   btnModalEspectadorText: {
     fontSize: 13.5,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: COLORS.accentText,
   },
   // Menu Hambúrguer Mobile
   btnMenuHamburger: {
@@ -2352,7 +2379,7 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: 14,
     fontWeight: '700',
-    color: COLORS.primary,
+    color: COLORS.accentText,
   },
   menuItemTextHighlight: {
     color: '#1F1A17',
@@ -2388,7 +2415,7 @@ const styles = StyleSheet.create({
   mesaCodeQuickBtnText: {
     fontSize: 11.5,
     fontWeight: '700',
-    color: COLORS.primaryDark,
+    color: COLORS.accentDarkText,
   },
   btnGerenciarMesa: {
     backgroundColor: COLORS.surfaceVariant,

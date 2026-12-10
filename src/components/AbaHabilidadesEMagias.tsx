@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { FichaPersonagem } from '../models/ficha';
-import { COLORS } from '../theme/colors';
+import { ThemeColors } from '../theme/colors';
+import { useTheme, useThemedStyles } from '../theme/ThemeContext';
 import { AbaHabilidadesRaca } from './AbaHabilidadesRaca';
 import { AbaHabilidadesClasse } from './AbaHabilidadesClasse';
 import { AbaMagias } from './AbaMagias';
@@ -14,6 +15,8 @@ interface Props {
 export type SubAbaHabilidades = 'raca' | 'classe' | 'magias';
 
 export const AbaHabilidadesEMagias: React.FC<Props> = ({ ficha, onChange }) => {
+  const { colors: COLORS } = useTheme();
+  const styles = useThemedStyles(criarStyles);
   const [subAba, setSubAba] = useState<SubAbaHabilidades>('classe');
 
   return (
@@ -79,7 +82,7 @@ export const AbaHabilidadesEMagias: React.FC<Props> = ({ ficha, onChange }) => {
   );
 };
 
-const styles = StyleSheet.create({
+const criarStyles = (COLORS: ThemeColors) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: COLORS.background,

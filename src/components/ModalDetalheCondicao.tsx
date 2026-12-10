@@ -9,7 +9,8 @@ import {
   View,
 } from 'react-native';
 import { buscarRegraCondicao } from '../data/regras';
-import { COLORS } from '../theme/colors';
+import { ThemeColors } from '../theme/colors';
+import { useTheme, useThemedStyles } from '../theme/ThemeContext';
 
 export { buscarRegraCondicao };
 
@@ -24,6 +25,8 @@ export const ModalDetalheCondicao: React.FC<ModalDetalheCondicaoProps> = ({
   onFechar,
   onEditarCondicoes,
 }) => {
+  const { colors: COLORS } = useTheme();
+  const styles = useThemedStyles(criarStyles);
   if (!nomeCondicao) return null;
 
   const regra = buscarRegraCondicao(nomeCondicao);
@@ -98,7 +101,7 @@ export const ModalDetalheCondicao: React.FC<ModalDetalheCondicaoProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const criarStyles = (COLORS: ThemeColors) => StyleSheet.create({
   overlay: {
     flex: 1,
     backgroundColor: 'rgba(0, 0, 0, 0.56)',
@@ -182,7 +185,7 @@ const styles = StyleSheet.create({
   btnEditarText: {
     fontSize: 12.5,
     fontWeight: '700',
-    color: COLORS.primaryDark,
+    color: COLORS.accentDarkText,
   },
   btnFechar: {
     backgroundColor: COLORS.primary,

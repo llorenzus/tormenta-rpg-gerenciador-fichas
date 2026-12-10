@@ -15,7 +15,8 @@ import {
 } from '../models/sessao';
 import { EstadoConexaoSessao } from '../services/sessaoAtivaManager';
 import { NovaRolagemSessaoInput } from '../services/sessionService';
-import { COLORS } from '../theme/colors';
+import { ThemeColors } from '../theme/colors';
+import { useTheme, useThemedStyles } from '../theme/ThemeContext';
 import {
   PreferenciaAnimacaoDados,
   SolicitacaoRolagemRapida,
@@ -100,6 +101,8 @@ export const MesaJogadorMobileScreen: React.FC<MesaJogadorMobileScreenProps> = (
   onVisualizarLog,
   idsRolagensAnimadasRef,
 }) => {
+  const { colors: COLORS } = useTheme();
+  const styles = useThemedStyles(criarStyles);
   // Ao entrar na mesa pelo mobile, sempre abre na aba da Mesa primeiro
   const [abaAtiva, setAbaAtiva] = useState<AbaMesaJogadorMobile>('mesa');
   const [colegaInspecionado, setColegaInspecionado] = useState<MembroSessao | null>(null);
@@ -374,7 +377,7 @@ export const MesaJogadorMobileScreen: React.FC<MesaJogadorMobileScreenProps> = (
   );
 };
 
-const styles = StyleSheet.create({
+const criarStyles = (COLORS: ThemeColors) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: COLORS.background,

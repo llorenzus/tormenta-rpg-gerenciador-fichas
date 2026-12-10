@@ -30,7 +30,8 @@ import {
 } from '../services/authService';
 import { isFirebaseConfigured } from '../services/firebase';
 import { exportarBackupCompletoLocal } from '../storage/fichaStorage';
-import { COLORS } from '../theme/colors';
+import { ThemeColors } from '../theme/colors';
+import { useTheme, useThemedStyles } from '../theme/ThemeContext';
 
 interface Props {
   visivel: boolean;
@@ -61,6 +62,8 @@ export const ModalLogin: React.FC<Props> = ({
   onLoginSucesso,
   onLogoutSucesso,
 }) => {
+  const { colors: COLORS } = useTheme();
+  const styles = useThemedStyles(criarStyles);
   const [modo, setModo] = useState<ModoAba>('login');
   const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
@@ -725,6 +728,8 @@ export const IndicadorStatusNuvem: React.FC<{
   usuarioAtual: User | null;
   onPress: () => void;
 }> = ({ usuarioAtual, onPress }) => {
+  const { colors: COLORS } = useTheme();
+  const styles = useThemedStyles(criarStyles);
   const nome =
     usuarioAtual?.displayName ||
     usuarioAtual?.email?.split('@')[0] ||
@@ -746,7 +751,7 @@ export const IndicadorStatusNuvem: React.FC<{
   );
 };
 
-const styles = StyleSheet.create({
+const criarStyles = (COLORS: ThemeColors) => StyleSheet.create({
   modalOverlay: {
     flex: 1,
     backgroundColor: 'rgba(0, 0, 0, 0.75)',
@@ -791,7 +796,7 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: COLORS.primaryDark,
+    color: COLORS.accentDarkText,
   },
   btnClose: {
     padding: 6,
@@ -808,9 +813,9 @@ const styles = StyleSheet.create({
     padding: 20,
   },
   avisoConfigBox: {
-    backgroundColor: '#FFF3E0',
+    backgroundColor: COLORS.warningBg,
     borderWidth: 1,
-    borderColor: '#FFB74D',
+    borderColor: COLORS.warningBorder,
     borderRadius: 8,
     padding: 12,
     marginBottom: 16,
@@ -818,12 +823,12 @@ const styles = StyleSheet.create({
   avisoConfigTitle: {
     fontSize: 12,
     fontWeight: 'bold',
-    color: '#E65100',
+    color: COLORS.warningTextStrong,
     marginBottom: 4,
   },
   avisoConfigText: {
     fontSize: 11,
-    color: '#5D4037',
+    color: COLORS.textSecondary,
     lineHeight: 16,
   },
   sessaoLogada: {
@@ -834,12 +839,12 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    backgroundColor: '#E8F5E9',
+    backgroundColor: COLORS.successBg,
     paddingHorizontal: 12,
     paddingVertical: 5,
     borderRadius: 16,
     borderWidth: 1,
-    borderColor: '#81C784',
+    borderColor: COLORS.successBorder,
   },
   badgeStatusDot: {
     fontSize: 12,
@@ -847,12 +852,12 @@ const styles = StyleSheet.create({
   badgeLogadoLabel: {
     fontSize: 12,
     fontWeight: '700',
-    color: '#2E7D32',
+    color: COLORS.successText,
   },
   userNameText: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: COLORS.primaryDark,
+    color: COLORS.accentDarkText,
     textAlign: 'center',
     marginTop: 2,
   },
@@ -874,7 +879,7 @@ const styles = StyleSheet.create({
   infoBoxTitle: {
     fontSize: 13,
     fontWeight: 'bold',
-    color: COLORS.primaryDark,
+    color: COLORS.accentDarkText,
     marginBottom: 4,
   },
   infoBoxText: {
@@ -897,7 +902,7 @@ const styles = StyleSheet.create({
     borderColor: '#D32F2F',
   },
   btnLogoutText: {
-    color: '#D32F2F',
+    color: COLORS.dangerText,
     fontSize: 14,
     fontWeight: 'bold',
   },
@@ -914,7 +919,7 @@ const styles = StyleSheet.create({
   logoutConfirmTitle: {
     fontSize: 14,
     fontWeight: 'bold',
-    color: '#D32F2F',
+    color: COLORS.dangerText,
   },
   logoutConfirmText: {
     fontSize: 13,
@@ -1027,11 +1032,11 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   tabBtnTextAtivo: {
-    color: COLORS.primaryDark,
+    color: COLORS.accentDarkText,
     fontWeight: 'bold',
   },
   erroBox: {
-    backgroundColor: '#FFEBEE',
+    backgroundColor: COLORS.dangerBg,
     borderLeftWidth: 4,
     borderLeftColor: '#E53935',
     padding: 10,
@@ -1040,11 +1045,11 @@ const styles = StyleSheet.create({
   },
   erroText: {
     fontSize: 12,
-    color: '#C62828',
+    color: COLORS.dangerText,
     lineHeight: 17,
   },
   sucessoBox: {
-    backgroundColor: '#E8F5E9',
+    backgroundColor: COLORS.successBg,
     borderLeftWidth: 4,
     borderLeftColor: '#43A047',
     padding: 10,
@@ -1053,7 +1058,7 @@ const styles = StyleSheet.create({
   },
   sucessoText: {
     fontSize: 12,
-    color: '#2E7D32',
+    color: COLORS.successText,
     lineHeight: 17,
   },
   // Estilos da Tela de Confirmação de E-mail
@@ -1074,7 +1079,7 @@ const styles = StyleSheet.create({
   confirmacaoTitle: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: COLORS.primaryDark,
+    color: COLORS.accentDarkText,
   },
   confirmacaoDesc: {
     fontSize: 13,
@@ -1097,7 +1102,7 @@ const styles = StyleSheet.create({
   emailPendenteText: {
     fontSize: 15,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: COLORS.accentText,
   },
   confirmacaoInstrucao: {
     fontSize: 12,
@@ -1135,7 +1140,7 @@ const styles = StyleSheet.create({
     borderColor: COLORS.primary,
   },
   btnReenviarEmailText: {
-    color: COLORS.primary,
+    color: COLORS.accentText,
     fontSize: 13.5,
     fontWeight: 'bold',
   },
@@ -1160,7 +1165,7 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
   labelObrigatorio: {
-    color: '#D32F2F',
+    color: COLORS.dangerText,
     fontWeight: 'bold',
   },
   input: {
@@ -1242,7 +1247,7 @@ const styles = StyleSheet.create({
     height: 18,
   },
   btnGoogleText: {
-    color: COLORS.primaryDark,
+    color: COLORS.accentDarkText,
     fontSize: 13,
     fontWeight: '600',
   },
@@ -1267,7 +1272,7 @@ const styles = StyleSheet.create({
   backupTitle: {
     fontSize: 12.5,
     fontWeight: 'bold',
-    color: COLORS.primaryDark,
+    color: COLORS.accentDarkText,
   },
   backupDesc: {
     fontSize: 11,
@@ -1287,12 +1292,12 @@ const styles = StyleSheet.create({
   btnExportarBackupText: {
     fontSize: 12,
     fontWeight: 'bold',
-    color: COLORS.primaryDark,
+    color: COLORS.accentDarkText,
   },
   mensagemBackupText: {
     marginTop: 6,
     fontSize: 11.5,
-    color: '#2E7D32',
+    color: COLORS.successText,
     textAlign: 'center',
     fontWeight: '600',
   },
@@ -1312,8 +1317,8 @@ const styles = StyleSheet.create({
     borderColor: COLORS.border,
   },
   indicadorLogado: {
-    backgroundColor: '#E8F5E9',
-    borderColor: '#A5D6A7',
+    backgroundColor: COLORS.successBg,
+    borderColor: COLORS.successBorder,
   },
   indicadorIcon: {
     fontSize: 12,
@@ -1325,7 +1330,7 @@ const styles = StyleSheet.create({
     maxWidth: 180,
   },
   indicadorTextLogado: {
-    color: '#2E7D32',
+    color: COLORS.successText,
     fontWeight: '700',
   },
 });

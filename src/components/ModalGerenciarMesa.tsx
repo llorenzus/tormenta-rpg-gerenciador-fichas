@@ -21,7 +21,8 @@ import {
   renomearMesaCampanha,
   sairDefinitivamenteDaMesa,
 } from '../services/sessionService';
-import { COLORS } from '../theme/colors';
+import { ThemeColors } from '../theme/colors';
+import { useTheme, useThemedStyles } from '../theme/ThemeContext';
 import { copiarOuCompartilharCodigoMesa } from '../utils/copiarCodigoMesa';
 
 export interface ModalGerenciarMesaProps {
@@ -39,6 +40,8 @@ export const ModalGerenciarMesa: React.FC<ModalGerenciarMesaProps> = ({
   onMesaAtualizada,
   onMesaRemovidaDaLista,
 }) => {
+  const { colors: COLORS } = useTheme();
+  const styles = useThemedStyles(criarStyles);
   const [nomeInput, setNomeInput] = useState('');
   const [membros, setMembros] = useState<MembroSessao[]>([]);
   const [carregandoMembros, setCarregandoMembros] = useState(false);
@@ -449,7 +452,7 @@ export const ModalGerenciarMesa: React.FC<ModalGerenciarMesaProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const criarStyles = (COLORS: ThemeColors) => StyleSheet.create({
   overlay: {
     flex: 1,
     backgroundColor: 'rgba(0, 0, 0, 0.58)',
@@ -517,11 +520,11 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
   feedbackOk: {
-    backgroundColor: '#ECFDF5',
+    backgroundColor: COLORS.successBg,
     borderColor: COLORS.success,
   },
   feedbackErro: {
-    backgroundColor: '#FEF2F2',
+    backgroundColor: COLORS.dangerBg,
     borderColor: COLORS.danger,
   },
   feedbackText: {
@@ -543,13 +546,13 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   dangerSection: {
-    backgroundColor: '#FFF5F5',
-    borderColor: '#FECACA',
+    backgroundColor: COLORS.dangerBgSoft,
+    borderColor: COLORS.dangerBorder,
   },
   sectionTitle: {
     fontSize: 13,
     fontWeight: 'bold',
-    color: COLORS.primaryDark,
+    color: COLORS.accentDarkText,
   },
   dangerTitle: {
     fontSize: 13,
@@ -563,7 +566,7 @@ const styles = StyleSheet.create({
   },
   input: {
     flex: 1,
-    backgroundColor: COLORS.white,
+    backgroundColor: COLORS.surface,
     borderWidth: 1,
     borderColor: COLORS.border,
     borderRadius: 8,
@@ -589,7 +592,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     flexWrap: 'wrap',
     gap: 8,
-    backgroundColor: COLORS.white,
+    backgroundColor: COLORS.surface,
     borderWidth: 1,
     borderColor: COLORS.border,
     borderRadius: 8,
@@ -600,14 +603,14 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: 'bold',
     letterSpacing: 1,
-    color: COLORS.primaryDark,
+    color: COLORS.accentDarkText,
   },
   codeBtnsRow: {
     flexDirection: 'row',
     gap: 6,
   },
   btnOutline: {
-    backgroundColor: COLORS.white,
+    backgroundColor: COLORS.surface,
     borderWidth: 1,
     borderColor: COLORS.border,
     borderRadius: 7,
@@ -637,7 +640,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: 8,
-    backgroundColor: COLORS.white,
+    backgroundColor: COLORS.surface,
     borderWidth: 1,
     borderColor: COLORS.border,
     borderRadius: 8,
@@ -658,9 +661,9 @@ const styles = StyleSheet.create({
     color: COLORS.textSecondary,
   },
   btnKick: {
-    backgroundColor: '#FEE2E2',
+    backgroundColor: COLORS.dangerBg,
     borderWidth: 1,
-    borderColor: '#FCA5A5',
+    borderColor: COLORS.dangerBorder,
     borderRadius: 6,
     paddingHorizontal: 9,
     paddingVertical: 5,
@@ -673,7 +676,7 @@ const styles = StyleSheet.create({
   btnDangerOutline: {
     borderWidth: 1,
     borderColor: COLORS.danger,
-    backgroundColor: COLORS.white,
+    backgroundColor: COLORS.surface,
     borderRadius: 8,
     paddingVertical: 9,
     alignItems: 'center',

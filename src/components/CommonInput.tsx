@@ -9,7 +9,8 @@ import {
   View,
   ViewStyle,
 } from 'react-native';
-import { COLORS } from '../theme/colors';
+import { ThemeColors } from '../theme/colors';
+import { useTheme, useThemedStyles } from '../theme/ThemeContext';
 
 interface SecaoHeaderProps {
   titulo: string;
@@ -24,6 +25,8 @@ export const SecaoHeader: React.FC<SecaoHeaderProps> = ({
   acaoTexto,
   onAcaoPress,
 }) => {
+  const { colors: COLORS } = useTheme();
+  const styles = useThemedStyles(criarStyles);
   return (
     <View style={styles.headerContainer}>
       <View style={styles.headerTextCol}>
@@ -68,6 +71,8 @@ export const CampoTexto: React.FC<CampoTextoProps> = ({
   inputStyle,
   editable = true,
 }) => {
+  const { colors: COLORS } = useTheme();
+  const styles = useThemedStyles(criarStyles);
   const hasHeader = Boolean((label && label.trim().length > 0) || rightAction);
   return (
     <View style={[styles.fieldWrap, style]}>
@@ -94,7 +99,7 @@ export const CampoTexto: React.FC<CampoTextoProps> = ({
         value={value}
         onChangeText={onChangeText}
         placeholder={placeholder}
-        placeholderTextColor="#9D8E80"
+        placeholderTextColor={COLORS.placeholder}
         multiline={multiline}
         numberOfLines={numberOfLines}
         keyboardType={keyboardType}
@@ -129,6 +134,8 @@ export const CampoInteiro: React.FC<CampoInteiroProps> = ({
   compact = false,
   comStepper = false,
 }) => {
+  const { colors: COLORS } = useTheme();
+  const styles = useThemedStyles(criarStyles);
   const [texto, setTexto] = useState(String(valor));
 
   useEffect(() => {
@@ -237,6 +244,8 @@ export const StepperValor: React.FC<StepperValorProps> = ({
   min = -99,
   max = 999,
 }) => {
+  const { colors: COLORS } = useTheme();
+  const styles = useThemedStyles(criarStyles);
   return (
     <View style={styles.stepperRow}>
       <TouchableOpacity
@@ -263,7 +272,7 @@ export const StepperValor: React.FC<StepperValorProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const criarStyles = (COLORS: ThemeColors) => StyleSheet.create({
   headerContainer: {
     backgroundColor: COLORS.primary,
     borderTopLeftRadius: 10,
@@ -327,7 +336,7 @@ const styles = StyleSheet.create({
     color: COLORS.text,
   },
   textInputDisabled: {
-    backgroundColor: '#F0E8D9',
+    backgroundColor: COLORS.surfaceVariant,
     color: COLORS.textSecondary,
     opacity: 0.85,
   },
@@ -370,7 +379,7 @@ const styles = StyleSheet.create({
   stepBtnText: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: COLORS.accentText,
   },
   stepperInputWrap: {
     marginBottom: 0,

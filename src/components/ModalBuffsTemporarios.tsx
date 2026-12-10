@@ -22,7 +22,8 @@ import {
   temBuffsAtivos,
   zerarBuffsTemporarios,
 } from '../models/ficha';
-import { COLORS } from '../theme/colors';
+import { ThemeColors } from '../theme/colors';
+import { useTheme, useThemedStyles } from '../theme/ThemeContext';
 import { CampoInteiro, StepperValor } from './CommonInput';
 
 interface Props {
@@ -53,6 +54,8 @@ export const ModalBuffsTemporarios: React.FC<Props> = ({
   onChange,
   onFechar,
 }) => {
+  const { colors: COLORS } = useTheme();
+  const styles = useThemedStyles(criarStyles);
   const buffs = obterBuffsTemporarios(ficha);
   const temAtivos = temBuffsAtivos(ficha);
 
@@ -270,7 +273,7 @@ export const ModalBuffsTemporarios: React.FC<Props> = ({
                   <View style={styles.itemCard}>
                     <View style={styles.itemTopRow}>
                       <View style={styles.itemIdent}>
-                        <Text style={[styles.itemSigla, { color: '#C62828' }]}>PV</Text>
+                        <Text style={[styles.itemSigla, { color: COLORS.dangerText }]}>PV</Text>
                         <View style={styles.itemNomeCol}>
                           <Text style={styles.itemNome}>Vida Máxima (PV Máximo)</Text>
                           <Text style={styles.itemBaseText}>Base da Ficha: {ficha.pvTotal} PV</Text>
@@ -331,7 +334,7 @@ export const ModalBuffsTemporarios: React.FC<Props> = ({
                   <View style={[styles.itemCard, { marginTop: 10 }]}>
                     <View style={styles.itemTopRow}>
                       <View style={styles.itemIdent}>
-                        <Text style={[styles.itemSigla, { color: '#1565C0' }]}>PM</Text>
+                        <Text style={[styles.itemSigla, { color: COLORS.infoText }]}>PM</Text>
                         <View style={styles.itemNomeCol}>
                           <Text style={styles.itemNome}>Mana Máxima (PM Máximo)</Text>
                           <Text style={styles.itemBaseText}>Base da Ficha: {ficha.pmTotal} PM</Text>
@@ -391,7 +394,7 @@ export const ModalBuffsTemporarios: React.FC<Props> = ({
 
                 {/* 5. PONTOS DE VIDA (PV) TEMPORÁRIOS */}
                 <View style={[styles.secaoBox, styles.secaoBoxPv]}>
-                  <Text style={[styles.secaoTitulo, { color: '#C62828' }]}>
+                  <Text style={[styles.secaoTitulo, { color: COLORS.dangerText }]}>
                     🛡️ PONTOS DE VIDA (PV) TEMPORÁRIOS (ABSORÇÃO)
                   </Text>
                   <Text style={styles.secaoDesc}>
@@ -484,7 +487,7 @@ export const ModalBuffsTemporarios: React.FC<Props> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const criarStyles = (COLORS: ThemeColors) => StyleSheet.create({
   modalOverlay: {
     flex: 1,
     backgroundColor: 'rgba(0, 0, 0, 0.72)',
@@ -527,7 +530,7 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: COLORS.primaryDark,
+    color: COLORS.accentDarkText,
   },
   subtitle: {
     fontSize: 11.5,
@@ -566,7 +569,7 @@ const styles = StyleSheet.create({
   secaoTitulo: {
     fontSize: 13,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: COLORS.accentText,
     letterSpacing: 0.5,
     marginBottom: 2,
   },
@@ -606,7 +609,7 @@ const styles = StyleSheet.create({
   itemSigla: {
     fontSize: 15,
     fontWeight: 'bold',
-    color: COLORS.primaryDark,
+    color: COLORS.accentDarkText,
     minWidth: 36,
   },
   itemNome: {
@@ -654,7 +657,7 @@ const styles = StyleSheet.create({
   totalLabel: {
     fontSize: 10,
     fontWeight: 'bold',
-    color: '#2E6B3E',
+    color: COLORS.successText,
   },
   totalValor: {
     fontSize: 12.5,
@@ -695,7 +698,7 @@ const styles = StyleSheet.create({
   btnPvQuickText: {
     fontSize: 12,
     fontWeight: 'bold',
-    color: '#C62828',
+    color: COLORS.dangerText,
   },
   btnPvZerar: {
     backgroundColor: 'rgba(0,0,0,0.06)',
@@ -716,7 +719,7 @@ const styles = StyleSheet.create({
   },
   pvTempBadgeAlertaText: {
     fontSize: 11.5,
-    color: '#C62828',
+    color: COLORS.dangerText,
     fontWeight: '600',
   },
   footer: {

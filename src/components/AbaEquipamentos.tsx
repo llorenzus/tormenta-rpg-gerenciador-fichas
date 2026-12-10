@@ -33,7 +33,8 @@ import {
   obterHabilidadesMagicasArma,
   obterModAtributo,
 } from '../models/ficha';
-import { COLORS } from '../theme/colors';
+import { ThemeColors } from '../theme/colors';
+import { useTheme, useThemedStyles } from '../theme/ThemeContext';
 import {
   montarFormulaD20ComBonus,
   normalizarFormulaDanoArma,
@@ -50,6 +51,8 @@ interface Props {
 }
 
 export const AbaEquipamentos: React.FC<Props> = ({ ficha, onChange, onRolarRapido }) => {
+  const { colors: COLORS } = useTheme();
+  const styles = useThemedStyles(criarStyles);
   const [compendioAberto, setCompendioAberto] = useState(false);
   const [modalPoderesArmaId, setModalPoderesArmaId] = useState<string | null>(null);
   const { width: windowWidth } = useWindowDimensions();
@@ -787,7 +790,7 @@ export const AbaEquipamentos: React.FC<Props> = ({ ficha, onChange, onRolarRapid
   );
 };
 
-const styles = StyleSheet.create({
+const criarStyles = (COLORS: ThemeColors) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: COLORS.background,
@@ -838,7 +841,7 @@ const styles = StyleSheet.create({
   compendioBannerTitle: {
     fontSize: 15,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: COLORS.accentText,
   },
   compendioBannerSubtitle: {
     fontSize: 12,
@@ -943,7 +946,7 @@ const styles = StyleSheet.create({
   caSummaryTotal: {
     fontSize: 14,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: COLORS.accentText,
   },
   armaduraTopRow: {
     flexDirection: 'row',
@@ -1036,7 +1039,7 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   radioOptionBtnSelected: {
-    backgroundColor: '#FFF9ED',
+    backgroundColor: COLORS.surfaceSubtle,
     borderColor: COLORS.gold,
   },
   radioCircleOuter: {
@@ -1064,7 +1067,7 @@ const styles = StyleSheet.create({
     color: COLORS.text,
   },
   radioOptionTitleSelected: {
-    color: COLORS.primaryDark,
+    color: COLORS.accentDarkText,
   },
   radioOptionSub: {
     fontSize: 10,
@@ -1093,7 +1096,7 @@ const styles = StyleSheet.create({
 
   // Acerto Exaltado Card
   acertoExaltadoCard: {
-    backgroundColor: '#FFFDF5',
+    backgroundColor: COLORS.surfaceSubtle,
     borderRadius: 10,
     padding: 10,
     marginTop: 8,
@@ -1131,13 +1134,13 @@ const styles = StyleSheet.create({
   acertoExaltadoSubtitulo: {
     fontSize: 9.5,
     fontWeight: 'bold',
-    color: '#8A6414',
+    color: COLORS.goldText,
     letterSpacing: 0.5,
   },
   acertoExaltadoTitulo: {
     fontSize: 15,
     fontWeight: '900',
-    color: COLORS.primaryDark,
+    color: COLORS.accentDarkText,
     letterSpacing: 0.5,
   },
   acertoExaltadoValorBadge: {
@@ -1164,7 +1167,7 @@ const styles = StyleSheet.create({
   acertoExaltadoFormula: {
     fontSize: 11,
     fontWeight: '600',
-    color: '#654B0E',
+    color: COLORS.goldText,
     textAlign: 'center',
   },
   secaoHabilidadesMagicas: {
@@ -1190,7 +1193,7 @@ const styles = StyleSheet.create({
   habMagicasTitle: {
     fontSize: 12,
     fontWeight: 'bold',
-    color: COLORS.primaryDark,
+    color: COLORS.accentDarkText,
   },
   badgeHabsCount: {
     backgroundColor: COLORS.gold,
@@ -1201,7 +1204,7 @@ const styles = StyleSheet.create({
   badgeHabsCountText: {
     fontSize: 9.5,
     fontWeight: 'bold',
-    color: COLORS.primaryDark,
+    color: COLORS.accentDarkText,
   },
   btnAddHabMagica: {
     backgroundColor: 'rgba(200,157,60,0.18)',
@@ -1215,7 +1218,7 @@ const styles = StyleSheet.create({
   btnAddHabMagicaText: {
     fontSize: 11,
     fontWeight: 'bold',
-    color: '#8A6414',
+    color: COLORS.goldText,
   },
   semHabsMagicasText: {
     fontSize: 11,
@@ -1250,7 +1253,7 @@ const styles = StyleSheet.create({
   habMagicaNome: {
     fontSize: 12.5,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: COLORS.accentText,
   },
   badgeBonusEquiv: {
     backgroundColor: 'rgba(200,157,60,0.18)',
@@ -1263,7 +1266,7 @@ const styles = StyleSheet.create({
   badgeBonusEquivText: {
     fontSize: 10,
     fontWeight: 'bold',
-    color: '#8A6414',
+    color: COLORS.goldText,
   },
   btnRemoveHab: {
     width: 22,
@@ -1318,7 +1321,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   btnRolarDanoText: {
-    color: COLORS.primary,
+    color: COLORS.accentText,
     fontSize: 12.5,
     fontWeight: 'bold',
   },

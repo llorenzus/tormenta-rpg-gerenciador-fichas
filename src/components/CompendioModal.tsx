@@ -68,7 +68,8 @@ import {
 } from '../data';
 import { FichaPersonagem, gerarId, HabilidadeOuTalento, obterClassesFicha, aplicarClasseNaFicha, atualizarClassesFicha, sincronizarHabilidadesClassePorNivel } from '../models/ficha';
 import { sincronizarTalentosIniciaisDeClasse } from '../utils/talentosIniciaisClasse';
-import { COLORS } from '../theme/colors';
+import { ThemeColors } from '../theme/colors';
+import { useTheme, useThemedStyles } from '../theme/ThemeContext';
 import { abrirCompendioEmJanelaSeparada } from '../utils/janelaCompendio';
 
 export type AbaCompendio =
@@ -147,6 +148,8 @@ export const CompendioModal: React.FC<Props> = ({
   onAdicionarItemParaFichaEspecifica,
   standalone = false,
 }) => {
+  const { colors: COLORS, temaMeta, abrirSeletorTema } = useTheme();
+  const styles = useThemedStyles(criarStyles);
   const [abaAtiva, setAbaAtiva] = useState<AbaCompendio>(abaInicial);
   const [busca, setBusca] = useState('');
   const [buscaDebounced, setBuscaDebounced] = useState('');
@@ -585,6 +588,15 @@ export const CompendioModal: React.FC<Props> = ({
               </Text>
             </View>
             <View style={styles.headerActionsRow}>
+              <TouchableOpacity
+                style={styles.btnDestacar}
+                onPress={abrirSeletorTema}
+                activeOpacity={0.8}
+                accessibilityRole="button"
+                accessibilityLabel={`Alterar Tema (${temaMeta.nome})`}
+              >
+                <Text style={styles.btnDestacarText}>🎨</Text>
+              </TouchableOpacity>
               {!standalone && Platform.OS === 'web' && (
                 <TouchableOpacity
                   style={styles.btnDestacar}
@@ -2059,7 +2071,7 @@ export const CompendioModal: React.FC<Props> = ({
                             <Text
                               style={[
                                 styles.badgeCategoriaText,
-                                ehGolpe ? { color: '#B25010' } : { color: '#1B609E' },
+                                ehGolpe ? { color: '#B25010' } : { color: COLORS.infoText },
                               ]}
                             >
                               {item.tipo}
@@ -2208,7 +2220,7 @@ export const CompendioModal: React.FC<Props> = ({
                               style={[
                                 styles.badgeCategoriaText,
                                 ehCondicao && { color: COLORS.danger },
-                                ehPontoAcao && { color: '#1565C0' },
+                                ehPontoAcao && { color: COLORS.infoText },
                                 ehArmaMagica && { color: '#6A1B9A' },
                               ]}
                             >
@@ -2470,7 +2482,7 @@ export const CompendioModal: React.FC<Props> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const criarStyles = (COLORS: ThemeColors) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: COLORS.background,
@@ -2501,7 +2513,7 @@ const styles = StyleSheet.create({
   headerTitle: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: COLORS.accentText,
   },
   headerSubtitle: {
     fontSize: 12,
@@ -2522,7 +2534,7 @@ const styles = StyleSheet.create({
     borderColor: COLORS.gold,
   },
   btnDestacarText: {
-    color: COLORS.primaryDark,
+    color: COLORS.accentDarkText,
     fontWeight: 'bold',
     fontSize: 12,
   },
@@ -2533,7 +2545,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(139,30,30,0.1)',
   },
   btnFecharText: {
-    color: COLORS.primary,
+    color: COLORS.accentText,
     fontWeight: 'bold',
     fontSize: 13,
   },
@@ -2689,7 +2701,7 @@ const styles = StyleSheet.create({
     borderRadius: 4,
   },
   badgeCategoriaText: {
-    color: COLORS.primary,
+    color: COLORS.accentText,
     fontWeight: 'bold',
     fontSize: 11,
   },
@@ -2711,7 +2723,7 @@ const styles = StyleSheet.create({
     borderRadius: 4,
   },
   badgeEscolaText: {
-    color: '#8A6414',
+    color: COLORS.goldText,
     fontWeight: 'bold',
     fontSize: 11,
   },
@@ -2733,7 +2745,7 @@ const styles = StyleSheet.create({
     borderRadius: 4,
   },
   badgeRacaText: {
-    color: COLORS.primaryDark,
+    color: COLORS.accentDarkText,
     fontWeight: 'bold',
     fontSize: 11,
   },
@@ -2744,7 +2756,7 @@ const styles = StyleSheet.create({
     borderRadius: 4,
   },
   badgeClasseBasicaText: {
-    color: '#1565C0',
+    color: COLORS.infoText,
     fontWeight: 'bold',
     fontSize: 11,
   },
@@ -2766,7 +2778,7 @@ const styles = StyleSheet.create({
     borderRadius: 4,
   },
   badgeEquipTipoText: {
-    color: '#2E7D32',
+    color: COLORS.successText,
     fontWeight: 'bold',
     fontSize: 11,
   },
@@ -2828,7 +2840,7 @@ const styles = StyleSheet.create({
   },
   attrTagVal: {
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: COLORS.accentText,
   },
   btnAdicionar: {
     backgroundColor: COLORS.primary,
@@ -2863,7 +2875,7 @@ const styles = StyleSheet.create({
   },
   toqueMaisText: {
     fontSize: 11,
-    color: COLORS.primary,
+    color: COLORS.accentText,
     fontWeight: '600',
     marginTop: 4,
   },
@@ -2891,7 +2903,7 @@ const styles = StyleSheet.create({
   beneficioLabel: {
     fontSize: 12,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: COLORS.accentText,
     marginBottom: 4,
   },
   beneficioTexto: {
@@ -2910,7 +2922,7 @@ const styles = StyleSheet.create({
   secaoTituloInterno: {
     fontSize: 13,
     fontWeight: 'bold',
-    color: COLORS.primaryDark,
+    color: COLORS.accentDarkText,
     marginBottom: 6,
   },
   subItemBox: {
@@ -3005,7 +3017,7 @@ const styles = StyleSheet.create({
   dialogTitle: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: COLORS.accentText,
     marginBottom: 4,
   },
   dialogSubtitle: {
@@ -3042,7 +3054,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(139,30,30,0.1)',
   },
   dialogBtnCancelarText: {
-    color: COLORS.primary,
+    color: COLORS.accentText,
     fontWeight: 'bold',
     fontSize: 14,
   },
@@ -3067,7 +3079,7 @@ const styles = StyleSheet.create({
   btnFiltroPreReqText: {
     fontSize: 12,
     fontWeight: 'bold',
-    color: '#8A6414',
+    color: COLORS.goldText,
   },
   btnFiltroPreReqTextAtivo: {
     color: '#1F1A17',
@@ -3088,10 +3100,10 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
   badgeReqCumpreText: {
-    color: '#2E7D32',
+    color: COLORS.successText,
   },
   badgeReqPendenteText: {
-    color: '#C62828',
+    color: COLORS.dangerText,
   },
   chipsPreReqRow: {
     flexDirection: 'row',
@@ -3116,7 +3128,7 @@ const styles = StyleSheet.create({
   chipPreReqBtnText: {
     fontSize: 11,
     fontWeight: 'bold',
-    color: '#1565C0',
+    color: COLORS.infoText,
   },
   pendenciasBox: {
     backgroundColor: 'rgba(211,47,47,0.08)',
@@ -3129,12 +3141,12 @@ const styles = StyleSheet.create({
   pendenciasTitulo: {
     fontSize: 11.5,
     fontWeight: 'bold',
-    color: '#C62828',
+    color: COLORS.dangerText,
     marginBottom: 4,
   },
   pendenciaItem: {
     fontSize: 11,
-    color: '#B71C1C',
+    color: COLORS.dangerText,
     marginLeft: 4,
     lineHeight: 16,
   },
@@ -3164,7 +3176,7 @@ const styles = StyleSheet.create({
   talentoDetalheTitulo: {
     fontSize: 17,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: COLORS.accentText,
     marginTop: 4,
   },
   btnFecharDetalhe: {
