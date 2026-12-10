@@ -5938,5 +5938,14 @@
     "beneficio": "Escolha um companheiro, que pode ser um personagem jogador ou um PdM. Quando estiver próximo desse companheiro (15m ou menos), você recebe +1 em jogadas de ataque e testes de resistência. Esse bônus aumenta em 1 para cada três outros talentos da Tormenta que você possui.\nSe estiver distante mais de 15m desse companheiro, você sofre penalidade de –2 em jogadas de ataque e testes de resistência. Você pode designar um novo companheiro uma vez por mês.\nCusto (Talento da Tormenta): você perde 1 ponto de Carisma.",
     "descricao": "Você está perdendo sua individualidade e tem dificuldade para tomar decisões sem ajuda. No entanto, quando recebe ordens ou age em equipe, você é mais eficiente.",
     "livroFonte": "Manual das Raças"
+  },
+  {
+    "id": "elfo_negro",
+    "nome": "Elfo Negro",
+    "categoria": "Destino",
+    "preRequisitos": "Raça élfica, tendência Maligna, ser treinado por elfos negros.",
+    "descricao": "Você não apenas deu as costas a Glórienn, mas odeia e caça aqueles que não o fizeram.",
+    "beneficio": "Você se torna treinado no uso da aji e recebe visão no escuro (18 metros). No entanto, perde 1 ponto de Carisma.",
+    "livroFonte": "Manual das Raças"
   }
 ]

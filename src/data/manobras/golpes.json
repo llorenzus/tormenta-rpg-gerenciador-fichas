@@ -243,24 +243,6 @@
     "livroFonte": "Manual do Combate"
   },
   {
-    "id": "custo",
-    "nome": "Custo:",
-    "tipo": "Golpe Marcial",
-    "custo": "2 pontos de energia.",
-    "efeito": "faça um ataque com uma arma de esmagamento. Se você acertar e causar dano, o oponente deve fazer um teste de Fortitude (CD 10 + metade do seu nível + mod. For). Se ele falhar, sofre uma penalidade de –2 nas jogadas de ataque e na CA por um minuto.",
-    "descricao": "Você bate com força em um osso de seu oponente, tentando fraturá-lo.\n\nCusto: 2 pontos de energia.\n\nEfeito: faça um ataque com uma arma de esmagamento. Se você acertar e causar dano, o oponente deve fazer um teste de Fortitude (CD 10 + metade do seu nível + mod. For). Se ele falhar, sofre uma penalidade de –2 nas jogadas de ataque e na CA por um minuto.",
-    "livroFonte": "Manual do Combate"
-  },
-  {
-    "id": "custo",
-    "nome": "Custo:",
-    "tipo": "Golpe Marcial",
-    "custo": "2 pontos de energia.",
-    "efeito": "use este golpe como uma reação quando um oponente acerta um ataque corpo-a-corpo em você. Faça uma jogada de ataque. Se o resultado da sua jogada for maior que o do oponente, você evita o ataque e pode fazer um ataque contra o oponente como uma ação livre.",
-    "descricao": "Você defende um golpe e, com o mesmo movimento,\n\nCusto: 2 pontos de energia.\n\nEfeito: use este golpe como uma reação quando um oponente acerta um ataque corpo-a-corpo em você. Faça uma jogada de ataque. Se o resultado da sua jogada for maior que o do oponente, você evita o ataque e pode fazer um ataque contra o oponente como uma ação livre.",
-    "livroFonte": "Manual do Combate"
-  },
-  {
     "id": "sobrepujar",
     "nome": "Sobrepujar",
     "tipo": "Golpe Marcial",

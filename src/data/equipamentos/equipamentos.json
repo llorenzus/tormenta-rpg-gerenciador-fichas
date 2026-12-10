@@ -8,15 +8,15 @@
     "dano": "1d4",
     "critico": "19-20",
     "alcance": "3m",
-    "peso": "0,5Kg",
+    "peso": "0,5kg",
     "tipoDano": "Perfuração",
     "empunhadura": "Leve",
-    "descricao": "Essa faca afiada é muito usada por ladrões e assassinos, por ser facilmente escondida. Você recebe um bônus de +4 em testes de Ladinagem para escondê-la. Uma adaga também pode ser arremessada.",
+    "descricao": "Esta faca afiada é muito usada por ladrões e assassinos, por ser facilmente escondida (fornece +4 em testes de Ladinagem para escondê-la). Uma adaga também pode ser arremessada.",
     "livroFonte": "Manual Básico"
   },
   {
     "id": "adaga_com_mola",
-    "nome": "Adaga com mola",
+    "nome": "Adaga com Mola",
     "tipo": "Arma",
     "categoria": "Simples",
     "preco": "25 TO",
@@ -26,8 +26,8 @@
     "peso": "250g",
     "tipoDano": "Perfuração",
     "empunhadura": "Leve",
-    "descricao": "Esta adaga é mantida em uma tira de couro presa ao antebraço.Quando o usuário gira seu pulso de um jeito específico (uma ação livre), a adaga salta para sua mão. Se você sacar a adaga com mola e,na mesma rodada usá-la para atacar, o oponente fica desprevenido contra esse ataque (mas esse truque só funciona uma vez por combate).",
-    "livroFonte": "Manual Básico"
+    "descricao": "Esta adaga é mantida em uma tira de couro presa ao antebraço. Quando o usuário gira seu pulso de um jeito específico (uma ação livre), a adaga salta para sua mão. Se você estender a adaga e, na mesma rodada, atacar um oponente com ela, o oponente fica desprevenido contra esse ataque. Este truque só funciona uma vez por combate.",
+    "livroFonte": "Manual do Malandro"
   },
   {
     "id": "adaga_de_pobre",
@@ -46,18 +46,18 @@
   },
   {
     "id": "adaga_de_aparar",
-    "nome": "Adaga de aparar",
+    "nome": "Adaga de Aparar",
     "tipo": "Arma",
     "categoria": "Simples",
     "preco": "8 TO",
     "dano": "1d4",
     "critico": "19-20",
     "alcance": "—",
-    "peso": "0,5Kg",
+    "peso": "500g",
     "tipoDano": "Perfuração",
     "empunhadura": "Leve",
     "descricao": "Esta adaga possui guarda na forma de um cesto, que protege a mão de seu usuário. É usada por esgrimistas como uma arma secundária, para aparar ataques inimigos. Com uma adaga de aparar, você recebe um bônus de +1 na CA se usar o talento Bloqueio Ambidestro ou Especialização em Combate (não cumulativo).",
-    "livroFonte": "Manual Básico"
+    "livroFonte": "Manual do Malandro"
   },
   {
     "id": "agulha_de_ahlen",
@@ -72,7 +72,7 @@
     "tipoDano": "Perfuração",
     "empunhadura": "Leve",
     "descricao": "Esta arma covarde só poderia ter sido inventada no Reino da Intriga. Consiste de uma adaga com ponta fina, capaz de penetrar fundo, e lâmina oca, onde o usuário pode colocar uma dose de veneno. A ponta possui orifícios tapados por vidro que se parte com o impacto de um golpe, liberando o veneno fundo na corrente sanguínea da vítima. Uma criatura atingida por uma agulha de Ahlen envenenada sofre uma penalidade de –4 em seu teste de Fortitude para resistir ao veneno.",
-    "livroFonte": "Manual Básico"
+    "livroFonte": "Manual do Malandro"
   },
   {
     "id": "aji",
@@ -83,11 +83,11 @@
     "dano": "1d6",
     "critico": "19-20",
     "alcance": "—",
-    "peso": "0,5Kg",
+    "peso": "0,5kg",
     "tipoDano": "Corte",
     "empunhadura": "Leve",
-    "descricao": "A aji é uma peça metálica em forma de arco, onde a lâmina seria o arco propriamente dito e a empunhadura seria a corda. A aji é facilmente usada em conjunto; por isso, a penalidade de atacar com duas aji com Combater com Duas Armas diminui em –2.",
-    "livroFonte": "Manual Básico"
+    "descricao": "A aji é uma peça metálica em forma de arco, com uma empunhadura interna e lâmina curvada para fora. Própria para uso aos pares, lutar com duas aji reduz em –2 a penalidade por Combater com Duas Armas.",
+    "livroFonte": "Manual das Raças"
   },
   {
     "id": "alabarda",
@@ -98,10 +98,10 @@
     "dano": "1d10",
     "critico": "x3",
     "alcance": "—",
-    "peso": "6Kg",
+    "peso": "6kg",
     "tipoDano": "Corte",
-    "empunhadura": "Uma mão",
-    "descricao": "É uma arma composta por uma longa haste. A haste é rematada por uma peça pontiaguda, de metal, que por sua vez é atravessada por uma lâmina em forma de meia-lua (similar à de um machado). É considerada a arma de infantaria mais eficaz contra invasores em fortificações e muralhas. É por excelência a arma usada pelos guardas de castelos e palácios e ainda hoje aparece como o padrão em unidades militares. Muitos nobres a mantém em suas paredes para fins decorativos, tratadas como peças de arte.",
+    "empunhadura": "Duas mãos",
+    "descricao": "Uma haste de madeira com 2m de comprimento e uma lâmina de machado na extremidade. A alabarda é uma arma de haste (você pode usá-la para atacar inimigos a até 3m, mas não pode usá-la contra inimigos adjacentes).",
     "livroFonte": "Manual Básico"
   },
   {
@@ -113,25 +113,10 @@
     "dano": "2d4",
     "critico": "18-20",
     "alcance": "—",
-    "peso": "4Kg",
-    "tipoDano": "Corte",
-    "empunhadura": "Uma mão",
-    "descricao": "Espada de lâmina muito larga e curva, usada por guerreiros do Deserto.",
-    "livroFonte": "Manual Básico"
-  },
-  {
-    "id": "alfanje",
-    "nome": "Alfanje",
-    "tipo": "Arma",
-    "categoria": "Marcial",
-    "preco": "75 TO",
-    "dano": "2d4",
-    "critico": "18-20",
-    "alcance": "—",
     "peso": "4kg",
     "tipoDano": "Corte",
     "empunhadura": "Duas mãos",
-    "descricao": "Uma espada larga e curvada de lâmina pesada com ampla margem de acerto crítico.",
+    "descricao": "Espada de lâmina muito larga e curva, bastante usada por guerreiros do Deserto da Perdição.",
     "livroFonte": "Manual Básico"
   },
   {
@@ -173,7 +158,7 @@
     "dano": "1d6",
     "critico": "x3",
     "alcance": "12m",
-    "peso": "1Kg",
+    "peso": "1kg",
     "tipoDano": "Perfuração",
     "empunhadura": "Ataque à Distância",
     "descricao": "Este arco bastante comum é próprio para caçadas, muito usado por povos selvagens ou caçadores — o tamanho pequeno é apropriado para manuseio em florestas e outros ambientes fechados. Exige as duas mãos.",
@@ -181,29 +166,29 @@
   },
   {
     "id": "arco_composto",
-    "nome": "Arco composto",
+    "nome": "Arco Composto",
     "tipo": "Arma",
     "categoria": "Marcial",
     "preco": "75 TO",
     "dano": "1d6",
     "critico": "x3",
     "alcance": "18m",
-    "peso": "1Kg",
+    "peso": "1kg",
     "tipoDano": "Perfuração",
     "empunhadura": "Ataque à Distância",
-    "descricao": "Este arco é feito de chifres, madeira ou ossos laminados, e recurvado de forma a continuar estirado mesmoquando desarmado. Devido a isso, o arco composto dispara com mais força que um arco comum. Ao contrário de outros arcos, você aplica seu modificador de Força nas jogadas de dano com um arco composto. Usar um arco composto exige as duas mãos.",
+    "descricao": "Este arco é feito de chifres, madeira ou ossos laminados. Devido a isso, o arco composto dispara com mais força que um arco comum. Ao contrário de outras armas de disparo, você aplica seu modificador de Força nas jogadas de dano com um arco composto. Usar um arco composto exige as duas mãos.",
     "livroFonte": "Manual Básico"
   },
   {
     "id": "arco_longo",
-    "nome": "Arco longo",
+    "nome": "Arco Longo",
     "tipo": "Arma",
     "categoria": "Marcial",
     "preco": "100 TO",
     "dano": "1d8",
     "critico": "x3",
     "alcance": "24m",
-    "peso": "1,5Kg",
+    "peso": "1,5kg",
     "tipoDano": "Perfuração",
     "empunhadura": "Ataque à Distância",
     "descricao": "Este arco reforçado tem a altura de uma pessoa. Diferente do arco curto, é próprio para campos de batalha e outras áreas abertas — seu longo alcance permite atingir o inimigo a grandes distâncias. Exige as duas mãos.",
@@ -211,32 +196,32 @@
   },
   {
     "id": "arco_elfico",
-    "nome": "Arco élfico",
+    "nome": "Arco Élfico",
     "tipo": "Arma",
     "categoria": "Marcial",
     "preco": "500 TO",
     "dano": "1d8",
     "critico": "x3",
     "alcance": "24m",
-    "peso": "1,5Kg",
+    "peso": "1,5kg",
     "tipoDano": "Perfuração",
     "empunhadura": "Ataque à Distância",
-    "descricao": "Arco élfico: arma de combate marcial de Tormenta RPG.",
-    "livroFonte": "Manual Básico"
+    "descricao": "Esta arma é construída de madeira plantada por antigos mestres jardineiros élficos, tão resistente quanto aço. Por conta disso, permite uma puxada mais forte e pode ser usada pelo arqueiro para se defender em corpo-a-corpo até que ele possa sacar uma arma mais adequada.\nAo contrário de outras armas de disparo, você aplica seu modificador de Força nas jogadas de dano com um arco élfico. Um arco élfico também pode ser usado como uma arma de combate corpo-a-corpo, com as mesmas estatísticas de um bordão (arma dupla, dano 1d6/1d6 de esmagamento, crítico x2).",
+    "livroFonte": "Manual do Malandro"
   },
   {
     "id": "ataque_desarmado",
     "nome": "Ataque Desarmado",
     "tipo": "Arma",
     "categoria": "Simples",
-    "preco": "---",
+    "preco": "—",
     "dano": "1d3",
     "critico": "x2",
     "alcance": "—",
-    "peso": "---",
+    "peso": "—",
     "tipoDano": "Esmagamento",
     "empunhadura": "Leve",
-    "descricao": "Você pode atacar com um soco ou chute — ou qualquer outro golpe que use seu próprio corpo — como se fosse uma arma de corpo-a-corpo. No entanto, um ataque desarmado causa apenas dano não-letal. Você pode escolher ataque desarmado para talentos como Foco em Arma.",
+    "descricao": "Você pode atacar com um soco ou chute — ou qualquer outro golpe que use seu próprio corpo — como se fosse uma arma de corpo-a-corpo. No entanto, um ataque desarmado causa apenas dano não letal. Você pode escolher ataque desarmado para talentos como Foco em Arma.",
     "livroFonte": "Manual Básico"
   },
   {
@@ -248,10 +233,10 @@
     "dano": "1d6",
     "critico": "x2",
     "alcance": "9m",
-    "peso": "1Kg",
+    "peso": "1kg",
     "tipoDano": "Perfuração",
     "empunhadura": "Ataque à Distância",
-    "descricao": "Azagaia é uma lança curta e delgada e usada como arma de arremesso por povos ou indivíduos caçadores. Também é conhecida como apenas zagaia.Em culturas mais civilizadas, ganhou o nome de javelin.",
+    "descricao": "Uma lança leve e flexível, própria para arremesso. Uma azagaia pode ser usada como uma arma de corpo-a-corpo, mas você sofre uma penalidade de –4 na jogada de ataque.",
     "livroFonte": "Manual Básico"
   },
   {
@@ -263,11 +248,11 @@
     "dano": "1d12",
     "critico": "19-20",
     "alcance": "27m",
-    "peso": "6Kg",
+    "peso": "6kg",
     "tipoDano": "Perfuração",
     "empunhadura": "Ataque à Distância",
     "descricao": "Uma besta com mecanismo pesado, que permite que seu usuário use toda sua força ao engatilhar. Você aplica seu modificador de Força nas jogadas de dano com uma balestra. Recarregar esta arma é uma ação padrão. Exige duas mãos.",
-    "livroFonte": "Manual Básico"
+    "livroFonte": "Manual do Malandro"
   },
   {
     "id": "balista",
@@ -293,11 +278,11 @@
     "dano": "1d6",
     "critico": "x2",
     "alcance": "—",
-    "peso": "2Kg",
+    "peso": "2kg",
     "tipoDano": "Esmagamento",
     "empunhadura": "Uma mão",
-    "descricao": "Bastão Acolchoado: arma de combate simples de Tormenta RPG.",
-    "livroFonte": "Manual Básico"
+    "descricao": "Um pedaço sólido de madeira, coberto por uma camada grossa de lã. O bastão acolchoado causa dano não letal.",
+    "livroFonte": "Manual do Malandro"
   },
   {
     "id": "bazuca",
@@ -308,11 +293,11 @@
     "dano": "10d8",
     "critico": "x3",
     "alcance": "15m",
-    "peso": "5Kg",
-    "tipoDano": "Fogo",
+    "peso": "7kg",
+    "tipoDano": "Fogo e Esmagamento",
     "empunhadura": "Ataque à Distância",
-    "descricao": "Uma das maiores criações dos mestres armeiros, esta arma tem potencial destrutivo comparável ao das mais avançadas magias. Uma bazuca é um cilindro de metal com um compartimento para pólvora e um grande pavio. A munição é um grande obus explosivo, capaz de obliterar a maior parte dos alvos.",
-    "livroFonte": "Manual Básico"
+    "descricao": "Uma bazuca é um cilindro de metal com um compartimento para pólvora e um pavio. A munição é um grande obus explosivo, capaz de obliterar a maior parte dos alvos. Para disparar a bazuca, o usuário deve antes acender o pavio (uma ação padrão). Uma vez que o pavio seja aceso, a bazuca dispara em 1d2 rodadas — ou seja, na rodada seguinte ou na rodada após a seguinte. O usuário pode acender o pavio de forma que ela dispare na mesma rodada, mas deve ser bem-sucedido num teste de Ofício (armeiro) contra CD 20; em caso de falha, a bazuca explode e o usuário sofre o dano do tiro. O disparo tem um “coice” extremamente forte. Criaturas com Força menor que 15 sofrem –4 de penalidade na jogada de ataque e são arrastadas 3 metros para trás no momento do disparo. Mesmo assim, esta arma é terrível. A explosão atinge um raio de 6m, causando 10d8 pontos de dano e deixando todas as criaturas atordoadas por uma rodada. Um teste de Reflexos (CD igual ao resultado da jogada de ataque) reduz o dano à metade e evita o atordoamento. Uma criatura atingida diretamente não tem direito ao teste de Reflexos. A bazuca é ainda mais destrutiva contra alvos não vivos. Qualquer armadura vestida por um alvo atingido deve ser bem-sucedida num teste de Fortitude (CD 15) ou fica inutilizada, deixando de oferecer qualquer bônus. Itens normais têm bônus de resistência +0; itens mágicos têm bônus de resistência de acordo com sua aura: +2 para aura tênue, +5 para moderada e +10 para aura poderosa. Objetos atingidos por um tiro de bazuca aplicam apenas metade de sua redução de dano. Uma bazuca fica inutilizada após um disparo. É necessário um teste de Ofício (armeiro) contra CD 20 e uma hora de trabalho para consertá-la.",
+    "livroFonte": "Manual do Malandro"
   },
   {
     "id": "besta_leve",
@@ -323,10 +308,10 @@
     "dano": "1d8",
     "critico": "19-20",
     "alcance": "18m",
-    "peso": "3Kg",
+    "peso": "3kg",
     "tipoDano": "Perfuração",
     "empunhadura": "Ataque à Distância",
-    "descricao": "Um arco montado sobre uma coronha de madeira com um gatinlho, a besta leve é uma arma que dispara virotes com grande potência. Recarregar uma besta leve é uma ação de movimento. Exige as duas mãos.",
+    "descricao": "Um arco montado sobre uma coronha de madeira com um gatilho, a besta leve é uma arma que dispara virotes com grande potência. Recarregar uma besta leve é uma ação de movimento. Exige as duas mãos.",
     "livroFonte": "Manual Básico"
   },
   {
@@ -338,37 +323,37 @@
     "dano": "1d6",
     "critico": "19-20",
     "alcance": "9m",
-    "peso": "1Kg",
+    "peso": "1kg",
     "tipoDano": "Perfuração",
     "empunhadura": "Ataque à Distância",
-    "descricao": "Besta de Mão: arma de combate exótica de Tormenta RPG.",
-    "livroFonte": "Manual Básico"
+    "descricao": "Uma besta em miniatura, ideal para ser escondida sob um casaco, usada por nobres e jogadores de Wyrt. Se você sacar a besta de mão e, na mesma rodada, usá-la para atacar, o oponente fica desprevenido contra esse ataque (mas este truque só funciona uma vez por combate). Recarregar esta arma é uma ação de movimento. Exige uma mão.",
+    "livroFonte": "Manual do Malandro"
   },
   {
     "id": "besta_leve_de_repeticao",
-    "nome": "Besta leve de repetição",
+    "nome": "Besta Leve de Repetição",
     "tipo": "Arma",
     "categoria": "Exótica",
     "preco": "350 TO",
     "dano": "1d10",
     "critico": "19-20",
     "alcance": "18m",
-    "peso": "4,5Kg",
+    "peso": "4,5kg",
     "tipoDano": "Perfuração",
     "empunhadura": "Ataque à Distância",
-    "descricao": "Besta leve de repetição: arma de combate exótica de Tormenta RPG.",
-    "livroFonte": "Manual Básico"
+    "descricao": "Esta arma é uma besta (leve ou pesada) acoplada a uma caixa com capacidade para dez virotes. A caixa possui um mecanismo que recarrega a besta automaticamente (o que permite o uso de talentos como Tiro Rápido e Tiro Múltiplo). Desmontar, recarregar e remontar a caixa exige um minuto.",
+    "livroFonte": "Manual do Malandro"
   },
   {
     "id": "besta_pesada",
-    "nome": "Besta pesada",
+    "nome": "Besta Pesada",
     "tipo": "Arma",
     "categoria": "Marcial",
     "preco": "50 TO",
     "dano": "1d12",
     "critico": "19-20",
     "alcance": "27m",
-    "peso": "4Kg",
+    "peso": "4kg",
     "tipoDano": "Perfuração",
     "empunhadura": "Ataque à Distância",
     "descricao": "Versão maior e mais potente da besta leve. Recarregar uma besta pesada é uma ação padrão. Usar esta besta também exige as duas mãos.",
@@ -376,18 +361,18 @@
   },
   {
     "id": "besta_pesada_de_repeticao",
-    "nome": "Besta pesada de repetição",
+    "nome": "Besta Pesada de Repetição",
     "tipo": "Arma",
     "categoria": "Exótica",
     "preco": "500 TO",
     "dano": "1d12",
     "critico": "19-20",
     "alcance": "27m",
-    "peso": "6Kg",
+    "peso": "6kg",
     "tipoDano": "Perfuração",
     "empunhadura": "Ataque à Distância",
-    "descricao": "Besta pesada de repetição: arma de combate exótica de Tormenta RPG.",
-    "livroFonte": "Manual Básico"
+    "descricao": "Esta arma é uma besta (leve ou pesada) acoplada a uma caixa com capacidade para dez virotes. A caixa possui um mecanismo que recarrega a besta automaticamente (o que permite o uso de talentos como Tiro Rápido e Tiro Múltiplo). Desmontar, recarregar e remontar a caixa exige um minuto.",
+    "livroFonte": "Manual do Malandro"
   },
   {
     "id": "bola_de_gu_on",
@@ -405,21 +390,6 @@
     "livroFonte": "Manual Básico"
   },
   {
-    "id": "boleadera",
-    "nome": "Boleadera",
-    "tipo": "Arma",
-    "categoria": "Exótica",
-    "preco": "5 TO",
-    "dano": "1d4",
-    "critico": "x2",
-    "alcance": "3m",
-    "peso": "1Kg",
-    "tipoDano": "Esmagamento",
-    "empunhadura": "Ataque à Distância",
-    "descricao": "Boleadera: arma de combate exótica de Tormenta RPG.",
-    "livroFonte": "Manual Básico"
-  },
-  {
     "id": "bolsa_de_cola",
     "nome": "Bolsa de Cola",
     "tipo": "Arma",
@@ -428,56 +398,56 @@
     "dano": "—",
     "critico": "—",
     "alcance": "3m",
-    "peso": "0,5Kg",
+    "peso": "500g",
     "tipoDano": "—",
     "empunhadura": "Ataque à Distância",
-    "descricao": "Esta bolsa de cola carrega uma substância altamente pegajosa. Você atira a bolsa, fazendo um ataque de toque (contra um teste de Reflexos, em vez de contra a CA) à distância. Se acertar, o alvo fica enredado ( - 2 nas jogadas de ataque, CA, testes de Destreza, perícias baseadas em Destreza e Reflexos, e deslocamento reduzido à metade) por um minuto, ou até gastar uma ação completa para arrancar a cola. A bolsa de cola não funciona contra criaturas de tamanho Enorme ou maior. A bolsa de cola é um item alquímico.",
-    "livroFonte": "Manual Básico"
+    "descricao": "Esta bolsa de couro carrega uma substância altamente pegajosa. Você atira a bolsa, fazendo um ataque de toque (contra um teste de Reflexos, em vez de contra a CA) à distância. Se acertar, o alvo fica enredado (–2 nas jogadas de ataque, CA, testes de Destreza, perícias baseadas em Destreza e Reflexos, e deslocamento reduzido à metade) por um minuto, ou até gastar uma ação completa para arrancar a cola. A bolsa de cola não funciona contra criaturas de tamanho Enorme ou maior. A bolsa de cola é um item alquímico.",
+    "livroFonte": "Manual do Malandro"
   },
   {
     "id": "bordao",
     "nome": "Bordão",
     "tipo": "Arma",
     "categoria": "Simples",
-    "preco": "---",
+    "preco": "—",
     "dano": "1d6/1d6",
     "critico": "x2",
     "alcance": "—",
-    "peso": "2Kg",
+    "peso": "2kg",
     "tipoDano": "Esmagamento",
-    "empunhadura": "Uma mão",
-    "descricao": "Bordão: arma de combate simples de Tormenta RPG.",
+    "empunhadura": "Duas mãos",
+    "descricao": "Um cajado apreciado por viajantes e camponeses. O bordão é uma arma dupla (você pode usá-lo com os talentos Combater com Duas Armas e Bloqueio Ambidestro). O bordão é também uma arma de monge (significa que pode ser usado com determinadas habilidades, como a rajada de golpes).",
     "livroFonte": "Manual Básico"
   },
   {
     "id": "bota_com_lamina",
-    "nome": "Bota com lâmina",
+    "nome": "Bota com Lâmina",
     "tipo": "Arma",
     "categoria": "Simples",
     "preco": "25 TO",
     "dano": "1d6",
     "critico": "19-20",
     "alcance": "—",
-    "peso": "0,5Kg",
+    "peso": "500g",
     "tipoDano": "Perfuração",
     "empunhadura": "Leve",
-    "descricao": "Bota com lâmina: arma de combate simples de Tormenta RPG.",
-    "livroFonte": "Manual Básico"
+    "descricao": "Esta bota possui um solado grosso, que esconde uma adaga com mola. Estender ou retrair a lâmina é uma ação de movimento. Quando a lâmina está retraída seu deslocamento não é afetado; quando está estendida, você não pode correr ou fazer investidas. Se você estender a lâmina e, na mesma rodada, atacar um oponente com ela, o oponente fica desprevenido contra esse ataque. Isto funciona apenas uma vez por combate.",
+    "livroFonte": "Manual do Malandro"
   },
   {
     "id": "cajado_de_batalha",
-    "nome": "Cajado de batalha",
+    "nome": "Cajado de Batalha",
     "tipo": "Arma",
     "categoria": "Marcial",
     "preco": "10 TO",
     "dano": "1d8/1d8",
     "critico": "x2",
     "alcance": "—",
-    "peso": "4Kg",
+    "peso": "4kg",
     "tipoDano": "Esmagamento",
-    "empunhadura": "Uma mão",
-    "descricao": "Um cajado de madeira forte, reforçado com chapas de metal nas pontas. É uma arma discreta, usada por andarilhos que não querem levantar suspeitas - como rebeldes em regiões imperiais. O cajado de batalha é uma arma dupla e uma arma de monge.",
-    "livroFonte": "Manual Básico"
+    "empunhadura": "Duas mãos",
+    "descricao": "Um cajado de madeira forte, reforçado com chapas de metal nas pontas. É uma arma discreta, usada por andarilhos que não querem levantar suspeitas — como rebeldes em regiões controladas pelo Império de Tauron. O cajado de batalha é uma arma dupla e uma arma de monge.",
+    "livroFonte": "Guerras Táuricas"
   },
   {
     "id": "canhao",
@@ -488,11 +458,11 @@
     "dano": "5d12",
     "critico": "x3",
     "alcance": "60m",
-    "peso": "200Kg",
+    "peso": "200kg",
     "tipoDano": "Esmagamento",
     "empunhadura": "Ataque à Distância",
-    "descricao": "Canhão: arma de combate exótica de Tormenta RPG.",
-    "livroFonte": "Manual Básico"
+    "descricao": "Usados em navios piratas e da marinha de Tapista (mais um ponto de conflito entre os minotauros e os demais reinos), canhões são pesados e lentos, mas oferecem grande poder de destruição. Um canhão é uma arma Enorme. Atacar com um canhão exige um ataque à distância com penalidade conforme o tamanho do atirador (–6 para personagens Pequenos, –4 para Médios, –2 para Grandes). Disparar um canhão exige uma ação de rodada completa; recarregá-lo exige duas pessoas e três ações de rodada completa.",
+    "livroFonte": "Manual do Malandro"
   },
   {
     "id": "canhao_portatil",
@@ -503,41 +473,26 @@
     "dano": "3d12",
     "critico": "x3",
     "alcance": "20m",
-    "peso": "20Kg",
+    "peso": "20kg",
     "tipoDano": "Esmagamento",
     "empunhadura": "Ataque à Distância",
-    "descricao": "Canhão Portátil: arma de combate exótica de Tormenta RPG.",
-    "livroFonte": "Manual Básico"
-  },
-  {
-    "id": "catapulta_de_braco",
-    "nome": "Catapulta-de-braço",
-    "tipo": "Arma",
-    "categoria": "Exótica",
-    "preco": "40 TO",
-    "dano": "2d4",
-    "critico": "x2",
-    "alcance": "24m",
-    "peso": "2Kg",
-    "tipoDano": "Esmagamento",
-    "empunhadura": "Ataque à Distância",
-    "descricao": "Catapulta-de-braço: arma de combate exótica de Tormenta RPG.",
-    "livroFonte": "Manual Básico"
+    "descricao": "Uma versão muito menor do seu primo Enorme, o canhão de mão é suficientemente pequeno para ser utilizado como uma arma de alcance de duas mãos. O canhão fica pendente do lado do corpo enquanto uma longa alça de couro serve de apoio. Também há dois cabos — um do lado e um embaixo — para auxiliar na mira. O canhão dispara uma bola de metal maciço e demora uma ação completa para ser recarregado. Criaturas com Força menor que 15 sofrem –4 de penalidade nas jogadas de ataque com o canhão e são arrastadas 3 metros para trás no momento do disparo.",
+    "livroFonte": "Manual do Malandro"
   },
   {
     "id": "cestus",
     "nome": "Cestus",
     "tipo": "Arma",
     "categoria": "Marcial",
-    "preco": "5 TO",
+    "preco": "5 TP",
     "dano": "+1",
     "critico": "—",
     "alcance": "—",
-    "peso": "0,5Kg",
+    "peso": "0,5kg",
     "tipoDano": "Esmagamento",
     "empunhadura": "Leve",
     "descricao": "Uma luva de couro com espinhos, usada por pugilistas e brigões de rua. O cestus fornece um bônus de +1 nas jogadas de dano com ataques desarmados. Esta arma não pode ser desarmada.",
-    "livroFonte": "Manual Básico"
+    "livroFonte": "Guerras Táuricas"
   },
   {
     "id": "chicote",
@@ -548,10 +503,10 @@
     "dano": "1d3",
     "critico": "x2",
     "alcance": "—",
-    "peso": "1Kg",
+    "peso": "1kg",
     "tipoDano": "Corte",
     "empunhadura": "Uma mão",
-    "descricao": "Você pode atacar um inimigo a até 4,5m com um chicote. Esta arma pode se enroscar na mãos, pernas ou armas do adversário; você recebe +4 em jogadas de ataque para derrubar ou desarmar. O talento Acuidade com Arma se aplica ao chicote.",
+    "descricao": "Você pode atacar um inimigo a até 4,5m com um chicote. Esta arma pode se enroscar nas mãos, pernas ou armas do adversário; você recebe +4 em jogadas de ataque para derrubar ou desarmar. O talento Acuidade com Arma se aplica ao chicote.",
     "livroFonte": "Manual Básico"
   },
   {
@@ -563,7 +518,7 @@
     "dano": "1d6",
     "critico": "18-20",
     "alcance": "—",
-    "peso": "2Kg",
+    "peso": "2kg",
     "tipoDano": "Corte",
     "empunhadura": "Uma mão",
     "descricao": "Uma espada com a lâmina curva, leve e muito afiada. O talento Acuidade com Arma se aplica à cimitarra.",
@@ -574,59 +529,29 @@
     "nome": "Clava",
     "tipo": "Arma",
     "categoria": "Simples",
-    "preco": "---",
+    "preco": "—",
     "dano": "1d6",
     "critico": "x2",
     "alcance": "—",
-    "peso": "1,5Kg",
+    "peso": "1,5kg",
     "tipoDano": "Esmagamento",
     "empunhadura": "Uma mão",
-    "descricao": "Um pedaço de madeira empunhado como arma, geralmente usado por bárbaros ou criaturas brutais - ou como arma improvisada, como um galho de árvore ou pedaço de mobília. Sendo fácil de conseguir, seu preço é zero.",
+    "descricao": "Um pedaço de madeira empunhado como arma, geralmente usado por bárbaros ou criaturas brutais — ou como arma improvisada, como um galho de árvore ou pedaço de mobília. Sendo fácil de conseguir, seu preço é zero.",
     "livroFonte": "Manual Básico"
   },
   {
     "id": "corrente_com_cravos",
-    "nome": "Corrente com cravos",
+    "nome": "Corrente com Cravos",
     "tipo": "Arma",
     "categoria": "Exótica",
     "preco": "25 TO",
     "dano": "2d4",
     "critico": "x2",
     "alcance": "—",
-    "peso": "5Kg",
+    "peso": "5kg",
     "tipoDano": "Perfuração",
-    "empunhadura": "Uma mão",
-    "descricao": "Você pode atacar um inimigo a até 4,5m com uma corrente com cravos. Esta arma pode se enroscar na mãos, pernas e armas do adversário; você recebe +4 em jogadas de ataque para derrubar ou desarmar. O talento Acuidade com Arma se aplica à corrente com cravos.",
-    "livroFonte": "Manual Básico"
-  },
-  {
-    "id": "escudo_leve",
-    "nome": "Escudo Leve",
-    "tipo": "Arma",
-    "categoria": "Marcial",
-    "preco": "5 TO",
-    "dano": "1d4",
-    "critico": "x2",
-    "alcance": "—",
-    "peso": "3Kg",
-    "tipoDano": "Esmagamento",
-    "empunhadura": "Leve",
-    "descricao": "Você pode usar em escudo leve como uma arma, mas perde seu bônus na CA até o próximo turno.",
-    "livroFonte": "Manual Básico"
-  },
-  {
-    "id": "escudo_pesado",
-    "nome": "Escudo Pesado",
-    "tipo": "Arma",
-    "categoria": "Marcial",
-    "preco": "15 TO",
-    "dano": "1d6",
-    "critico": "2x",
-    "alcance": "—",
-    "peso": "7Kg",
-    "tipoDano": "Esmagamento",
-    "empunhadura": "Uma mão",
-    "descricao": "Um grande escudo de madeira reforçada ou ferro que ocupa a mão por completo garantindo excelente proteção frontal.",
+    "empunhadura": "Duas mãos",
+    "descricao": "Você pode atacar um inimigo a até 4,5m com uma corrente com cravos. Esta arma pode se enroscar nas mãos, pernas ou armas do adversário; você recebe +4 em jogadas de ataque para derrubar ou desarmar. O talento Acuidade com Arma se aplica à corrente com cravos.",
     "livroFonte": "Manual Básico"
   },
   {
@@ -638,10 +563,10 @@
     "dano": "1d10",
     "critico": "19-20",
     "alcance": "—",
-    "peso": "3Kg",
+    "peso": "3kg",
     "tipoDano": "Corte",
     "empunhadura": "Uma mão",
-    "descricao": "Maior e mais pesda que a espada longa, esta poderosa arma é usada por cavaleiros para vencer a proteção de uma armadura completa. Uma espada bastarda é muito grande para ser usada com só uma mão sem treinamento especial; por isso é uma arma exótica. Ela pode ser usada como uma arma marcial de duas mãos.",
+    "descricao": "Maior e mais pesada que a espada longa, esta poderosa espada é usada por cavaleiros para vencer a proteção de uma armadura completa. Uma espada bastarda é muito grande para ser usada com uma só mão sem treinamento especial; por isso é uma arma exótica. Ela pode ser usada como uma arma marcial de duas mãos.",
     "livroFonte": "Manual Básico"
   },
   {
@@ -653,10 +578,10 @@
     "dano": "1d6",
     "critico": "19-20",
     "alcance": "—",
-    "peso": "1Kg",
+    "peso": "1kg",
     "tipoDano": "Perfuração",
     "empunhadura": "Leve",
-    "descricao": "É o mais comum tipo de espada, muito usada por milicianos e soldados rasos - ou ainda como arma secundária. Possui entre 40 a 50 cm de cumprimento",
+    "descricao": "É o tipo mais comum de espada, muito usada por soldados, legionários e guardas de milícia — ou como arma secundária. Mede entre 40 e 50cm de comprimento.",
     "livroFonte": "Manual Básico"
   },
   {
@@ -668,55 +593,55 @@
     "dano": "1d8",
     "critico": "19-20",
     "alcance": "—",
-    "peso": "2Kg",
+    "peso": "2kg",
     "tipoDano": "Corte",
     "empunhadura": "Uma mão",
-    "descricao": "Em geral, são chamadas de \"espadas longas\" espadas com 85 cm a 1,15 m de comprimento total e peso entre 0,9 kg e 1,5 kg. Não existe uma convenção precisa sobre os limites entre espadas curtas e longas, mas a diferença entre espadas longas e bastardas é marcada pelo tamanho da empunhadura - as bastardas têm uma empunhadura bem mais longa, que permite serem seguradas com as duas mãos. A maioria das espadas longas tinha dois gumes e ponta rombuda, servindo apenas para cortar. Espadas de ponta perfurante, mais comuns no sul do continente, popularizaram-se pouco tempo depois.",
+    "descricao": "Arma típica de guerreiros humanos, mas também extremamente comum entre elfos. Esta espada de dois gumes tem lâmina reta medindo entre 80cm e 1m.",
     "livroFonte": "Manual Básico"
   },
   {
     "id": "espada_de_duas_laminas",
-    "nome": "Espada de duas lâminas",
+    "nome": "Espada de Duas Lâminas",
     "tipo": "Arma",
     "categoria": "Exótica",
     "preco": "100 TO",
     "dano": "1d8/1d8",
     "critico": "19-20",
     "alcance": "—",
-    "peso": "5Kg",
+    "peso": "5kg",
     "tipoDano": "Corte",
-    "empunhadura": "Uma mão",
-    "descricao": "Espada de duas lâminas: arma de combate exótica de Tormenta RPG.",
+    "empunhadura": "Duas mãos",
+    "descricao": "Duas espadas longas, presas em lados opostos de um mesmo cabo. É uma arma dupla.",
     "livroFonte": "Manual Básico"
   },
   {
     "id": "espada_grande",
-    "nome": "Espada grande",
+    "nome": "Espada Grande",
     "tipo": "Arma",
     "categoria": "Marcial",
     "preco": "50 TO",
     "dano": "2d6",
     "critico": "19-20",
     "alcance": "—",
-    "peso": "4Kg",
+    "peso": "4kg",
     "tipoDano": "Corte",
-    "empunhadura": "Uma mão",
-    "descricao": "Uma arma enorme e muito pesada, esta espada tem cerca de 1,5m de comprimento. É uma das armas mais poderosas que um criatura Média consegue empunhar.",
+    "empunhadura": "Duas mãos",
+    "descricao": "Enorme e muito pesada, esta espada tem 1,5m de comprimento. É uma das armas mais poderosas que uma criatura Média consegue empunhar.",
     "livroFonte": "Manual Básico"
   },
   {
     "id": "espada_taurica",
-    "nome": "Espada táurica",
+    "nome": "Espada Táurica",
     "tipo": "Arma",
     "categoria": "Exótica",
     "preco": "50 TO",
     "dano": "2d8",
     "critico": "x2",
     "alcance": "—",
-    "peso": "7,5Kg",
+    "peso": "7,5kg",
     "tipoDano": "Corte",
-    "empunhadura": "Uma mão",
-    "descricao": "Espada táurica: arma de combate exótica de Tormenta RPG.",
+    "empunhadura": "Duas mãos",
+    "descricao": "Esta espada gigantesca é usada pelos maiores campeões e gladiadores de Tapista. Além do talento Usar Arma Exótica, também exige Força 15 ou mais para ser manuseada.",
     "livroFonte": "Manual Básico"
   },
   {
@@ -726,13 +651,13 @@
     "categoria": "Tecnológica",
     "preco": "400 TO",
     "dano": "1d8",
-    "critico": "19-20",
+    "critico": "19-20/x2",
     "alcance": "—",
-    "peso": "2,5Kg",
+    "peso": "2,5kg",
     "tipoDano": "Corte",
     "empunhadura": "Uma mão",
-    "descricao": "Espada-diapasão: arma de combate tecnológica de Tormenta RPG.",
-    "livroFonte": "Manual Básico"
+    "descricao": "Esta espada de aparência estranha tem duas lâminas separadas entre si por alguns milímetros. O personagem pode realizar uma manobra especial com uma ação de movimento, golpeando o chão (que deve ser duro como pedra ou metal). A espada então entra em ressonância, passando a vibrar e emitir um ruído muito incômodo. O próximo ataque com esta arma causa +2d6 pontos de dano sônico.",
+    "livroFonte": "Manual do Combate"
   },
   {
     "id": "flagelo",
@@ -743,116 +668,116 @@
     "dano": "1d8",
     "critico": "x2",
     "alcance": "—",
-    "peso": "2,5Kg",
+    "peso": "2,5kg",
     "tipoDano": "Corte",
     "empunhadura": "Uma mão",
-    "descricao": "Um cabo do qual saem várias tiras de couro com ganchos afiados, o flagelo é feito para causar dor, e é tanto um instrumento de castigo quanto uma arma. Uma criatura atingida por um flagelo deve fazer um teste de Fortitude (CD igual a 10 + dano sofrido). Se falhar, sofre uma penalidade de -2 nas jogadas de ataque e nos testes de habilidade e perícia na rodada seguinte, devido à dor intensa.",
-    "livroFonte": "Manual Básico"
+    "descricao": "Um cabo do qual saem várias tiras de couro com ganchos afiados, o flagelo é feito para causar dor, e é tanto um instrumento de castigo quanto uma arma. Uma criatura atingida por um flagelo deve fazer um teste de Fortitude (CD igual a 10 + dano sofrido). Se falhar, sofre uma penalidade de –2 nas jogadas de ataque e nos testes de habilidade e perícia na rodada seguinte, devido à dor intensa.",
+    "livroFonte": "Guerras Táuricas"
   },
   {
     "id": "flecha_assobiadora_20",
-    "nome": "Flecha assobiadora (20)",
+    "nome": "Flecha Assobiadora (20)",
     "tipo": "Arma",
     "categoria": "Munição",
     "preco": "10 TO",
     "dano": "—",
     "critico": "—",
     "alcance": "—",
-    "peso": "1,5Kg",
+    "peso": "1,5kg",
     "tipoDano": "—",
     "empunhadura": "Munição",
-    "descricao": "Flecha assobiadora (20): arma de combate munição de Tormenta RPG.",
-    "livroFonte": "Manual Básico"
+    "descricao": "Estas flechas simulam o pio de um pássaro quando disparadas. Artesãos élficos criavam flechas que faziam chamados específicos, reconhecidos pelos seus rangers. Por exemplo, o crocitar de um falcão indicava um ataque, enquanto que o chiado de uma coruja significava um avanço furtivo. Um teste de Sobrevivência (CD 20) permite indicar se o som vem de um animal ou de outra fonte. Os entalhes intrincados da haste da flecha prejudicam seu voo, impondo uma penalidade de –2 em jogadas de ataque.",
+    "livroFonte": "Manual do Malandro"
   },
   {
     "id": "flecha_de_caca_20",
-    "nome": "Flecha de caça (20)",
+    "nome": "Flecha de Caça (20)",
     "tipo": "Arma",
     "categoria": "Munição",
     "preco": "10 TO",
     "dano": "—",
     "critico": "—",
     "alcance": "—",
-    "peso": "1,5Kg",
-    "tipoDano": "Esmagamen.",
+    "peso": "1,5kg",
+    "tipoDano": "Esmagamento",
     "empunhadura": "Munição",
-    "descricao": "Flecha de caça (20): arma de combate munição de Tormenta RPG.",
-    "livroFonte": "Manual Básico"
+    "descricao": "Estas flechas têm cabeças chatas e pesadas, criadas para atordoar presas pequenas em vez de destruí-las completamente, como outros tipos de flechas fariam. Uma flecha de caça causa dano não letal de esmagamento.",
+    "livroFonte": "Manual do Malandro"
   },
   {
     "id": "flecha_farpada_20",
-    "nome": "Flecha farpada (20)",
+    "nome": "Flecha Farpada (20)",
     "tipo": "Arma",
     "categoria": "Munição",
     "preco": "200 TO",
     "dano": "—",
-    "critico": "19-20/ x3",
+    "critico": "19-20/x3",
     "alcance": "—",
-    "peso": "1,5Kg",
+    "peso": "1,5kg",
     "tipoDano": "—",
     "empunhadura": "Munição",
-    "descricao": "Flecha farpada (20): arma de combate munição de Tormenta RPG.",
-    "livroFonte": "Manual Básico"
+    "descricao": "Estas flechas possuem ganchos cruéis (similares a anzóis) ao longo de suas cabeças. Por isso, possuem uma chance maior de causar ferimentos severos ao acertar. A margem de ameaça de um arco usando flechas farpadas aumenta em +1 (o multiplicador de crítico permanece x3).",
+    "livroFonte": "Manual do Malandro"
   },
   {
     "id": "flecha_incendiaria_20",
-    "nome": "Flecha incendiária (20)",
+    "nome": "Flecha Incendiária (20)",
     "tipo": "Arma",
     "categoria": "Munição",
     "preco": "500 TO",
     "dano": "+1d4 fogo",
     "critico": "—",
     "alcance": "—",
-    "peso": "2Kg",
+    "peso": "2kg",
     "tipoDano": "—",
     "empunhadura": "Munição",
-    "descricao": "Flecha incendiária (20): arma de combate munição de Tormenta RPG.",
-    "livroFonte": "Manual Básico"
+    "descricao": "Cada uma destas flechas carrega uma carga de fogo alquímico em sua haste oca. Quando a flecha atinge seu alvo, a haste se parte, liberando o fogo alquímico. Além do dano normal, esta flecha causa 1d4 pontos de dano de fogo.",
+    "livroFonte": "Manual do Malandro"
   },
   {
     "id": "flecha_metalica_20",
-    "nome": "Flecha metálica (20)",
+    "nome": "Flecha Metálica (20)",
     "tipo": "Arma",
     "categoria": "Munição",
     "preco": "100 TO",
-    "dano": "1 escala maior",
+    "dano": "um maior",
     "critico": "—",
-    "alcance": "-50%",
-    "peso": "2Kg",
+    "alcance": "–50%",
+    "peso": "2kg",
     "tipoDano": "—",
     "empunhadura": "Munição",
-    "descricao": "Flecha metálica (20): arma de combate munição de Tormenta RPG.",
-    "livroFonte": "Manual Básico"
+    "descricao": "Com uma grande parte de sua haste feita de metal, estas flechas são mais perigosas — mas também mais pesadas — que o normal. O dano de um arco usando flechas metálicas aumenta em uma categoria de tamanho; entretanto, seu incremento de distância é reduzido à metade. Por exemplo, um arco longo (dano 1d8 e distância 24m) com flechas metálicas fica com dano 1d10 e distância 12m.",
+    "livroFonte": "Manual do Malandro"
   },
   {
     "id": "flecha_perfurante_20",
-    "nome": "Flecha perfurante (20)",
+    "nome": "Flecha Perfurante (20)",
     "tipo": "Arma",
     "categoria": "Munição",
     "preco": "200 TO",
     "dano": "—",
     "critico": "—",
     "alcance": "—",
-    "peso": "1,5Kg",
+    "peso": "1,5kg",
     "tipoDano": "—",
     "empunhadura": "Munição",
-    "descricao": "Flecha perfurante (20): arma de combate munição de Tormenta RPG.",
-    "livroFonte": "Manual Básico"
+    "descricao": "Estas flechas têm pontas longas e finas. A área de impacto menor permite que ela atravesse armaduras com facilidade. Quando usa estas flechas, você recebe um bônus de +2 nas jogadas de ataque contra alvos usando armaduras.",
+    "livroFonte": "Manual do Malandro"
   },
   {
     "id": "flecha_voadora_20",
-    "nome": "Flecha voadora (20)",
+    "nome": "Flecha Voadora (20)",
     "tipo": "Arma",
     "categoria": "Munição",
     "preco": "10 TO",
-    "dano": "1 escala menor",
+    "dano": "um menor",
     "critico": "—",
     "alcance": "+50%",
-    "peso": "1Kg",
+    "peso": "1kg",
     "tipoDano": "—",
     "empunhadura": "Munição",
-    "descricao": "Flecha voadora (20): arma de combate munição de Tormenta RPG.",
-    "livroFonte": "Manual Básico"
+    "descricao": "Uma flecha construída com madeira leve e penas selecionadas, de modo a atingir maiores distâncias. O incremento de distância de um arco usando flechas voadoras aumenta em 50%, mas seu dano é reduzido em uma categoria.",
+    "livroFonte": "Manual do Malandro"
   },
   {
     "id": "florete",
@@ -863,10 +788,10 @@
     "dano": "1d6",
     "critico": "18-20",
     "alcance": "—",
-    "peso": "1Kg",
+    "peso": "1kg",
     "tipoDano": "Perfuração",
     "empunhadura": "Uma mão",
-    "descricao": "Com uma lâmina fina e afiada, esta espada se torna muito precisa. O talento Acuidade com arma se aplica ao florete.",
+    "descricao": "A lâmina leve e fina desta espada torna a arma muito precisa. O talento Acuidade com Arma se aplica ao florete.",
     "livroFonte": "Manual Básico"
   },
   {
@@ -875,14 +800,14 @@
     "tipo": "Arma",
     "categoria": "Tecnológica",
     "preco": "250 TO",
-    "dano": "1d4",
-    "critico": "19-20",
+    "dano": "1d6",
+    "critico": "18-20/x2",
     "alcance": "—",
-    "peso": "1Kg",
+    "peso": "1kg",
     "tipoDano": "Perfuração",
     "empunhadura": "Leve",
     "descricao": "Este florete possui um minúsculo êmbolo interno, que carrega uma dose de líquido — geralmente veneno. Permite usar um veneno do tipo contato, além do tipo ferimento. Veneno de contato administrado desta forma recebe um bônus de +2 em sua CD.",
-    "livroFonte": "Manual Básico"
+    "livroFonte": "Manual do Combate"
   },
   {
     "id": "fogo_alquimico",
@@ -893,10 +818,10 @@
     "dano": "1d6",
     "critico": "—",
     "alcance": "3m",
-    "peso": "0,5Kg",
+    "peso": "0,5kg",
     "tipoDano": "Fogo",
     "empunhadura": "Ataque à Distância",
-    "descricao": "Fogo Alquímico: arma de combate simples de Tormenta RPG.",
+    "descricao": "Frasco contendo uma substância grossa e pegajosa, que entra em combustão em contato com o ar. Você atira o frasco, fazendo um ataque de toque à distância (ataque oposto a teste de Reflexos). Se você acertar, o alvo sofre 1d6 pontos de dano e pega fogo. Se errar, ele sofre metade desse dano e não pega fogo. Uma criatura em chamas sofre 1d6 pontos de dano no fim do seu próximo turno, a menos que apague as chamas (com uma ação completa).",
     "livroFonte": "Manual Básico"
   },
   {
@@ -908,10 +833,10 @@
     "dano": "2d4",
     "critico": "x4",
     "alcance": "—",
-    "peso": "5Kg",
+    "peso": "5kg",
     "tipoDano": "Corte",
-    "empunhadura": "Uma mão",
-    "descricao": "Diferente da ferramenta usada por fazendeiros, uma foice de combate é bem mais forte e balanceada. Capaz de infligir ferimentos precisos e letais.",
+    "empunhadura": "Duas mãos",
+    "descricao": "Diferente da ferramenta usada por fazendeiros, uma foice de combate é mais forte e balanceada.",
     "livroFonte": "Manual Básico"
   },
   {
@@ -926,22 +851,22 @@
     "peso": "0,5Kg",
     "tipoDano": "Perfuração",
     "empunhadura": "Ataque à Distância",
-    "descricao": "Uma zarabatana, em geral bem trabalhada ou oculta em outro item. Dardos são ideais para inocular o veneno; uma criatura atingida por um dardo envenenado sofre uma penalidade de –2 em seu teste de resistência contra o veneno.&#160;&#160;",
-    "livroFonte": "Manual Básico"
+    "descricao": "Uma zarabatana, em geral bem trabalhada ou oculta em outro item. Dardos são ideais para inocular o veneno; uma criatura atingida por um dardo envenenado sofre uma penalidade de –2 em seu teste de resistência contra o veneno.",
+    "livroFonte": "Manual do Malandro"
   },
   {
     "id": "funda",
     "nome": "Funda",
     "tipo": "Arma",
     "categoria": "Simples",
-    "preco": "---",
+    "preco": "—",
     "dano": "1d4",
     "critico": "x2",
     "alcance": "15m",
     "peso": "250g",
     "tipoDano": "Esmagamento",
     "empunhadura": "Ataque à Distância",
-    "descricao": "Podendo ser feita com uma simples tira de couro, é usada para arremessar balas de metal. Na falta de munição adequada, uma funda também pode disparar pedras comuns, mas o dano é reduzido para 1d3. Colocar uma bala em uma funda é uma ação de movimento. Ao contrário de outras armas de disparo, você aplica seu modificador de Força a jogadas de dano com uma funda.",
+    "descricao": "Uma simples tira de couro usada para arremessar balas de metal. Na falta de munição adequada, uma funda também pode disparar pedras comuns, mas o dano é reduzido para 1d3. Colocar uma bala em uma funda é uma ação de movimento. Ao contrário de outras armas de disparo, você aplica seu modificador de Força a jogadas de dano com uma funda.",
     "livroFonte": "Manual Básico"
   },
   {
@@ -968,11 +893,11 @@
     "dano": "2d8",
     "critico": "x3",
     "alcance": "—",
-    "peso": "9Kg",
+    "peso": "9kg",
     "tipoDano": "Esmagamento",
-    "empunhadura": "Uma mão",
+    "empunhadura": "Duas mãos",
     "descricao": "Esta estranha maça de duas mãos tem engrenagens e um mecanismo complexo dentro de sua cabeça de metal. Um combatente treinado consegue empunhar a arma de modo que as “rodas” que compõem a cabeça girem em sentido contrário entre si, aumentando o dano enquanto a área atingida é puxada em direções opostas e destroçada.",
-    "livroFonte": "Manual Básico"
+    "livroFonte": "Manual do Combate"
   },
   {
     "id": "gladio",
@@ -983,11 +908,11 @@
     "dano": "1d6",
     "critico": "19-20/x3",
     "alcance": "—",
-    "peso": "2Kg",
+    "peso": "2kg",
     "tipoDano": "Perfuração",
     "empunhadura": "Uma mão",
-    "descricao": "Gládio: arma de combate marcial de Tormenta RPG.",
-    "livroFonte": "Manual Básico"
+    "descricao": "Uma espada de lâmina curta, mas pesada, e sem guarda. O gládio tem uma ponta muito afiada, capaz de infligir ferimentos precisos e letais. É uma das armas padrão dos legionários do Império de Tauron, junto com o pilum.",
+    "livroFonte": "Guerras Táuricas"
   },
   {
     "id": "granada",
@@ -998,10 +923,10 @@
     "dano": "4d6",
     "critico": "—",
     "alcance": "3m",
-    "peso": "0,5Kg",
+    "peso": "0,5kg",
     "tipoDano": "Fogo",
     "empunhadura": "Ataque à Distância",
-    "descricao": "Popular entre goblins, mas também empregada por outros usuários de pólvora, esta bomba rudimentar tem um pavio que deve ser aceso antes do uso (ação de movimento). Arremessar uma granada é um ataque de toque à distância. Qualquer criatura a até 3m do alvo sofre 4d6 pontos de dano (ou metade, se bem sucedido no teste de Reflexos contra o ataque).",
+    "descricao": "Popular entre goblins, mas também empregada por outros usuários de pólvora, esta bomba rudimentar tem um pavio que precisa ser aceso antes do uso (uma ação de movimento). Faça um ataque à distância. Qualquer criatura a até 3m do alvo sofre 4d6 pontos de dano (ou metade, com um teste de Reflexos, CD igual ao resultado da jogada de ataque).",
     "livroFonte": "Manual Básico"
   },
   {
@@ -1011,28 +936,28 @@
     "categoria": "Simples",
     "preco": "300 TO",
     "dano": "8d6",
-    "critico": "—",
+    "critico": "x2",
     "alcance": "3m",
-    "peso": "0,5Kg",
-    "tipoDano": "Fogo/Esmagamento",
+    "peso": "500g",
+    "tipoDano": "Fogo e Esmagamento",
     "empunhadura": "Ataque à Distância",
-    "descricao": "uma versão maior e mais potente da granada, conhecida por esse nome por sua imprevisibilidade e risco ao usuário. Possui um pavio que precisa ser aceso antes do uso (uma ação de movimento). Faça um ataque à distância. Qualquer criatura a até 4,5m do alvo sofre 8d6 pontos de dano (4d6 por fogo e 4d6 por esmagamento). Um teste de Reﬂexos (CD igual ao resultado da jogada de ataque) reduz o dano à metade. Infelizmente, sempre que o pavio é aceso, há 10% de chance de que a granada exploda nas mãos do usuário, antes que ele possa arremessá-la.&#160;&#160;",
-    "livroFonte": "Manual Básico"
+    "descricao": "Uma versão maior e mais potente da granada, conhecida por esse nome por sua imprevisibilidade e risco ao usuário. Possui um pavio que precisa ser aceso antes do uso (uma ação de movimento). Faça um ataque à distância. Qualquer criatura a até 4,5m do alvo sofre 8d6 pontos de dano (4d6 por fogo e 4d6 por esmagamento). Um teste de Reflexos (CD igual ao resultado da jogada de ataque) reduz o dano à metade. Infelizmente, sempre que o pavio é aceso, há 10% de chance de que a granada exploda nas mãos do usuário, antes que ele possa arremessá-la.",
+    "livroFonte": "Manual do Malandro"
   },
   {
     "id": "granada_sonica",
-    "nome": "Granada sônica",
+    "nome": "Granada Sônica",
     "tipo": "Arma",
     "categoria": "Simples",
     "preco": "50 TO",
     "dano": "—",
     "critico": "—",
     "alcance": "—",
-    "peso": "0,5Kg",
+    "peso": "500g",
     "tipoDano": "—",
     "empunhadura": "Ataque à Distância",
-    "descricao": "Granada sônica: arma de combate simples de Tormenta RPG.",
-    "livroFonte": "Manual Básico"
+    "descricao": "Uma versão aprimorada dos “estalinhos” desenvolvidos por Jozhen Gury (veja o Manual do Arcano), utilizada da mesma forma. Qualquer criatura a até 4,5m do estouro deve fazer um teste de Fortitude contra CD 20. Em caso de falha, fica atordoada por uma rodada. Mesmo em caso de sucesso, fica surda por um minuto. Como criaturas surdas sofrem –4 em testes de Iniciativa, uma granada sônica utilizada antes do início de um combate pode fornecer uma grande vantagem estratégica.",
+    "livroFonte": "Manual do Malandro"
   },
   {
     "id": "katana",
@@ -1043,10 +968,10 @@
     "dano": "1d10",
     "critico": "19-20",
     "alcance": "—",
-    "peso": "3Kg",
+    "peso": "3kg",
     "tipoDano": "Corte",
     "empunhadura": "Uma mão",
-    "descricao": "A Katana é a espada tradicional dos samurais. Sua lamina delgada é levemente recurvada, e possui apenas um unico fio. É muito longa para ser usada com uma só mão sem treinamento especial; por isso, é uma arma exótica.Ela pode ser usada com duas mãos como uma arma marcial. Por seu desenho elegante, também recebe os benefícios do talento Acuidade com Arma.",
+    "descricao": "A espada tradicional do samurai tem lâmina levemente curva e apenas um gume. É muito grande para ser usada com uma só mão sem treinamento especial; por isso é uma arma exótica. Ela pode ser usada como uma arma marcial de duas mãos. O talento Acuidade com Arma se aplica à katana.\nCada katana é uma obra de arte única, com entalhes no cabo, guarda e lâmina. Por seu extremo acabamento, uma katana é sempre considerada uma arma obra-prima (seu custo já inclui esta qualidade), oferecendo +1 nas jogadas de ataque.",
     "livroFonte": "Manual Básico"
   },
   {
@@ -1061,8 +986,8 @@
     "peso": "2Kg",
     "tipoDano": "Corte/Esmagamento",
     "empunhadura": "Uma mão",
-    "descricao": "Uma foice pequena com uma corrente. Na ponta da corrente há uma bola de metal. A Kusari-gama é uma arma dupla — é possível atacar tanto com a foice quanto com a bola de metal. Por causa da corrente, também é uma arma de haste, permitindo atacar inimigos a até 3m — mas, ao contrário de outras armas de haste, pode ser usada para atacar alvos adjacentes. Como a Kusari-gama pode se enroscar nas mãos ou nas pernas do adversário, você recebe +4 em jogadas de ataque&#160;&#160;para derrubar ou desarmar. Por fim, o talento Acuidade com Arma se aplica à Kusari-gama.&#160;&#160;",
-    "livroFonte": "Manual Básico"
+    "descricao": "Uma foice pequena com uma corrente. Na ponta da corrente há uma bola de metal. A kusari-gama é uma arma dupla — é possível atacar tanto com a foice quanto com a bola de metal. Por causa da corrente, também é uma arma de haste, permitindo atacar inimigos a até 3m — mas, ao contrário de outras armas de haste, pode ser usada para atacar alvos adjacentes. Como a kusari-gama pode se enroscar nas mãos ou nas pernas do adversário, você recebe +4 em jogadas de ataque para derrubar ou desarmar. Por fim, o talento Acuidade com Arma se aplica à kusari-gama.",
+    "livroFonte": "Manual do Malandro"
   },
   {
     "id": "lanca",
@@ -1073,40 +998,40 @@
     "dano": "1d6",
     "critico": "x2",
     "alcance": "6m",
-    "peso": "1,5Kg",
+    "peso": "1,5kg",
     "tipoDano": "Perfuração",
     "empunhadura": "Uma mão",
-    "descricao": "Lança: arma de combate simples de Tormenta RPG.",
+    "descricao": "“Lança” é o nome de qualquer arma feita com uma haste de madeira e uma ponta afiada, natural ou metálica. Por sua facilidade de fabricação, é muito comum entre orcs, kobolds e outras raças menos civilizadas. Uma lança pode ser arremessada.",
     "livroFonte": "Manual Básico"
   },
   {
     "id": "lanca_de_falange",
-    "nome": "Lança de falange",
+    "nome": "Lança de Falange",
     "tipo": "Arma",
     "categoria": "Exótica",
     "preco": "15 TO",
     "dano": "1d8",
     "critico": "x3",
     "alcance": "—",
-    "peso": "3Kg",
+    "peso": "3kg",
     "tipoDano": "Perfuração",
     "empunhadura": "Uma mão",
-    "descricao": "Lança de falange: arma de combate exótica de Tormenta RPG.",
-    "livroFonte": "Manual Básico"
+    "descricao": "Uma versão mais comprida da lança comum, mas balanceada para ser usada com uma mão. A lança de falange pode ser arremessada, e é uma arma de haste. A lança de falange é muito grande para ser usada com uma mão sem treinamento especial; por isso é uma arma exótica. Ela pode ser usada como uma arma marcial de duas mãos.",
+    "livroFonte": "Guerras Táuricas"
   },
   {
     "id": "lanca_montada",
-    "nome": "Lança montada",
+    "nome": "Lança Montada",
     "tipo": "Arma",
     "categoria": "Marcial",
     "preco": "10 TO",
     "dano": "1d8",
     "critico": "x3",
     "alcance": "—",
-    "peso": "5Kg",
+    "peso": "5kg",
     "tipoDano": "Perfuração",
-    "empunhadura": "Uma mão",
-    "descricao": "Lança montada: arma de combate marcial de Tormenta RPG.",
+    "empunhadura": "Duas mãos",
+    "descricao": "Se você estiver montado, pode usar esta arma com apenas uma mão. A lança montada é uma arma de haste, e causa dano dobrado quando usada numa investida montada.",
     "livroFonte": "Manual Básico"
   },
   {
@@ -1115,14 +1040,14 @@
     "tipo": "Arma",
     "categoria": "Tecnológica",
     "preco": "100 TO",
-    "dano": "1d10",
+    "dano": "1d6",
     "critico": "x2",
     "alcance": "6m",
-    "peso": "3Kg",
+    "peso": "3kg",
     "tipoDano": "Perfuração",
     "empunhadura": "Uma mão",
-    "descricao": "Lança-foguete: arma de combate tecnológica de Tormenta RPG.",
-    "livroFonte": "Manual Básico"
+    "descricao": "Esta lança parece normal, mas há um “foguete” (um reservatório de pólvora) no meio de sua haste. Este foguete pode ser ativado por uma corda na haste (uma ação livre), fazendo com que o próximo arremesso da lança tenha o seu alcance dobrado (para um total de 12m) e receba um bônus de +2 nas jogadas de ataque e dano. Depois de arremessada com o foguete aceso, a lança torna-se inútil.",
+    "livroFonte": "Manual do Combate"
   },
   {
     "id": "lanca_mola",
@@ -1133,26 +1058,11 @@
     "dano": "1d6",
     "critico": "x2",
     "alcance": "—",
-    "peso": "2,5Kg",
+    "peso": "2,5kg",
     "tipoDano": "Perfuração",
     "empunhadura": "Uma mão",
-    "descricao": "Lança-mola: arma de combate tecnológica de Tormenta RPG.",
-    "livroFonte": "Manual Básico"
-  },
-  {
-    "id": "laco",
-    "nome": "Laço",
-    "tipo": "Arma",
-    "categoria": "Exótica",
-    "preco": "5 TO",
-    "dano": "—",
-    "critico": "—",
-    "alcance": "3m",
-    "peso": "2,5Kg",
-    "tipoDano": "—",
-    "empunhadura": "Ataque à Distância",
-    "descricao": "Laço: arma de combate exótica de Tormenta RPG.",
-    "livroFonte": "Manual Básico"
+    "descricao": "Esta lança retrátil de metal possui no meio de sua haste uma forte mola, que fica encolhida. O personagem pode realizar um ataque especial apertando um botão para soltar a mola (uma ação livre). Este ataque recebe um bônus de +2 na jogada de ataque e tem seu alcance aumentado para 3m. O personagem pode remontar a mola com uma ação completa.",
+    "livroFonte": "Manual do Combate"
   },
   {
     "id": "machadinha",
@@ -1163,10 +1073,10 @@
     "dano": "1d6",
     "critico": "x3",
     "alcance": "3m",
-    "peso": "2Kg",
+    "peso": "2kg",
     "tipoDano": "Corte",
     "empunhadura": "Leve",
-    "descricao": "Uma ferramenta bem útil para cortar madeira, e também inimigos. Uma machadinha pode ser arremessada.",
+    "descricao": "Ferramenta útil para cortar madeira, e também inimigos. Uma machadinha pode ser arremessada.",
     "livroFonte": "Manual Básico"
   },
   {
@@ -1178,10 +1088,10 @@
     "dano": "1d12",
     "critico": "x3",
     "alcance": "—",
-    "peso": "6Kg",
+    "peso": "6kg",
     "tipoDano": "Corte",
-    "empunhadura": "Uma mão",
-    "descricao": "Este imenso machado de lâmina dupla é uma das mais perigosas armas existentes.",
+    "empunhadura": "Duas mãos",
+    "descricao": "Este imenso machado com lâmina dupla é uma das armas mais perigosas que existem.",
     "livroFonte": "Manual Básico"
   },
   {
@@ -1201,17 +1111,17 @@
   },
   {
     "id": "machado_anao",
-    "nome": "Machado anão",
+    "nome": "Machado Anão",
     "tipo": "Arma",
     "categoria": "Exótica",
     "preco": "30 TO",
     "dano": "1d10",
     "critico": "x3",
     "alcance": "—",
-    "peso": "4Kg",
+    "peso": "4kg",
     "tipoDano": "Corte",
     "empunhadura": "Uma mão",
-    "descricao": "Machado anão: arma de combate exótica de Tormenta RPG.",
+    "descricao": "Este poderoso machado é a arma preferida por onze entre dez guerreiros anões. Um machado anão é muito grande para ser usado com uma só mão sem treinamento especial; por isso é uma arma exótica. Ele pode ser usado como uma arma marcial de duas mãos.",
     "livroFonte": "Manual Básico"
   },
   {
@@ -1223,10 +1133,10 @@
     "dano": "1d8",
     "critico": "x3",
     "alcance": "—",
-    "peso": "3Kg",
+    "peso": "3kg",
     "tipoDano": "Corte",
     "empunhadura": "Uma mão",
-    "descricao": "Diferente de uma machadinha, este não é um simples instrumento para cortes de árvores, mas sim uma poderosa arma capaz de causar ferimentos terríveis.",
+    "descricao": "Diferente de uma machadinha, este não é um instrumento para corte de árvores, mas sim uma arma capaz de causar ferimentos terríveis.",
     "livroFonte": "Manual Básico"
   },
   {
@@ -1246,18 +1156,18 @@
   },
   {
     "id": "machado_ogro",
-    "nome": "Machado ogro",
+    "nome": "Machado Ogro",
     "tipo": "Arma",
     "categoria": "Exótica",
     "preco": "30 TO",
     "dano": "2d8",
     "critico": "x3",
     "alcance": "—",
-    "peso": "12Kg",
+    "peso": "12kg",
     "tipoDano": "Corte",
     "empunhadura": "Uma mão",
-    "descricao": "Esta arma exageradamente grande consiste de um cabo longo com uma lâmina larga, grossa e pesada na ponta. É utilizada apenas pelos guerreiros mais brutais, como bárbaros das montanhas, por isso seu nome. O machado ogro é uma arma de haste. Por seu tamanho extremo, além do talento Usar Arma Exótica, exige Força 19 ou mais para ser manuseado e impõem uma penalidade de -1 na CA de seu usuário.",
-    "livroFonte": "Manual Básico"
+    "descricao": "Esta arma exageradamente grande consiste de um cabo longo com uma lâmina larga, grossa e pesada na ponta. É utilizada apenas pelos guerreiros mais brutais, como bárbaros das Montanhas Sanguinárias, por isso seu nome. O machado ogro é uma arma de haste. Por seu tamanho extremo, além do talento Usar Arma Exótica, exige Força 19 ou mais para ser manuseado e impõe uma penalidade de –1 na CA de seu usuário.",
+    "livroFonte": "Guerras Táuricas"
   },
   {
     "id": "mangual",
@@ -1268,10 +1178,10 @@
     "dano": "1d8",
     "critico": "x2",
     "alcance": "—",
-    "peso": "2,5Kg",
+    "peso": "2,5kg",
     "tipoDano": "Esmagamento",
     "empunhadura": "Uma mão",
-    "descricao": "Arma composta por uma haste metálica ligada a uma corrente que por sua vez é ligada a uma esfera de aço. O mangual pode se enroscar na arma do adversário; você recebe +4 em jogadas de ataque para desarmar.",
+    "descricao": "Arma composta por uma haste metálica ligada a uma corrente, que por sua vez é ligada a uma esfera de aço. O mangual pode se enroscar na arma do adversário; você recebe +4 em jogadas de ataque para desarmar.",
     "livroFonte": "Manual Básico"
   },
   {
@@ -1298,10 +1208,10 @@
     "dano": "1d4",
     "critico": "x2",
     "alcance": "—",
-    "peso": "1Kg",
+    "peso": "1kg",
     "tipoDano": "Esmagamento",
     "empunhadura": "Leve",
-    "descricao": "Uma luva metálica que protege a mão e também permite socos mais fortes. Uma armadura completa inclui um par de manoplas. Você não pode ser desarmado quando usa esta arma.",
+    "descricao": "Luva metálica que protege a mão e também permite socos mais fortes. Uma armadura completa inclui um par de manoplas. Você não pode ser desarmado quando usa esta arma.",
     "livroFonte": "Manual Básico"
   },
   {
@@ -1313,11 +1223,11 @@
     "dano": "1d8",
     "critico": "19-20",
     "alcance": "—",
-    "peso": "2,5Kg",
+    "peso": "2,5kg",
     "tipoDano": "Corte",
     "empunhadura": "Uma mão",
-    "descricao": "Uma braçadeira de metal na qual é fixada uma lâmina, que corre paralelamente ao antebraço do usuário. Como a manopla-espada protege seu braço, você recebe um bônus de +1 na CA. Se usar uma manopla-espada em cada um de seus braços, e tiver o talento Combater com Duas Armas, o bônus aumenta para +2. Esta arma não pode ser desarmada.",
-    "livroFonte": "Manual Básico"
+    "descricao": "Uma braçadeira de metal na qual é fixada uma lâmina, que corre paralelamente ao antebraço do usuário. Como a manopla-espada protege seu braço, você recebe um bônus de +1 na CA. Se você usar uma manopla-espada em cada um de seus braços, e tiver o talento Combater com Duas Armas, o bônus aumenta para +2. Esta arma não pode ser desarmada.",
+    "livroFonte": "Guerras Táuricas"
   },
   {
     "id": "marreta",
@@ -1336,17 +1246,17 @@
   },
   {
     "id": "marreta_estilhacadora",
-    "nome": "Marreta estilhaçadora",
+    "nome": "Marreta Estilhaçadora",
     "tipo": "Arma",
     "categoria": "Exótica",
     "preco": "50 TO",
-    "dano": "1d10",
-    "critico": "20/especial",
+    "dano": "1d12",
+    "critico": "19-20/especial",
     "alcance": "—",
-    "peso": "7Kg",
+    "peso": "7kg",
     "tipoDano": "Esmagamento",
-    "empunhadura": "Uma mão",
-    "descricao": "Marreta estilhaçadora: arma de combate exótica de Tormenta RPG.",
+    "empunhadura": "Duas mãos",
+    "descricao": "Este grande e desajeitado martelo de guerra é pouco eficaz em combate normal. Com cabo longo e uma imensa cabeça de metal, a marreta estilhaçadora conta com uma superfície de impacto larga, incapaz de causar muito dano real. Sua verdadeira função é despedaçar armaduras e carapaças de monstros — especialmente demônios da Tormenta.\nCom um acerto crítico, em vez de causar dano multiplicado, a marreta reduz em 2 a classe de armadura da criatura atingida. Essa penalidade pode ser removida com uma magia cura completa ou regeneração (no caso de dano a armaduras naturais) ou com um teste bem-sucedido de Ofícios (CD 15 + dano a ser restaurado), no caso de dano a armaduras.",
     "livroFonte": "Manual Básico"
   },
   {
@@ -1358,11 +1268,11 @@
     "dano": "1d10",
     "critico": "20/especial",
     "alcance": "—",
-    "peso": "9Kg",
+    "peso": "9kg",
     "tipoDano": "Esmagamento",
-    "empunhadura": "Uma mão",
-    "descricao": "Marreta-pistão: arma de combate tecnológica de Tormenta RPG.",
-    "livroFonte": "Manual Básico"
+    "empunhadura": "Duas mãos",
+    "descricao": "Semelhante ao martelo-pistão, mas maior, para ser usada com duas mãos. Funciona da mesma maneira — use uma ação completa para carregar uma carga de vapor. Ao liberar a carga, a marreta concede um bônus de +4 na jogada de ataque. Além disso, funciona como uma marreta estilhaçadora — com um acerto crítico, reduz o bônus de CA do alvo em 2 pontos.",
+    "livroFonte": "Manual do Combate"
   },
   {
     "id": "martelo",
@@ -1373,10 +1283,10 @@
     "dano": "1d6",
     "critico": "x2",
     "alcance": "6m",
-    "peso": "1Kg",
+    "peso": "1kg",
     "tipoDano": "Esmagamento",
     "empunhadura": "Leve",
-    "descricao": "Em sua essência é uma ferramenta para bater pregos, em caso de problemas uma arma pra bater em inimigos.",
+    "descricao": "Essencialmente uma ferramenta para bater pregos, mas em caso de problemas também serve para bater em inimigos.",
     "livroFonte": "Manual Básico"
   },
   {
@@ -1388,10 +1298,10 @@
     "dano": "1d8",
     "critico": "x3",
     "alcance": "—",
-    "peso": "2,5Kg",
+    "peso": "2,5kg",
     "tipoDano": "Esmagamento",
     "empunhadura": "Uma mão",
-    "descricao": "Mais uma ferramenta modificada para combate. É muito eficiente contra alguns tipos de mortos-vivos, por exemplo esqueletos. Também é a arma preferida de quase todos os anões que recusam os machados.",
+    "descricao": "Outra ferramenta modificada para combate, o martelo de combate é muito eficiente contra alguns tipos de mortos-vivos, como esqueletos. É também a arma favorita de quase todos os anões que não usam machados.",
     "livroFonte": "Manual Básico"
   },
   {
@@ -1414,15 +1324,15 @@
     "nome": "Martelo-pistão",
     "tipo": "Arma",
     "categoria": "Tecnológica",
-    "preco": "500 TO",
+    "preco": "250 TO",
     "dano": "1d8",
-    "critico": "20/especial",
+    "critico": "x3",
     "alcance": "—",
-    "peso": "3,5Kg",
+    "peso": "3,5kg",
     "tipoDano": "Esmagamento",
     "empunhadura": "Uma mão",
-    "descricao": "Martelo-pistão: arma de combate tecnológica de Tormenta RPG.",
-    "livroFonte": "Manual Básico"
+    "descricao": "Este martelo tem um mecanismo avançado em seu interior. Com uma ação completa, você puxa o pistão e “carrega” uma carga de vapor na arma. Em qualquer momento até 1 hora depois de carregar a arma, você pode liberar a energia do pistão para a ponta do martelo com uma alavanca na haste. Quando fizer isso, o martelo move sua cabeça muito rapidamente e dá um impulso extra no ataque, concedendo um bônus de +4 na jogada de ataque.",
+    "livroFonte": "Manual do Combate"
   },
   {
     "id": "maca",
@@ -1433,10 +1343,10 @@
     "dano": "1d8",
     "critico": "x2",
     "alcance": "—",
-    "peso": "6Kg",
+    "peso": "6kg",
     "tipoDano": "Esmagamento",
     "empunhadura": "Uma mão",
-    "descricao": "Maça: arma de combate simples de Tormenta RPG.",
+    "descricao": "Bastão metálico com um peso cheio de protuberâncias na extremidade, a maça é muito usada por clérigos que fazem votos de não derramar sangue. De fato, um golpe de maça nem sempre derrama sangue, mas esmaga ossos...",
     "livroFonte": "Manual Básico"
   },
   {
@@ -1470,64 +1380,34 @@
     "livroFonte": "Manual Básico"
   },
   {
-    "id": "maca_de_guerra",
-    "nome": "Maça de Guerra",
-    "tipo": "Arma",
-    "categoria": "Exótica",
-    "preco": "25 TO",
-    "dano": "1d12",
-    "critico": "x3",
-    "alcance": "—",
-    "peso": "6Kg",
-    "tipoDano": "Esmagamento",
-    "empunhadura": "Uma mão",
-    "descricao": "Maça de Guerra: arma de combate exótica de Tormenta RPG.",
-    "livroFonte": "Manual Básico"
-  },
-  {
-    "id": "maca_estrela",
-    "nome": "Maça-Estrela",
-    "tipo": "Arma",
-    "categoria": "Marcial",
-    "preco": "15 TO",
-    "dano": "2d4",
-    "critico": "x2",
-    "alcance": "—",
-    "peso": "3Kg",
-    "tipoDano": "Esmagamento/Perfuração",
-    "empunhadura": "Uma mão",
-    "descricao": "Maça-Estrela: arma de combate marcial de Tormenta RPG.",
-    "livroFonte": "Manual Básico"
-  },
-  {
     "id": "maca_granada",
     "nome": "Maça-granada",
     "tipo": "Arma",
     "categoria": "Tecnológica",
     "preco": "100 TO",
     "dano": "1d8",
-    "critico": "x2+4d6",
+    "critico": "20/x2+4d6",
     "alcance": "3m",
-    "peso": "6,5Kg",
+    "peso": "6,5kg",
     "tipoDano": "Esmagamento",
     "empunhadura": "Uma mão",
-    "descricao": "Maça-granada: arma de combate tecnológica de Tormenta RPG.",
-    "livroFonte": "Manual Básico"
+    "descricao": "Esta maça tem uma carga explosiva em sua cabeça. A granada é ativada quando submetida a uma grande pressão. Quando o personagem faz um acerto crítico, além de infligir dano dobrado, causa uma explosão, que faz 4d6 pontos de dano de fogo no alvo (e 2d6 pontos de dano no usuário). Esta explosão não dá direito a teste de resistência. Depois de explodir, a maça fica inutilizada.",
+    "livroFonte": "Manual do Combate"
   },
   {
     "id": "mina_anti_pessoal",
-    "nome": "Mina anti-pessoal",
+    "nome": "Mina Antipessoal",
     "tipo": "Arma",
     "categoria": "Simples",
     "preco": "350 TO",
     "dano": "8d6",
     "critico": "—",
     "alcance": "—",
-    "peso": "4Kg",
-    "tipoDano": "Fogo/Esmagamento",
+    "peso": "4kg",
+    "tipoDano": "Fogo e Esmagamento",
     "empunhadura": "Ataque à Distância",
-    "descricao": "Mina anti-pessoal: arma de combate simples de Tormenta RPG.",
-    "livroFonte": "Manual Básico"
+    "descricao": "Uma mina antipessoal pode ser instalada em um local com um teste de Ofício (armeiro) ou Ladinagem. O gatilho é uma placa oculta no chão e conectada à mina, sensível a peso, ou um fio estendido. A CD para encontrar e desarmar a mina é igual ao resultado do teste feito para armá-la. Quando ativada, uma mina antipessoal provoca 8d6 pontos de dano (4d6 por fogo e 4d6 por esmagamento) em um cone de 9m. Um teste de Reflexos contra CD 20 reduz o dano à metade. Armeiros muito habilidosos gostam de instalar duas minas no mesmo corredor, com o mesmo gatilho, uma em frente à outra. As vítimas têm duas chances de perceber a armadilha — se uma das minas for notada, a outra também será, automaticamente. Contudo, caso o gatilho seja ativado, as explosões simultâneas vindas de lados opostos são devastadoras. O dano das minas é somado (ao todo, 16d6) e as vítimas têm direito a apenas um teste de Reflexos, contra CD 25.",
+    "livroFonte": "Manual do Malandro"
   },
   {
     "id": "montante",
@@ -1546,18 +1426,18 @@
   },
   {
     "id": "montante_cinetico",
-    "nome": "Montante cinético",
+    "nome": "Montante Cinético",
     "tipo": "Arma",
     "categoria": "Tecnológica",
     "preco": "3.000 TO",
     "dano": "2d6",
     "critico": "19-20/x4",
     "alcance": "—",
-    "peso": "10Kg",
-    "tipoDano": "Esmagamento",
-    "empunhadura": "Uma mão",
-    "descricao": "Montante cinético: arma de combate tecnológica de Tormenta RPG.",
-    "livroFonte": "Manual Básico"
+    "peso": "10kg",
+    "tipoDano": "Corte",
+    "empunhadura": "Duas mãos",
+    "descricao": "Esta imensa espada de duas mãos tem minúsculas esferas de adamante untadas com um óleo especial no interior de sua lâmina. O movimento destas esferas faz com que a espada tenha seu peso e impacto aumentados várias vezes, sendo extremamente letal. Porém, ela torna-se imprevisível. Ao rolar um resultado “1” numa jogada de ataque, o personagem sofre o dano da própria arma, com todos os bônus normais.",
+    "livroFonte": "Manual do Combate"
   },
   {
     "id": "mosquete",
@@ -1568,41 +1448,41 @@
     "dano": "2d8",
     "critico": "19-20/x3",
     "alcance": "45m",
-    "peso": "5Kg",
+    "peso": "5kg",
     "tipoDano": "Perfuração",
     "empunhadura": "Ataque à Distância",
-    "descricao": "Uma arma de uso complicado, que é rejeitada pela maioria dos guerreiros, porém devastadora ao atingir seu alvo. Recarregar um mosquete é uma ação padrão. Exige as duas mãos.",
+    "descricao": "É uma arma de uso complicado, rejeitada pela maioria dos guerreiros, mas devastadora quando atinge o alvo. Recarregar um mosquete é uma ação padrão. Exige as duas mãos.",
     "livroFonte": "Manual Básico"
   },
   {
     "id": "mosquete_de_rolete",
     "nome": "Mosquete de Rolete",
     "tipo": "Arma",
-    "categoria": "Tecnológica",
+    "categoria": "Exótica",
     "preco": "5.000 TO",
     "dano": "2d10",
     "critico": "x2",
     "alcance": "30m",
-    "peso": "50Kg",
+    "peso": "50kg",
     "tipoDano": "Perfuração",
     "empunhadura": "Ataque à Distância",
-    "descricao": "Mosquete de Rolete: arma de combate tecnológica de Tormenta RPG.",
-    "livroFonte": "Manual Básico"
+    "descricao": "Uma maravilha tecnológica, esta arma consiste de vários mosquetes em um cilindro que vai girando à medida que cada mosquete dispara, alinhando o próximo mosquete. A arma permite que o personagem atire sem recarregar por até 12 vezes. Depois dos doze tiros, a arma demora 13 rodadas completas para ser recarregada (uma por mosquete, mais uma para o cilindro). A arma precisa de um tripé para ser disparada. Uma criatura com Força 15 ou mais pode disparar esta arma com as duas mãos utilizando uma alça, mas sofre –4 nas jogadas de ataque por não ter um tripé. Além do talento Arma Exótica, exige treinamento em Conhecimento (engenharia). Personagens sem esta perícia que tentem usar a arma sofrem –4 de penalidade, como se não soubessem utilizá-la. Está disponível apenas com autorização do mestre.",
+    "livroFonte": "Manual do Malandro"
   },
   {
     "id": "mosquetao",
     "nome": "Mosquetão",
     "tipo": "Arma",
-    "categoria": "Tecnológica",
+    "categoria": "Exótica",
     "preco": "1.000 TO",
     "dano": "2d10",
     "critico": "19-20/x3",
     "alcance": "30m",
-    "peso": "5,5Kg",
+    "peso": "5,5kg",
     "tipoDano": "Perfuração",
     "empunhadura": "Ataque à Distância",
-    "descricao": "Mosquetão: arma de combate tecnológica de Tormenta RPG.",
-    "livroFonte": "Manual Básico"
+    "descricao": "Este mosquete tem tambor e cano mais grossos, concentrando a força do tiro em um alvo mais próximo. Consequentemente, tem alcance menor, mas causa mais dano. Além do talento Arma Exótica, exige treinamento em Conhecimento (engenharia). Personagens sem esta perícia que tentem usar a arma sofrem –4 de penalidade, como se não soubessem utilizá-la. O mosquetão está disponível apenas com autorização do mestre.",
+    "livroFonte": "Manual do Malandro"
   },
   {
     "id": "nebulbo",
@@ -1631,8 +1511,8 @@
     "peso": "0,5Kg",
     "tipoDano": "Corte",
     "empunhadura": "Leve",
-    "descricao": "Neko-te: arma de combate exótica de Tormenta RPG.",
-    "livroFonte": "Manual Básico"
+    "descricao": "Uma soqueira que fica na palma da mão e possui “garras” na parte de dentro da mão. Literalmente quer dizer “mão-de-gato”. Além de ser útil em combate, concede +2 em testes de Atletismo para escalar.",
+    "livroFonte": "Manual do Malandro"
   },
   {
     "id": "nunchaku",
@@ -1643,10 +1523,10 @@
     "dano": "1d6",
     "critico": "x3",
     "alcance": "—",
-    "peso": "1Kg",
+    "peso": "1kg",
     "tipoDano": "Esmagamento",
-    "empunhadura": "Uma mão",
-    "descricao": "Composto por dois bastões curtos de madeira ligados por uma corrente ou tira de couro. O nunchaku era utilizado por camponeses para separar o joio do trigo, sendo mais tarde adotado como arma. O nunchaku também é uma arma de monge (pode ser utilizado com algumas habilidades, como rajada de golpes).",
+    "empunhadura": "Leve",
+    "descricao": "Formado por dois bastões curtos de madeira ligados por uma corrente ou tira de couro, o nunchaku era usado por camponeses para separar o joio do trigo, sendo mais tarde adotado como arma. O nunchaku é também uma arma de monge (significa que pode ser usado com determinadas habilidades, como a rajada de golpes).",
     "livroFonte": "Manual Básico"
   },
   {
@@ -1658,10 +1538,10 @@
     "dano": "1d6",
     "critico": "x4",
     "alcance": "—",
-    "peso": "3Kg",
+    "peso": "3kg",
     "tipoDano": "Perfuração",
     "empunhadura": "Uma mão",
-    "descricao": "É uma ferramenta análoga ao martelo que consiste em uma cabeça de metal pontiaguda fixada na ponta de um cabo comprido feito usualmente de madeira. Seu principal uso é quebrar pedras e rochas, sendo muito utilizada em minas e obras para escavação de túneis, onde o trabalho para quebrar as pedras é manual. Alpinistas também fazem uso de picaretas especiais, principalmente quando realizam escalada no gelo. A função da picareta neste caso é prover um ponto de fixação no gelo ou simplesmente para quebrá-lo para abrir caminho.",
+    "descricao": "Usada por mineradores, esta ferramenta quebra pedras com facilidade. Imagine o que pode fazer com carne e osso?",
     "livroFonte": "Manual Básico"
   },
   {
@@ -1673,11 +1553,11 @@
     "dano": "1d6",
     "critico": "x3",
     "alcance": "6m",
-    "peso": "1,5Kg",
+    "peso": "1,5kg",
     "tipoDano": "Perfuração",
     "empunhadura": "Ataque à Distância",
-    "descricao": "Uma azagaia com uma ponta metálica comprida e fina, usada para prender os escudos dos inimigos. O pilum fornece um bônus de +1 nas jogadas de ataque contra oponentes usando um escudo. Um pilum pode ser usado como uma arma de ataque corpo-a-corpo, mas você sofre uma penalidade de -4 na jogada de ataque.",
-    "livroFonte": "Manual Básico"
+    "descricao": "Uma azagaia com uma ponta metálica comprida e fina, usada para prender os escudos dos inimigos. O pilum fornece um bônus de +1 nas jogadas de ataque contra oponentes usando um escudo. Um pilum pode ser usado como uma arma de corpo-a-corpo, mas você sofre uma penalidade de –4 na jogada de ataque.",
+    "livroFonte": "Guerras Táuricas"
   },
   {
     "id": "pique",
@@ -1688,10 +1568,10 @@
     "dano": "1d8",
     "critico": "x2",
     "alcance": "—",
-    "peso": "5Kg",
+    "peso": "5kg",
     "tipoDano": "Perfuração",
-    "empunhadura": "Uma mão",
-    "descricao": "É basicamente uma lança muito longa. Esta arma de haste é preferida por guardas medrosos que não querem ficar perto de seus inimigos.",
+    "empunhadura": "Duas mãos",
+    "descricao": "Essencialmente uma lança muito longa, é a arma perfeita para guardas medrosos, que não querem ficar perto de seus inimigos. O pique é uma arma de haste.",
     "livroFonte": "Manual Básico"
   },
   {
@@ -1703,10 +1583,10 @@
     "dano": "2d6",
     "critico": "19-20/x3",
     "alcance": "15m",
-    "peso": "1,5Kg",
+    "peso": "1,5kg",
     "tipoDano": "Perfuração",
     "empunhadura": "Ataque à Distância",
-    "descricao": "Considerada a mais popular arma de fogo, tem capacidade para apenas um tiro. Requer apenas uma mão - mas se empunhada com duas mãos, oferece um bônus de +1 em jogadas de ataque devido a estabilidade extra. Devido ao tempo de recarga (uma ação padrão), alguns pistoleiros trazem consigo várias pistolas em diversos coldres. Até seis pistolas podem ser transportadas dessa forma.",
+    "descricao": "A mais popular arma de fogo, tem capacidade para apenas um tiro. Requer apenas uma mão — mas, quando empunhada com as duas mãos, a estabilidade extra oferece um bônus de +1 em jogadas de ataque.\nDevido ao tempo de recarga (uma ação padrão), alguns pistoleiros trazem consigo várias pistolas carregadas em vários coldres. Até seis pistolas podem ser transportadas desta forma. Assim o pistoleiro faz um disparo, descarta a arma (uma ação livre) e saca outra (uma ação de movimento), sendo capaz de disparar um tiro por rodada até que suas armas se esgotem.",
     "livroFonte": "Manual Básico"
   },
   {
@@ -1726,18 +1606,18 @@
   },
   {
     "id": "pistola_de_tambor",
-    "nome": "Pistola de tambor",
+    "nome": "Pistola de Tambor",
     "tipo": "Arma",
-    "categoria": "Tecnológica",
+    "categoria": "Exótica",
     "preco": "1.000 TO",
     "dano": "2d6",
     "critico": "19-20/x3",
     "alcance": "15m",
-    "peso": "2Kg",
+    "peso": "2kg",
     "tipoDano": "Perfuração",
     "empunhadura": "Ataque à Distância",
-    "descricao": "Esta maravilha tecnológica conta com um tambor capaz de girar, alinhando cargas de pólvora e balas com o cano repetidas vezes. Depois de dar um tiro, o usuário pode usar uma ação de movimento para girar o tambor e realizar outro tiro com a mesma pistola, até um máximo de quatro tiros no total por pistola. Esta arma é quase desconhecida, provavelmente a mais rara das armas tecnológicas. Está disponível apenas com autorização do mestre.",
-    "livroFonte": "Manual Básico"
+    "descricao": "Esta maravilha tecnológica conta com um tambor capaz de girar, alinhando cargas de pólvora e balas com o cano repetidas vezes. Depois de dar um tiro, o usuário pode usar uma ação de movimento para girar o tambor e realizar outro tiro com a mesma pistola, até um máximo de quatro tiros por pistola. Esta arma é quase desconhecida, uma das mais raras armas tecnológicas. Além do talento Arma Exótica, exige treinamento em Conhecimento (engenharia). Personagens sem esta perícia que tentem usar a arma sofrem –4 de penalidade, como se não soubessem utilizá-la. A pistola de tambor está disponível apenas com autorização do mestre.",
+    "livroFonte": "Manual do Malandro"
   },
   {
     "id": "presa_da_serpente",
@@ -1766,8 +1646,8 @@
     "peso": "250g",
     "tipoDano": "—",
     "empunhadura": "Ataque à Distância",
-    "descricao": "Pó de Azgher: arma de combate simples de Tormenta RPG.",
-    "livroFonte": "Manual Básico"
+    "descricao": "Este frasco de cerâmica contém um pó que explode em contato com o ar. Quando o frasco é arremessado e quebra, qualquer criatura num raio de 6m deve fazer um teste de Fortitude (CD 20). Uma criatura que falhe fica atordoada por uma rodada, devido ao brilho e barulho da explosão.",
+    "livroFonte": "Manual do Malandro"
   },
   {
     "id": "rede",
@@ -1778,25 +1658,25 @@
     "dano": "—",
     "critico": "—",
     "alcance": "3m",
-    "peso": "3Kg",
+    "peso": "3kg",
     "tipoDano": "—",
     "empunhadura": "Ataque à Distância",
-    "descricao": "A rede de combate tem pequenos dentes em sua trama e uma corda para controlar os inimigos presos. Você atira a rede com um ataque de toque a distância resistido por Reflexos do alvo. Se acertar, a criatura fica enredada (-2 nas jogadas de ataque, CA, testes de Destreza e perícias baseadas em Destreza, além de seu deslocamento ser reduzido à metade). Além disso, se você for bem sucedido em um teste de Força, a vítima só pode se mover até o limite da corda (9m). Para se soltar é necessário uma ação completa e um teste de Acrobacia (CD 20). A rede possui 5 PV, e se rasgar qualquer criatura presa se solta automaticamente. Ela só pode ser usada contra criaturas de até uma categoria de tamanho maior que você.",
+    "descricao": "Uma rede de combate tem pequenos dentes em sua trama, e uma corda para controlar os inimigos presos. Você atira a rede, fazendo um ataque de toque à distância. Se acertar, a criatura fica enredada (–2 nas jogadas de ataque, CA, testes de Destreza, perícias baseadas em Destreza e Reflexos, e deslocamento reduzido à metade). Além disso, se você for bem-sucedido em um teste oposto de Força, a vítima só pode se mover até o limite da corda (9m).\nA vítima pode se soltar com uma ação completa e um teste de Acrobacia (CD 20). A rede tem 5 pontos de vida, e se rasgar qualquer criatura enredada se solta automaticamente. A rede só pode ser usada contra criaturas até uma categoria de tamanho maiores que você.",
     "livroFonte": "Manual Básico"
   },
   {
     "id": "sabre_serrilhado",
-    "nome": "Sabre serrilhado",
+    "nome": "Sabre Serrilhado",
     "tipo": "Arma",
     "categoria": "Exótica",
     "preco": "500 TO",
     "dano": "1d8",
     "critico": "19-20/especial",
     "alcance": "—",
-    "peso": "2Kg",
+    "peso": "2kg",
     "tipoDano": "Corte",
     "empunhadura": "Uma mão",
-    "descricao": "Esta arma cruel possui uma lâmina parecida com um serrote. Ela causa grande estrago quando atinge a carne, rasgando e destroçando tudo. Devido a seus \"dentes\", é comum que fique profundamente entrelaçada nas costelas (ou órgãos equivalentes). Após um acerto crítico, em vez de causar dano multiplicado, o sabre fica preso - e requer uma ação de movimento para ser arrancado. Esse ato causa à vítima 1d6 pontos de dano adicional. Caso não seja removida, a arma cauda 1d4 pontos de dano para cada ação completa ou padrão realizados pela vítima.",
+    "descricao": "Esta é uma arma cruel, de lâmina parecida com um serrote. Causa grande estrago quando atinge a carne, rasgando e destroçando. Devido a seus “dentes”, é comum que fique profundamente entrelaçada nas costelas (ou órgãos equivalentes).\nApós um acerto crítico, em vez de causar dano multiplicado, o sabre fica preso — e requer uma ação de movimento para ser arrancado. Esse ato causa à vítima 1d6 pontos de dano adicional. Caso não seja removida, a arma causa 1d6 pontos de dano para cada ação padrão ou ação completa realizada pela vítima.",
     "livroFonte": "Manual Básico"
   },
   {
@@ -1804,14 +1684,14 @@
     "nome": "Sai",
     "tipo": "Arma",
     "categoria": "Exótica",
-    "preco": "10 TO",
+    "preco": "5 TO",
     "dano": "1d6",
-    "critico": "19-20",
+    "critico": "x2",
     "alcance": "3m",
-    "peso": "0,5Kg",
-    "tipoDano": "Perfuração/Esmagam.",
+    "peso": "0,5kg",
+    "tipoDano": "Esmagamento",
     "empunhadura": "Leve",
-    "descricao": "Parecido com um grande garfo de metal, a adaga Sai é uma arma para prender as armas do oponente. Você recebe +4 em jogadas de ataque para desarmar. A Sai é uma arma de monge (pode ser utilizada com determinadas habilidades)",
+    "descricao": "Parecida com um grande garfo de metal, a adaga sai é própria para prender as armas do oponente. Você recebe +4 em jogadas de ataque para desarmar. A sai é uma arma de monge (significa que pode ser usada com determinadas habilidades, como rajada de golpes).",
     "livroFonte": "Manual Básico"
   },
   {
@@ -1826,7 +1706,7 @@
     "peso": "250g",
     "tipoDano": "Perfuração",
     "empunhadura": "Ataque à Distância",
-    "descricao": "São pequenos projéteis metálicos em forma de estrelas ou dardos. Você pode gastar uma ação padrão para arremessar duas shurilkens. Esta é uma arma de monge. (pode ser utilizada com determinadas habilidades)",
+    "descricao": "Pequenos projéteis metálicos em forma de estrelas ou dardos. Você pode gastar uma ação padrão para arremessar duas shuriken. Esta é uma arma de monge (significa que pode ser usada com determinadas habilidades, como rajada de golpes).",
     "livroFonte": "Manual Básico"
   },
   {
@@ -1834,13 +1714,13 @@
     "nome": "Tacape",
     "tipo": "Arma",
     "categoria": "Simples",
-    "preco": "---",
+    "preco": "—",
     "dano": "1d10",
     "critico": "x2",
     "alcance": "—",
-    "peso": "4Kg",
+    "peso": "4kg",
     "tipoDano": "Esmagamento",
-    "empunhadura": "Uma mão",
+    "empunhadura": "Duas mãos",
     "descricao": "Versão mais perigosa da clava, maior e/ou com pregos. Não é uma arma muito elegante, mas faz o serviço.",
     "livroFonte": "Manual Básico"
   },
@@ -1871,8 +1751,8 @@
     "peso": "1Kg",
     "tipoDano": "Esmagamento",
     "empunhadura": "Uma mão",
-    "descricao": "Bastão de madeira com uma guarda de um lado que serve para segurar e executar manobras. A Tonfa é usada pelos ninjas também como arma de defesa — você recebe um bônus de +1 na CA se usar o talento Bloqueio Ambidestro ou Especialização em Combate (não cumulativo).&#160;&#160;",
-    "livroFonte": "Manual Básico"
+    "descricao": "Bastão de madeira com uma guarda de um lado que serve para segurar e executar manobras. A tonfa é usada pelos ninjas também como arma de defesa — você recebe um bônus de +1 na CA se usar o talento Bloqueio Ambidestro ou Especialização em Combate (não cumulativo).",
+    "livroFonte": "Manual do Malandro"
   },
   {
     "id": "trabuco_de_flecha",
@@ -1898,25 +1778,10 @@
     "dano": "1d8",
     "critico": "x2",
     "alcance": "—",
-    "peso": "2Kg",
+    "peso": "2kg",
     "tipoDano": "Perfuração",
     "empunhadura": "Uma mão",
     "descricao": "Uma lança com três pontas favorita dos gladiadores, própria para prender as pernas do oponente. Você recebe +4 em jogadas de ataque para derrubar.",
-    "livroFonte": "Manual Básico"
-  },
-  {
-    "id": "tunica_calamarina",
-    "nome": "Túnica Calamarina",
-    "tipo": "Arma",
-    "categoria": "Exótica",
-    "preco": "20 TO",
-    "dano": "1d6/1d6",
-    "critico": "x3",
-    "alcance": "—",
-    "peso": "3Kg",
-    "tipoDano": "Corte/Perfuração",
-    "empunhadura": "Leve",
-    "descricao": "Túnica Calamarina: arma de combate exótica de Tormenta RPG.",
     "livroFonte": "Manual Básico"
   },
   {
@@ -1928,25 +1793,25 @@
     "dano": "2d10",
     "critico": "x4*",
     "alcance": "—",
-    "peso": "4Kg",
-    "tipoDano": "Perfuração",
+    "peso": "2kg",
+    "tipoDano": "Eletricidade",
     "empunhadura": "Uma mão",
-    "descricao": "Vara-relâmpago: arma de combate tecnológica de Tormenta RPG.",
-    "livroFonte": "Manual Básico"
+    "descricao": "Trata-se de uma vara de madeira de 1,5m que possui em seu interior um fio de cobre ligado a uma bateria arcana. Na ponta da vara há uma esfera de cobre. Quando o usuário aproxima a ponta da vara do alvo, a bateria descarrega uma carga elétrica contra ele. Para acertar, o usuário deve fazer um ataque de toque. A bateria tem capacidade para 10 descargas e deve ser usada como uma mochila. Um conjurador que conheça uma magia com o descritor eletricidade pode recarregar a bateria à taxa de 1 PM por carga. Quando o usuário faz um acerto crítico com a vara, causa dano quadriplicado! Contudo, toda a bateria é descarregada, ficando totalmente gasta.",
+    "livroFonte": "Manual do Combate"
   },
   {
     "id": "wakizashi",
     "nome": "Wakizashi",
     "tipo": "Arma",
     "categoria": "Exótica",
-    "preco": "310 TO",
+    "preco": "350 TO",
     "dano": "1d8",
     "critico": "19-20",
     "alcance": "—",
-    "peso": "1Kg",
+    "peso": "1kg",
     "tipoDano": "Corte",
     "empunhadura": "Leve",
-    "descricao": "Versão mais curta da Katana. Junto com ela formam o daisho - armas tradicionais do samurai. Alguns samurais carregam a wakisashi com peça simbólica, enquanto outros a usam como arma secundária. A katana e a wakisashi são armas obra-prima (+1 nas jogadas de ataque)",
+    "descricao": "Versão mais curta da katana. A katana e wakizashi, juntas, formam um conjunto chamado daisho — são as armas tradicionais do samurai. Alguns samurais carregam a wakizashi apenas como uma peça simbólica, enquanto outros a usam como arma secundária. Como a katana, a wakizashi é também uma arma obra-prima (+1 nas jogadas de ataque, custo já está incluso no preço).",
     "livroFonte": "Manual Básico"
   },
   {
@@ -1958,10 +1823,10 @@
     "dano": "2d4",
     "critico": "—",
     "alcance": "3m",
-    "peso": "0,5Kg",
+    "peso": "0,5kg",
     "tipoDano": "Ácido",
     "empunhadura": "Ataque à Distância",
-    "descricao": "Ácido: arma de combate simples de Tormenta RPG.",
+    "descricao": "Um frasco de vidro contendo um ácido alquímico altamente corrosivo. Você atira o frasco, fazendo um ataque de toque à distância. Se você acertar, o alvo sofre 2d4 pontos de dano de ácido. Se errar, ele sofre metade desse dano.",
     "livroFonte": "Manual Básico"
   },
   {
@@ -1973,10 +1838,10 @@
     "dano": "2d6",
     "critico": "—",
     "alcance": "3m",
-    "peso": "0,5Kg",
+    "peso": "0,5kg",
     "tipoDano": "Especial",
     "empunhadura": "Ataque à Distância",
-    "descricao": "Água Benta: arma de combate simples de Tormenta RPG.",
+    "descricao": "Criada por clérigos e vendida em pequenos frascos, a água benta é uma poderosa arma contra mortos-vivos e espíritos Malignos (mas é inofensiva contra outras criaturas). Você atira o frasco, fazendo um ataque de toque à distância. Se acertar, o alvo sofre 2d6 pontos de dano. Se errar, ele sofre metade desse dano.",
     "livroFonte": "Manual Básico"
   },
   {
@@ -1989,7 +1854,7 @@
     "destrezaMaxima": "+8",
     "penalidadeArmadura": 0,
     "peso": "5kg",
-    "descricao": "Composta por várias camadas de tecido e estofamento acolchoado, leve e silenciosa.",
+    "descricao": "Composta por várias camadas de tecido sobrepostas. É a armadura mais leve, mas também a que oferece menos proteção.",
     "livroFonte": "Manual Básico"
   },
   {
@@ -2002,12 +1867,12 @@
     "destrezaMaxima": "+1",
     "penalidadeArmadura": -5,
     "peso": "25kg",
-    "descricao": "O auge da proteção mecânica em Arton: placas de aço articuladas que cobrem o cavaleiro da cabeça aos pés.",
+    "descricao": "A mais forte e pesada, formada por placas de metal forjadas e encaixadas de modo a cobrir o corpo inteiro. Inclui manoplas e grevas (luvas e botas metálicas, respectivamente), um elmo com viseira e um colete acolchoado para ser usado sob as placas. Correias e fivelas distribuem o peso da armadura pelo corpo inteiro.\nEsta armadura precisa ser feita sob medida para cada usuário; um ferreiro cobra 500 TO para adaptar uma armadura completa a um novo usuário.",
     "livroFonte": "Manual Básico"
   },
   {
     "id": "armadura_de_couro",
-    "nome": "Armadura de Couro",
+    "nome": "Corselete de Couro",
     "tipo": "Armadura",
     "categoria": "Leve",
     "preco": "10 TO",
@@ -2015,7 +1880,7 @@
     "destrezaMaxima": "+6",
     "penalidadeArmadura": 0,
     "peso": "7kg",
-    "descricao": "O peitoral e as ombreiras desta armadura são feitos de couro curtido e fervido em óleo para endurecer.",
+    "descricao": "O peitoral desta armadura é feito de couro curtido em óleo fervente, para ficar mais rígido, enquanto as demais partes são feitas de couro flexível.",
     "livroFonte": "Manual Básico"
   },
   {
@@ -2028,20 +1893,20 @@
     "destrezaMaxima": "+2",
     "penalidadeArmadura": -5,
     "peso": "15kg",
-    "descricao": "Formada por uma couraça de bronze e grevas elaboradas, projetada nas arenas táuricas para proteger e impressionar.",
+    "descricao": "Formada por uma couraça de bronze, um par de caneleiras de couro, uma manga de couro (apenas um dos braços é protegido) e um grande elmo com viseira, esta armadura foi criada para fornecer proteção sem tirar a mobilidade do usuário. Para efeitos de habilidades e redução de deslocamento, a armadura de gladiador é considerada uma armadura leve.",
     "livroFonte": "Guerras Táuricas"
   },
   {
     "id": "brunea",
-    "nome": "Brúnea",
+    "nome": "Brunea",
     "tipo": "Armadura",
     "categoria": "Média",
     "preco": "50 TO",
     "bonusCa": 4,
-    "destrezaMaxima": "+4",
-    "penalidadeArmadura": -2,
+    "destrezaMaxima": "+3",
+    "penalidadeArmadura": -3,
     "peso": "15kg",
-    "descricao": "Consiste em um colete de couro coberto com escamas de metal sobrepostas como as escamas de um peixe.",
+    "descricao": "Colete de couro coberto com plaquetas de metal sobrepostas, como escamas de um peixe.",
     "livroFonte": "Manual Básico"
   },
   {
@@ -2052,9 +1917,9 @@
     "preco": "150 TO",
     "bonusCa": 5,
     "destrezaMaxima": "+2",
-    "penalidadeArmadura": -2,
+    "penalidadeArmadura": -3,
     "peso": "20kg",
-    "descricao": "Feita de milhares de pequenos anéis de ferro entrelaçados para proteger contra cortes de espada.",
+    "descricao": "Longa veste de anéis metálicos interligados, formando uma malha flexível e resistente, que vai até os joelhos.",
     "livroFonte": "Manual Básico"
   },
   {
@@ -2064,10 +1929,10 @@
     "categoria": "Pesada",
     "preco": "200 TO",
     "bonusCa": 6,
-    "destrezaMaxima": "+1",
+    "destrezaMaxima": "+0",
     "penalidadeArmadura": -4,
     "peso": "20kg",
-    "descricao": "Tiras verticais de metal rebitadas sobre couro espesso, com cota de malha flexível nas juntas.",
+    "descricao": "Armadura composta de talas de metal cuidadosamente costuradas sobre um corselete de couro. É a armadura tradicional do samurai, embora também exista em versões nativas do Reinado.",
     "livroFonte": "Manual Básico"
   },
   {
@@ -2080,7 +1945,7 @@
     "destrezaMaxima": "+4",
     "penalidadeArmadura": -4,
     "peso": "12kg",
-    "descricao": "Couraça polida de bronze com ornamentos clássicos do Império de Tauron que confere +2 em Diplomacia.",
+    "descricao": "O bronze não é tão resistente quanto o aço, mas é mais maleável, e pode ser esculpido com desenhos complexos. Isso faz com que seja popular entre nobres e oficiais. A couraça de bronze fornece um bônus de +2 nos testes de Diplomacia.",
     "livroFonte": "Guerras Táuricas"
   },
   {
@@ -2093,25 +1958,25 @@
     "destrezaMaxima": "+5",
     "penalidadeArmadura": -1,
     "peso": "10kg",
-    "descricao": "Versão reforçada com centenas de rebites e tachas metálicas costurados ao couro duro.",
+    "descricao": "Versão mais pesada do corselete de couro, reforçada com rebites de metal.",
     "livroFonte": "Manual Básico"
   },
   {
     "id": "gibao_de_peles",
     "nome": "Gibão de Peles",
     "tipo": "Armadura",
-    "categoria": "Leve",
+    "categoria": "Média",
     "preco": "15 TO",
-    "bonusCa": 4,
+    "bonusCa": 3,
     "destrezaMaxima": "+4",
-    "penalidadeArmadura": -3,
+    "penalidadeArmadura": -2,
     "peso": "12kg",
-    "descricao": "Traje espesso feito de camadas de peles de animais selvagens, favorito de bárbaros e druidas.",
+    "descricao": "Usada principalmente por bárbaros e selvagens, esta armadura é formada por várias camadas de peles e couro de animais.",
     "livroFonte": "Manual Básico"
   },
   {
     "id": "meia_armadura",
-    "nome": "Meia-Armadura",
+    "nome": "Meia Armadura",
     "tipo": "Armadura",
     "categoria": "Pesada",
     "preco": "600 TO",
@@ -2119,20 +1984,7 @@
     "destrezaMaxima": "+1",
     "penalidadeArmadura": -4,
     "peso": "22kg",
-    "descricao": "Placas de aço moldadas protegendo todas as áreas vitais do corpo sobrepostas a cota de malha.",
-    "livroFonte": "Manual Básico"
-  },
-  {
-    "id": "peitoral_de_aco",
-    "nome": "Peitoral de Aço",
-    "tipo": "Armadura",
-    "categoria": "Média",
-    "preco": "200 TO",
-    "bonusCa": 5,
-    "destrezaMaxima": "+3",
-    "penalidadeArmadura": -2,
-    "peso": "15kg",
-    "descricao": "Uma sólida peça de metal que cobre o tórax e abdômen, unida a placas leves para as costas.",
+    "descricao": "Combinação de cota de malha e placas de metal posicionadas sobre as áreas vitais.",
     "livroFonte": "Manual Básico"
   },
   {
@@ -2162,16 +2014,6 @@
     "livroFonte": "Manual do Combate"
   },
   {
-    "id": "aguardente",
-    "nome": "Aguardente",
-    "tipo": "Item Geral",
-    "categoria": "Alimento e Hospedagem",
-    "preco": "—",
-    "peso": "—",
-    "descricao": "Aguardente: equipamento de alimento e hospedagem para aventureiros de Tormenta RPG.",
-    "livroFonte": "Manual Básico"
-  },
-  {
     "id": "algemas",
     "nome": "Algemas",
     "tipo": "Item Geral",
@@ -2192,36 +2034,6 @@
     "livroFonte": "Manual Básico"
   },
   {
-    "id": "armadura_de_criatura_grande",
-    "nome": "Armadura de criatura Grande",
-    "tipo": "Item Geral",
-    "categoria": "Animal e Montaria",
-    "preco": "x4",
-    "peso": "x2",
-    "descricao": "Armadura de criatura Grande: equipamento de animal e montaria para aventureiros de Tormenta RPG.",
-    "livroFonte": "Manual Básico"
-  },
-  {
-    "id": "armadura_de_criatura_media",
-    "nome": "Armadura de criatura Média",
-    "tipo": "Item Geral",
-    "categoria": "Animal e Montaria",
-    "preco": "x2",
-    "peso": "x1",
-    "descricao": "Armadura de criatura Média: equipamento de animal e montaria para aventureiros de Tormenta RPG.",
-    "livroFonte": "Manual Básico"
-  },
-  {
-    "id": "balao_goblin",
-    "nome": "Balão Goblin",
-    "tipo": "Item Geral",
-    "categoria": "Veículo e Condução",
-    "preco": "200 TO",
-    "peso": "—",
-    "descricao": "Balão Goblin: equipamento de veículo e condução para aventureiros de Tormenta RPG.",
-    "livroFonte": "Manual Básico"
-  },
-  {
     "id": "banquete",
     "nome": "Banquete",
     "tipo": "Item Geral",
@@ -2235,26 +2047,16 @@
     "id": "barril_de_polvora",
     "nome": "Barril de Pólvora",
     "tipo": "Arma",
-    "categoria": "Exótica",
-    "preco": "800 TO",
-    "peso": "10Kg",
-    "descricao": "Um barril de pólvora causa 12d6 pontos de dano (6d6 por fogo e 6d6 por esmagamento) em um raio de 6m ao redor do centro da explosão. Um teste de Reflexos (CD 20) reduz o dano à metade. O tamanho do pavio determina o número de rodadas até que exploda (acender o pavio é ação padrão; estimar o tempo exige teste de Inteligência CD 10, falha causa detonação 1d4 rodadas antes ou depois).",
-    "livroFonte": "Guia da Trilogia",
+    "categoria": "Simples",
+    "preco": "500 TO",
+    "peso": "10kg",
+    "descricao": "Esta forma muito simples de explosivo funciona com o princípio básico de acender um pavio e sair correndo para não ser apanhado na explosão. Um barril de pólvora causa 12d6 pontos de dano (metade de fogo e metade de esmagamento) em um raio de 6m. Um teste de Reflexos (CD 20) reduz o dano à metade. O tamanho do pavio determina o número de rodadas até que o barril exploda. Estimar esse tempo exige um teste de Inteligência (CD 10). Em caso de falha, o barril explode 1d4 rodadas mais cedo ou mais tarde que o esperado (decida aleatoriamente). Uma trilha de pólvora no chão também serve como pavio improvisado. Acender um pavio (ou trilha) exige uma ação padrão.",
+    "livroFonte": "Manual do Malandro",
     "dano": "12d6",
     "critico": "—",
-    "alcance": "Área de 6m",
+    "alcance": "—",
     "tipoDano": "Fogo e Esmagamento",
-    "empunhadura": "Duas mãos"
-  },
-  {
-    "id": "bumboo",
-    "nome": "Bumboo",
-    "tipo": "Item Geral",
-    "categoria": "Alimento e Hospedagem",
-    "preco": "1 TP",
-    "peso": "0,5 Kg",
-    "descricao": "Bumboo: equipamento de alimento e hospedagem para aventureiros de Tormenta RPG.",
-    "livroFonte": "Manual Básico"
+    "empunhadura": "Ataque à Distância"
   },
   {
     "id": "balsamo_restaurador",
@@ -2274,16 +2076,6 @@
     "preco": "50 TO",
     "peso": "—",
     "descricao": "Construída a partir de um único tronco de árvore, è a mais simples das embarcações.",
-    "livroFonte": "Manual Básico"
-  },
-  {
-    "id": "carroca",
-    "nome": "Carroça",
-    "tipo": "Item Geral",
-    "categoria": "Veículo e Condução",
-    "preco": "30 TO",
-    "peso": "—",
-    "descricao": "Carroça: equipamento de veículo e condução para aventureiros de Tormenta RPG.",
     "livroFonte": "Manual Básico"
   },
   {
@@ -2307,66 +2099,6 @@
     "livroFonte": "Manual Básico"
   },
   {
-    "id": "cavalo_de_guerra",
-    "nome": "Cavalo de guerra",
-    "tipo": "Item Geral",
-    "categoria": "Animal e Montaria",
-    "preco": "400 TO",
-    "peso": "—",
-    "descricao": "Cavalo de guerra: equipamento de animal e montaria para aventureiros de Tormenta RPG.",
-    "livroFonte": "Manual Básico"
-  },
-  {
-    "id": "cerveja",
-    "nome": "Cerveja",
-    "tipo": "Item Geral",
-    "categoria": "Alimento e Hospedagem",
-    "preco": "1 TP",
-    "peso": "0,5 Kg",
-    "descricao": "Cerveja: equipamento de alimento e hospedagem para aventureiros de Tormenta RPG.",
-    "livroFonte": "Manual Básico"
-  },
-  {
-    "id": "cerveja_de_doherimm",
-    "nome": "Cerveja de Doherimm",
-    "tipo": "Item Geral",
-    "categoria": "Alimento e Hospedagem",
-    "preco": "5 TP",
-    "peso": "0,5 Kg",
-    "descricao": "Cerveja de Doherimm: equipamento de alimento e hospedagem para aventureiros de Tormenta RPG.",
-    "livroFonte": "Manual Básico"
-  },
-  {
-    "id": "conducao_maritima",
-    "nome": "Condução Marítima",
-    "tipo": "Item Geral",
-    "categoria": "Veículo e Condução",
-    "preco": "1 TP por Km",
-    "peso": "—",
-    "descricao": "Condução Marítima: equipamento de veículo e condução para aventureiros de Tormenta RPG.",
-    "livroFonte": "Manual Básico"
-  },
-  {
-    "id": "conducao_terrestre",
-    "nome": "Condução Terrestre",
-    "tipo": "Item Geral",
-    "categoria": "Veículo e Condução",
-    "preco": "3 TO por Km",
-    "peso": "—",
-    "descricao": "Condução Terrestre: equipamento de veículo e condução para aventureiros de Tormenta RPG.",
-    "livroFonte": "Manual Básico"
-  },
-  {
-    "id": "conducao_aerea",
-    "nome": "Condução Áerea",
-    "tipo": "Item Geral",
-    "categoria": "Veículo e Condução",
-    "preco": "1 TO por Km",
-    "peso": "—",
-    "descricao": "Condução Áerea: equipamento de veículo e condução para aventureiros de Tormenta RPG.",
-    "livroFonte": "Manual Básico"
-  },
-  {
     "id": "corda_15m",
     "nome": "Corda (15m)",
     "tipo": "Item Geral",
@@ -2374,16 +2106,6 @@
     "preco": "1 TO",
     "peso": "5Kg",
     "descricao": "15 metros de corda de cânhamo, o mesmo tipo usado em navios. Dar um nó firme exige um teste de Destreza (CD 10). Dar um nó especial (capaz de deslizar, soltar-se lentamente ou se desfazer com um tranco) exige um teste de Destreza (CD 12). Arrebentar a corda exige um teste de Força (CD 23).",
-    "livroFonte": "Manual Básico"
-  },
-  {
-    "id": "cao_de_guarda",
-    "nome": "Cão de guarda",
-    "tipo": "Item Geral",
-    "categoria": "Animal e Montaria",
-    "preco": "50 TO",
-    "peso": "—",
-    "descricao": "Cão de guarda: equipamento de animal e montaria para aventureiros de Tormenta RPG.",
     "livroFonte": "Manual Básico"
   },
   {
@@ -2397,16 +2119,6 @@
     "livroFonte": "Manual Básico"
   },
   {
-    "id": "estabulo_por_dia",
-    "nome": "Estábulo (por dia)",
-    "tipo": "Item Geral",
-    "categoria": "Animal e Montaria",
-    "preco": "5 TP",
-    "peso": "—",
-    "descricao": "Estábulo (por dia): equipamento de animal e montaria para aventureiros de Tormenta RPG.",
-    "livroFonte": "Manual Básico"
-  },
-  {
     "id": "grimorio",
     "nome": "Grimório de Mago",
     "tipo": "Item Geral",
@@ -2414,26 +2126,6 @@
     "preco": "15 TO",
     "peso": "1,5kg",
     "descricao": "Livro encadernado de 100 páginas de pergaminho grosso onde o mago anota e preserva suas fórmulas mágicas.",
-    "livroFonte": "Manual Básico"
-  },
-  {
-    "id": "grog",
-    "nome": "Grog",
-    "tipo": "Item Geral",
-    "categoria": "Alimento e Hospedagem",
-    "preco": "15 TP",
-    "peso": "0,5 Kg",
-    "descricao": "Grog: equipamento de alimento e hospedagem para aventureiros de Tormenta RPG.",
-    "livroFonte": "Manual Básico"
-  },
-  {
-    "id": "hidromel",
-    "nome": "Hidromel",
-    "tipo": "Item Geral",
-    "categoria": "Alimento e Hospedagem",
-    "preco": "10 TP",
-    "peso": "0,5 Kg",
-    "descricao": "Hidromel: equipamento de alimento e hospedagem para aventureiros de Tormenta RPG.",
     "livroFonte": "Manual Básico"
   },
   {
@@ -2517,96 +2209,6 @@
     "livroFonte": "Manual Básico"
   },
   {
-    "id": "magia_1_nivel",
-    "nome": "Magia 1º nível",
-    "tipo": "Item Geral",
-    "categoria": "Serviço",
-    "preco": "10 TO",
-    "peso": "—",
-    "descricao": "Magia 1º nível: equipamento de serviço para aventureiros de Tormenta RPG.",
-    "livroFonte": "Manual Básico"
-  },
-  {
-    "id": "magia_2_nivel",
-    "nome": "Magia 2º nível",
-    "tipo": "Item Geral",
-    "categoria": "Serviço",
-    "preco": "60 TO",
-    "peso": "—",
-    "descricao": "Magia 2º nível: equipamento de serviço para aventureiros de Tormenta RPG.",
-    "livroFonte": "Manual Básico"
-  },
-  {
-    "id": "magia_3_nivel",
-    "nome": "Magia 3º nível",
-    "tipo": "Item Geral",
-    "categoria": "Serviço",
-    "preco": "150 TO",
-    "peso": "—",
-    "descricao": "Magia 3º nível: equipamento de serviço para aventureiros de Tormenta RPG.",
-    "livroFonte": "Manual Básico"
-  },
-  {
-    "id": "magia_4_nivel",
-    "nome": "Magia 4º nível",
-    "tipo": "Item Geral",
-    "categoria": "Serviço",
-    "preco": "280 TO",
-    "peso": "—",
-    "descricao": "Magia 4º nível: equipamento de serviço para aventureiros de Tormenta RPG.",
-    "livroFonte": "Manual Básico"
-  },
-  {
-    "id": "magia_5_nivel",
-    "nome": "Magia 5º nível",
-    "tipo": "Item Geral",
-    "categoria": "Serviço",
-    "preco": "450 TO",
-    "peso": "—",
-    "descricao": "Magia 5º nível: equipamento de serviço para aventureiros de Tormenta RPG.",
-    "livroFonte": "Manual Básico"
-  },
-  {
-    "id": "magia_6_nivel",
-    "nome": "Magia 6º nível",
-    "tipo": "Item Geral",
-    "categoria": "Serviço",
-    "preco": "660 TO",
-    "peso": "—",
-    "descricao": "Magia 6º nível: equipamento de serviço para aventureiros de Tormenta RPG.",
-    "livroFonte": "Manual Básico"
-  },
-  {
-    "id": "magia_7_nivel",
-    "nome": "Magia 7º nível",
-    "tipo": "Item Geral",
-    "categoria": "Serviço",
-    "preco": "910 TO",
-    "peso": "—",
-    "descricao": "Magia 7º nível: equipamento de serviço para aventureiros de Tormenta RPG.",
-    "livroFonte": "Manual Básico"
-  },
-  {
-    "id": "magia_8_nivel",
-    "nome": "Magia 8º nível",
-    "tipo": "Item Geral",
-    "categoria": "Serviço",
-    "preco": "1.200 TO",
-    "peso": "—",
-    "descricao": "Magia 8º nível: equipamento de serviço para aventureiros de Tormenta RPG.",
-    "livroFonte": "Manual Básico"
-  },
-  {
-    "id": "magia_9_nivel",
-    "nome": "Magia 9º nível",
-    "tipo": "Item Geral",
-    "categoria": "Serviço",
-    "preco": "1.530 TO",
-    "peso": "—",
-    "descricao": "Magia 9º nível: equipamento de serviço para aventureiros de Tormenta RPG.",
-    "livroFonte": "Manual Básico"
-  },
-  {
     "id": "mensageiro",
     "nome": "Mensageiro",
     "tipo": "Item Geral",
@@ -2614,16 +2216,6 @@
     "preco": "2 TP por Km",
     "peso": "—",
     "descricao": "Inclui mensagens entregues a pé, por cavaleiros ou navios",
-    "livroFonte": "Manual Básico"
-  },
-  {
-    "id": "mina_antipessoal",
-    "nome": "Mina Antipessoal",
-    "tipo": "Item Geral",
-    "categoria": "Item Geral",
-    "preco": "800 TO",
-    "peso": "—",
-    "descricao": "Minas antipessoais são caixas metálicas que podem ser armadas para explodir com pólvora e fragmentos metálicos quando seu \"gatilho\" é ativado. Sua aparência é simples e funcional, com dizeres \"FRENTE PARA O INIMIGO\" em letras garrafais, gravadas no lado que enviará a onda de fogo e estilhaços. Uma instrução tão explícita pode parecer simplória, mas poupa muitos acidentes.",
     "livroFonte": "Manual Básico"
   },
   {
@@ -2687,16 +2279,6 @@
     "livroFonte": "Manual Básico"
   },
   {
-    "id": "passaro_touro",
-    "nome": "Pássaro-touro",
-    "tipo": "Item Geral",
-    "categoria": "Animal e Montaria",
-    "preco": "20 TO",
-    "peso": "—",
-    "descricao": "Pássaro-touro: equipamento de animal e montaria para aventureiros de Tormenta RPG.",
-    "livroFonte": "Manual Básico"
-  },
-  {
     "id": "pe_de_cabra",
     "nome": "Pé de cabra",
     "tipo": "Item Geral",
@@ -2704,26 +2286,6 @@
     "preco": "2 TO",
     "peso": "2,5Kg",
     "descricao": "Barra de ferro para forçar portas e baús fechados. Abrir uma porta ou baú usando um pé de cabra oferece +4 no teste de Força. Um pé de cabra também pode ser usado em combate como uma clava.",
-    "livroFonte": "Manual Básico"
-  },
-  {
-    "id": "ponei",
-    "nome": "Pônei",
-    "tipo": "Item Geral",
-    "categoria": "Animal e Montaria",
-    "preco": "5 TO",
-    "peso": "—",
-    "descricao": "Pônei: equipamento de animal e montaria para aventureiros de Tormenta RPG.",
-    "livroFonte": "Manual Básico"
-  },
-  {
-    "id": "ponei_de_guerra",
-    "nome": "Pônei de guerra",
-    "tipo": "Item Geral",
-    "categoria": "Animal e Montaria",
-    "preco": "30 TO",
-    "peso": "—",
-    "descricao": "Pônei de guerra: equipamento de animal e montaria para aventureiros de Tormenta RPG.",
     "livroFonte": "Manual Básico"
   },
   {
@@ -2757,16 +2319,6 @@
     "livroFonte": "Manual Básico"
   },
   {
-    "id": "quarto_otimo",
-    "nome": "Quarto ótimo",
-    "tipo": "Item Geral",
-    "categoria": "Alimento e Hospedagem",
-    "preco": "—",
-    "peso": "—",
-    "descricao": "Quarto ótimo: equipamento de alimento e hospedagem para aventureiros de Tormenta RPG.",
-    "livroFonte": "Manual Básico"
-  },
-  {
     "id": "racao_de_viagem",
     "nome": "Ração de Viagem (7 dias)",
     "tipo": "Item Geral",
@@ -2774,66 +2326,6 @@
     "preco": "3 TO",
     "peso": "3,5kg",
     "descricao": "Comida desidratada, carne seca, nozes e biscoitos duros adequados para viagens longas sem estragar.",
-    "livroFonte": "Manual Básico"
-  },
-  {
-    "id": "racao_de_viagem_por_dia",
-    "nome": "Ração de viagem(por dia)",
-    "tipo": "Item Geral",
-    "categoria": "Item Geral",
-    "preco": "5 TP",
-    "peso": "0,5Kg",
-    "descricao": "Própria para longas viagens, uma porção desta ração alimenta uma pessoa por um dia. É feita de alimentos conservados, como carne defumada, frutas secas, queijo, pão e biscoitos. Dura até uma semana se mantida seca — caso fique molhada, se estraga em 24 horas.",
-    "livroFonte": "Manual Básico"
-  },
-  {
-    "id": "refeicao_boa",
-    "nome": "Refeição boa",
-    "tipo": "Item Geral",
-    "categoria": "Alimento e Hospedagem",
-    "preco": "10 TO",
-    "peso": "—",
-    "descricao": "Refeição boa: equipamento de alimento e hospedagem para aventureiros de Tormenta RPG.",
-    "livroFonte": "Manual Básico"
-  },
-  {
-    "id": "refeicao_simples",
-    "nome": "Refeição simples",
-    "tipo": "Item Geral",
-    "categoria": "Alimento e Hospedagem",
-    "preco": "1 TO",
-    "peso": "—",
-    "descricao": "Refeição simples: equipamento de alimento e hospedagem para aventureiros de Tormenta RPG.",
-    "livroFonte": "Manual Básico"
-  },
-  {
-    "id": "refeicao_otima",
-    "nome": "Refeição ótima",
-    "tipo": "Item Geral",
-    "categoria": "Alimento e Hospedagem",
-    "preco": "50 TO",
-    "peso": "—",
-    "descricao": "Refeição ótima: equipamento de alimento e hospedagem para aventureiros de Tormenta RPG.",
-    "livroFonte": "Manual Básico"
-  },
-  {
-    "id": "rum",
-    "nome": "Rum",
-    "tipo": "Item Geral",
-    "categoria": "Alimento e Hospedagem",
-    "preco": "30 TO",
-    "peso": "0,5 Kg",
-    "descricao": "Rum: equipamento de alimento e hospedagem para aventureiros de Tormenta RPG.",
-    "livroFonte": "Manual Básico"
-  },
-  {
-    "id": "rumfustiam",
-    "nome": "Rumfustiam",
-    "tipo": "Item Geral",
-    "categoria": "Alimento e Hospedagem",
-    "preco": "10 TO",
-    "peso": "0,5 Kg",
-    "descricao": "Rumfustiam: equipamento de alimento e hospedagem para aventureiros de Tormenta RPG.",
     "livroFonte": "Manual Básico"
   },
   {
@@ -2967,26 +2459,6 @@
     "livroFonte": "Manual Básico"
   },
   {
-    "id": "vinho",
-    "nome": "Vinho",
-    "tipo": "Item Geral",
-    "categoria": "Alimento e Hospedagem",
-    "preco": "60 TO",
-    "peso": "0,5 Kg",
-    "descricao": "Vinho: equipamento de alimento e hospedagem para aventureiros de Tormenta RPG.",
-    "livroFonte": "Manual Básico"
-  },
-  {
-    "id": "vinho_elfico",
-    "nome": "Vinho élfico",
-    "tipo": "Item Geral",
-    "categoria": "Alimento e Hospedagem",
-    "preco": "5 TP",
-    "peso": "0,5 Kg",
-    "descricao": "Vinho élfico: equipamento de alimento e hospedagem para aventureiros de Tormenta RPG.",
-    "livroFonte": "Manual Básico"
-  },
-  {
     "id": "ampulheta_alquimica",
     "nome": "Ampulheta Alquímica",
     "tipo": "Item Geral",
@@ -3104,86 +2576,6 @@
     "preco": "200 TO",
     "peso": "0,3Kg",
     "descricao": "Entalhada a partir de uma costela de dragão ancião, imbuída com centelhas elementais. Concede +1 na CD de todas as magias elementais correspondentes ao dragão.",
-    "livroFonte": "Manual do Arcano"
-  },
-  {
-    "id": "elixir_mana_menor",
-    "nome": "Elixir de Mana Menor",
-    "tipo": "Item Alquímico",
-    "categoria": "Item Alquímico",
-    "preco": "60 TO",
-    "peso": "0,2Kg",
-    "descricao": "Líquido azul brilhante aromático. Como ação padrão ao bebê-lo, o usuário recupera instantaneamente 1d4 Pontos de Magia (PM). Máximo 1 uso benéfico por hora.",
-    "livroFonte": "Manual do Arcano"
-  },
-  {
-    "id": "elixir_mana_normal",
-    "nome": "Elixir de Mana",
-    "tipo": "Item Alquímico",
-    "categoria": "Item Alquímico",
-    "preco": "250 TO",
-    "peso": "0,2Kg",
-    "descricao": "Versão aprimorada do elixir místico. Como ação padrão ao bebê-lo, recupera instantaneamente 2d4 Pontos de Magia (PM).",
-    "livroFonte": "Manual do Arcano"
-  },
-  {
-    "id": "elixir_mana_maior",
-    "nome": "Elixir de Mana Maior",
-    "tipo": "Item Alquímico",
-    "categoria": "Item Alquímico",
-    "preco": "750 TO",
-    "peso": "0,2Kg",
-    "descricao": "Poderosa infusão de mana destilada em laboratório arcano de alto grau. Bebê-lo recupera instantaneamente 4d4 Pontos de Magia (PM).",
-    "livroFonte": "Manual do Arcano"
-  },
-  {
-    "id": "balsamo_restaurador_arcano",
-    "nome": "Bálsamo Restaurador Arcano",
-    "tipo": "Item Alquímico",
-    "categoria": "Item Alquímico",
-    "preco": "90 TO",
-    "peso": "0,5Kg",
-    "descricao": "Pomada luminescente que recupera 2d6 PV e remove condições de fadiga mística e esgotamento leve.",
-    "livroFonte": "Manual do Arcano"
-  },
-  {
-    "id": "fogo_alquimico_concentrado",
-    "nome": "Fogo Alquímico Concentrado",
-    "tipo": "Item Alquímico",
-    "categoria": "Item Alquímico",
-    "preco": "50 TO",
-    "peso": "0,5Kg",
-    "descricao": "Frasco de arremesso contendo composto incendiário refinado. Causa 3d6 de dano de fogo no ponto de impacto e 1d6 no início da rodada seguinte.",
-    "livroFonte": "Manual do Arcano"
-  },
-  {
-    "id": "nevoa_ocultante_frasco",
-    "nome": "Névoa Ocultante em Frasco",
-    "tipo": "Item Alquímico",
-    "categoria": "Item Alquímico",
-    "preco": "40 TO",
-    "peso": "0,5Kg",
-    "descricao": "Ao ser quebrado no chão, libera uma fumaça densa que obscurece a visão em um raio de 4,5m por 1d4 rodadas (camuflagem total).",
-    "livroFonte": "Manual do Arcano"
-  },
-  {
-    "id": "granada_atordoamento_alquimica",
-    "nome": "Granada de Atordoamento Alquímica",
-    "tipo": "Item Alquímico",
-    "categoria": "Item Alquímico",
-    "preco": "70 TO",
-    "peso": "0,5Kg",
-    "descricao": "Bomba de pó de magnésio e fósforo que explode em clarão e estrondo ensurdecedor. Criaturas a até 3m devem ter sucesso em Fortitude CD 15 ou ficam atordoadas por 1 rodada.",
-    "livroFonte": "Manual do Arcano"
-  },
-  {
-    "id": "po_dissipacao_efemera",
-    "nome": "Pó da Dissipação Efêmera",
-    "tipo": "Item Alquímico",
-    "categoria": "Item Alquímico",
-    "preco": "120 TO",
-    "peso": "0,2Kg",
-    "descricao": "Soprado em cone de 3m como ação padrão. Realiza teste de dissipação (1d20+5) contra todas as magias ativas de até 2º nível na área.",
     "livroFonte": "Manual do Arcano"
   },
   {
@@ -4033,8 +3425,8 @@
     "peso": "1,5kg",
     "tipoDano": "—",
     "empunhadura": "Munição",
-    "descricao": "Aljava com 20 flechas comuns para arcos.",
-    "livroFonte": "Manual do Malandro"
+    "descricao": "Hastes de madeira com ponta metálica e penas para estabilizar o voo, flechas são vendidas em aljavas com 20 unidades. Recarregar um arco com uma flecha é uma ação livre.",
+    "livroFonte": "Manual Básico"
   },
   {
     "id": "virotes_10",
@@ -4045,11 +3437,11 @@
     "dano": "—",
     "critico": "—",
     "alcance": "—",
-    "peso": "500g",
+    "peso": "0,5kg",
     "tipoDano": "—",
     "empunhadura": "Munição",
-    "descricao": "Conjunto com 10 virotes para bestas e balestras.",
-    "livroFonte": "Manual do Malandro"
+    "descricao": "Pequenas setas de madeira que servem como munição para bestas. Vendidos em caixas com 10 virotes.",
+    "livroFonte": "Manual Básico"
   },
   {
     "id": "municao_de_bazuca",
@@ -4078,8 +3470,8 @@
     "peso": "1kg",
     "tipoDano": "—",
     "empunhadura": "Munição",
-    "descricao": "Inclui uma bolsa com 10 balas (pequenas esferas de chumbo) e pólvora para 10 tiros de mosquete.",
-    "livroFonte": "Manual do Malandro"
+    "descricao": "Inclui uma bolsa com 10 balas (pequenas esferas de chumbo) e pólvora para 10 tiros de mosquete. Recarregar um mosquete é uma ação padrão.",
+    "livroFonte": "Manual Básico"
   },
   {
     "id": "municao_de_pistola",
@@ -4093,8 +3485,8 @@
     "peso": "1kg",
     "tipoDano": "—",
     "empunhadura": "Munição",
-    "descricao": "Inclui uma bolsa com 10 balas (pequenas esferas de chumbo) e pólvora para 10 tiros de pistola.",
-    "livroFonte": "Manual do Malandro"
+    "descricao": "Inclui uma bolsa com 10 balas (pequenas esferas de chumbo) e pólvora para 10 tiros de pistola. Recarregar uma pistola é uma ação padrão.",
+    "livroFonte": "Manual Básico"
   },
   {
     "id": "municao_de_canhao",
@@ -4851,7 +4243,7 @@
     "peso": "2kg",
     "tipoDano": "Fogo",
     "empunhadura": "Ataque à Distância",
-    "descricao": "Cilindro de aço com sifão ligado a um tanque de combustível. Exige Usar Arma Exótica e treinamento em Conhecimento (engenharia) (ou classe variante guerreiro inovador). Possui dois modos:\n• Modo 1 (língua de fogo — 1 ponto de combustível): ataque de toque à distância (oposto a Reflexos). Acertando, causa 2d6 de dano e o alvo pega fogo (1d6 no fim do próximo turno até apagar com ação completa); errando, metade do dano e não pega fogo.\n• Modo 2 (cone de chamas — 3 pontos de combustível): ataque de toque à distância; todas as criaturas em cone de 3m sofrem 2d4 de dano e pegam fogo (Reflexos CD igual à jogada de ataque reduz à metade e evita pegar fogo).\n• Fragilidade: se sofrer 5 pontos de dano, fica inutilizada até ser reparada.",
+    "descricao": "Um cilindro de aço com um sifão fica ligado a um tanque de combustível. Quando o atacante aperta o sifão, o combustível é injetado no tanque ao mesmo tempo em que uma pedra na ponta do cilindro gera uma fagulha. Então o líquido combustível sai com forte pressão pela ponta do cilindro, onde entra em combustão, gerando uma língua de fogo. Esta arma possui dois modos de operação.\nModo 1 (língua de fogo): você faz um ataque de toque à distância (ataque oposto a teste de Reflexos). Se você acertar, o alvo sofre 2d6 pontos de dano e pega fogo. Se errar, ele sofre metade desse dano e não pega fogo. Uma criatura em chamas sofre 1d6 pontos de dano no fim do seu próximo turno, a menos que apague as chamas (com uma ação completa). Este modo de operação gasta 1 ponto de combustível.\nModo 2 (cone de chamas): você faz um ataque de toque à distância. Todas as criaturas em um cone de 3m sofrem 2d4 pontos de dano e pegam fogo. Todas as criaturas têm direito a um teste de Reflexos (CD igual ao resultado da sua jogada de ataque) para reduzir o dano à metade e não pegar fogo. Este modo gasta 3 pontos de combustível.\nUm tanque normal tem 10 pontos de combustível e custa 300 TO. Este tanque pode ser levado como uma mochila ou do lado da cintura, através de uma bandoleira. Esta arma é extremamente frágil. Se ela sofrer 5 pontos de dano, fica inutilizada até ser reparada. O tanque é mais resistente; tem RD 5 e 10 PV. Porém, se o tanque for destruído e o líquido entrar em contato com o fogo, ele explode, causando 6d6 pontos de dano em todos num raio de 6m.",
     "livroFonte": "Manual do Combate"
   },
   {
@@ -4866,7 +4258,7 @@
     "peso": "5kg",
     "tipoDano": "—",
     "empunhadura": "Munição",
-    "descricao": "Tanque utilizado pelo sifão-de-fogo, com capacidade para 10 pontos de combustível. Pode ser levado como mochila ou ao lado da cintura com bandoleira. Possui RD 5 e 10 PV; se for destruído e o líquido entrar em contato com fogo, explode causando 6d6 pontos de dano em todos num raio de 6m. (Obs.: tabela lista 200 TO; texto do livro menciona 300 TO.)",
+    "descricao": "Tanque utilizado para alimentar o sifão-de-fogo. Um tanque normal tem 10 pontos de combustível e pode ser levado como uma mochila ou do lado da cintura, através de uma bandoleira. Tem RD 5 e 10 PV; se for destruído e o líquido entrar em contato com o fogo, explode, causando 6d6 pontos de dano em todos num raio de 6m.",
     "livroFonte": "Manual do Combate"
   },
   {
@@ -5599,7 +4991,7 @@
     "peso": "2kg",
     "tipoDano": "—",
     "empunhadura": "Munição",
-    "descricao": "Fundas atiram pequenas balas esféricas de metal, vendidas em sacos de couro contendo 10 balas por 1 TP. Recarregar uma funda com uma bala é uma ação de movimento.",
+    "descricao": "Fundas atiram pequenas balas esféricas de metal, que são vendidas em sacos de couro contendo 10 balas por 1 TP. Recarregar uma funda com uma bala é uma ação de movimento.",
     "livroFonte": "Manual Básico"
   },
   {
@@ -5614,7 +5006,7 @@
     "peso": "2kg",
     "tipoDano": "Esmagamento",
     "empunhadura": "Ataque à Distância",
-    "descricao": "Halflings são famosos por gostar de jogar pedras, seja como esporte ou forma de combate. Para esta finalidade, desenvolveram certos engenhos. O tai-tai é uma espécie de catapulta minúscula presa ao braço com fivelas. Com um movimento correto do pulso, lança uma pedra ou bala de chumbo tão longe quanto um arco lança uma flecha. Recarregar o tai-tai é uma ação de movimento.",
+    "descricao": "Halflings são famosos por gostar de jogar pedras, seja como esporte ou forma de combate. Para esta finalidade, desenvolveram certos engenhos. O tai-tai é uma espécie de catapulta minúscula presa ao braço com fivelas. Com um movimento correto do pulso, lança uma pedra ou bala de chumbo tão longe quanto um arco lança uma flecha.\nRecarregar o tai-tai é uma ação de movimento.",
     "livroFonte": "Manual Básico"
   },
   {
@@ -5644,7 +5036,7 @@
     "livroFonte": "Manual Básico"
   },
   {
-    "id": "escudo_leve_escudo",
+    "id": "escudo_leve",
     "nome": "Escudo Leve",
     "tipo": "Escudo",
     "categoria": "Leve",
@@ -5657,7 +5049,7 @@
     "livroFonte": "Manual Básico"
   },
   {
-    "id": "escudo_pesado_escudo",
+    "id": "escudo_pesado",
     "nome": "Escudo Pesado",
     "tipo": "Escudo",
     "categoria": "Pesado",

@@ -954,5 +954,87 @@
     ],
     "descricao": "Os corredores mais velozes de Galrasia, semelhantes a ornitomimos e pequenos carnívoros bípedes ágeis. Deslocam-se em disparadas vertiginosas pelas savanas primitivas cortando presas em passagens rasantes.",
     "livroFonte": "Manual das Raças"
+  },
+  {
+    "id": "elfo_do_mar",
+    "nome": "Elfo-do-Mar",
+    "modificadoresAtributos": "+4 Destreza, +2 Constituição, –2 Inteligência",
+    "tamanho": "Médio",
+    "deslocamento": "9m (Natação 9m)",
+    "tracosRaciais": [
+      {
+        "nome": "Ajuste de Atributos",
+        "descricao": "+4 Destreza, +2 Constituição, –2 Inteligência. Elfos-do-mar são ágeis e vigorosos, mas bem menos espertos que elfos terrestres."
+      },
+      {
+        "nome": "Deslocamento",
+        "descricao": "Deslocamento 9m, natação 9m."
+      },
+      {
+        "nome": "Visão na Penumbra",
+        "descricao": "Um elfo-do-mar ignora camuflagem (mas não camuflagem total) por escuridão."
+      },
+      {
+        "nome": "Percepção às Cegas",
+        "descricao": "Percepção às cegas 18m, apenas embaixo d’água."
+      },
+      {
+        "nome": "Armas Raciais",
+        "descricao": "Elfos-do-mar sabem usar arpão (azagaia), tridente e rede. Também recebem Foco em Arma para uma destas armas como um talento adicional."
+      },
+      {
+        "nome": "Adaptado à Água",
+        "descricao": "Elfos-do-mar recebem +2 na classe de armadura e testes de Acrobacia, Atletismo, Furtividade, Percepção e Sobrevivência embaixo d’água."
+      },
+      {
+        "nome": "Dependência de Água",
+        "descricao": "Um elfo-do-mar pode respirar fora d’água durante um número de horas igual a seu valor de Constituição (ou igual ao tempo de sua última imersão em água, o que for menor). Esgotado esse prazo, começa a sufocar."
+      }
+    ],
+    "descricao": "Diferente dos elfos da superfície, os elfos-do-mar não perderam seu reino, nem foram abandonados por sua divindade padroeira. Veneram Oceano, o Deus dos Mares, a quem creditam sua criação, e dominam vastos reinos submarinos como Aearynn e Imladyrr. Rústicos e ferozes, têm pele lustrosa, perolada e azul-acinzentada, fendas branquiais nas costas e encontram nos golfinhos seus maiores aliados.",
+    "livroFonte": "Manual das Raças"
+  },
+  {
+    "id": "meio_elfo_do_mar",
+    "nome": "Meio-Elfo-do-Mar",
+    "modificadoresAtributos": "+2 Destreza, +2 em outra habilidade à escolha do jogador (exceto Inteligência)",
+    "tamanho": "Médio",
+    "deslocamento": "9m (Natação 9m)",
+    "tracosRaciais": [
+      {
+        "nome": "Ajuste de Atributos",
+        "descricao": "+2 Destreza, +2 em outra habilidade à escolha do jogador (exceto Inteligência)."
+      },
+      {
+        "nome": "Deslocamento",
+        "descricao": "Deslocamento 9m, natação 9m."
+      },
+      {
+        "nome": "Visão na Penumbra",
+        "descricao": "Um meio-elfo-do-mar ignora camuflagem (mas não camuflagem total) por escuridão."
+      },
+      {
+        "nome": "Sentidos Marinhos",
+        "descricao": "+2 em testes de Percepção e Sobrevivência."
+      },
+      {
+        "nome": "Talento Bônus",
+        "descricao": "1 talento bônus à escolha do jogador."
+      },
+      {
+        "nome": "Perícia Extra",
+        "descricao": "1 perícia treinada extra, que não precisa ser escolhida entre suas perícias de classe."
+      },
+      {
+        "nome": "Respirar na Água",
+        "descricao": "Um meio-elfo-do-mar pode respirar na água normalmente. Neste aspecto, herdam o melhor de cada progenitor, pois podem viver tanto no mundo seco quanto no mundo submerso."
+      },
+      {
+        "nome": "Sangue de Elfo-do-Mar",
+        "descricao": "Um meio-elfo-do-mar satisfaz requisitos como se fosse um elfo-do-mar."
+      }
+    ],
+    "descricao": "Cruzamentos entre humanos e elfos-do-mar podem resultar nestes seres inquietos, que não pertencem a nenhum dos mundos, e por vezes acabam se tornando aventureiros. Meio-elfos-do-mar parecem humanos, mas com traços discretos que os distinguem: pele mais lustrosa, cabelos verdes ou azuis e orelhas com raios, como barbatanas.",
+    "livroFonte": "Manual das Raças"
   }
 ]
