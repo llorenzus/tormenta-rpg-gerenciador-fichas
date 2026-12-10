@@ -11,7 +11,8 @@ import {
 } from 'react-native';
 import { User } from 'firebase/auth';
 import { ModalSobre } from '../components/ModalSobre';
-import { COLORS } from '../theme/colors';
+import { ThemeColors } from '../theme/colors';
+import { useTheme, useThemedStyles } from '../theme/ThemeContext';
 
 interface Props {
   onIniciar: () => void;
@@ -24,6 +25,8 @@ export const TelaInicialScreen: React.FC<Props> = ({
   usuarioAtual,
   onAbrirConta,
 }) => {
+  const { temaMeta, abrirSeletorTema } = useTheme();
+  const styles = useThemedStyles(criarStyles);
   const [sobreVisivel, setSobreVisivel] = useState(false);
   const { height } = useWindowDimensions();
   const isCompactScreen = height < 680;
@@ -66,14 +69,26 @@ export const TelaInicialScreen: React.FC<Props> = ({
               : 'Toque em Iniciar para acessar suas fichas'}
           </Text>
 
-          <TouchableOpacity
-            style={styles.btnSobre}
-            onPress={() => setSobreVisivel(true)}
-            activeOpacity={0.7}
-            accessibilityLabel="Informações e Aviso Legal"
-          >
-            <Text style={styles.btnSobreText}>ℹ️</Text>
-          </TouchableOpacity>
+          <View style={styles.footerBtnsRow}>
+            <TouchableOpacity
+              style={styles.btnSobre}
+              onPress={abrirSeletorTema}
+              activeOpacity={0.7}
+              accessibilityRole="button"
+              accessibilityLabel={`Alterar Tema (${temaMeta.nome})`}
+            >
+              <Text style={styles.btnSobreText}>🎨</Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={styles.btnSobre}
+              onPress={() => setSobreVisivel(true)}
+              activeOpacity={0.7}
+              accessibilityLabel="Informações e Aviso Legal"
+            >
+              <Text style={styles.btnSobreText}>ℹ️</Text>
+            </TouchableOpacity>
+          </View>
         </View>
       </ScrollView>
 
@@ -86,7 +101,7 @@ export const TelaInicialScreen: React.FC<Props> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const criarStyles = (COLORS: ThemeColors) => StyleSheet.create({
   safeArea: {
     flex: 1,
     backgroundColor: COLORS.background,
@@ -108,7 +123,7 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 32,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: COLORS.accentText,
     letterSpacing: 1.5,
     textAlign: 'center',
   },
@@ -129,7 +144,7 @@ const styles = StyleSheet.create({
   },
   authorText: {
     fontSize: 12,
-    color: COLORS.primaryDark,
+    color: COLORS.accentDarkText,
     fontWeight: '600',
     textAlign: 'center',
   },
@@ -181,6 +196,11 @@ const styles = StyleSheet.create({
   footerWrap: {
     alignItems: 'center',
     gap: 12,
+  },
+  footerBtnsRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
   },
   footerText: {
     fontSize: 13,

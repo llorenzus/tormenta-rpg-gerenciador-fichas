@@ -21,7 +21,8 @@ import {
   gerarId,
   HabilidadeOuTalento,
 } from '../models/ficha';
-import { COLORS } from '../theme/colors';
+import { ThemeColors } from '../theme/colors';
+import { useTheme, useThemedStyles } from '../theme/ThemeContext';
 import { sincronizarTalentosIniciaisDeClasse } from '../utils/talentosIniciaisClasse';
 import { CampoTexto } from './CommonInput';
 import { AbaCompendio, CompendioModal } from './CompendioModal';
@@ -32,6 +33,8 @@ interface Props {
 }
 
 export const AbaHabilidadesClasse: React.FC<Props> = ({ ficha, onChange }) => {
+  const { colors: COLORS } = useTheme();
+  const styles = useThemedStyles(criarStyles);
   // Controle do Compêndio Modal
   const [compendioVisivel, setCompendioVisivel] = useState(false);
   const [buscaHab, setBuscaHab] = useState('');
@@ -121,7 +124,7 @@ export const AbaHabilidadesClasse: React.FC<Props> = ({ ficha, onChange }) => {
         <View style={styles.recursoItem}>
           <Text style={styles.recursoLabel}>Pontos de Ação (PA)</Text>
           <View style={styles.recursoRow}>
-            <Text style={[styles.recursoVal, { color: COLORS.primary }]}>{ficha.pontosAcao ?? 1} PA</Text>
+            <Text style={[styles.recursoVal, { color: COLORS.accentText }]}>{ficha.pontosAcao ?? 1} PA</Text>
             <TouchableOpacity
               style={styles.btnRecursoDelta}
               onPress={() => onChange({ ...ficha, pontosAcao: Math.max(0, (ficha.pontosAcao ?? 1) - 1) })}
@@ -172,7 +175,7 @@ export const AbaHabilidadesClasse: React.FC<Props> = ({ ficha, onChange }) => {
               value={buscaHab}
               onChangeText={setBuscaHab}
               placeholder="🔍 Filtrar habilidade de classe por nome ou efeito..."
-              placeholderTextColor="#9D8E80"
+              placeholderTextColor={COLORS.placeholder}
             />
           </View>
         )}
@@ -249,7 +252,7 @@ export const AbaHabilidadesClasse: React.FC<Props> = ({ ficha, onChange }) => {
   );
 };
 
-const styles = StyleSheet.create({
+const criarStyles = (COLORS: ThemeColors) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: COLORS.background,
@@ -336,7 +339,7 @@ const styles = StyleSheet.create({
   recursoVal: {
     fontSize: 15,
     fontWeight: 'bold',
-    color: '#1B609E',
+    color: COLORS.infoText,
     marginRight: 4,
   },
   btnRecursoDelta: {
@@ -376,7 +379,7 @@ const styles = StyleSheet.create({
   cardHeaderTitle: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: COLORS.accentText,
   },
   cardHeaderSubtitle: {
     fontSize: 11,

@@ -8,7 +8,8 @@ import {
   TouchableWithoutFeedback,
   View,
 } from 'react-native';
-import { COLORS } from '../theme/colors';
+import { ThemeColors } from '../theme/colors';
+import { useTheme, useThemedStyles } from '../theme/ThemeContext';
 import { checarAtualizacaoOnline, InfoAtualizacao, VERSAO_ATUAL } from '../utils/updateChecker';
 import { exportarBackupCompletoLocal } from '../storage/fichaStorage';
 import { ModalAtualizacao } from './ModalAtualizacao';
@@ -20,6 +21,8 @@ interface Props {
 }
 
 export const ModalSobre: React.FC<Props> = ({ visivel, onFechar, onAbrirConta }) => {
+  const { colors: COLORS } = useTheme();
+  const styles = useThemedStyles(criarStyles);
   const [verificando, setVerificando] = useState(false);
   const [mensagemStatus, setMensagemStatus] = useState<string | null>(null);
   const [infoAtualizacao, setInfoAtualizacao] = useState<InfoAtualizacao | null>(null);
@@ -186,7 +189,7 @@ export const ModalSobre: React.FC<Props> = ({ visivel, onFechar, onAbrirConta })
   );
 };
 
-const styles = StyleSheet.create({
+const criarStyles = (COLORS: ThemeColors) => StyleSheet.create({
   modalOverlay: {
     flex: 1,
     backgroundColor: 'rgba(0, 0, 0, 0.75)',
@@ -220,7 +223,7 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: COLORS.primaryDark,
+    color: COLORS.accentDarkText,
   },
   btnClose: {
     padding: 6,
@@ -236,7 +239,7 @@ const styles = StyleSheet.create({
   appTitle: {
     fontSize: 17,
     fontWeight: 'bold',
-    color: COLORS.primaryDark,
+    color: COLORS.accentDarkText,
     textAlign: 'center',
     marginBottom: 4,
   },
@@ -274,7 +277,7 @@ const styles = StyleSheet.create({
   btnContaSectionText: {
     fontSize: 11.5,
     fontWeight: '600',
-    color: COLORS.primaryDark,
+    color: COLORS.accentDarkText,
   },
   btnBackupSection: {
     marginTop: 8,
@@ -288,7 +291,7 @@ const styles = StyleSheet.create({
   btnBackupSectionText: {
     fontSize: 11.5,
     fontWeight: '600',
-    color: COLORS.primaryDark,
+    color: COLORS.accentDarkText,
   },
   loadingRow: {
     flexDirection: 'row',
@@ -298,7 +301,7 @@ const styles = StyleSheet.create({
   btnCheckUpdateText: {
     fontSize: 12,
     fontWeight: '600',
-    color: COLORS.primaryDark,
+    color: COLORS.accentDarkText,
   },
   statusMessageBox: {
     marginTop: 8,
@@ -327,7 +330,7 @@ const styles = StyleSheet.create({
   disclaimerTitle: {
     fontSize: 13,
     fontWeight: 'bold',
-    color: COLORS.primaryDark,
+    color: COLORS.accentDarkText,
     marginBottom: 6,
   },
   disclaimerText: {
@@ -339,7 +342,7 @@ const styles = StyleSheet.create({
   creditsText: {
     fontSize: 13,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: COLORS.accentText,
     textAlign: 'center',
     marginBottom: 6,
   },

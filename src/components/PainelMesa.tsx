@@ -23,7 +23,8 @@ import {
 } from '../models/sessao';
 import { EstadoConexaoSessao, PapelNaMesa } from '../services/sessaoAtivaManager';
 import { NovaRolagemSessaoInput } from '../services/sessionService';
-import { COLORS } from '../theme/colors';
+import { ThemeColors } from '../theme/colors';
+import { useTheme, useThemedStyles } from '../theme/ThemeContext';
 import { copiarOuCompartilharCodigoMesa } from '../utils/copiarCodigoMesa';
 import { ModalCondicoes } from './ModalCondicoes';
 import { ModalDetalheCondicao } from './ModalDetalheCondicao';
@@ -93,12 +94,12 @@ function calcularPorcentagemBarra(atual: number, maximo: number): number {
   return Math.max(0, Math.min(100, Math.round(pct)));
 }
 
-function corBarraPv(atual: number, maximo: number): string {
+function corBarraPv(atual: number, maximo: number, colors: ThemeColors): string {
   const pct = calcularPorcentagemBarra(atual, maximo);
   if (atual <= 0) return '#7F1D1D';
-  if (pct <= 25) return COLORS.danger;
+  if (pct <= 25) return colors.danger;
   if (pct <= 55) return '#D97706';
-  return COLORS.success;
+  return colors.success;
 }
 
 export const PainelMesa: React.FC<PainelMesaProps> = ({
@@ -133,6 +134,8 @@ export const PainelMesa: React.FC<PainelMesaProps> = ({
   rolagensNaoLidas = 0,
   onVisualizarLog,
 }) => {
+  const { colors: COLORS } = useTheme();
+  const styles = useThemedStyles(criarStyles);
   const [abaAtiva, setAbaAtiva] = useState<AbaPainelMesa>(abaInicial);
   useEffect(() => {
     setAbaAtiva(abaInicial);
@@ -1076,7 +1079,7 @@ export const PainelMesa: React.FC<PainelMesaProps> = ({
                           styles.barFill,
                           {
                             width: `${pctPv}%`,
-                            backgroundColor: corBarraPv(membro.pvAtual, membro.pvMax),
+                            backgroundColor: corBarraPv(membro.pvAtual, membro.pvMax, COLORS),
                           },
                         ]}
                       />
@@ -1352,7 +1355,7 @@ export const PainelMesa: React.FC<PainelMesaProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const criarStyles = (COLORS: ThemeColors) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: COLORS.background,
@@ -1514,7 +1517,7 @@ const styles = StyleSheet.create({
     color: COLORS.textSecondary,
   },
   miniTabTextActive: {
-    color: COLORS.primary,
+    color: COLORS.accentText,
     fontWeight: 'bold',
   },
   tabBodyScroll: {
@@ -1533,7 +1536,7 @@ const styles = StyleSheet.create({
   sectionLabel: {
     fontSize: 12,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: COLORS.accentText,
   },
   sectionHint: {
     fontSize: 10.5,
@@ -1559,7 +1562,7 @@ const styles = StyleSheet.create({
     position: 'relative',
   },
   dieBtnSelected: {
-    backgroundColor: '#FFF8E7',
+    backgroundColor: COLORS.warningBg,
     borderColor: COLORS.primary,
   },
   dieBtnText: {
@@ -1568,7 +1571,7 @@ const styles = StyleSheet.create({
     color: COLORS.text,
   },
   dieBtnTextSelected: {
-    color: COLORS.primary,
+    color: COLORS.accentText,
   },
   dieCountBadge: {
     position: 'absolute',
@@ -1622,7 +1625,7 @@ const styles = StyleSheet.create({
   stepperBtnText: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: COLORS.accentText,
     lineHeight: 20,
   },
   stepperValue: {
@@ -1648,7 +1651,7 @@ const styles = StyleSheet.create({
   formulaPreviewText: {
     fontSize: 15,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: COLORS.accentText,
     marginTop: 2,
   },
   inputsGroup: {
@@ -1766,7 +1769,7 @@ const styles = StyleSheet.create({
   lastResultTotal: {
     fontSize: 22,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: COLORS.accentText,
   },
   avisoLocalOnly: {
     fontSize: 11,
@@ -1807,12 +1810,12 @@ const styles = StyleSheet.create({
   rollCardCritico: {
     borderColor: COLORS.success,
     borderWidth: 1.5,
-    backgroundColor: '#F3FAF5',
+    backgroundColor: COLORS.successBg,
   },
   rollCardFalha: {
     borderColor: COLORS.danger,
     borderWidth: 1.5,
-    backgroundColor: '#FDF3F2',
+    backgroundColor: COLORS.dangerBg,
   },
   rollCardHeader: {
     flexDirection: 'row',
@@ -1827,7 +1830,7 @@ const styles = StyleSheet.create({
   rollCharName: {
     fontSize: 13.5,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: COLORS.accentText,
   },
   rollMetaText: {
     fontSize: 11.5,
@@ -1868,11 +1871,11 @@ const styles = StyleSheet.create({
     paddingVertical: 2,
   },
   dadoChipCrit: {
-    backgroundColor: '#DCFCE7',
+    backgroundColor: COLORS.successBg,
     borderColor: COLORS.success,
   },
   dadoChipFail: {
-    backgroundColor: '#FEE2E2',
+    backgroundColor: COLORS.dangerBg,
     borderColor: COLORS.danger,
   },
   dadoChipDescartado: {
@@ -1887,7 +1890,7 @@ const styles = StyleSheet.create({
     textDecorationLine: 'line-through',
   },
   modChip: {
-    backgroundColor: '#FEF3C7',
+    backgroundColor: COLORS.warningBg,
     borderWidth: 1,
     borderColor: COLORS.gold,
     borderRadius: 5,
@@ -1897,7 +1900,7 @@ const styles = StyleSheet.create({
   modChipText: {
     fontSize: 11.5,
     fontWeight: 'bold',
-    color: '#78350F',
+    color: COLORS.warningText,
   },
   selosRow: {
     flexDirection: 'row',
@@ -1948,7 +1951,7 @@ const styles = StyleSheet.create({
   emptyTitle: {
     fontSize: 14,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: COLORS.accentText,
     marginBottom: 4,
     textAlign: 'center',
   },
@@ -1999,7 +2002,7 @@ const styles = StyleSheet.create({
   memberCharName: {
     fontSize: 14,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: COLORS.accentText,
   },
   memberPlayerName: {
     fontSize: 11,
@@ -2022,7 +2025,7 @@ const styles = StyleSheet.create({
   memberCaValue: {
     fontSize: 14,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: COLORS.accentText,
   },
   barGroup: {
     gap: 2,
@@ -2073,7 +2076,7 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
   condicaoChip: {
-    backgroundColor: '#FEF3C7',
+    backgroundColor: COLORS.warningBg,
     borderWidth: 1,
     borderColor: '#D97706',
     borderRadius: 5,
@@ -2083,7 +2086,7 @@ const styles = StyleSheet.create({
   condicaoChipText: {
     fontSize: 10.5,
     fontWeight: '700',
-    color: '#78350F',
+    color: COLORS.warningText,
   },
   prefAnimacaoCard: {
     backgroundColor: COLORS.surface,
@@ -2096,7 +2099,7 @@ const styles = StyleSheet.create({
   prefAnimacaoLabel: {
     fontSize: 11.5,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: COLORS.accentText,
   },
   prefHeaderRow: {
     flexDirection: 'row',
@@ -2175,7 +2178,7 @@ const styles = StyleSheet.create({
   escudoMestreTitle: {
     fontSize: 12.5,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: COLORS.accentText,
   },
   escudoMestreTitleAtivo: {
     color: '#FFEAA7',
@@ -2219,7 +2222,7 @@ const styles = StyleSheet.create({
   btnEditarCondicoesText: {
     fontSize: 11,
     fontWeight: '700',
-    color: COLORS.primary,
+    color: COLORS.accentText,
   },
   memberFooterActionsRow: {
     flexDirection: 'row',
@@ -2242,7 +2245,7 @@ const styles = StyleSheet.create({
   btnVisibilidadeFichaText: {
     fontSize: 11,
     fontWeight: '700',
-    color: COLORS.primaryDark,
+    color: COLORS.accentDarkText,
   },
   btnVerFichaColega: {
     backgroundColor: COLORS.primary,
@@ -2266,7 +2269,7 @@ const styles = StyleSheet.create({
   btnTrocarFichaSessaoText: {
     fontSize: 11,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: COLORS.accentText,
   },
   trocarFichaOverlay: {
     flex: 1,
@@ -2316,7 +2319,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: 8,
-    backgroundColor: COLORS.white,
+    backgroundColor: COLORS.surface,
     borderWidth: 1,
     borderColor: COLORS.border,
     borderRadius: 8,
@@ -2325,7 +2328,7 @@ const styles = StyleSheet.create({
   },
   trocarFichaItemAtual: {
     borderColor: COLORS.primary,
-    backgroundColor: '#FFFBEB',
+    backgroundColor: COLORS.warningBgSoft,
   },
   trocarFichaItemInfo: {
     flex: 1,

@@ -31,7 +31,8 @@ import {
   temBuffsAtivos,
 } from '../models/ficha';
 import { calcularSugestoesClasses } from '../data';
-import { COLORS } from '../theme/colors';
+import { ThemeColors } from '../theme/colors';
+import { useTheme, useThemedStyles } from '../theme/ThemeContext';
 import {
   montarFormulaD20ComBonus,
   SolicitacaoRolagemRapida,
@@ -49,6 +50,8 @@ interface Props {
 }
 
 export const AbaAtributos: React.FC<Props> = ({ ficha, onChange, onRolarRapido }) => {
+  const { colors: COLORS } = useTheme();
+  const styles = useThemedStyles(criarStyles);
   const [modalBuffsAberto, setModalBuffsAberto] = useState(false);
   const [modalCondicoesAberto, setModalCondicoesAberto] = useState(false);
   const [condicaoDetalheNome, setCondicaoDetalheNome] = useState<string | null>(null);
@@ -399,7 +402,7 @@ export const AbaAtributos: React.FC<Props> = ({ ficha, onChange, onRolarRapido }
             <Text style={[styles.statusGroupTitle, styles.statusTitlePv]}>
               ❤️ PONTOS DE VIDA (PV)
             </Text>
-            <Text style={[styles.statusValDestaque, { color: '#C62828' }]}>
+            <Text style={[styles.statusValDestaque, { color: COLORS.dangerText }]}>
               {ficha.pvAtual}
               {buffs.pvTemporario > 0 ? ` (+${buffs.pvTemporario})` : ''} / {pvMaxEfetivo}
               {buffs.pvMax !== 0 ? ` (${formatarModificador(buffs.pvMax)})` : ''}
@@ -503,7 +506,7 @@ export const AbaAtributos: React.FC<Props> = ({ ficha, onChange, onRolarRapido }
             <Text style={[styles.statusGroupTitle, styles.statusTitlePm]}>
               ✨ PONTOS DE MAGIA (PM)
             </Text>
-            <Text style={[styles.statusValDestaque, { color: '#1565C0' }]}>
+            <Text style={[styles.statusValDestaque, { color: COLORS.infoText }]}>
               {ficha.pmAtual} / {pmMaxEfetivo}
               {buffs.pmMax !== 0 ? ` (${formatarModificador(buffs.pmMax)})` : ''}
             </Text>
@@ -682,8 +685,8 @@ export const AbaAtributos: React.FC<Props> = ({ ficha, onChange, onRolarRapido }
           </View>
           {buffs.ca !== 0 && (
             <View style={[styles.caPill, styles.caPillBuff]}>
-              <Text style={[styles.caPillLabel, { color: '#2E6B3E' }]}>Buff</Text>
-              <Text style={[styles.caPillValue, { color: '#2E6B3E', fontWeight: 'bold' }]}>
+              <Text style={[styles.caPillLabel, { color: COLORS.successText }]}>Buff</Text>
+              <Text style={[styles.caPillValue, { color: COLORS.successText, fontWeight: 'bold' }]}>
                 {formatarModificador(buffs.ca)}
               </Text>
             </View>
@@ -1149,7 +1152,7 @@ export const AbaAtributos: React.FC<Props> = ({ ficha, onChange, onRolarRapido }
   );
 };
 
-const styles = StyleSheet.create({
+const criarStyles = (COLORS: ThemeColors) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: COLORS.background,
@@ -1202,7 +1205,7 @@ const styles = StyleSheet.create({
   bannerAplicarTodasTitle: {
     fontSize: 12.5,
     fontWeight: 'bold',
-    color: COLORS.primaryDark,
+    color: COLORS.accentDarkText,
   },
   bannerAplicarTodasDesc: {
     fontSize: 11,
@@ -1328,7 +1331,7 @@ const styles = StyleSheet.create({
   atributoSigla: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: COLORS.accentText,
   },
   atributoNome: {
     fontSize: 11,
@@ -1354,7 +1357,7 @@ const styles = StyleSheet.create({
     color: COLORS.white,
   },
   modBadgeValueBuff: {
-    color: '#1E4F2B',
+    color: COLORS.successText,
   },
   // Atributos Mobile (Grade compacta 2x3)
   atributosGridMobile: {
@@ -1385,7 +1388,7 @@ const styles = StyleSheet.create({
   atributoSiglaCompact: {
     fontSize: 15,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: COLORS.accentText,
   },
   atributoNomeCompact: {
     fontSize: 10.5,
@@ -1415,7 +1418,7 @@ const styles = StyleSheet.create({
   },
   atributoBaseNotaCenter: {
     fontSize: 9.5,
-    color: '#2E6B3E',
+    color: COLORS.successText,
     fontWeight: '600',
     textAlign: 'center',
     marginTop: 4,
@@ -1453,13 +1456,13 @@ const styles = StyleSheet.create({
   statusGroupTitle: {
     fontSize: 11.5,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: COLORS.accentText,
   },
   statusTitlePv: {
-    color: '#C62828',
+    color: COLORS.dangerText,
   },
   statusTitlePm: {
-    color: '#1565C0',
+    color: COLORS.infoText,
   },
   statusTitlePe: {
     color: '#D87A00',
@@ -1477,7 +1480,7 @@ const styles = StyleSheet.create({
   },
   btnResetarAtributos: {
     flex: 0.9,
-    backgroundColor: '#FDFBF7',
+    backgroundColor: COLORS.surfaceSubtle,
     borderWidth: 1.5,
     borderColor: COLORS.gold,
     borderRadius: 10,
@@ -1504,7 +1507,7 @@ const styles = StyleSheet.create({
     flexShrink: 1,
   },
   btnResetarAtributosText: {
-    color: COLORS.primaryDark,
+    color: COLORS.accentDarkText,
     fontSize: 12.5,
     fontWeight: 'bold',
     letterSpacing: 0.3,
@@ -1544,7 +1547,7 @@ const styles = StyleSheet.create({
   caBannerTitle: {
     fontSize: 12.5,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: COLORS.accentText,
   },
   caFormulaText: {
     fontSize: 10.5,
@@ -1584,7 +1587,7 @@ const styles = StyleSheet.create({
   caPillValue: {
     fontSize: 12,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: COLORS.accentText,
   },
   // Tabela de Resistências
   resTable: {
@@ -1660,7 +1663,7 @@ const styles = StyleSheet.create({
     color: COLORS.white,
   },
   resTotalTextBuff: {
-    color: '#1E4F2B',
+    color: COLORS.successText,
   },
   // Banner de Buffs
   bannerBuffs: {
@@ -1705,7 +1708,7 @@ const styles = StyleSheet.create({
   bannerBuffsTitle: {
     fontSize: 13,
     fontWeight: 'bold',
-    color: COLORS.primaryDark,
+    color: COLORS.accentDarkText,
   },
   bannerBuffsSubtitle: {
     fontSize: 10.5,
@@ -1721,12 +1724,12 @@ const styles = StyleSheet.create({
   badgeBuffsContadorText: {
     fontSize: 9,
     fontWeight: 'bold',
-    color: COLORS.primaryDark,
+    color: COLORS.accentDarkText,
   },
   bannerBuffsActionText: {
     fontSize: 11.5,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: COLORS.accentText,
     marginLeft: 6,
   },
   atributoBaseNota: {
@@ -1742,7 +1745,7 @@ const styles = StyleSheet.create({
   modBadgeLabelTotal: {
     fontSize: 8,
     fontWeight: 'bold',
-    color: '#2E6B3E',
+    color: COLORS.successText,
   },
   pvMaxBuffBadge: {
     marginTop: 5,
@@ -1755,7 +1758,7 @@ const styles = StyleSheet.create({
   pvMaxBuffBadgeText: {
     fontSize: 10.5,
     fontWeight: '600',
-    color: '#C62828',
+    color: COLORS.dangerText,
     textAlign: 'center',
   },
   pmMaxBuffBadge: {
@@ -1769,7 +1772,7 @@ const styles = StyleSheet.create({
   pmMaxBuffBadgeText: {
     fontSize: 10.5,
     fontWeight: '600',
-    color: '#1565C0',
+    color: COLORS.infoText,
     textAlign: 'center',
   },
   pvTempBadge: {
@@ -1783,13 +1786,13 @@ const styles = StyleSheet.create({
   pvTempBadgeText: {
     fontSize: 10.5,
     fontWeight: '600',
-    color: '#C62828',
+    color: COLORS.dangerText,
     textAlign: 'center',
   },
   resBuffNota: {
     fontSize: 9,
     fontWeight: 'bold',
-    color: '#2E6B3E',
+    color: COLORS.successText,
     marginTop: 2,
     textAlign: 'center',
   },
@@ -1816,7 +1819,7 @@ const styles = StyleSheet.create({
   },
   sugestaoValor: {
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: COLORS.accentText,
   },
   btnAplicarSugestao: {
     backgroundColor: COLORS.primary,
@@ -1837,7 +1840,7 @@ const styles = StyleSheet.create({
   bbaTotalLabel: {
     fontSize: 10.5,
     fontWeight: 'bold',
-    color: COLORS.primaryDark,
+    color: COLORS.accentDarkText,
     marginBottom: 4,
   },
   bbaTotalBadge: {
@@ -1854,7 +1857,7 @@ const styles = StyleSheet.create({
   bbaTotalText: {
     fontSize: 15,
     fontWeight: 'bold',
-    color: COLORS.primaryDark,
+    color: COLORS.accentDarkText,
   },
   resColRolar: {
     width: 34,
@@ -1891,7 +1894,7 @@ const styles = StyleSheet.create({
   iniciativaTitle: {
     fontSize: 13.5,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: COLORS.accentText,
   },
   iniciativaSub: {
     fontSize: 11,
@@ -1915,7 +1918,7 @@ const styles = StyleSheet.create({
   iniciativaValor: {
     fontSize: 14,
     fontWeight: 'bold',
-    color: COLORS.primaryDark,
+    color: COLORS.accentDarkText,
   },
   btnRolarIniciativa: {
     backgroundColor: COLORS.primary,
@@ -1944,7 +1947,7 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   bannerCondicoesAtivo: {
-    backgroundColor: '#FFFBEB',
+    backgroundColor: COLORS.warningBgSoft,
     borderColor: '#D97706',
   },
   bannerCondicoesLeft: {
@@ -1971,7 +1974,7 @@ const styles = StyleSheet.create({
   bannerCondicoesTitle: {
     fontSize: 13,
     fontWeight: 'bold',
-    color: COLORS.primaryDark,
+    color: COLORS.accentDarkText,
   },
   badgeCondicoesContador: {
     backgroundColor: '#D97706',
@@ -1995,7 +1998,7 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
   condicaoChipInline: {
-    backgroundColor: '#FEF3C7',
+    backgroundColor: COLORS.warningBg,
     borderWidth: 1,
     borderColor: '#D97706',
     borderRadius: 10,
@@ -2005,11 +2008,11 @@ const styles = StyleSheet.create({
   condicaoChipInlineText: {
     fontSize: 11,
     fontWeight: '700',
-    color: '#92400E',
+    color: COLORS.warningTextStrong,
   },
   bannerCondicoesActionText: {
     fontSize: 12,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: COLORS.accentText,
   },
 });

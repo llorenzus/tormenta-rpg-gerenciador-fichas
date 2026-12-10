@@ -12,7 +12,8 @@ import {
   obterClassesFicha,
   sincronizarHabilidadesClassePorNivel,
 } from '../models/ficha';
-import { COLORS } from '../theme/colors';
+import { ThemeColors } from '../theme/colors';
+import { useTheme, useThemedStyles } from '../theme/ThemeContext';
 import { sincronizarTalentosIniciaisDeClasse } from '../utils/talentosIniciaisClasse';
 import { CampoTexto, SecaoHeader } from './CommonInput';
 import { AbaCompendio, CompendioModal } from './CompendioModal';
@@ -23,6 +24,8 @@ interface Props {
 }
 
 export const AbaDadosCadastrais: React.FC<Props> = ({ ficha, onChange }) => {
+  const { colors: COLORS } = useTheme();
+  const styles = useThemedStyles(criarStyles);
   const [compendioVisivel, setCompendioVisivel] = useState(false);
   const [compendioAba, setCompendioAba] = useState<AbaCompendio>('racas');
 
@@ -379,7 +382,7 @@ export const AbaDadosCadastrais: React.FC<Props> = ({ ficha, onChange }) => {
   );
 };
 
-const styles = StyleSheet.create({
+const criarStyles = (COLORS: ThemeColors) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: COLORS.background,
@@ -420,17 +423,17 @@ const styles = StyleSheet.create({
   btnMiniCompendioText: {
     fontSize: 11,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: COLORS.accentText,
   },
 
   // Estilos da Seção Multiclasse
   multiclasseContainer: {
     marginVertical: 12,
     padding: 12,
-    backgroundColor: '#FAF7F0',
+    backgroundColor: COLORS.surfaceSubtle,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: '#E2D5C3',
+    borderColor: COLORS.border,
   },
   multiclasseHeader: {
     flexDirection: 'row',
@@ -449,7 +452,7 @@ const styles = StyleSheet.create({
   multiclasseTitulo: {
     fontSize: 14,
     fontWeight: 'bold',
-    color: COLORS.primaryDark,
+    color: COLORS.accentDarkText,
     textTransform: 'uppercase',
     letterSpacing: 0.5,
   },
@@ -489,11 +492,11 @@ const styles = StyleSheet.create({
   classeItemRow: {
     flexDirection: 'row',
     alignItems: 'flex-end',
-    backgroundColor: '#FFFFFF',
+    backgroundColor: COLORS.surface,
     padding: 10,
     borderRadius: 6,
     borderWidth: 1,
-    borderColor: '#EADFC9',
+    borderColor: COLORS.border,
     marginBottom: 8,
     gap: 12,
   },
@@ -519,12 +522,12 @@ const styles = StyleSheet.create({
     borderColor: COLORS.border,
     borderRadius: 6,
     overflow: 'hidden',
-    backgroundColor: '#FDFBF7',
+    backgroundColor: COLORS.surfaceSubtle,
   },
   btnNivel: {
     width: 36,
     height: '100%',
-    backgroundColor: '#EFE6D5',
+    backgroundColor: COLORS.surfaceVariant,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -534,7 +537,7 @@ const styles = StyleSheet.create({
   btnNivelText: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: COLORS.primaryDark,
+    color: COLORS.accentDarkText,
   },
   boxNivelValor: {
     flex: 1,
@@ -550,17 +553,17 @@ const styles = StyleSheet.create({
     width: 36,
     height: 42,
     marginBottom: 4,
-    backgroundColor: '#FBE8E8',
+    backgroundColor: COLORS.dangerBg,
     borderRadius: 6,
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
-    borderColor: '#F0C2C2',
+    borderColor: COLORS.dangerBorder,
   },
   btnRemoverClasseText: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: '#B3261E',
+    color: COLORS.dangerText,
   },
   acoesClassesRow: {
     flexDirection: 'row',
@@ -569,9 +572,9 @@ const styles = StyleSheet.create({
   },
   btnAdicionarClasse: {
     flex: 1,
-    backgroundColor: '#F3EBDD',
+    backgroundColor: COLORS.surfaceVariant,
     borderWidth: 1,
-    borderColor: '#D4C3A3',
+    borderColor: COLORS.border,
     borderStyle: 'dashed',
     paddingVertical: 8,
     paddingHorizontal: 12,
@@ -582,7 +585,7 @@ const styles = StyleSheet.create({
   btnAdicionarClasseText: {
     fontSize: 12,
     fontWeight: '600',
-    color: COLORS.primaryDark,
+    color: COLORS.accentDarkText,
   },
   btnCompendioClasses: {
     backgroundColor: 'rgba(139,30,30,0.08)',
@@ -597,7 +600,7 @@ const styles = StyleSheet.create({
   btnCompendioClassesText: {
     fontSize: 12,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: COLORS.accentText,
   },
   classeInfoSubtext: {
     fontSize: 10.5,

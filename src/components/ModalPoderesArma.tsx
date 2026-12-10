@@ -11,7 +11,8 @@ import {
   View,
 } from 'react-native';
 import { armasMagicas, RegraData } from '../data';
-import { COLORS } from '../theme/colors';
+import { ThemeColors } from '../theme/colors';
+import { useTheme, useThemedStyles } from '../theme/ThemeContext';
 import { CampoTexto } from './CommonInput';
 
 export interface PoderArmaSelecionado {
@@ -33,6 +34,8 @@ export const ModalPoderesArma: React.FC<Props> = ({
   onSelecionarPoder,
   onFechar,
 }) => {
+  const { colors: COLORS } = useTheme();
+  const styles = useThemedStyles(criarStyles);
   const [busca, setBusca] = useState('');
   const [abaModo, setAbaModo] = useState<'oficial' | 'personalizado'>('oficial');
   const [bonusFiltro, setBonusFiltro] = useState<string>('Todos');
@@ -159,7 +162,7 @@ export const ModalPoderesArma: React.FC<Props> = ({
                   value={busca}
                   onChangeText={setBusca}
                   placeholder="🔍 Buscar poder mágico (ex: Flamejante, Afiada, Sagrada...)"
-                  placeholderTextColor="#9D8E80"
+                  placeholderTextColor={COLORS.placeholder}
                 />
                 {!!busca && (
                   <TouchableOpacity
@@ -332,7 +335,7 @@ export const ModalPoderesArma: React.FC<Props> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const criarStyles = (COLORS: ThemeColors) => StyleSheet.create({
   modalOverlay: {
     flex: 1,
     backgroundColor: 'rgba(0, 0, 0, 0.72)',
@@ -374,7 +377,7 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: COLORS.primaryDark,
+    color: COLORS.accentDarkText,
   },
   subtitle: {
     fontSize: 11.5,
@@ -417,7 +420,7 @@ const styles = StyleSheet.create({
     color: COLORS.textSecondary,
   },
   tabBtnTextAtivo: {
-    color: COLORS.primary,
+    color: COLORS.accentText,
     fontWeight: 'bold',
   },
   searchWrap: {
@@ -526,7 +529,7 @@ const styles = StyleSheet.create({
   poderItemNome: {
     fontSize: 13.5,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: COLORS.accentText,
   },
   badgeBonus: {
     backgroundColor: 'rgba(200,157,60,0.18)',
@@ -539,7 +542,7 @@ const styles = StyleSheet.create({
   badgeBonusText: {
     fontSize: 10.5,
     fontWeight: 'bold',
-    color: '#8A6414',
+    color: COLORS.goldText,
   },
   badgeSubtipo: {
     backgroundColor: 'rgba(0,0,0,0.05)',
@@ -586,7 +589,7 @@ const styles = StyleSheet.create({
   customBoxTitle: {
     fontSize: 14,
     fontWeight: 'bold',
-    color: COLORS.primaryDark,
+    color: COLORS.accentDarkText,
   },
   customBoxSub: {
     fontSize: 11.5,

@@ -21,7 +21,8 @@ import {
   obterModAtributo,
   PericiaItem,
 } from '../models/ficha';
-import { COLORS } from '../theme/colors';
+import { ThemeColors } from '../theme/colors';
+import { useTheme, useThemedStyles } from '../theme/ThemeContext';
 import {
   montarFormulaD20ComBonus,
   SolicitacaoRolagemRapida,
@@ -90,6 +91,8 @@ function montarNomeComComplemento(nomeBase: string, complemento: string): string
 }
 
 export const AbaPericias: React.FC<Props> = ({ ficha, onChange, onRolarRapido }) => {
+  const { colors: COLORS } = useTheme();
+  const styles = useThemedStyles(criarStyles);
   const [modalVisivel, setModalVisivel] = useState(false);
   const [tipoSelecionado, setTipoSelecionado] =
     useState<TipoPericiaComplementar>('Ofício');
@@ -324,7 +327,7 @@ export const AbaPericias: React.FC<Props> = ({ ficha, onChange, onRolarRapido })
                 alterarComplemento(pericia.id, cfgComp.nomeBase, txt)
               }
               placeholder={cfgComp.placeholder}
-              placeholderTextColor="#9D8E80"
+              placeholderTextColor={COLORS.placeholder}
             />
           )}
         </View>
@@ -411,7 +414,7 @@ export const AbaPericias: React.FC<Props> = ({ ficha, onChange, onRolarRapido })
               value={buscaPericia}
               onChangeText={setBuscaPericia}
               placeholder="🔍 Filtrar perícia ou atributo (ex: Percepção, DES)..."
-              placeholderTextColor="#9D8E80"
+              placeholderTextColor={COLORS.placeholder}
             />
             <TouchableOpacity
               style={[
@@ -518,7 +521,7 @@ export const AbaPericias: React.FC<Props> = ({ ficha, onChange, onRolarRapido })
   );
 };
 
-const styles = StyleSheet.create({
+const criarStyles = (COLORS: ThemeColors) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: COLORS.background,
@@ -676,7 +679,7 @@ const styles = StyleSheet.create({
   btnAddInlineText: {
     fontSize: 10,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: COLORS.accentText,
   },
   btnRemInline: {
     backgroundColor: 'rgba(179,38,30,0.12)',
@@ -736,7 +739,7 @@ const styles = StyleSheet.create({
   },
   periciaNomeTreinada: {
     fontWeight: 'bold',
-    color: COLORS.primaryDark,
+    color: COLORS.accentDarkText,
   },
   periciaAtrib: {
     fontSize: 10,
@@ -761,7 +764,7 @@ const styles = StyleSheet.create({
   totalText: {
     fontSize: 13,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: COLORS.accentText,
   },
   totalTextTreinada: {
     color: COLORS.white,
@@ -783,7 +786,7 @@ const styles = StyleSheet.create({
   modalTitle: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: COLORS.accentText,
     marginBottom: 8,
   },
   modalSubLabel: {

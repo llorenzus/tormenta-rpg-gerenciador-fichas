@@ -9,7 +9,8 @@ import {
   View,
 } from 'react-native';
 import { MembroSessao, VisibilidadeFichaSessao } from '../models/sessao';
-import { COLORS } from '../theme/colors';
+import { ThemeColors } from '../theme/colors';
+import { useTheme, useThemedStyles } from '../theme/ThemeContext';
 
 export interface ModalVisibilidadeFichaProps {
   visivel: boolean;
@@ -35,6 +36,8 @@ export const ModalVisibilidadeFicha: React.FC<ModalVisibilidadeFichaProps> = ({
   onSalvar,
   onFechar,
 }) => {
+  const { colors: COLORS } = useTheme();
+  const styles = useThemedStyles(criarStyles);
   const [modo, setModo] = useState<VisibilidadeFichaSessao>(visibilidadeAtual);
   const [selecionados, setSelecionados] = useState<string[]>(autorizadosAtuais);
 
@@ -217,7 +220,7 @@ export const ModalVisibilidadeFicha: React.FC<ModalVisibilidadeFichaProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const criarStyles = (COLORS: ThemeColors) => StyleSheet.create({
   overlay: {
     flex: 1,
     backgroundColor: 'rgba(0, 0, 0, 0.58)',
@@ -284,7 +287,7 @@ const styles = StyleSheet.create({
     lineHeight: 18,
   },
   optionCard: {
-    backgroundColor: COLORS.white,
+    backgroundColor: COLORS.surface,
     borderWidth: 1.5,
     borderColor: COLORS.border,
     borderRadius: 10,
@@ -292,7 +295,7 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   optionCardAtiva: {
-    backgroundColor: '#FFFBEB',
+    backgroundColor: COLORS.warningBgSoft,
     borderColor: COLORS.primary,
   },
   optionHeader: {
@@ -306,7 +309,7 @@ const styles = StyleSheet.create({
     color: COLORS.text,
   },
   optionTitleAtiva: {
-    color: COLORS.primary,
+    color: COLORS.accentText,
   },
   optionDesc: {
     fontSize: 12,
@@ -331,7 +334,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 10,
-    backgroundColor: COLORS.white,
+    backgroundColor: COLORS.surface,
     borderWidth: 1,
     borderColor: COLORS.border,
     borderRadius: 8,
@@ -340,11 +343,11 @@ const styles = StyleSheet.create({
   },
   colegaRowMarcado: {
     borderColor: COLORS.primary,
-    backgroundColor: '#FEF2F2',
+    backgroundColor: COLORS.dangerBg,
   },
   colegaCheck: {
     fontSize: 16,
-    color: COLORS.primary,
+    color: COLORS.accentText,
   },
   colegaInfo: {
     flex: 1,
@@ -375,7 +378,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     borderWidth: 1,
     borderColor: COLORS.border,
-    backgroundColor: COLORS.white,
+    backgroundColor: COLORS.surface,
   },
   btnCancelarText: {
     fontSize: 13,

@@ -8,7 +8,8 @@ import {
 } from 'react-native';
 import { MesaCampanha } from '../models/sessao';
 import { EstadoConexaoSessao } from '../services/sessaoAtivaManager';
-import { COLORS } from '../theme/colors';
+import { ThemeColors } from '../theme/colors';
+import { useTheme, useThemedStyles } from '../theme/ThemeContext';
 
 interface BannerSessaoAtivaHomeProps {
   mesaAtiva: MesaCampanha | null;
@@ -27,6 +28,8 @@ export const BannerSessaoAtivaHome: React.FC<BannerSessaoAtivaHomeProps> = ({
   onVoltarParaMesa,
   onSairDaSessao,
 }) => {
+  const { colors: COLORS } = useTheme();
+  const styles = useThemedStyles(criarStyles);
   const { width } = useWindowDimensions();
   const isDesktop = width >= 800;
 
@@ -94,6 +97,8 @@ export const BannerEstadoConexaoSessao: React.FC<BannerEstadoConexaoSessaoProps>
   onReconectar,
   onSairDaSessao,
 }) => {
+  const { colors: COLORS } = useTheme();
+  const styles = useThemedStyles(criarStyles);
   const { width } = useWindowDimensions();
   const isDesktop = width >= 800;
 
@@ -159,7 +164,7 @@ export const BannerEstadoConexaoSessao: React.FC<BannerEstadoConexaoSessaoProps>
   );
 };
 
-const styles = StyleSheet.create({
+const criarStyles = (COLORS: ThemeColors) => StyleSheet.create({
   desktopMaxWidth: {
     maxWidth: 1300,
     alignSelf: 'center',

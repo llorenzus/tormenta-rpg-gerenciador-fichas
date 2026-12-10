@@ -91,7 +91,8 @@ import {
   salvarJsonNoAparelho,
   salvarPdfNoAparelho,
 } from './src/storage/fichaStorage';
-import { COLORS } from './src/theme/colors';
+import { ThemeColors } from './src/theme/colors';
+import { ThemeProvider, useTheme, useThemedStyles } from './src/theme/ThemeContext';
 import { checarAtualizacaoOnline, InfoAtualizacao } from './src/utils/updateChecker';
 import { User } from 'firebase/auth';
 import {
@@ -119,7 +120,9 @@ const obterNomeJogadorAtual = (user: User | null): string => {
   return user.displayName?.trim() || user.email?.split('@')[0]?.trim() || '';
 };
 
-export default function App() {
+function AppConteudo() {
+  const { colors: COLORS } = useTheme();
+  const styles = useThemedStyles(criarStyles);
   const { width: windowWidth } = useWindowDimensions();
   const isDesktopLayout = windowWidth >= 850;
   const [iniciado, setIniciado] = useState(false);
@@ -2028,7 +2031,15 @@ export default function App() {
   );
 }
 
-const styles = StyleSheet.create({
+export default function App() {
+  return (
+    <ThemeProvider>
+      <AppConteudo />
+    </ThemeProvider>
+  );
+}
+
+const criarStyles = (COLORS: ThemeColors) => StyleSheet.create({
   safeArea: {
     flex: 1,
     backgroundColor: COLORS.primaryDark,
@@ -2048,7 +2059,7 @@ const styles = StyleSheet.create({
   authLoadingTitle: {
     fontSize: 28,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: COLORS.accentText,
     letterSpacing: 1.5,
     marginBottom: 20,
   },

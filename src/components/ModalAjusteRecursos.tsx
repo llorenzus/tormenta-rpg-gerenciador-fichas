@@ -12,7 +12,8 @@ import {
   TouchableWithoutFeedback,
   View,
 } from 'react-native';
-import { COLORS } from '../theme/colors';
+import { ThemeColors } from '../theme/colors';
+import { useTheme, useThemedStyles } from '../theme/ThemeContext';
 
 export type RecursoAjustavelKey = 'pv' | 'pm' | 'pe';
 
@@ -51,6 +52,8 @@ export const ModalAjusteRecursos: React.FC<ModalAjusteRecursosProps> = ({
   onAplicarDelta,
   onFechar,
 }) => {
+  const { colors: COLORS } = useTheme();
+  const styles = useThemedStyles(criarStyles);
   const [recurso, setRecurso] = useState<RecursoAjustavelKey>(recursoInicial);
   const [valorInput, setValorInput] = useState<string>('5');
 
@@ -253,7 +256,7 @@ export const ModalAjusteRecursos: React.FC<ModalAjusteRecursosProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const criarStyles = (COLORS: ThemeColors) => StyleSheet.create({
   overlay: {
     flex: 1,
     backgroundColor: 'rgba(0, 0, 0, 0.58)',
@@ -339,7 +342,7 @@ const styles = StyleSheet.create({
   },
   destaque: {
     fontWeight: 'bold',
-    color: COLORS.primaryDark,
+    color: COLORS.accentDarkText,
   },
   presetsRow: {
     flexDirection: 'row',
@@ -368,7 +371,7 @@ const styles = StyleSheet.create({
     color: COLORS.white,
   },
   input: {
-    backgroundColor: COLORS.white,
+    backgroundColor: COLORS.surface,
     borderWidth: 1,
     borderColor: COLORS.border,
     borderRadius: 8,

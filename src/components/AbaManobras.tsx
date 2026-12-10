@@ -20,7 +20,8 @@ import {
   HabilidadeOuTalento,
   obterManobrasFicha,
 } from '../models/ficha';
-import { COLORS } from '../theme/colors';
+import { ThemeColors } from '../theme/colors';
+import { useTheme, useThemedStyles } from '../theme/ThemeContext';
 import { BarraDeProgressoRecurso } from './BarraDeProgressoRecurso';
 import { CampoComSugestoes, ItemSugestaoCompendio } from './CampoComSugestoes';
 import { CampoTexto } from './CommonInput';
@@ -32,6 +33,8 @@ interface Props {
 }
 
 export const AbaManobras: React.FC<Props> = ({ ficha, onChange }) => {
+  const { colors: COLORS } = useTheme();
+  const styles = useThemedStyles(criarStyles);
   const [compendioVisivel, setCompendioVisivel] = useState(false);
   const { width: windowWidth } = useWindowDimensions();
   const [larguraContainer, setLarguraContainer] = useState(windowWidth);
@@ -285,7 +288,7 @@ export const AbaManobras: React.FC<Props> = ({ ficha, onChange }) => {
   );
 };
 
-const styles = StyleSheet.create({
+const criarStyles = (COLORS: ThemeColors) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: COLORS.background,
@@ -428,7 +431,7 @@ const styles = StyleSheet.create({
   cardHeaderTitle: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: COLORS.accentText,
   },
   badgeQtd: {
     backgroundColor: 'rgba(25,118,210,0.14)',
@@ -439,7 +442,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
   },
   badgeQtdText: {
-    color: '#1565C0',
+    color: COLORS.infoText,
     fontSize: 11,
     fontWeight: 'bold',
   },
@@ -527,7 +530,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   btnRemoveText: {
-    color: COLORS.primary,
+    color: COLORS.accentText,
     fontSize: 16,
     fontWeight: 'bold',
   },

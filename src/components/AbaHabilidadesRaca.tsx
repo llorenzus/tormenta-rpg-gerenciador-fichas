@@ -29,7 +29,8 @@ import {
   gerarId,
   HabilidadeOuTalento,
 } from '../models/ficha';
-import { COLORS } from '../theme/colors';
+import { ThemeColors } from '../theme/colors';
+import { useTheme, useThemedStyles } from '../theme/ThemeContext';
 import { CampoTexto } from './CommonInput';
 import { AbaCompendio, CompendioModal } from './CompendioModal';
 
@@ -39,6 +40,8 @@ interface Props {
 }
 
 export const AbaHabilidadesRaca: React.FC<Props> = ({ ficha, onChange }) => {
+  const { colors: COLORS } = useTheme();
+  const styles = useThemedStyles(criarStyles);
   const [compendioVisivel, setCompendioVisivel] = useState(false);
   const { width: windowWidth } = useWindowDimensions();
   const [larguraContainer, setLarguraContainer] = useState(windowWidth);
@@ -193,7 +196,7 @@ export const AbaHabilidadesRaca: React.FC<Props> = ({ ficha, onChange }) => {
   );
 };
 
-const styles = StyleSheet.create({
+const criarStyles = (COLORS: ThemeColors) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: COLORS.background,
@@ -250,7 +253,7 @@ const styles = StyleSheet.create({
   cardHeaderTitle: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: COLORS.accentText,
   },
   cardHeaderSubtitle: {
     fontSize: 11,

@@ -11,7 +11,8 @@ import {
 } from 'react-native';
 import { condicoes as CONDICOES_OFICIAIS } from '../data/regras';
 import { MAX_CONDICOES_MEMBRO } from '../services/sessionService';
-import { COLORS } from '../theme/colors';
+import { ThemeColors } from '../theme/colors';
+import { useTheme, useThemedStyles } from '../theme/ThemeContext';
 
 export interface ModalCondicoesProps {
   visivel: boolean;
@@ -38,6 +39,8 @@ export const ModalCondicoes: React.FC<ModalCondicoesProps> = ({
   onSalvar,
   onFechar,
 }) => {
+  const { colors: COLORS } = useTheme();
+  const styles = useThemedStyles(criarStyles);
   const [selecionadas, setSelecionadas] = useState<string[]>([]);
   const [busca, setBusca] = useState('');
   const [condicaoCustom, setCondicaoCustom] = useState('');
@@ -269,7 +272,7 @@ export const ModalCondicoes: React.FC<ModalCondicoesProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const criarStyles = (COLORS: ThemeColors) => StyleSheet.create({
   overlay: {
     flex: 1,
     backgroundColor: 'rgba(0, 0, 0, 0.58)',
@@ -344,7 +347,7 @@ const styles = StyleSheet.create({
   sectionLabel: {
     fontSize: 12,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: COLORS.accentText,
   },
   btnLimparText: {
     fontSize: 12,
@@ -365,7 +368,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    backgroundColor: '#FEF3C7',
+    backgroundColor: COLORS.warningBg,
     borderWidth: 1,
     borderColor: '#D97706',
     borderRadius: 14,
@@ -375,12 +378,12 @@ const styles = StyleSheet.create({
   chipAtivoText: {
     fontSize: 12,
     fontWeight: '700',
-    color: '#92400E',
+    color: COLORS.warningTextStrong,
   },
   chipAtivoRemove: {
     fontSize: 11,
     fontWeight: 'bold',
-    color: '#92400E',
+    color: COLORS.warningTextStrong,
   },
   customRow: {
     flexDirection: 'row',
@@ -389,7 +392,7 @@ const styles = StyleSheet.create({
   },
   input: {
     flex: 1,
-    backgroundColor: COLORS.white,
+    backgroundColor: COLORS.surface,
     borderWidth: 1,
     borderColor: COLORS.border,
     borderRadius: 8,
@@ -417,7 +420,7 @@ const styles = StyleSheet.create({
     paddingBottom: 6,
   },
   condRow: {
-    backgroundColor: COLORS.white,
+    backgroundColor: COLORS.surface,
     borderWidth: 1,
     borderColor: COLORS.border,
     borderRadius: 8,
@@ -425,7 +428,7 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   condRowAtiva: {
-    backgroundColor: '#FFFBEB',
+    backgroundColor: COLORS.warningBgSoft,
     borderColor: '#D97706',
   },
   condRowTop: {
@@ -440,7 +443,7 @@ const styles = StyleSheet.create({
     color: COLORS.text,
   },
   condNomeAtiva: {
-    color: '#92400E',
+    color: COLORS.warningTextStrong,
   },
   condFonte: {
     fontSize: 10.5,
@@ -473,7 +476,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     borderWidth: 1,
     borderColor: COLORS.border,
-    backgroundColor: COLORS.white,
+    backgroundColor: COLORS.surface,
   },
   btnCancelarText: {
     fontSize: 13,

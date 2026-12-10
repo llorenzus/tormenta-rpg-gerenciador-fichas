@@ -11,7 +11,8 @@ import {
 } from 'react-native';
 import { formatarModificador } from '../models/ficha';
 import { RolagemSessao } from '../models/sessao';
-import { COLORS } from '../theme/colors';
+import { ThemeColors } from '../theme/colors';
+import { useTheme, useThemedStyles } from '../theme/ThemeContext';
 import { DadoRolado } from '../utils/diceRoller';
 import {
   tocarSomCritico,
@@ -64,6 +65,8 @@ const DadoAnimadoItem: React.FC<DadoAnimadoItemProps> = ({
   valorExibido,
   travado,
 }) => {
+  const { colors: COLORS } = useTheme();
+  const styles = useThemedStyles(criarStyles);
   const forma: FormaGeometricaDado = obterFormaGeometricaDado(dado.lados);
   const animProgresso = useRef(new Animated.Value(0)).current;
   const animQuique = useRef(new Animated.Value(0)).current;
@@ -314,6 +317,8 @@ export const OverlayAnimacaoDados: React.FC<OverlayAnimacaoDadosProps> = ({
   somAtivo = true,
   idsJaAnimadosRef: idsJaAnimadosExternoRef,
 }) => {
+  const { colors: COLORS } = useTheme();
+  const styles = useThemedStyles(criarStyles);
   const [fila, setFila] = useState<RolagemSessao[]>([]);
   const [travado, setTravado] = useState<boolean>(false);
   const [valoresCiclados, setValoresCiclados] = useState<number[]>([]);
@@ -647,7 +652,7 @@ export const OverlayAnimacaoDados: React.FC<OverlayAnimacaoDadosProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const criarStyles = (COLORS: ThemeColors) => StyleSheet.create({
   overlayRoot: {
     position: 'absolute',
     top: 0,
