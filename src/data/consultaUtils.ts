@@ -523,6 +523,57 @@ export const TIPOS_REGRA = [
 ] as const;
 
 export type TipoRegraFiltro = (typeof TIPOS_REGRA)[number];
+export type TipoRegraCompendio = Exclude<TipoRegraFiltro, 'Todas'>;
+
+export type GrupoRegraId =
+  | 'combate_mesa'
+  | 'forja_itens'
+  | 'magia_criacao'
+  | 'personagem_economia';
+
+export interface GrupoRegraConfig {
+  id: GrupoRegraId;
+  nome: string;
+  tipos: readonly TipoRegraCompendio[];
+}
+
+export const GRUPOS_REGRA: readonly GrupoRegraConfig[] = [
+  {
+    id: 'combate_mesa',
+    nome: 'Combate & Mesa',
+    tipos: ['Condições', 'Pontos de Ação'],
+  },
+  {
+    id: 'forja_itens',
+    nome: 'Forja & Itens',
+    tipos: [
+      'Armas Mágicas',
+      'Aprimoramentos',
+      'Materiais Especiais',
+      'Itens Monstruosos',
+      'Conjuntos de Bardos',
+    ],
+  },
+  {
+    id: 'magia_criacao',
+    nome: 'Magia & Criação',
+    tipos: [
+      'Regras de Magias',
+      'Pesquisa de Magias',
+      'Criação de Itens Mágicos',
+      'Regras de Itens Mágicos',
+    ],
+  },
+  {
+    id: 'personagem_economia',
+    nome: 'Personagem & Economia',
+    tipos: [
+      'Regras de Talentos',
+      'Regras de Equipamento',
+      'Riqueza e Comércio',
+    ],
+  },
+] as const;
 
 export const filtrarRegras = (
   termo = '',

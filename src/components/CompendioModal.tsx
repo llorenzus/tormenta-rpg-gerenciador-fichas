@@ -53,8 +53,9 @@ import {
   EmpunhaduraArmaFiltro,
   CATEGORIAS_ARMADURA_ESCUDO,
   CategoriaArmaduraEscudoFiltro,
-  TIPOS_REGRA,
-  TipoRegraFiltro,
+  GRUPOS_REGRA,
+  GrupoRegraId,
+  TipoRegraCompendio,
   MANUAIS_CLASSES,
   NIVEIS_BONUS_ARMAS_MAGICAS,
   condicoes,
@@ -124,12 +125,6 @@ const TIPOS_EQUIPAMENTO_COMPENDIO: TipoEquipamento[] = TIPOS_EQUIPAMENTO.filter(
   (t): t is TipoEquipamento => t !== 'Todos'
 );
 
-type TipoRegraCompendio = Exclude<TipoRegraFiltro, 'Todas'>;
-
-const TIPOS_REGRA_COMPENDIO: TipoRegraCompendio[] = TIPOS_REGRA.filter(
-  (t): t is TipoRegraCompendio => t !== 'Todas'
-);
-
 export const CompendioModal: React.FC<Props> = ({
   visivel,
   onFechar,
@@ -193,11 +188,25 @@ export const CompendioModal: React.FC<Props> = ({
   // Filtros de Manobras (Posturas e Golpes)
   const [tipoManobraSel, setTipoManobraSel] = useState<'Todas' | 'Postura' | 'Golpe Marcial'>('Todas');
 
-  // Filtros de Regras (filtro obrigatório)
+  // Filtros de Regras (2 níveis: grupo macro -> subcategoria)
+  const [grupoRegraSel, setGrupoRegraSel] = useState<GrupoRegraId>(GRUPOS_REGRA[0].id);
   const [tipoRegraSel, setTipoRegraSel] = useState<TipoRegraCompendio>(
-    TIPOS_REGRA_COMPENDIO[0]
+    GRUPOS_REGRA[0].tipos[0]
   );
   const [bonusArmaMagicaSel, setBonusArmaMagicaSel] = useState<string>('Todos');
+
+  const grupoRegraAtual = useMemo(
+    () => GRUPOS_REGRA.find((g) => g.id === grupoRegraSel) ?? GRUPOS_REGRA[0],
+    [grupoRegraSel]
+  );
+
+  const selecionarGrupoRegra = (grupoId: GrupoRegraId) => {
+    setGrupoRegraSel(grupoId);
+    const grupo = GRUPOS_REGRA.find((g) => g.id === grupoId);
+    if (grupo && !grupo.tipos.includes(tipoRegraSel)) {
+      setTipoRegraSel(grupo.tipos[0]);
+    }
+  };
 
   // Controle de cards expandidos
   const [expandidos, setExpandidos] = useState<Record<string, boolean>>({});
@@ -1054,7 +1063,28 @@ export const CompendioModal: React.FC<Props> = ({
           {abaAtiva === 'regras' && (
             <View style={styles.filtrosContainer}>
               <View style={styles.chipsWrap}>
-                {TIPOS_REGRA_COMPENDIO.map((tipo) => (
+                {GRUPOS_REGRA.map((grupo) => (
+                  <TouchableOpacity
+                    key={grupo.id}
+                    style={[
+                      styles.chip,
+                      grupoRegraSel === grupo.id && styles.chipAtivo,
+                    ]}
+                    onPress={() => selecionarGrupoRegra(grupo.id)}
+                  >
+                    <Text
+                      style={[
+                        styles.chipText,
+                        grupoRegraSel === grupo.id && styles.chipTextAtivo,
+                      ]}
+                    >
+                      {grupo.nome}
+                    </Text>
+                  </TouchableOpacity>
+                ))}
+              </View>
+              <View style={[styles.chipsWrap, styles.subfiltrosRow]}>
+                {grupoRegraAtual.tipos.map((tipo) => (
                   <TouchableOpacity
                     key={tipo}
                     style={[
@@ -2625,6 +2655,12 @@ const criarStyles = (COLORS: ThemeColors) => StyleSheet.create({
     paddingHorizontal: 12,
     gap: 6,
     alignItems: 'center',
+  },
+  subfiltrosRow: {
+    marginTop: 8,
+    paddingTop: 8,
+    borderTopWidth: 1,
+    borderTopColor: COLORS.border,
   },
   chip: {
     paddingHorizontal: 10,
