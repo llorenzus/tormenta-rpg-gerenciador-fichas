@@ -1,3 +1,4 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
   collection,
   deleteDoc,
@@ -12,6 +13,76 @@ import { db, isFirebaseConfigured } from './firebase';
 
 export const COLECAO_CHARACTERS = 'characters';
 export const MAX_SHARED_WITH_UIDS = 50;
+export const STORAGE_PREFIX_SYNC_META = '@tormenta_rpg:sync_meta_v1_';
+export const MARGEM_RELOGIO_SYNC_MS = 2000;
+/** Debounce de envio de ficha editada para a nuvem (escrita local continua em 600ms) */
+export const DEBOUNCE_NUVEM_FICHA_MS = 6000;
+
+/**
+ * Hash estável do conteúdo de uma ficha para decidir se vale gravar na nuvem.
+ * Ignora campos puramente temporais/visuais (`atualizadoEm`, `updatedAt`, `isCompartilhadaComigo`)
+ * para evitar escritas redundantes quando só o carimbo de data mudou.
+ */
+export function gerarHashFichaParaNuvem(ficha: FichaPersonagem): string {
+  const { atualizadoEm, updatedAt, isCompartilhadaComigo, ...conteudo } = ficha as FichaPersonagem & {
+    isCompartilhadaComigo?: boolean;
+  };
+  return JSON.stringify(conteudo);
+}
+
+export interface SyncMetaUsuario {
+  /** Timestamp do último sync confirmado no servidor (0 = nunca sincronizou completo) */
+  ultimoSyncServidorEm: number;
+  /** True quando `users/{uid}/characters` já foi confirmado vazio ou desativado */
+  legadoMigrado: boolean;
+}
+
+export interface StorageSyncMetaAdapter {
+  getItem: (key: string) => Promise<string | null>;
+  setItem: (key: string, value: string) => Promise<void>;
+}
+
+export async function carregarSyncMetaUsuario(
+  userId: string,
+  storage: StorageSyncMetaAdapter = AsyncStorage
+): Promise<SyncMetaUsuario> {
+  if (!userId || !userId.trim()) {
+    return { ultimoSyncServidorEm: 0, legadoMigrado: false };
+  }
+  try {
+    const raw = await storage.getItem(`${STORAGE_PREFIX_SYNC_META}${userId.trim()}`);
+    if (!raw) return { ultimoSyncServidorEm: 0, legadoMigrado: false };
+    const parsed = JSON.parse(raw) as Partial<SyncMetaUsuario>;
+    return {
+      ultimoSyncServidorEm:
+        typeof parsed.ultimoSyncServidorEm === 'number' && Number.isFinite(parsed.ultimoSyncServidorEm)
+          ? Math.max(0, Math.trunc(parsed.ultimoSyncServidorEm))
+          : 0,
+      legadoMigrado: Boolean(parsed.legadoMigrado),
+    };
+  } catch {
+    return { ultimoSyncServidorEm: 0, legadoMigrado: false };
+  }
+}
+
+export async function salvarSyncMetaUsuario(
+  userId: string,
+  meta: SyncMetaUsuario,
+  storage: StorageSyncMetaAdapter = AsyncStorage
+): Promise<void> {
+  if (!userId || !userId.trim()) return;
+  try {
+    await storage.setItem(
+      `${STORAGE_PREFIX_SYNC_META}${userId.trim()}`,
+      JSON.stringify({
+        ultimoSyncServidorEm: Math.max(0, Math.trunc(meta.ultimoSyncServidorEm || 0)),
+        legadoMigrado: Boolean(meta.legadoMigrado),
+      })
+    );
+  } catch {
+    // Falha de cache local não deve impedir a sincronização
+  }
+}
 
 export interface ResultadoMerge {
   mescladas: FichaPersonagem[];
@@ -268,6 +339,75 @@ export function mesclarFichasLocalENuvem(
 }
 
 /**
+ * Mesclagem incremental segura para consultas filtradas por `updatedAt > ultimoSyncServidorEm`:
+ * - Documentos ausentes no delta NÃO são tratados como faltantes na nuvem (pois apenas não mudaram).
+ * - Apenas fichas locais editadas/criadas localmente após `ultimoSyncServidorEm` (e mais recentes que
+ *   eventual versão no delta) são agendadas para upload.
+ */
+export function mesclarFichasIncremental(
+  fichasLocais: FichaPersonagem[] = [],
+  fichasNuvemDelta: FichaPersonagem[] = [],
+  ultimoSyncServidorEm: number,
+  userId?: string
+): ResultadoMerge {
+  const mapLocal = new Map<string, FichaPersonagem>();
+  fichasLocais.forEach((f) => {
+    if (f && f.id) {
+      const donoLocal = obterDonoFicha(f);
+      if (userId && donoLocal && donoLocal !== userId) {
+        return;
+      }
+      mapLocal.set(f.id, normalizarFicha(f));
+    }
+  });
+
+  const mapDelta = new Map<string, FichaPersonagem>();
+  fichasNuvemDelta.forEach((f) => {
+    if (f && f.id) mapDelta.set(f.id, normalizarFicha(f));
+  });
+
+  const allIds = new Set<string>([...mapLocal.keys(), ...mapDelta.keys()]);
+  const mescladas: FichaPersonagem[] = [];
+  const enviarParaNuvem: FichaPersonagem[] = [];
+
+  for (const id of allIds) {
+    const local = mapLocal.get(id);
+    const cloud = mapDelta.get(id);
+    const timeLocal = obterTimestampFicha(local);
+    const timeCloud = obterTimestampFicha(cloud);
+
+    if (cloud && local) {
+      if (timeLocal > timeCloud) {
+        const fichaFinal = aplicarDonoNaFicha(local, userId);
+        mescladas.push(fichaFinal);
+        enviarParaNuvem.push(fichaFinal);
+      } else {
+        mescladas.push(aplicarDonoNaFicha(cloud, userId));
+      }
+    } else if (cloud) {
+      mescladas.push(aplicarDonoNaFicha(cloud, userId));
+    } else if (local) {
+      const fichaFinal = aplicarDonoNaFicha(local, userId);
+      mescladas.push(fichaFinal);
+      if (timeLocal > ultimoSyncServidorEm) {
+        enviarParaNuvem.push(fichaFinal);
+      }
+    }
+  }
+
+  mescladas.sort((a, b) => obterTimestampFicha(b) - obterTimestampFicha(a));
+  return { mescladas, enviarParaNuvem, migradasDoLegado: [] };
+}
+
+function ehErroIndiceFirestoreSync(error: unknown): boolean {
+  const err = error as { code?: string; message?: string } | null | undefined;
+  if (!err) return false;
+  if (err.code === 'failed-precondition') return true;
+  const msg = typeof err.message === 'string' ? err.message.toLowerCase() : '';
+  return msg.includes('index') || msg.includes('failed-precondition');
+}
+
+/**
  * Remove cópias legadas de uma ficha (`users/{userId}/characters/{fichaId}` e `shared_characters/{fichaId}`)
  * em best-effort. Deve ser chamada SOMENTE após confirmação de que a ficha já está salva em `characters/{fichaId}`
  * ou em exclusão explícita pelo proprietário.
@@ -291,7 +431,8 @@ async function limparCopiasLegadasDaFicha(userId: string, fichaId: string): Prom
  */
 export async function sincronizarPrimeiroLogin(
   userId: string,
-  fichasLocaisParam?: FichaPersonagem[]
+  fichasLocaisParam?: FichaPersonagem[],
+  opcoes?: { forcarCompleto?: boolean }
 ): Promise<FichaPersonagem[]> {
   const storage = await import('../storage/fichaStorage');
   let locais: FichaPersonagem[] = fichasLocaisParam || (await storage.carregarFichasLocais());
@@ -317,42 +458,98 @@ export async function sincronizarPrimeiroLogin(
   }
 
   try {
-    // 1. Consulta coleção raiz unificada `characters`
+    const syncMeta = await carregarSyncMetaUsuario(userId);
+    const podeUsarIncremental =
+      !opcoes?.forcarCompleto &&
+      syncMeta.ultimoSyncServidorEm > 0 &&
+      locais.length > 0;
+
+    // 1. Consulta coleção raiz unificada `characters` (incremental após 1º sync completo)
     const colRaizRef = collection(db, COLECAO_CHARACTERS);
-    const qRaiz = query(colRaizRef, where('ownerId', '==', userId));
-    const snapshotRaiz = await getDocs(qRaiz);
+    let usouIncremental = false;
+    let snapshotRaiz;
+
+    if (podeUsarIncremental) {
+      try {
+        const qIncremental = query(
+          colRaizRef,
+          where('ownerId', '==', userId),
+          where('updatedAt', '>', syncMeta.ultimoSyncServidorEm)
+        );
+        snapshotRaiz = await getDocs(qIncremental);
+        usouIncremental = true;
+      } catch (incErr) {
+        if (ehErroIndiceFirestoreSync(incErr)) {
+          // Índice composto (ownerId + updatedAt) ainda não publicado: fallback transparente
+          const qCompleta = query(colRaizRef, where('ownerId', '==', userId));
+          snapshotRaiz = await getDocs(qCompleta);
+          usouIncremental = false;
+        } else {
+          throw incErr;
+        }
+      }
+    } else {
+      const qCompleta = query(colRaizRef, where('ownerId', '==', userId));
+      snapshotRaiz = await getDocs(qCompleta);
+    }
+
     const nuvemRaiz: FichaPersonagem[] = snapshotRaiz.docs.map((docSnap) => ({
       ...(docSnap.data() as FichaPersonagem),
       id: docSnap.id,
     }));
     const nuvemConfirmadaNoServidor = !snapshotRaiz.metadata?.fromCache;
 
-    // 2. Consulta coleção legada `users/{userId}/characters` para movimentação automática
+    // 2. Consulta coleção legada `users/{userId}/characters` somente enquanto não confirmada vazia
     let nuvemLegado: FichaPersonagem[] = [];
-    try {
-      const colLegadoRef = collection(db, 'users', userId, 'characters');
-      const snapshotLegado = await getDocs(colLegadoRef);
-      nuvemLegado = snapshotLegado.docs.map((docSnap) => ({
-        ...(docSnap.data() as FichaPersonagem),
-        id: docSnap.id,
-      }));
-    } catch (legadoErr) {
-      // Falha silenciosa: permite remover a regra legada no futuro sem quebrar o app
-      console.warn('Leitura legada users/{uid}/characters indisponível ou já desativada:', legadoErr);
+    let legadoConfirmadoVazio = syncMeta.legadoMigrado;
+    if (!syncMeta.legadoMigrado) {
+      try {
+        const colLegadoRef = collection(db, 'users', userId, 'characters');
+        const snapshotLegado = await getDocs(colLegadoRef);
+        nuvemLegado = snapshotLegado.docs.map((docSnap) => ({
+          ...(docSnap.data() as FichaPersonagem),
+          id: docSnap.id,
+        }));
+        if (nuvemLegado.length === 0 && !snapshotLegado.metadata?.fromCache) {
+          legadoConfirmadoVazio = true;
+        }
+      } catch (legadoErr: any) {
+        // Falha silenciosa: permite remover a regra legada no futuro sem quebrar o app
+        const code = String(legadoErr?.code || '').toLowerCase();
+        if (code.includes('permission-denied')) {
+          legadoConfirmadoVazio = true;
+        }
+        console.warn('Leitura legada users/{uid}/characters indisponível ou já desativada:', legadoErr);
+      }
     }
 
-    const { mescladas, enviarParaNuvem } = mesclarFichasLocalENuvem(
-      locais,
-      nuvemRaiz,
-      userId,
-      nuvemLegado
-    );
+    const { mescladas, enviarParaNuvem } =
+      usouIncremental && nuvemLegado.length === 0
+        ? mesclarFichasIncremental(locais, nuvemRaiz, syncMeta.ultimoSyncServidorEm, userId)
+        : mesclarFichasLocalENuvem(locais, nuvemRaiz, userId, nuvemLegado);
 
     // Salva a lista consolidada no armazenamento local da sessão ativa
     await storage.salvarListaFichasLocais(mescladas);
 
     // Salva também no cache isolado deste usuário
     await storage.armazenarCacheUsuario(userId, mescladas);
+
+    // Atualiza metadados de sync incremental quando confirmado pelo servidor
+    if (nuvemConfirmadaNoServidor) {
+      const maiorTimestampNuvem = nuvemRaiz.reduce(
+        (max, f) => Math.max(max, obterTimestampFicha(f)),
+        0
+      );
+      const novoUltimoSync = Math.max(
+        syncMeta.ultimoSyncServidorEm,
+        maiorTimestampNuvem,
+        Date.now() - MARGEM_RELOGIO_SYNC_MS
+      );
+      await salvarSyncMetaUsuario(userId, {
+        ultimoSyncServidorEm: novoUltimoSync,
+        legadoMigrado: legadoConfirmadoVazio,
+      });
+    }
 
     // 3. Executa upload e limpeza automática segura das cópias legadas
     const plano = planejarMovimentacaoLegado(

@@ -6,6 +6,14 @@ import {
   LIMITE_ROLAGENS_PADRAO,
   MAX_CONDICOES_MEMBRO,
   MAX_LIMITE_ROLAGENS,
+  CACHE_TTL_MESAS_MS,
+  CACHE_TTL_MEMBROS_MS,
+  obterCacheMinhasMesas,
+  salvarCacheMinhasMesas,
+  invalidarCacheMinhasMesas,
+  obterCacheMembrosMesa,
+  salvarCacheMembrosMesa,
+  invalidarCacheMembrosMesa,
   MAX_TAMANHO_NOME_MESA,
   alterarStatusSessao,
   atualizarResumoMembroSessao,
@@ -469,5 +477,88 @@ describe('sessionService.ts - Validação de Parâmetros e Garantias Arquitetura
     assert.ok(rulesSource.includes("'ultimaSessaoEm'"));
     assert.ok(rulesSource.includes("data.ajusteMestre.tipo in ['pv', 'pm', 'pe', 'recursos', 'condicoes']"));
     assert.ok(rulesSource.includes('memberUid != get(/databases/$(database)/documents/sessions/$(sessionId)).data.mestreUid'));
+  });
+
+  it('deve otimizar observarRolagensSessao (limite 20, secretas próprias sem duplicar públicas e fallbacks com limit) e isolar janela do Compêndio', () => {
+    assert.strictEqual(LIMITE_ROLAGENS_PADRAO, 20);
+
+    const sessionSrc = fs.readFileSync(
+      path.resolve(__dirname, '../src/services/sessionService.ts'),
+      'utf8'
+    );
+    assert.ok(
+      sessionSrc.includes("where('secreta', '==', true)"),
+      'Query própria do jogador deve filtrar apenas rolagens secretas para não duplicar públicas'
+    );
+    assert.ok(
+      !sessionSrc.includes('const qTodasFallback = query(rollsCol);'),
+      'Fallback de rolagens do Mestre não deve consultar toda a subcoleção sem limit()'
+    );
+    assert.ok(
+      !sessionSrc.includes("const qPublicasFallback = query(rollsCol, where('secreta', '==', false));"),
+      'Fallback de rolagens públicas deve possuir limit()'
+    );
+
+    const appSrc = fs.readFileSync(
+      path.resolve(__dirname, '../App.tsx'),
+      'utf8'
+    );
+    assert.ok(
+      appSrc.includes('isJanelaCompendio ? <JanelaCompendioStandalone /> : <AppConteudo />'),
+      'Janela dedicada do Compêndio deve ser isolada no componente raiz App sem montar AppConteudo'
+    );
+  });
+
+  it('deve manter cache com TTL e invalidação para listarMinhasMesas e listarMembrosMesa', () => {
+    assert.strictEqual(CACHE_TTL_MESAS_MS, 180000);
+    assert.strictEqual(CACHE_TTL_MEMBROS_MS, 180000);
+
+    invalidarCacheMinhasMesas();
+    invalidarCacheMembrosMesa();
+
+    const mesaExemplo = {
+      id: 'mesa-cache-1',
+      nome: 'Campanha Teste',
+      codigoConvite: 'TRPG-1234',
+      mestreUid: 'uid-mestre',
+      mestreNome: 'Mestre',
+      status: 'pausada' as const,
+      participantesUids: [],
+      criadaEm: 1000,
+      atualizadaEm: 1000,
+    };
+
+    salvarCacheMinhasMesas('uid-mestre', [mesaExemplo], 10_000, 60_000);
+    assert.strictEqual(obterCacheMinhasMesas('uid-mestre', 30_000)?.length, 1);
+    assert.strictEqual(obterCacheMinhasMesas('uid-mestre', 70_001), null, 'Cache deve expirar após o TTL');
+
+    salvarCacheMinhasMesas('uid-mestre', [mesaExemplo], 10_000, 60_000);
+    invalidarCacheMinhasMesas('uid-mestre');
+    assert.strictEqual(obterCacheMinhasMesas('uid-mestre', 20_000), null, 'Invalidação deve limpar o cache');
+
+    const membroExemplo = {
+      uid: 'uid-jog',
+      jogadorNome: 'Jogador',
+      characterId: 'char-1',
+      nomePersonagem: 'Herói',
+      pvAtual: 20,
+      pvMax: 20,
+      pmAtual: 0,
+      pmMax: 0,
+      peAtual: 0,
+      peMax: 0,
+      ca: 15,
+      fortitude: 2,
+      reflexos: 2,
+      vontade: 2,
+      percepcao: 2,
+      online: true,
+      atualizadoEm: 1000,
+    };
+
+    salvarCacheMembrosMesa('mesa-cache-1', [membroExemplo], 10_000, 60_000);
+    assert.strictEqual(obterCacheMembrosMesa('mesa-cache-1', 30_000)?.length, 1);
+    invalidarCacheMembrosMesa('mesa-cache-1');
+    assert.strictEqual(obterCacheMembrosMesa('mesa-cache-1', 30_000), null);
   });
 });

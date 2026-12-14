@@ -3,9 +3,14 @@ import assert from 'node:assert';
 import fs from 'node:fs';
 import path from 'node:path';
 import {
+  carregarSyncMetaUsuario,
+  DEBOUNCE_NUVEM_FICHA_MS,
+  gerarHashFichaParaNuvem,
+  mesclarFichasIncremental,
   mesclarFichasLocalENuvem,
   planejarMovimentacaoLegado,
   prepararFichaParaFirestore,
+  salvarSyncMetaUsuario,
   sanitizarParaFirestore,
 } from '../src/services/syncService';
 import { criarNovaFichaPadrao, FichaPersonagem, gerarId, normalizarFicha } from '../src/models/ficha';
@@ -300,5 +305,59 @@ describe('Serviço de Sincronização e Merge Offline-First (syncService)', () =
     assert.ok(rulesSource.includes('data.sharedWithUids is list'));
     assert.ok(rulesSource.includes('match /users/{userId}/characters/{characterId}'));
     assert.ok(rulesSource.includes('match /shared_characters/{characterId}'));
+  });
+
+  it('hash de ficha para nuvem deve ignorar atualizadoEm/updatedAt e debounce de nuvem deve ser 6s', () => {
+    assert.strictEqual(DEBOUNCE_NUVEM_FICHA_MS, 6000);
+
+    const a = criarFichaExemplo('h1', 'Herói', 1000);
+    const b = { ...a, atualizadoEm: 9999, updatedAt: 9999 };
+    assert.strictEqual(gerarHashFichaParaNuvem(a), gerarHashFichaParaNuvem(b));
+
+    const c = { ...a, pvAtual: a.pvAtual - 1 };
+    assert.notStrictEqual(gerarHashFichaParaNuvem(a), gerarHashFichaParaNuvem(c));
+  });
+
+  it('mesclarFichasIncremental não deve reenviar fichas locais já sincronizadas quando delta da nuvem vier vazio', () => {
+    const f1 = criarFichaExemplo('f1', 'Guerreiro Já Sincronizado', 1000);
+    const f2 = criarFichaExemplo('f2', 'Mago Editado Offline', 3500);
+    const f3Delta = criarFichaExemplo('f3', 'Clérigo Novo no Outro Aparelho', 4000);
+
+    const { mescladas, enviarParaNuvem } = mesclarFichasIncremental(
+      [f1, f2],
+      [f3Delta],
+      2000,
+      'uid-1'
+    );
+
+    assert.strictEqual(mescladas.length, 3);
+    assert.strictEqual(enviarParaNuvem.length, 1, 'Apenas f2 (updatedAt > ultimoSync) deve ir para upload');
+    assert.strictEqual(enviarParaNuvem[0].id, 'f2');
+    assert.ok(mescladas.some((f) => f.id === 'f3' && f.nomePersonagem === 'Clérigo Novo no Outro Aparelho'));
+  });
+
+  it('deve persistir e recuperar metadados de sync incremental e flag legadoMigrado', async () => {
+    const mem = new Map<string, string>();
+    const storageMock = {
+      getItem: async (k: string) => mem.get(k) ?? null,
+      setItem: async (k: string, v: string) => {
+        mem.set(k, v);
+      },
+    };
+
+    const inicial = await carregarSyncMetaUsuario('uid-meta', storageMock);
+    assert.deepStrictEqual(inicial, { ultimoSyncServidorEm: 0, legadoMigrado: false });
+
+    await salvarSyncMetaUsuario(
+      'uid-meta',
+      { ultimoSyncServidorEm: 1700000000000, legadoMigrado: true },
+      storageMock
+    );
+
+    const recuperado = await carregarSyncMetaUsuario('uid-meta', storageMock);
+    assert.deepStrictEqual(recuperado, {
+      ultimoSyncServidorEm: 1700000000000,
+      legadoMigrado: true,
+    });
   });
 });

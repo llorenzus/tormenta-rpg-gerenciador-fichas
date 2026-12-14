@@ -5,7 +5,10 @@ import path from 'node:path';
 import {
   aplicarRevogacaoAcessoDaMesa,
   aplicarVisibilidadeFichaNaMesa,
+  gerarHashPerfilPublico,
   observarFichaPorIdSobDemanda,
+  perfilPublicoPrecisaSincronizar,
+  registrarHashPerfilSincronizado,
 } from '../src/services/sharingService';
 import { FichaPersonagem, criarNovaFichaPadrao, normalizarFicha } from '../src/models/ficha';
 
@@ -147,6 +150,33 @@ describe('Serviço de Acesso e Visibilidade de Fichas na Mesa (sharingService)',
       fs.existsSync(path.resolve(__dirname, '../src/components/ModalCompartilharFicha.tsx')),
       false,
       'ModalCompartilharFicha.tsx legado deve ter sido removido'
+    );
+  });
+
+  it('deve evitar escritas redundantes em users_profiles usando hash local de uid, email e displayName', async () => {
+    const mem = new Map<string, string>();
+    const storageMock = {
+      getItem: async (k: string) => mem.get(k) ?? null,
+      setItem: async (k: string, v: string) => {
+        mem.set(k, v);
+      },
+    };
+
+    const hash1 = gerarHashPerfilPublico('u1', 'Jogador@Email.com', 'Arthur');
+    assert.strictEqual(await perfilPublicoPrecisaSincronizar('u1', hash1, storageMock), true);
+
+    await registrarHashPerfilSincronizado('u1', hash1, storageMock);
+    assert.strictEqual(
+      await perfilPublicoPrecisaSincronizar('u1', hash1, storageMock),
+      false,
+      'Não deve sincronizar novamente se uid, email e displayName não mudaram'
+    );
+
+    const hashNovoNome = gerarHashPerfilPublico('u1', 'jogador@email.com', 'Arthur II');
+    assert.strictEqual(
+      await perfilPublicoPrecisaSincronizar('u1', hashNovoNome, storageMock),
+      true,
+      'Deve sincronizar quando displayName mudar'
     );
   });
 });

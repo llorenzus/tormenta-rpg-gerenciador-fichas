@@ -126,8 +126,8 @@ export const TIMEOUT_INATIVIDADE_MS = 2 * 60 * 60 * 1000;
 /** Trava 3: Tempo máximo em segundo plano antes de pausar listeners = 3 minutos */
 export const TIMEOUT_BACKGROUND_MS = 3 * 60 * 1000;
 
-/** Requisito 3: Debounce de espelhamento de resumo de combate = 800ms */
-export const DEBOUNCE_ESPELHAMENTO_MS = 800;
+/** Requisito 3: Debounce de espelhamento de resumo de combate = 1,5s (menos escritas intermediárias) */
+export const DEBOUNCE_ESPELHAMENTO_MS = 1500;
 
 export const ESTADO_SESSAO_INICIAL: EstadoSessaoAtiva = {
   mesaAtiva: null,
@@ -528,7 +528,7 @@ export class SessaoAtivaManager {
   private timerBackground: ReturnType<typeof setTimeout> | null = null;
   private backgroundDesdeTimestamp: number | null = null;
 
-  // Controle de espelhamento com debounce de 800ms e comparação de hash
+  // Controle de espelhamento com debounce de 1,5s e comparação de hash
   private timerEspelhamento: ReturnType<typeof setTimeout> | null = null;
   private fichaPendenteEspelhamento: FichaPersonagem | null = null;
   private ultimoHashCombateEnviado: string | null = null;
@@ -1238,7 +1238,7 @@ export class SessaoAtivaManager {
   }
 
   /**
-   * Requisito 3: Espelhamento de ficha com debounce de 800ms e comparação de hash.
+   * Requisito 3: Espelhamento de ficha com debounce de 1,5s e comparação de hash.
    * Fora de sessão conectada ou para fichas não vinculadas: NO-OP absoluto (zero chamadas ao sessionService).
    */
   public agendarEspelhamentoFicha(ficha: FichaPersonagem): void {

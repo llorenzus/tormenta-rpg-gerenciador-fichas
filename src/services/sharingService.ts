@@ -1,3 +1,4 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
   doc,
   onSnapshot,
@@ -30,8 +31,58 @@ export interface OpcoesVisibilidadeFichaMesa {
   preservarColegasExistentes?: boolean;
 }
 
+export const STORAGE_PREFIX_PERFIL_HASH = '@tormenta_rpg:perfil_publico_hash_v1_';
+
+export interface StoragePerfilHashAdapter {
+  getItem: (key: string) => Promise<string | null>;
+  setItem: (key: string, value: string) => Promise<void>;
+}
+
+export function gerarHashPerfilPublico(
+  uid: string,
+  email: string,
+  displayName: string
+): string {
+  return JSON.stringify({
+    uid: (uid || '').trim(),
+    email: (email || '').toLowerCase().trim(),
+    displayName: (displayName || '').trim(),
+  });
+}
+
+export async function perfilPublicoPrecisaSincronizar(
+  uid: string,
+  hashAtual: string,
+  storage: StoragePerfilHashAdapter = AsyncStorage
+): Promise<boolean> {
+  const uidLimpo = (uid || '').trim();
+  if (!uidLimpo || !hashAtual) return false;
+  try {
+    const hashSalvo = await storage.getItem(`${STORAGE_PREFIX_PERFIL_HASH}${uidLimpo}`);
+    return hashSalvo !== hashAtual;
+  } catch {
+    return true;
+  }
+}
+
+export async function registrarHashPerfilSincronizado(
+  uid: string,
+  hashAtual: string,
+  storage: StoragePerfilHashAdapter = AsyncStorage
+): Promise<void> {
+  const uidLimpo = (uid || '').trim();
+  if (!uidLimpo || !hashAtual) return;
+  try {
+    await storage.setItem(`${STORAGE_PREFIX_PERFIL_HASH}${uidLimpo}`, hashAtual);
+  } catch {
+    // Ignora falha de cache local
+  }
+}
+
 /**
  * Registra ou atualiza o perfil básico do usuário autenticado em `users_profiles/{uid}`.
+ * Compara um hash local de `{ uid, email, displayName }` para evitar escritas redundantes
+ * no Firestore a cada abertura do app quando nenhum dado de perfil mudou.
  */
 export async function registrarPerfilUsuario(user: User, usernameCustom?: string): Promise<void> {
   if (!isFirebaseConfigured() || !user || !user.uid) return;
@@ -45,6 +96,12 @@ export async function registrarPerfilUsuario(user: User, usernameCustom?: string
       'Jogador';
     const usernameLimpo = nomeBase.toLowerCase().trim();
 
+    const hashPerfil = gerarHashPerfilPublico(user.uid, emailLimpo, nomeBase);
+    const precisaAtualizar = await perfilPublicoPrecisaSincronizar(user.uid, hashPerfil);
+    if (!precisaAtualizar) {
+      return;
+    }
+
     const perfil: PerfilPublicoUsuario = {
       uid: user.uid,
       email: emailLimpo,
@@ -55,6 +112,7 @@ export async function registrarPerfilUsuario(user: User, usernameCustom?: string
 
     const docRef = doc(db, 'users_profiles', user.uid);
     await setDoc(docRef, perfil, { merge: true });
+    await registrarHashPerfilSincronizado(user.uid, hashPerfil);
   } catch (error: any) {
     console.warn('Erro ao registrar perfil de usuário:', error?.code, error?.message);
   }

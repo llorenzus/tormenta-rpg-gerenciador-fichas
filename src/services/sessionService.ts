@@ -33,8 +33,92 @@ import { db, isFirebaseConfigured } from './firebase';
 
 export const PREFIXO_CODIGO_MESA = 'TRPG';
 export const TAMANHO_SUFIXO_CODIGO_MESA = 4;
-export const LIMITE_ROLAGENS_PADRAO = 30;
+export const LIMITE_ROLAGENS_PADRAO = 20;
 export const MAX_LIMITE_ROLAGENS = 100;
+export const CACHE_TTL_MESAS_MS = 3 * 60 * 1000;
+export const CACHE_TTL_MEMBROS_MS = 3 * 60 * 1000;
+
+interface EntradaCache<T> {
+  dados: T;
+  expiraEm: number;
+}
+
+const cacheMinhasMesas = new Map<string, EntradaCache<MesaCampanha[]>>();
+const cacheMembrosMesa = new Map<string, EntradaCache<MembroSessao[]>>();
+
+export function invalidarCacheMinhasMesas(uid?: string): void {
+  if (uid && uid.trim()) {
+    cacheMinhasMesas.delete(uid.trim());
+    return;
+  }
+  cacheMinhasMesas.clear();
+}
+
+export function invalidarCacheMembrosMesa(sessionId?: string): void {
+  if (sessionId && sessionId.trim()) {
+    cacheMembrosMesa.delete(sessionId.trim());
+    return;
+  }
+  cacheMembrosMesa.clear();
+}
+
+export function obterCacheMinhasMesas(
+  uid: string,
+  agora: number = Date.now()
+): MesaCampanha[] | null {
+  const chave = typeof uid === 'string' ? uid.trim() : '';
+  if (!chave) return null;
+  const entrada = cacheMinhasMesas.get(chave);
+  if (!entrada) return null;
+  if (entrada.expiraEm <= agora) {
+    cacheMinhasMesas.delete(chave);
+    return null;
+  }
+  return [...entrada.dados];
+}
+
+export function salvarCacheMinhasMesas(
+  uid: string,
+  mesas: MesaCampanha[],
+  agora: number = Date.now(),
+  ttlMs: number = CACHE_TTL_MESAS_MS
+): void {
+  const chave = typeof uid === 'string' ? uid.trim() : '';
+  if (!chave) return;
+  cacheMinhasMesas.set(chave, {
+    dados: [...mesas],
+    expiraEm: agora + ttlMs,
+  });
+}
+
+export function obterCacheMembrosMesa(
+  sessionId: string,
+  agora: number = Date.now()
+): MembroSessao[] | null {
+  const chave = typeof sessionId === 'string' ? sessionId.trim() : '';
+  if (!chave) return null;
+  const entrada = cacheMembrosMesa.get(chave);
+  if (!entrada) return null;
+  if (entrada.expiraEm <= agora) {
+    cacheMembrosMesa.delete(chave);
+    return null;
+  }
+  return [...entrada.dados];
+}
+
+export function salvarCacheMembrosMesa(
+  sessionId: string,
+  membros: MembroSessao[],
+  agora: number = Date.now(),
+  ttlMs: number = CACHE_TTL_MEMBROS_MS
+): void {
+  const chave = typeof sessionId === 'string' ? sessionId.trim() : '';
+  if (!chave) return;
+  cacheMembrosMesa.set(chave, {
+    dados: [...membros],
+    expiraEm: agora + ttlMs,
+  });
+}
 export const MAX_TAMANHO_NOME_MESA = 100;
 export const MAX_TAMANHO_NOME_AUTOR = 80;
 export const MAX_TAMANHO_NOME_PERSONAGEM = 120;
@@ -271,8 +355,8 @@ export function prepararPayloadResumoMembro(
     uid: uidValido,
     atualizadoEm:
       typeof resumo.atualizadoEm === 'number' &&
-      Number.isFinite(resumo.atualizadoEm) &&
-      resumo.atualizadoEm > 0
+        Number.isFinite(resumo.atualizadoEm) &&
+        resumo.atualizadoEm > 0
         ? Math.trunc(resumo.atualizadoEm)
         : agora,
   };
@@ -358,9 +442,9 @@ export function prepararPayloadResumoMembro(
     if (idAjuste) {
       const tipoAjuste =
         rawAjuste.tipo === 'pm' ||
-        rawAjuste.tipo === 'pe' ||
-        rawAjuste.tipo === 'recursos' ||
-        rawAjuste.tipo === 'condicoes'
+          rawAjuste.tipo === 'pe' ||
+          rawAjuste.tipo === 'recursos' ||
+          rawAjuste.tipo === 'condicoes'
           ? rawAjuste.tipo
           : 'pv';
       const ajusteLimpo: Record<string, unknown> = {
@@ -573,6 +657,7 @@ export async function criarMesaCampanha(
   batch.set(sessionRef, payloadSessao);
   batch.set(inviteRef, payloadConvite);
   await batch.commit();
+  invalidarCacheMinhasMesas(mestreUid);
 
   return mesa;
 }
@@ -639,6 +724,9 @@ export async function entrarMesaPorCodigo(
     membro = normalizarMembroSessao(payloadMembro, uid);
   }
 
+  invalidarCacheMinhasMesas(uid);
+  invalidarCacheMembrosMesa(sessionId);
+
   return { mesa, membro };
 }
 
@@ -666,12 +754,22 @@ export async function obterSessaoPorId(sessionId: string): Promise<MesaCampanha 
 /**
  * Lista todas as campanhas em que o usuário atua como Mestre ou participa como jogador.
  */
-export async function listarMinhasMesas(uid: string): Promise<MesaCampanha[]> {
+export async function listarMinhasMesas(
+  uid: string,
+  opcoes?: { forcarAtualizacao?: boolean }
+): Promise<MesaCampanha[]> {
   if (!isFirebaseConfigured() || typeof uid !== 'string' || !uid.trim()) {
     return [];
   }
 
   const uidLimpo = validarUidUsuario(uid);
+  if (!opcoes?.forcarAtualizacao) {
+    const emCache = obterCacheMinhasMesas(uidLimpo);
+    if (emCache) {
+      return emCache;
+    }
+  }
+
   const sessionsCol = collection(db, 'sessions');
 
   const [snapMestre, snapParticipante] = await Promise.all([
@@ -690,7 +788,9 @@ export async function listarMinhasMesas(uid: string): Promise<MesaCampanha[]> {
     }
   }
 
-  return Array.from(mapaMesas.values()).sort((a, b) => b.atualizadaEm - a.atualizadaEm);
+  const resultado = Array.from(mapaMesas.values()).sort((a, b) => b.atualizadaEm - a.atualizadaEm);
+  salvarCacheMinhasMesas(uidLimpo, resultado);
+  return resultado;
 }
 
 /**
@@ -728,10 +828,12 @@ export async function alterarStatusSessao(
     // republicado com o campo opcional `ultimaSessaoEm`.
     if (statusValido === 'ao_vivo' && isPermissionError) {
       await updateDoc(sessionRef, payloadBase);
+      invalidarCacheMinhasMesas();
       return;
     }
     throw err;
   }
+  invalidarCacheMinhasMesas();
 }
 
 /**
@@ -775,6 +877,7 @@ export async function renomearMesaCampanha(
   }
 
   await batch.commit();
+  invalidarCacheMinhasMesas();
   return nomeValidado;
 }
 
@@ -841,6 +944,7 @@ export async function regenerarCodigoMesa(
   });
 
   await batch.commit();
+  invalidarCacheMinhasMesas();
 
   return {
     codigoConvite: novoCodigoAmigavel,
@@ -852,17 +956,30 @@ export async function regenerarCodigoMesa(
  * Leitura pontual (1 única consulta, sem listener permanente) dos membros vinculados a uma mesa.
  * Usada no modal de gestão de participantes na aba Mesas Online.
  */
-export async function listarMembrosMesa(sessionId: string): Promise<MembroSessao[]> {
+export async function listarMembrosMesa(
+  sessionId: string,
+  opcoes?: { forcarAtualizacao?: boolean }
+): Promise<MembroSessao[]> {
   const idSessao = validarIdSessao(sessionId);
   if (!isFirebaseConfigured()) {
     return [];
   }
 
+  if (!opcoes?.forcarAtualizacao) {
+    const emCache = obterCacheMembrosMesa(idSessao);
+    if (emCache) {
+      return emCache;
+    }
+  }
+
   const membersCol = collection(db, 'sessions', idSessao, 'members');
   const snapshot = await getDocs(membersCol);
-  return snapshot.docs
+  const membros = snapshot.docs
     .map((docSnap) => normalizarMembroSessao(docSnap.data() as Record<string, unknown>, docSnap.id))
     .sort((a, b) => a.nomePersonagem.localeCompare(b.nomePersonagem, 'pt-BR'));
+
+  salvarCacheMembrosMesa(idSessao, membros);
+  return membros;
 }
 
 /**
@@ -888,6 +1005,8 @@ export async function removerParticipanteMesa(
   });
   batch.delete(memberRef);
   await batch.commit();
+  invalidarCacheMinhasMesas();
+  invalidarCacheMembrosMesa(idSessao);
 }
 
 /**
@@ -913,6 +1032,8 @@ export async function sairDefinitivamenteDaMesa(
     atualizadaEm: Date.now(),
   });
   await batch.commit();
+  invalidarCacheMinhasMesas(uidLimpo);
+  invalidarCacheMembrosMesa(idSessao);
 }
 
 async function limparSubcolecaoSessaoEmLotes(
@@ -967,6 +1088,8 @@ export async function excluirMesaCampanha(
   }
   batch.delete(sessionRef);
   await batch.commit();
+  invalidarCacheMinhasMesas();
+  invalidarCacheMembrosMesa(idSessao);
 }
 
 /**
@@ -1070,7 +1193,7 @@ export function observarSessao(
 ): Unsubscribe {
   if (!isFirebaseConfigured() || typeof sessionId !== 'string' || !sessionId.trim()) {
     callback(null);
-    return () => {};
+    return () => { };
   }
 
   try {
@@ -1096,7 +1219,7 @@ export function observarSessao(
   } catch (error: any) {
     console.warn('Falha ao iniciar listener de sessão online:', error);
     if (onError) onError(error);
-    return () => {};
+    return () => { };
   }
 }
 
@@ -1110,7 +1233,7 @@ export function observarMembrosSessao(
 ): Unsubscribe {
   if (!isFirebaseConfigured() || typeof sessionId !== 'string' || !sessionId.trim()) {
     callback([]);
-    return () => {};
+    return () => { };
   }
 
   try {
@@ -1139,7 +1262,7 @@ export function observarMembrosSessao(
   } catch (error: any) {
     console.warn('Falha ao iniciar listener de membros da sessão:', error);
     if (onError) onError(error);
-    return () => {};
+    return () => { };
   }
 }
 
@@ -1163,7 +1286,7 @@ function observarQueryRolagensComFallback(
   rotuloLog = 'rolagens da sessão'
 ): Unsubscribe {
   let encerrado = false;
-  let unsubAtual: Unsubscribe = () => {};
+  let unsubAtual: Unsubscribe = () => { };
 
   const iniciarFallback = () => {
     if (encerrado) return;
@@ -1240,7 +1363,7 @@ export function observarRolagensSessao(
 ): Unsubscribe {
   if (!isFirebaseConfigured() || typeof sessionId !== 'string' || !sessionId.trim()) {
     callback([]);
-    return () => {};
+    return () => { };
   }
 
   try {
@@ -1268,7 +1391,11 @@ export function observarRolagensSessao(
         orderBy('criadoEm', 'desc'),
         limit(limiteSeguro)
       );
-      const qPublicasFallback = query(rollsCol, where('secreta', '==', false));
+      const qPublicasFallback = query(
+        rollsCol,
+        where('secreta', '==', false),
+        limit(limiteSeguro)
+      );
 
       const unsubPublicas = observarQueryRolagensComFallback(
         qPublicasPrincipal,
@@ -1284,15 +1411,21 @@ export function observarRolagensSessao(
         'rolagens públicas da sessão'
       );
 
-      let unsubProprias: Unsubscribe = () => {};
+      let unsubProprias: Unsubscribe = () => { };
       if (usuarioUid) {
         const qPropriasPrincipal = query(
           rollsCol,
           where('autorUid', '==', usuarioUid),
+          where('secreta', '==', true),
           orderBy('criadoEm', 'desc'),
           limit(limiteSeguro)
         );
-        const qPropriasFallback = query(rollsCol, where('autorUid', '==', usuarioUid));
+        const qPropriasFallback = query(
+          rollsCol,
+          where('autorUid', '==', usuarioUid),
+          where('secreta', '==', true),
+          limit(limiteSeguro)
+        );
 
         unsubProprias = observarQueryRolagensComFallback(
           qPropriasPrincipal,
@@ -1305,7 +1438,7 @@ export function observarRolagensSessao(
             emitirConsolidado();
           },
           opcoes?.onError,
-          'rolagens próprias da sessão'
+          'rolagens secretas próprias da sessão'
         );
       }
 
@@ -1316,7 +1449,7 @@ export function observarRolagensSessao(
     }
 
     const qTodasPrincipal = query(rollsCol, orderBy('criadoEm', 'desc'), limit(limiteSeguro));
-    const qTodasFallback = query(rollsCol);
+    const qTodasFallback = query(rollsCol, limit(limiteSeguro));
 
     return observarQueryRolagensComFallback(
       qTodasPrincipal,
@@ -1334,6 +1467,6 @@ export function observarRolagensSessao(
   } catch (error: any) {
     console.warn('Falha ao iniciar listener de rolagens da sessão:', error);
     if (opcoes?.onError) opcoes.onError(error);
-    return () => {};
+    return () => { };
   }
 }
