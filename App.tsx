@@ -77,6 +77,8 @@ import {
 } from './src/models/sessao';
 import {
   atualizarResumoMembroSessao,
+  invalidarCacheMembrosMesa,
+  invalidarCacheMinhasMesas,
   limparHistoricoRolagensSessao,
 } from './src/services/sessionService';
 import {
@@ -107,11 +109,14 @@ import {
 import {
   sincronizarPrimeiroLogin,
   enviarFichaParaNuvem,
+  gerarHashFichaParaNuvem,
+  DEBOUNCE_NUVEM_FICHA_MS,
   excluirFichaDaNuvem,
 } from './src/services/syncService';
 import {
   aplicarRevogacaoAcessoDaMesa,
   aplicarVisibilidadeFichaNaMesa,
+  invalidarCacheFichasInspecionadas,
   registrarPerfilUsuario,
 } from './src/services/sharingService';
 
@@ -119,6 +124,262 @@ const obterNomeJogadorAtual = (user: User | null): string => {
   if (!user) return '';
   return user.displayName?.trim() || user.email?.split('@')[0]?.trim() || '';
 };
+
+type TipoItemCompendioAplicavel =
+  | 'talento'
+  | 'magia'
+  | 'raca'
+  | 'classe'
+  | 'equipamento'
+  | 'manobra';
+
+type DadoItemCompendioAplicavel =
+  | TalentoData
+  | MagiaData
+  | RacaData
+  | ClasseData
+  | EquipamentoData
+  | PosturaData
+  | GolpeMarcialData;
+
+function aplicarItemCompendioEmFicha(
+  alvo: FichaPersonagem,
+  tipo: TipoItemCompendioAplicavel,
+  item: DadoItemCompendioAplicavel
+): { fichaModificada: FichaPersonagem; foiRemovido: boolean } {
+  const limpo = (s: string) => s.replace(/\s*\[.*?\]/g, '').trim().toLowerCase();
+  const nomeLimpo = limpo(item.nome);
+  const nomeNorm = item.nome.trim().toLowerCase();
+
+  let fichaModificada: FichaPersonagem;
+  let foiRemovido = false;
+
+  if (tipo === 'talento') {
+    const existe = (alvo.talentos || []).some(
+      (t) => limpo(t.nome) === nomeLimpo || t.nome.trim().toLowerCase() === nomeNorm
+    );
+    if (existe) {
+      fichaModificada = {
+        ...alvo,
+        talentos: (alvo.talentos || []).filter(
+          (t) => limpo(t.nome) !== nomeLimpo && t.nome.trim().toLowerCase() !== nomeNorm
+        ),
+      };
+      foiRemovido = true;
+    } else {
+      const novoTalento = converterTalentoParaItem(item as TalentoData);
+      fichaModificada = {
+        ...alvo,
+        talentos: [...alvo.talentos, novoTalento],
+      };
+    }
+  } else if (tipo === 'magia') {
+    const existe = (alvo.magias || []).some(
+      (m) => limpo(m.nome) === nomeLimpo || m.nome.trim().toLowerCase() === nomeNorm
+    );
+    if (existe) {
+      fichaModificada = {
+        ...alvo,
+        magias: (alvo.magias || []).filter(
+          (m) => limpo(m.nome) !== nomeLimpo && m.nome.trim().toLowerCase() !== nomeNorm
+        ),
+      };
+      foiRemovido = true;
+    } else {
+      const novaMagia = converterMagiaParaItem(item as MagiaData);
+      fichaModificada = {
+        ...alvo,
+        magias: [...alvo.magias, novaMagia],
+      };
+    }
+  } else if (tipo === 'raca') {
+    const raca = item as RacaData;
+    const novosTracos: HabilidadeOuTalento[] = raca.tracosRaciais.map((t) => ({
+      id: gerarId(),
+      nome: `${t.nome} (${raca.nome})`,
+      descricao: t.descricao,
+    }));
+    fichaModificada = {
+      ...alvo,
+      raca: raca.nome,
+      tamanho: raca.tamanho,
+      deslocamento: `${raca.deslocamento}m`,
+      habilidadesRaca: [...alvo.habilidadesRaca, ...novosTracos],
+    };
+  } else if (tipo === 'classe') {
+    const classe = item as ClasseData;
+    fichaModificada = sincronizarTalentosIniciaisDeClasse(aplicarClasseNaFicha(alvo, classe));
+  } else if (tipo === 'manobra') {
+    const manobra = item as PosturaData | GolpeMarcialData;
+    const manobrasAtuais = Array.isArray(alvo.manobras) ? alvo.manobras : [];
+    const existe = manobrasAtuais.some(
+      (m) => limpo(m.nome) === nomeLimpo || m.nome.trim().toLowerCase() === nomeNorm
+    );
+    if (existe) {
+      fichaModificada = {
+        ...alvo,
+        manobras: manobrasAtuais.filter(
+          (m) => limpo(m.nome) !== nomeLimpo && m.nome.trim().toLowerCase() !== nomeNorm
+        ),
+      };
+      foiRemovido = true;
+    } else {
+      const novaManobra = converterManobraParaItem(manobra);
+      fichaModificada = {
+        ...alvo,
+        manobras: [...manobrasAtuais, novaManobra],
+      };
+    }
+  } else {
+    const equip = item as EquipamentoData;
+    if (isEquipamentoArma(equip)) {
+      const existe = (alvo.armas || []).some(
+        (a) => limpo(a.nome) === nomeLimpo || a.nome.trim().toLowerCase() === nomeNorm
+      );
+      if (existe) {
+        fichaModificada = {
+          ...alvo,
+          armas: (alvo.armas || []).filter(
+            (a) => limpo(a.nome) !== nomeLimpo && a.nome.trim().toLowerCase() !== nomeNorm
+          ),
+        };
+        foiRemovido = true;
+      } else {
+        const novaArma = converterArmaParaItem(equip);
+        fichaModificada = {
+          ...alvo,
+          armas: [...alvo.armas, novaArma],
+        };
+      }
+    } else if (isEquipamentoArmaduraOuEscudo(equip)) {
+      const existe = (alvo.armaduras || []).some(
+        (a) => limpo(a.nome) === nomeLimpo || a.nome.trim().toLowerCase() === nomeNorm
+      );
+      if (existe) {
+        fichaModificada = {
+          ...alvo,
+          armaduras: (alvo.armaduras || []).filter(
+            (a) => limpo(a.nome) !== nomeLimpo && a.nome.trim().toLowerCase() !== nomeNorm
+          ),
+        };
+        foiRemovido = true;
+      } else {
+        const novaArmadura = converterArmaduraParaItem(equip);
+        fichaModificada = {
+          ...alvo,
+          armaduras: [...alvo.armaduras, novaArmadura],
+        };
+      }
+    } else {
+      const existe = (alvo.itensGerais || []).some(
+        (i) => limpo(i.nome) === nomeLimpo || i.nome.trim().toLowerCase() === nomeNorm
+      );
+      if (existe) {
+        fichaModificada = {
+          ...alvo,
+          itensGerais: (alvo.itensGerais || []).filter(
+            (i) => limpo(i.nome) !== nomeLimpo && i.nome.trim().toLowerCase() !== nomeNorm
+          ),
+        };
+        foiRemovido = true;
+      } else {
+        const novoItem = converterItemGeralParaItem(equip);
+        fichaModificada = {
+          ...alvo,
+          itensGerais: [...alvo.itensGerais, novoItem],
+        };
+      }
+    }
+  }
+
+  return { fichaModificada, foiRemovido };
+}
+
+/**
+ * Janela dedicada do Compêndio (Windows/Web com `?janela=compendio`).
+ * Montada diretamente no componente raiz `App` sem inicializar Auth, Firestore,
+ * `sincronizarPrimeiroLogin`, `registrarPerfilUsuario` ou listeners de sessão.
+ * Lê/grava fichas exclusivamente no armazenamento local, mantendo sincronia com a janela principal.
+ */
+function JanelaCompendioStandalone() {
+  const { colors: COLORS } = useTheme();
+  const styles = useThemedStyles(criarStyles);
+  const [fichasLocais, setFichasLocais] = useState<FichaPersonagem[]>([]);
+
+  useEffect(() => {
+    let ativo = true;
+
+    const carregar = () => {
+      carregarFichasLocais()
+        .then((lista) => {
+          if (ativo) setFichasLocais(lista);
+        })
+        .catch(() => { });
+    };
+
+    carregar();
+
+    if (Platform.OS === 'web' && typeof window !== 'undefined') {
+      window.addEventListener('storage', carregar);
+      window.addEventListener('focus', carregar);
+    }
+
+    return () => {
+      ativo = false;
+      if (Platform.OS === 'web' && typeof window !== 'undefined') {
+        window.removeEventListener('storage', carregar);
+        window.removeEventListener('focus', carregar);
+      }
+    };
+  }, []);
+
+  const handleAtualizarFichaLocal = async (editada: FichaPersonagem) => {
+    if (editada.isCompartilhadaComigo) return;
+    const listaAtualizada = await salvarFichaLocal(editada);
+    setFichasLocais(listaAtualizada);
+  };
+
+  const handleAdicionarItemLocal = async (
+    fichaId: string,
+    tipo: TipoItemCompendioAplicavel,
+    item: DadoItemCompendioAplicavel
+  ) => {
+    const alvo = fichasLocais.find((f) => f.id === fichaId);
+    if (!alvo) return;
+
+    const { fichaModificada, foiRemovido } = aplicarItemCompendioEmFicha(alvo, tipo, item);
+    const listaAtualizada = await salvarFichaLocal(fichaModificada);
+    setFichasLocais(listaAtualizada);
+
+    Alert.alert(
+      foiRemovido ? 'Removido da Ficha' : 'Registrado com Sucesso!',
+      foiRemovido
+        ? `"${item.nome}" foi removido da ficha de "${alvo.nomePersonagem || 'Personagem'}".`
+        : `"${item.nome}" foi aplicado à ficha de "${alvo.nomePersonagem || 'Personagem'}".`
+    );
+  };
+
+  return (
+    <SafeAreaView style={styles.safeArea}>
+      <StatusBar barStyle="light-content" backgroundColor={COLORS.primaryDark} />
+      <View style={styles.container}>
+        <CompendioModal
+          visivel={true}
+          onFechar={() => {
+            if (typeof window !== 'undefined' && typeof window.close === 'function') {
+              window.close();
+            }
+          }}
+          todasFichas={fichasLocais}
+          fichaAtual={fichasLocais.length === 1 ? fichasLocais[0] : null}
+          onAtualizarFichaAtual={handleAtualizarFichaLocal}
+          onAdicionarItemParaFichaEspecifica={handleAdicionarItemLocal}
+          standalone={true}
+        />
+      </View>
+    </SafeAreaView>
+  );
+}
 
 function AppConteudo() {
   const { colors: COLORS } = useTheme();
@@ -195,39 +456,67 @@ function AppConteudo() {
 
   // Flush automático e resiliente para evitar qualquer perda de dados ao fechar ou minimizar o app
   useEffect(() => {
-    const flushDadosPendentes = async () => {
+    // Salva localmente (barato) e, opcionalmente, envia à nuvem o que ainda estiver aguardando o debounce
+    const flushDadosPendentes = async (incluirNuvem = true) => {
       if (fichaPendenteSalvarRef.current) {
         const pendente = fichaPendenteSalvarRef.current;
         await salvarFichaLocal(pendente);
-        const user = usuarioAtual || obterUsuarioAtual();
-        if (user) {
-          const serial = JSON.stringify(pendente);
-          if (ultimoHashSalvoNuvemRef.current.get(pendente.id) !== serial) {
-            ultimoHashSalvoNuvemRef.current.set(pendente.id, serial);
-            enviarFichaParaNuvem(user.uid, pendente).catch(() => {});
+      }
+
+      if (!incluirNuvem) return;
+      const user = usuarioAtual || obterUsuarioAtual();
+      const pendenteNuvem = fichaPendenteNuvemRef.current;
+      if (user && pendenteNuvem) {
+        const serial = gerarHashFichaParaNuvem(pendenteNuvem);
+        if (ultimoHashSalvoNuvemRef.current.get(pendenteNuvem.id) !== serial) {
+          ultimoHashSalvoNuvemRef.current.set(pendenteNuvem.id, serial);
+          fichaPendenteNuvemRef.current = null;
+          if (salvarNuvemDebounceRef.current) {
+            clearTimeout(salvarNuvemDebounceRef.current);
+            salvarNuvemDebounceRef.current = null;
           }
+          enviarFichaParaNuvem(user.uid, pendenteNuvem).catch(() => { });
         }
+      }
+    };
+
+    const flushCompleto = () => {
+      flushDadosPendentes(true);
+    };
+    // Perda de foco (Alt+Tab) apenas garante a gravação local; a nuvem segue o debounce
+    const flushSomenteLocal = () => {
+      flushDadosPendentes(false);
+    };
+    const aoMudarVisibilidade = () => {
+      if (typeof document !== 'undefined' && document.visibilityState === 'hidden') {
+        flushCompleto();
       }
     };
 
     // Mobile Android/iOS: salva imediatamente ao pausar ou colocar o app em background
     const subAppState = AppState.addEventListener('change', (estado) => {
       if (estado === 'background' || estado === 'inactive') {
-        flushDadosPendentes();
+        flushCompleto();
       }
     });
 
-    // Windows Desktop / Web: salva imediatamente ao fechar a janela ou perder o foco
+    // Windows Desktop / Web: envia tudo ao fechar/ocultar a janela; ao perder foco só grava local
     if (Platform.OS === 'web' && typeof window !== 'undefined') {
-      window.addEventListener('beforeunload', flushDadosPendentes);
-      window.addEventListener('blur', flushDadosPendentes);
+      window.addEventListener('beforeunload', flushCompleto);
+      window.addEventListener('blur', flushSomenteLocal);
+      if (typeof document !== 'undefined') {
+        document.addEventListener('visibilitychange', aoMudarVisibilidade);
+      }
     }
 
     return () => {
       subAppState.remove();
       if (Platform.OS === 'web' && typeof window !== 'undefined') {
-        window.removeEventListener('beforeunload', flushDadosPendentes);
-        window.removeEventListener('blur', flushDadosPendentes);
+        window.removeEventListener('beforeunload', flushCompleto);
+        window.removeEventListener('blur', flushSomenteLocal);
+        if (typeof document !== 'undefined') {
+          document.removeEventListener('visibilitychange', aoMudarVisibilidade);
+        }
       }
     };
   }, [usuarioAtual]);
@@ -246,7 +535,7 @@ function AppConteudo() {
           setModalAtualizacaoVisivel(true);
         }
       })
-      .catch(() => {});
+      .catch(() => { });
 
     // Sincroniza fichas entre janelas no Windows/Web (Electron e browser) apenas com usuário autenticado
     const sincronizarFichas = () => {
@@ -301,7 +590,7 @@ function AppConteudo() {
           if (pref === 'false') {
             manterConectado = false;
           }
-        } catch {}
+        } catch { }
       }
 
       if (!ativo || seq !== authEventSeqRef.current) return;
@@ -323,9 +612,12 @@ function AppConteudo() {
         setFichas([]);
         setPainelMesaStandaloneAberto(false);
         setVerificandoAuth(false);
-        await AsyncStorage.removeItem(CHAVE_USUARIO_CONECTADO_UID).catch(() => {});
-        await limparFichasAtivasAoDeslogar(uidAnterior).catch(() => {});
-        await fazerLogout().catch(() => {});
+        invalidarCacheMinhasMesas();
+        invalidarCacheMembrosMesa();
+        invalidarCacheFichasInspecionadas();
+        await AsyncStorage.removeItem(CHAVE_USUARIO_CONECTADO_UID).catch(() => { });
+        await limparFichasAtivasAoDeslogar(uidAnterior).catch(() => { });
+        await fazerLogout().catch(() => { });
         return;
       }
 
@@ -336,7 +628,7 @@ function AppConteudo() {
         setUsuarioAtual(userValido);
         setIniciado(decisao.deveIniciarApp);
         setVerificandoAuth(false);
-        AsyncStorage.setItem(CHAVE_USUARIO_CONECTADO_UID, userValido.uid).catch(() => {});
+        AsyncStorage.setItem(CHAVE_USUARIO_CONECTADO_UID, userValido.uid).catch(() => { });
 
         const nomeJogador = obterNomeJogadorAtual(userValido);
 
@@ -375,8 +667,9 @@ function AppConteudo() {
       setFichas([]); // Limpa as fichas da tela imediatamente para evitar vazamento entre usuários
       setPainelMesaStandaloneAberto(false);
       setVerificandoAuth(false);
-      AsyncStorage.removeItem(CHAVE_USUARIO_CONECTADO_UID).catch(() => {});
-      limparFichasAtivasAoDeslogar(uidAnterior).catch(() => {});
+      invalidarCacheFichasInspecionadas();
+      AsyncStorage.removeItem(CHAVE_USUARIO_CONECTADO_UID).catch(() => { });
+      limparFichasAtivasAoDeslogar(uidAnterior).catch(() => { });
     });
 
     // No Windows Desktop (Electron) e Web, garante o cursor de mãozinha (pointer) em abas e botões
@@ -408,7 +701,7 @@ function AppConteudo() {
   // Registra perfil público do usuário autenticado (sem listener global permanente de fichas compartilhadas)
   useEffect(() => {
     if (!usuarioAtual) return;
-    registrarPerfilUsuario(usuarioAtual).catch(() => {});
+    registrarPerfilUsuario(usuarioAtual).catch(() => { });
   }, [usuarioAtual]);
 
   // Caso a sessão reconecte (após background/inatividade) com a ficha vinculada aberta,
@@ -472,12 +765,12 @@ function AppConteudo() {
 
     const fichaAtualAlvo =
       (fichaAbertaRef.current &&
-      !fichaAbertaRef.current.isCompartilhadaComigo &&
-      fichaAbertaRef.current.id === fichaVinculadaId
+        !fichaAbertaRef.current.isCompartilhadaComigo &&
+        fichaAbertaRef.current.id === fichaVinculadaId
         ? fichaAbertaRef.current
         : fichasRef.current.find(
-            (f) => f.id === fichaVinculadaId && !f.isCompartilhadaComigo
-          )) ?? null;
+          (f) => f.id === fichaVinculadaId && !f.isCompartilhadaComigo
+        )) ?? null;
 
     if (!fichaAtualAlvo) {
       idsAjustesMestreVistosRef.current.add(ajuste.id);
@@ -518,15 +811,15 @@ function AppConteudo() {
         prev.map((f) => (f.id === fichaAtualizada.id ? fichaAtualizada : f))
       );
 
-      salvarFichaLocal(fichaAtualizada).catch(() => {});
+      salvarFichaLocal(fichaAtualizada).catch(() => { });
 
       const userAuth = usuarioAtual || obterUsuarioAtual();
       if (userAuth) {
         ultimoHashSalvoNuvemRef.current.set(
           fichaAtualizada.id,
-          JSON.stringify(fichaAtualizada)
+          gerarHashFichaParaNuvem(fichaAtualizada)
         );
-        enviarFichaParaNuvem(userAuth.uid, fichaAtualizada).catch(() => {});
+        enviarFichaParaNuvem(userAuth.uid, fichaAtualizada).catch(() => { });
       }
     }
 
@@ -568,10 +861,10 @@ function AppConteudo() {
 
   const rolagensNaoLidas = sessaoAtiva.mesaAtiva
     ? contarRolagensNaoLidas(
-        sessaoAtiva.rolagensAoVivo,
-        ultimoLogVistoEm,
-        usuarioAtual?.uid
-      )
+      sessaoAtiva.rolagensAoVivo,
+      ultimoLogVistoEm,
+      usuarioAtual?.uid
+    )
     : 0;
 
   const membrosJogadoresAoVivo = sessaoAtiva.mesaAtiva
@@ -632,12 +925,12 @@ function AppConteudo() {
       setFichas((prev) =>
         prev.map((f) => (f.id === fichaAtualizada.id ? fichaAtualizada : f))
       );
-      await salvarFichaLocal(fichaAtualizada).catch(() => {});
+      await salvarFichaLocal(fichaAtualizada).catch(() => { });
       ultimoHashSalvoNuvemRef.current.set(
         fichaAtualizada.id,
-        JSON.stringify(fichaAtualizada)
+        gerarHashFichaParaNuvem(fichaAtualizada)
       );
-      await enviarFichaParaNuvem(user.uid, fichaAtualizada).catch(() => {});
+      await enviarFichaParaNuvem(user.uid, fichaAtualizada).catch(() => { });
     }
 
     return { fichaAtualizada, uidsAutorizadosMesa };
@@ -719,10 +1012,10 @@ function AppConteudo() {
       visibilidade === 'grupo'
         ? '👥 Ficha liberada (somente leitura) para todos os jogadores da mesa.'
         : visibilidade === 'selecionados'
-        ? uidsAutorizadosMesa.length > 0
-          ? `👤 Ficha liberada (somente leitura) para ${uidsAutorizadosMesa.length} colega(s) da mesa.`
-          : '🔒 Visibilidade mantida apenas para o Mestre.'
-        : '🔒 Ficha visível apenas para o Mestre da mesa.';
+          ? uidsAutorizadosMesa.length > 0
+            ? `👤 Ficha liberada (somente leitura) para ${uidsAutorizadosMesa.length} colega(s) da mesa.`
+            : '🔒 Visibilidade mantida apenas para o Mestre.'
+          : '🔒 Ficha visível apenas para o Mestre da mesa.';
 
     setAvisoAjusteMestre(msg);
     if (timerAvisoAjusteMestreRef.current) {
@@ -821,7 +1114,7 @@ function AppConteudo() {
     if (!sessaoAtiva.mesaAtiva) return;
 
     if (sessaoAtiva.estadoConexao !== 'conectado') {
-      sessaoAtiva.reconectar().catch(() => {});
+      sessaoAtiva.reconectar().catch(() => { });
     } else {
       sessaoAtiva.registrarAtividade();
     }
@@ -841,7 +1134,7 @@ function AppConteudo() {
   const handleSairDaSessao = () => {
     setPainelMesaStandaloneAberto(false);
     setMembroInspecionadoNaMesa(null);
-    sessaoAtiva.sairDaSessao().catch(() => {});
+    sessaoAtiva.sairDaSessao().catch(() => { });
   };
 
   const handleTrocarFichaNaSessao = async (novaFicha: FichaPersonagem) => {
@@ -901,12 +1194,12 @@ function AppConteudo() {
           if (fichaAbertaRef.current?.id === fichaAtualizada.id) {
             setFichaAberta(fichaAtualizada);
           }
-          salvarFichaLocal(fichaAtualizada).catch(() => {});
+          salvarFichaLocal(fichaAtualizada).catch(() => { });
           ultimoHashSalvoNuvemRef.current.set(
             fichaAtualizada.id,
-            JSON.stringify(fichaAtualizada)
+            gerarHashFichaParaNuvem(fichaAtualizada)
           );
-          enviarFichaParaNuvem(user.uid, fichaAtualizada).catch(() => {});
+          enviarFichaParaNuvem(user.uid, fichaAtualizada).catch(() => { });
         }
       }
     }
@@ -919,12 +1212,12 @@ function AppConteudo() {
 
   const handleAlterarPreferenciaAnimacao = (novaPref: PreferenciaAnimacaoDados) => {
     setPreferenciaAnimacao(novaPref);
-    salvarPreferenciaAnimacaoDados(novaPref, AsyncStorage).catch(() => {});
+    salvarPreferenciaAnimacaoDados(novaPref, AsyncStorage).catch(() => { });
   };
 
   const handleAlterarSomDados = (ativo: boolean) => {
     setSomDadosAtivo(ativo);
-    salvarPreferenciaSomDados(ativo, AsyncStorage).catch(() => {});
+    salvarPreferenciaSomDados(ativo, AsyncStorage).catch(() => { });
   };
 
   /**
@@ -1039,8 +1332,8 @@ function AppConteudo() {
     // Se logado, envia a versão final imediata para o Firestore
     const userAuth = usuarioAtual || obterUsuarioAtual();
     if (userAuth) {
-      ultimoHashSalvoNuvemRef.current.set(fichaFinal.id, JSON.stringify(fichaFinal));
-      enviarFichaParaNuvem(userAuth.uid, fichaFinal).catch(() => {});
+      ultimoHashSalvoNuvemRef.current.set(fichaFinal.id, gerarHashFichaParaNuvem(fichaFinal));
+      enviarFichaParaNuvem(userAuth.uid, fichaFinal).catch(() => { });
     }
 
     // Se há sessão online conectada e esta é a ficha vinculada, envia resumo pendente (se houve mudança)
@@ -1048,7 +1341,7 @@ function AppConteudo() {
       sessaoAtiva.estadoConexao === 'conectado' &&
       sessaoAtiva.fichaVinculadaId === fichaFinal.id
     ) {
-      sessaoAtiva.flushEspelhamentoFicha(fichaFinal).catch(() => {});
+      sessaoAtiva.flushEspelhamentoFicha(fichaFinal).catch(() => { });
     }
 
     setFichaAberta(null);
@@ -1145,17 +1438,17 @@ function AppConteudo() {
         if (fichaPendenteNuvemRef.current && currentUser) {
           const alvoNuvem = fichaPendenteNuvemRef.current;
           fichaPendenteNuvemRef.current = null;
-          const serial = JSON.stringify(alvoNuvem);
+          const serial = gerarHashFichaParaNuvem(alvoNuvem);
           if (ultimoHashSalvoNuvemRef.current.get(alvoNuvem.id) === serial) {
             return; // Sem alteração real nos dados; evita conexão desnecessária com o Firestore
           }
           ultimoHashSalvoNuvemRef.current.set(alvoNuvem.id, serial);
           await enviarFichaParaNuvem(currentUser.uid, alvoNuvem);
         }
-      }, 2500);
+      }, DEBOUNCE_NUVEM_FICHA_MS);
     }
 
-    // 4. Espelhamento de resumo de combate na Sessão Online (debounce 800ms + hash)
+    // 4. Espelhamento de resumo de combate na Sessão Online (debounce 1,5s + hash)
     // SOMENTE quando conectado à sessão ativa e a ficha aberta for a ficha vinculada à mesa.
     // Fora de sessão, zero chamadas ao sessionService.
     if (
@@ -1205,15 +1498,15 @@ function AppConteudo() {
       fichaFinal.jogador = nomeJogadorManual;
     }
     if (userManual) {
-      ultimoHashSalvoNuvemRef.current.set(fichaFinal.id, JSON.stringify(fichaFinal));
-      enviarFichaParaNuvem(userManual.uid, fichaFinal).catch(() => {});
+      ultimoHashSalvoNuvemRef.current.set(fichaFinal.id, gerarHashFichaParaNuvem(fichaFinal));
+      enviarFichaParaNuvem(userManual.uid, fichaFinal).catch(() => { });
     }
 
     if (
       sessaoAtiva.estadoConexao === 'conectado' &&
       sessaoAtiva.fichaVinculadaId === fichaFinal.id
     ) {
-      sessaoAtiva.flushEspelhamentoFicha(fichaFinal).catch(() => {});
+      sessaoAtiva.flushEspelhamentoFicha(fichaFinal).catch(() => { });
     }
 
     return true;
@@ -1239,7 +1532,7 @@ function AppConteudo() {
     // Se logado, remove a ficha correspondente da nuvem
     const userDel = usuarioAtual || obterUsuarioAtual();
     if (userDel) {
-      excluirFichaDaNuvem(userDel.uid, id).catch(() => {});
+      excluirFichaDaNuvem(userDel.uid, id).catch(() => { });
     }
 
     if (fichaAberta?.id === id) {
@@ -1349,156 +1642,13 @@ function AppConteudo() {
 
   const handleAdicionarItemParaFichaEspecifica = async (
     fichaId: string,
-    tipo: 'talento' | 'magia' | 'raca' | 'classe' | 'equipamento' | 'manobra',
-    item: TalentoData | MagiaData | RacaData | ClasseData | EquipamentoData | PosturaData | GolpeMarcialData
+    tipo: TipoItemCompendioAplicavel,
+    item: DadoItemCompendioAplicavel
   ) => {
     const alvo = fichas.find((f) => f.id === fichaId);
     if (!alvo) return;
 
-    const limpo = (s: string) => s.replace(/\s*\[.*?\]/g, '').trim().toLowerCase();
-    const nomeLimpo = limpo(item.nome);
-    const nomeNorm = item.nome.trim().toLowerCase();
-
-    let fichaModificada: FichaPersonagem;
-    let foiRemovido = false;
-
-    if (tipo === 'talento') {
-      const existe = (alvo.talentos || []).some(
-        (t) => limpo(t.nome) === nomeLimpo || t.nome.trim().toLowerCase() === nomeNorm
-      );
-      if (existe) {
-        fichaModificada = {
-          ...alvo,
-          talentos: (alvo.talentos || []).filter(
-            (t) => limpo(t.nome) !== nomeLimpo && t.nome.trim().toLowerCase() !== nomeNorm
-          ),
-        };
-        foiRemovido = true;
-      } else {
-        const novoTalento = converterTalentoParaItem(item as TalentoData);
-        fichaModificada = {
-          ...alvo,
-          talentos: [...alvo.talentos, novoTalento],
-        };
-      }
-    } else if (tipo === 'magia') {
-      const existe = (alvo.magias || []).some(
-        (m) => limpo(m.nome) === nomeLimpo || m.nome.trim().toLowerCase() === nomeNorm
-      );
-      if (existe) {
-        fichaModificada = {
-          ...alvo,
-          magias: (alvo.magias || []).filter(
-            (m) => limpo(m.nome) !== nomeLimpo && m.nome.trim().toLowerCase() !== nomeNorm
-          ),
-        };
-        foiRemovido = true;
-      } else {
-        const novaMagia = converterMagiaParaItem(item as MagiaData);
-        fichaModificada = {
-          ...alvo,
-          magias: [...alvo.magias, novaMagia],
-        };
-      }
-    } else if (tipo === 'raca') {
-      const raca = item as RacaData;
-      const novosTracos: HabilidadeOuTalento[] = raca.tracosRaciais.map((t) => ({
-        id: gerarId(),
-        nome: `${t.nome} (${raca.nome})`,
-        descricao: t.descricao,
-      }));
-      fichaModificada = {
-        ...alvo,
-        raca: raca.nome,
-        tamanho: raca.tamanho,
-        deslocamento: `${raca.deslocamento}m`,
-        habilidadesRaca: [...alvo.habilidadesRaca, ...novosTracos],
-      };
-    } else if (tipo === 'classe') {
-      const classe = item as ClasseData;
-      fichaModificada = sincronizarTalentosIniciaisDeClasse(aplicarClasseNaFicha(alvo, classe));
-    } else if (tipo === 'manobra') {
-      const manobra = item as PosturaData | GolpeMarcialData;
-      const manobrasAtuais = Array.isArray(alvo.manobras) ? alvo.manobras : [];
-      const existe = manobrasAtuais.some(
-        (m) => limpo(m.nome) === nomeLimpo || m.nome.trim().toLowerCase() === nomeNorm
-      );
-      if (existe) {
-        fichaModificada = {
-          ...alvo,
-          manobras: manobrasAtuais.filter(
-            (m) => limpo(m.nome) !== nomeLimpo && m.nome.trim().toLowerCase() !== nomeNorm
-          ),
-        };
-        foiRemovido = true;
-      } else {
-        const novaManobra = converterManobraParaItem(manobra);
-        fichaModificada = {
-          ...alvo,
-          manobras: [...manobrasAtuais, novaManobra],
-        };
-      }
-    } else {
-      const equip = item as EquipamentoData;
-      if (isEquipamentoArma(equip)) {
-        const existe = (alvo.armas || []).some(
-          (a) => limpo(a.nome) === nomeLimpo || a.nome.trim().toLowerCase() === nomeNorm
-        );
-        if (existe) {
-          fichaModificada = {
-            ...alvo,
-            armas: (alvo.armas || []).filter(
-              (a) => limpo(a.nome) !== nomeLimpo && a.nome.trim().toLowerCase() !== nomeNorm
-            ),
-          };
-          foiRemovido = true;
-        } else {
-          const novaArma = converterArmaParaItem(equip);
-          fichaModificada = {
-            ...alvo,
-            armas: [...alvo.armas, novaArma],
-          };
-        }
-      } else if (isEquipamentoArmaduraOuEscudo(equip)) {
-        const existe = (alvo.armaduras || []).some(
-          (a) => limpo(a.nome) === nomeLimpo || a.nome.trim().toLowerCase() === nomeNorm
-        );
-        if (existe) {
-          fichaModificada = {
-            ...alvo,
-            armaduras: (alvo.armaduras || []).filter(
-              (a) => limpo(a.nome) !== nomeLimpo && a.nome.trim().toLowerCase() !== nomeNorm
-            ),
-          };
-          foiRemovido = true;
-        } else {
-          const novaArmadura = converterArmaduraParaItem(equip);
-          fichaModificada = {
-            ...alvo,
-            armaduras: [...alvo.armaduras, novaArmadura],
-          };
-        }
-      } else {
-        const existe = (alvo.itensGerais || []).some(
-          (i) => limpo(i.nome) === nomeLimpo || i.nome.trim().toLowerCase() === nomeNorm
-        );
-        if (existe) {
-          fichaModificada = {
-            ...alvo,
-            itensGerais: (alvo.itensGerais || []).filter(
-              (i) => limpo(i.nome) !== nomeLimpo && i.nome.trim().toLowerCase() !== nomeNorm
-            ),
-          };
-          foiRemovido = true;
-        } else {
-          const novoItem = converterItemGeralParaItem(equip);
-          fichaModificada = {
-            ...alvo,
-            itensGerais: [...alvo.itensGerais, novoItem],
-          };
-        }
-      }
-    }
+    const { fichaModificada, foiRemovido } = aplicarItemCompendioEmFicha(alvo, tipo, item);
 
     const listaAtualizada = await salvarFichaLocal(fichaModificada);
     setFichas(listaAtualizada);
@@ -1520,35 +1670,6 @@ function AppConteudo() {
         : `"${item.nome}" foi aplicado à ficha de "${alvo.nomePersonagem || 'Personagem'}".`
     );
   };
-
-  // Se estiver abrindo em uma janela dedicada ao Compêndio (Desktop / Windows / Web)
-  const isJanelaCompendio =
-    Platform.OS === 'web' &&
-    typeof window !== 'undefined' &&
-    new URLSearchParams(window.location.search).get('janela') === 'compendio';
-
-  if (isJanelaCompendio) {
-    return (
-      <SafeAreaView style={styles.safeArea}>
-        <StatusBar barStyle="light-content" backgroundColor={COLORS.primaryDark} />
-        <View style={styles.container}>
-          <CompendioModal
-            visivel={true}
-            onFechar={() => {
-              if (typeof window !== 'undefined' && typeof window.close === 'function') {
-                window.close();
-              }
-            }}
-            todasFichas={fichas}
-            fichaAtual={fichaAberta || (fichas.length === 1 ? fichas[0] : null)}
-            onAtualizarFichaAtual={handleAtualizarFicha}
-            onAdicionarItemParaFichaEspecifica={handleAdicionarItemParaFichaEspecifica}
-            standalone={true}
-          />
-        </View>
-      </SafeAreaView>
-    );
-  }
 
   const appLiberado = podeAcessarAplicativo({
     verificandoAuth,
@@ -1600,7 +1721,7 @@ function AppConteudo() {
                 });
                 return;
               }
-              sessaoAtiva.reconectar().catch(() => {});
+              sessaoAtiva.reconectar().catch(() => { });
             }}
             onSairDaSessao={handleSairDaSessao}
           />
@@ -1669,14 +1790,14 @@ function AppConteudo() {
             usuarioAtual={usuarioAtual}
             fichaVinculada={
               fichaAberta &&
-              !fichaAberta.isCompartilhadaComigo &&
-              fichaAberta.id === sessaoAtiva.fichaVinculadaId
+                !fichaAberta.isCompartilhadaComigo &&
+                fichaAberta.id === sessaoAtiva.fichaVinculadaId
                 ? fichaAberta
                 : sessaoAtiva.fichaVinculadaId
-                ? fichas.find(
+                  ? fichas.find(
                     (f) => f.id === sessaoAtiva.fichaVinculadaId && !f.isCompartilhadaComigo
                   ) ?? null
-                : null
+                  : null
             }
             fichasDisponiveis={fichas}
             preferenciaAnimacao={preferenciaAnimacao}
@@ -1699,21 +1820,21 @@ function AppConteudo() {
             onAtualizarCondicoes={
               sessaoAtiva.fichaVinculadaId
                 ? (novas) => {
-                    const alvo =
-                      (fichaAberta && fichaAberta.id === sessaoAtiva.fichaVinculadaId
-                        ? fichaAberta
-                        : fichas.find(
-                            (f) =>
-                              f.id === sessaoAtiva.fichaVinculadaId && !f.isCompartilhadaComigo
-                          )) ?? null;
-                    if (!alvo || alvo.isCompartilhadaComigo) return;
-                    handleAtualizarFicha({
-                      ...alvo,
-                      condicoes: novas.length > 0 ? novas : undefined,
-                      atualizadoEm: Date.now(),
-                      updatedAt: Date.now(),
-                    });
-                  }
+                  const alvo =
+                    (fichaAberta && fichaAberta.id === sessaoAtiva.fichaVinculadaId
+                      ? fichaAberta
+                      : fichas.find(
+                        (f) =>
+                          f.id === sessaoAtiva.fichaVinculadaId && !f.isCompartilhadaComigo
+                      )) ?? null;
+                  if (!alvo || alvo.isCompartilhadaComigo) return;
+                  handleAtualizarFicha({
+                    ...alvo,
+                    condicoes: novas.length > 0 ? novas : undefined,
+                    atualizadoEm: Date.now(),
+                    updatedAt: Date.now(),
+                  });
+                }
                 : undefined
             }
             onAlterarVisibilidadeFicha={
@@ -1843,36 +1964,36 @@ function AppConteudo() {
                 onAtualizarCondicoes={
                   sessaoAtiva.fichaVinculadaId
                     ? (novas) => {
-                        const alvo = fichas.find(
-                          (f) => f.id === sessaoAtiva.fichaVinculadaId && !f.isCompartilhadaComigo
-                        );
-                        if (!alvo) return;
-                        const atualizada: FichaPersonagem = {
-                          ...alvo,
-                          condicoes: novas.length > 0 ? novas : undefined,
-                          atualizadoEm: Date.now(),
-                          updatedAt: Date.now(),
-                        };
-                        if (fichaAberta?.id === alvo.id) {
-                          handleAtualizarFicha(atualizada);
-                          return;
-                        }
-                        setFichas((prev) =>
-                          prev.map((f) => (f.id === atualizada.id ? atualizada : f))
-                        );
-                        salvarFichaLocal(atualizada).catch(() => {});
-                        const userAuth = usuarioAtual || obterUsuarioAtual();
-                        if (userAuth) {
-                          ultimoHashSalvoNuvemRef.current.set(
-                            atualizada.id,
-                            JSON.stringify(atualizada)
-                          );
-                          enviarFichaParaNuvem(userAuth.uid, atualizada).catch(() => {});
-                        }
-                        if (sessaoAtiva.estadoConexao === 'conectado') {
-                          sessaoAtiva.agendarEspelhamentoFicha(atualizada);
-                        }
+                      const alvo = fichas.find(
+                        (f) => f.id === sessaoAtiva.fichaVinculadaId && !f.isCompartilhadaComigo
+                      );
+                      if (!alvo) return;
+                      const atualizada: FichaPersonagem = {
+                        ...alvo,
+                        condicoes: novas.length > 0 ? novas : undefined,
+                        atualizadoEm: Date.now(),
+                        updatedAt: Date.now(),
+                      };
+                      if (fichaAberta?.id === alvo.id) {
+                        handleAtualizarFicha(atualizada);
+                        return;
                       }
+                      setFichas((prev) =>
+                        prev.map((f) => (f.id === atualizada.id ? atualizada : f))
+                      );
+                      salvarFichaLocal(atualizada).catch(() => { });
+                      const userAuth = usuarioAtual || obterUsuarioAtual();
+                      if (userAuth) {
+                        ultimoHashSalvoNuvemRef.current.set(
+                          atualizada.id,
+                          gerarHashFichaParaNuvem(atualizada)
+                        );
+                        enviarFichaParaNuvem(userAuth.uid, atualizada).catch(() => { });
+                      }
+                      if (sessaoAtiva.estadoConexao === 'conectado') {
+                        sessaoAtiva.agendarEspelhamentoFicha(atualizada);
+                      }
+                    }
                     : undefined
                 }
                 onAlterarVisibilidadeFicha={
@@ -1943,17 +2064,17 @@ function AppConteudo() {
           !bottomSheetMesaAbertoMobile &&
           !membroInspecionadoNaMesa &&
           !modalInspecaoMestreAberto && (
-          <OverlayAnimacaoDados
-            rolagensSessao={sessaoAtiva.rolagensAoVivo}
-            entrouEmTimestamp={sessaoAtiva.entrouEmTimestamp}
-            rolagemLocalDisparada={rolagemLocalAnimacao}
-            usuarioUid={usuarioAtual?.uid || null}
-            mestreUid={sessaoAtiva.mesaAtiva?.mestreUid || null}
-            preferencia={preferenciaAnimacao}
-            somAtivo={somDadosAtivo}
-            idsJaAnimadosRef={idsRolagensAnimadasRef}
-          />
-        )}
+            <OverlayAnimacaoDados
+              rolagensSessao={sessaoAtiva.rolagensAoVivo}
+              entrouEmTimestamp={sessaoAtiva.entrouEmTimestamp}
+              rolagemLocalDisparada={rolagemLocalAnimacao}
+              usuarioUid={usuarioAtual?.uid || null}
+              mestreUid={sessaoAtiva.mesaAtiva?.mestreUid || null}
+              preferencia={preferenciaAnimacao}
+              somAtivo={somDadosAtivo}
+              idsJaAnimadosRef={idsRolagensAnimadasRef}
+            />
+          )}
 
         <CompendioModal
           visivel={compendioGeralAberto}
@@ -1992,7 +2113,7 @@ function AppConteudo() {
             setIniciado(true);
             setVerificandoAuth(false);
             setModalContaVisivel(false);
-            AsyncStorage.setItem(CHAVE_USUARIO_CONECTADO_UID, user.uid).catch(() => {});
+            AsyncStorage.setItem(CHAVE_USUARIO_CONECTADO_UID, user.uid).catch(() => { });
 
             if (ultimoUidSincronizadoRef.current !== user.uid) {
               ultimoUidSincronizadoRef.current = user.uid;
@@ -2013,7 +2134,9 @@ function AppConteudo() {
           onLogoutSucesso={() => {
             setPainelMesaStandaloneAberto(false);
             setAbaHomeInicial('meus');
-            sessaoAtiva.sairDaSessao().catch(() => {});
+            sessaoAtiva.sairDaSessao().catch(() => { });
+            invalidarCacheMinhasMesas();
+            invalidarCacheMembrosMesa();
             ultimoUidSincronizadoRef.current = null;
             setUsuarioAtual(null);
             setIniciado(false);
@@ -2032,9 +2155,14 @@ function AppConteudo() {
 }
 
 export default function App() {
+  const isJanelaCompendio =
+    Platform.OS === 'web' &&
+    typeof window !== 'undefined' &&
+    new URLSearchParams(window.location.search).get('janela') === 'compendio';
+
   return (
     <ThemeProvider>
-      <AppConteudo />
+      {isJanelaCompendio ? <JanelaCompendioStandalone /> : <AppConteudo />}
     </ThemeProvider>
   );
 }

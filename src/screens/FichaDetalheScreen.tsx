@@ -111,6 +111,11 @@ interface Props {
   onVisualizarLog?: () => void;
   idsRolagensAnimadasRef?: React.MutableRefObject<Set<string>>;
   onBottomSheetMesaVisivelChange?: (visivel: boolean) => void;
+  onAtualizarFichaInspecionada?: () => Promise<void> | void;
+  atualizandoFichaInspecionada?: boolean;
+  modoTempoRealInspecao?: boolean;
+  onAlternarModoTempoRealInspecao?: (ativo: boolean) => void;
+  ultimaAtualizacaoInspecaoEm?: number | null;
   onChange: (nova: FichaPersonagem) => void;
   onSalvarManual: () => Promise<boolean> | boolean;
   onExportar: () => void;
@@ -154,6 +159,11 @@ export const FichaDetalheScreen: React.FC<Props> = ({
   onVisualizarLog,
   idsRolagensAnimadasRef,
   onBottomSheetMesaVisivelChange,
+  onAtualizarFichaInspecionada,
+  atualizandoFichaInspecionada = false,
+  modoTempoRealInspecao,
+  onAlternarModoTempoRealInspecao,
+  ultimaAtualizacaoInspecaoEm = null,
   onChange,
   onSalvarManual,
   onExportar,
@@ -553,7 +563,38 @@ export const FichaDetalheScreen: React.FC<Props> = ({
               Ficha em modo somente leitura (Dono:{' '}
               <Text style={styles.bannerReadOnlyAbaBold}>{ficha.donoNome || 'Outro Jogador'}</Text>
               ). Edição e rolagens diretas desabilitadas.
+              {modoTempoRealInspecao
+                ? ' • Sincronização em tempo real ativa.'
+                : ultimaAtualizacaoInspecaoEm
+                ? ` • Atualizada às ${new Date(ultimaAtualizacaoInspecaoEm).toLocaleTimeString('pt-BR', {
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit',
+                  })}.`
+                : ''}
             </Text>
+            {onAlternarModoTempoRealInspecao && (
+              <TouchableOpacity
+                style={[
+                  styles.bannerReadOnlyLiveToggle,
+                  modoTempoRealInspecao && styles.bannerReadOnlyLiveToggleAtivo,
+                ]}
+                onPress={() => onAlternarModoTempoRealInspecao(!modoTempoRealInspecao)}
+                activeOpacity={0.8}
+                accessibilityRole="switch"
+                accessibilityState={{ checked: Boolean(modoTempoRealInspecao) }}
+                accessibilityLabel="Alternar atualização em tempo real da ficha inspecionada"
+              >
+                <Text
+                  style={[
+                    styles.bannerReadOnlyLiveToggleText,
+                    modoTempoRealInspecao && styles.bannerReadOnlyLiveToggleTextAtivo,
+                  ]}
+                >
+                  {modoTempoRealInspecao ? '📡 Tempo real: ON' : '📡 Tempo real: OFF'}
+                </Text>
+              </TouchableOpacity>
+            )}
           </View>
         )}
         {conteudo}
@@ -754,6 +795,25 @@ export const FichaDetalheScreen: React.FC<Props> = ({
               </>
             ) : (
               <>
+                {onAtualizarFichaInspecionada && (
+                  <TouchableOpacity
+                    style={[
+                      styles.embutidoBtnRefresh,
+                      atualizandoFichaInspecionada && styles.btnActionDisabled,
+                    ]}
+                    onPress={() => {
+                      void onAtualizarFichaInspecionada();
+                    }}
+                    disabled={atualizandoFichaInspecionada}
+                    activeOpacity={0.8}
+                    accessibilityRole="button"
+                    accessibilityLabel="Atualizar ficha inspecionada"
+                  >
+                    <Text style={styles.embutidoBtnRefreshText}>
+                      {atualizandoFichaInspecionada ? '⏳...' : '↻ Atualizar'}
+                    </Text>
+                  </TouchableOpacity>
+                )}
                 <TouchableOpacity
                   style={styles.embutidoBtnExport}
                   onPress={onExportar}
@@ -876,6 +936,26 @@ export const FichaDetalheScreen: React.FC<Props> = ({
                   <Text style={styles.exportBtnText}>Exportar</Text>
                 </TouchableOpacity>
 
+                {isReadOnly && onAtualizarFichaInspecionada && (
+                  <TouchableOpacity
+                    style={[
+                      styles.refreshInspectBtn,
+                      atualizandoFichaInspecionada && styles.btnActionDisabled,
+                    ]}
+                    onPress={() => {
+                      void onAtualizarFichaInspecionada();
+                    }}
+                    disabled={atualizandoFichaInspecionada}
+                    activeOpacity={0.8}
+                    accessibilityRole="button"
+                    accessibilityLabel="Atualizar ficha inspecionada"
+                  >
+                    <Text style={styles.refreshInspectBtnText}>
+                      {atualizandoFichaInspecionada ? '⏳ Atualizando...' : '↻ Atualizar'}
+                    </Text>
+                  </TouchableOpacity>
+                )}
+
                 {!isReadOnly && (
                   <TouchableOpacity style={styles.saveBtn} onPress={handleSalvarClick} activeOpacity={0.8}>
                     <Text style={styles.saveBtnText}>Salvar</Text>
@@ -884,6 +964,25 @@ export const FichaDetalheScreen: React.FC<Props> = ({
               </View>
             ) : (
               <View style={styles.topRightActions}>
+                {isReadOnly && onAtualizarFichaInspecionada && (
+                  <TouchableOpacity
+                    style={[
+                      styles.refreshInspectBtn,
+                      atualizandoFichaInspecionada && styles.btnActionDisabled,
+                    ]}
+                    onPress={() => {
+                      void onAtualizarFichaInspecionada();
+                    }}
+                    disabled={atualizandoFichaInspecionada}
+                    activeOpacity={0.8}
+                    accessibilityRole="button"
+                    accessibilityLabel="Atualizar ficha inspecionada"
+                  >
+                    <Text style={styles.refreshInspectBtnText}>
+                      {atualizandoFichaInspecionada ? '⏳...' : '↻ Atualizar'}
+                    </Text>
+                  </TouchableOpacity>
+                )}
                 {!isReadOnly && (
                   <TouchableOpacity style={styles.saveBtn} onPress={handleSalvarClick} activeOpacity={0.8}>
                     <Text style={styles.saveBtnText}>Salvar</Text>
@@ -1314,6 +1413,26 @@ export const FichaDetalheScreen: React.FC<Props> = ({
                     <Text style={styles.menuFichaItemText}>Compêndio de Regras</Text>
                   </TouchableOpacity>
 
+                  {isReadOnly && onAtualizarFichaInspecionada && (
+                    <TouchableOpacity
+                      style={[
+                        styles.menuFichaItem,
+                        atualizandoFichaInspecionada && styles.btnActionDisabled,
+                      ]}
+                      onPress={() => {
+                        setMenuMobileFichaAberto(false);
+                        void onAtualizarFichaInspecionada();
+                      }}
+                      disabled={atualizandoFichaInspecionada}
+                      activeOpacity={0.8}
+                    >
+                      <Text style={styles.menuFichaIcon}>↻</Text>
+                      <Text style={styles.menuFichaItemText}>
+                        {atualizandoFichaInspecionada ? 'Atualizando ficha...' : '↻ Atualizar Ficha'}
+                      </Text>
+                    </TouchableOpacity>
+                  )}
+
                   <TouchableOpacity
                     style={styles.menuFichaItem}
                     onPress={() => {
@@ -1553,6 +1672,21 @@ const criarStyles = (COLORS: ThemeColors) => StyleSheet.create({
     fontWeight: 'bold',
     fontSize: 12,
   },
+  refreshInspectBtn: {
+    backgroundColor: COLORS.gold,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    borderRadius: 6,
+    flexShrink: 0,
+  },
+  refreshInspectBtnText: {
+    color: '#1F1A17',
+    fontWeight: 'bold',
+    fontSize: 12,
+  },
+  btnActionDisabled: {
+    opacity: 0.65,
+  },
   mobileBody: {
     flex: 1,
   },
@@ -1756,6 +1890,7 @@ const criarStyles = (COLORS: ThemeColors) => StyleSheet.create({
   bannerReadOnlyAba: {
     flexDirection: 'row',
     alignItems: 'center',
+    flexWrap: 'wrap',
     gap: 8,
     backgroundColor: COLORS.infoBg,
     borderWidth: 1,
@@ -1772,6 +1907,7 @@ const criarStyles = (COLORS: ThemeColors) => StyleSheet.create({
   },
   bannerReadOnlyAbaText: {
     flex: 1,
+    minWidth: 200,
     fontSize: 13,
     color: '#1E40AF',
     fontWeight: '500',
@@ -1779,6 +1915,26 @@ const criarStyles = (COLORS: ThemeColors) => StyleSheet.create({
   bannerReadOnlyAbaBold: {
     fontWeight: 'bold',
     color: '#1E3A8A',
+  },
+  bannerReadOnlyLiveToggle: {
+    backgroundColor: COLORS.surface,
+    borderWidth: 1,
+    borderColor: '#93C5FD',
+    borderRadius: 6,
+    paddingHorizontal: 9,
+    paddingVertical: 4,
+  },
+  bannerReadOnlyLiveToggleAtivo: {
+    backgroundColor: COLORS.successBg,
+    borderColor: COLORS.success,
+  },
+  bannerReadOnlyLiveToggleText: {
+    fontSize: 11.5,
+    fontWeight: 'bold',
+    color: '#1E40AF',
+  },
+  bannerReadOnlyLiveToggleTextAtivo: {
+    color: COLORS.success,
   },
   // Estilos discretos da Sessão Online (Desktop Split 70/30 e Mobile Faixa + FAB + Bottom Sheet)
   mesaHeaderBtn: {
@@ -2131,6 +2287,17 @@ const criarStyles = (COLORS: ThemeColors) => StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
+  },
+  embutidoBtnRefresh: {
+    backgroundColor: COLORS.gold,
+    borderRadius: 6,
+    paddingHorizontal: 9,
+    paddingVertical: 5,
+  },
+  embutidoBtnRefreshText: {
+    fontSize: 11.5,
+    fontWeight: 'bold',
+    color: '#1F1A17',
   },
   embutidoBtnExport: {
     backgroundColor: COLORS.surface,

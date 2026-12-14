@@ -282,7 +282,10 @@ describe('Consistência de Layout, Temas e Plataformas (Android / Windows)', () 
     assert.ok(mestreSrc.includes('Ver Ficha'), 'Cards do Mestre devem ter botão Ver Ficha');
     assert.ok(mestreSrc.includes('ModalInspecionarFicha'), 'PainelMestre deve abrir ficha sob demanda via ModalInspecionarFicha');
     assert.ok(inspecionarSrc.includes('somenteLeitura={true}'), 'ModalInspecionarFicha deve abrir FichaDetalheScreen em modo somente leitura');
-    assert.ok(inspecionarSrc.includes('observarFichaPorIdSobDemanda'), 'ModalInspecionarFicha deve usar leitura sob demanda');
+    assert.ok(inspecionarSrc.includes('obterFichaPorIdSobDemanda'), 'ModalInspecionarFicha deve usar getDoc sob demanda por padrão');
+    assert.ok(inspecionarSrc.includes('forcarAtualizacao: true'), 'ModalInspecionarFicha deve permitir forçar nova leitura ao clicar em Atualizar');
+    assert.ok(inspecionarSrc.includes('observarFichaPorIdSobDemanda'), 'ModalInspecionarFicha deve manter onSnapshot como modo opcional sob demanda');
+    assert.ok(inspecionarSrc.includes('↻ Atualizar') && fichaSrc.includes('↻ Atualizar'), 'Inspeção de ficha deve exibir botão ↻ Atualizar');
     assert.ok(inspecionarSrc.includes('<OverlayAnimacaoDados'), 'ModalInspecionarFicha deve montar OverlayAnimacaoDados acima do modal para não esconder dados do Mestre');
     assert.strictEqual(inspecionarSrc.includes('onRolarRapido={'), false, 'ModalInspecionarFicha não deve permitir rolar dados pela ficha de outro jogador');
     assert.ok(fichaSrc.includes('const onRolarRapidoEfetivo = isReadOnly ? undefined : onRolarRapido'), 'FichaDetalheScreen deve desabilitar rolagens 1-toque em modo somente leitura');

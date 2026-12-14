@@ -141,31 +141,34 @@ export const ListaFichasScreen: React.FC<Props> = ({
     setAbaAtiva(abaInicial);
   }, [abaInicial]);
 
-  const carregarMesas = useCallback(async () => {
-    if (!usuarioAtual?.uid) {
-      setMinhasMesas([]);
+  const carregarMesas = useCallback(
+    async (forcarAtualizacao = false) => {
+      if (!usuarioAtual?.uid) {
+        setMinhasMesas([]);
+        setErroMesas(null);
+        return;
+      }
+      setCarregandoMesas(true);
       setErroMesas(null);
-      return;
-    }
-    setCarregandoMesas(true);
-    setErroMesas(null);
-    try {
-      const [lista, mapaUltimas] = await Promise.all([
-        listarMinhasMesas(usuarioAtual.uid),
-        carregarMapaUltimaFichaPorSessao(AsyncStorage),
-      ]);
-      setMinhasMesas(lista);
-      setMapaUltimaFichaPorMesa(mapaUltimas);
-    } catch (err: any) {
-      setErroMesas(err?.message || 'Não foi possível carregar suas mesas online.');
-    } finally {
-      setCarregandoMesas(false);
-    }
-  }, [usuarioAtual?.uid]);
+      try {
+        const [lista, mapaUltimas] = await Promise.all([
+          listarMinhasMesas(usuarioAtual.uid, { forcarAtualizacao }),
+          carregarMapaUltimaFichaPorSessao(AsyncStorage),
+        ]);
+        setMinhasMesas(lista);
+        setMapaUltimaFichaPorMesa(mapaUltimas);
+      } catch (err: any) {
+        setErroMesas(err?.message || 'Não foi possível carregar suas mesas online.');
+      } finally {
+        setCarregandoMesas(false);
+      }
+    },
+    [usuarioAtual?.uid]
+  );
 
   useEffect(() => {
     if (abaAtiva === 'mesas' && usuarioAtual?.uid) {
-      carregarMesas();
+      carregarMesas(false);
     }
   }, [abaAtiva, usuarioAtual?.uid, carregarMesas]);
 
@@ -535,7 +538,7 @@ export const ListaFichasScreen: React.FC<Props> = ({
 
               <TouchableOpacity
                 style={styles.btnAtualizarMesas}
-                onPress={carregarMesas}
+                onPress={() => carregarMesas(true)}
                 disabled={carregandoMesas}
                 activeOpacity={0.8}
               >
@@ -637,13 +640,13 @@ export const ListaFichasScreen: React.FC<Props> = ({
                               : `🗓️ Criada em ${formatarDataCurtaMesa(mesa.criadaEm)}`}
                             {!ehMestre && mapaUltimaFichaPorMesa[mesa.id]
                               ? (() => {
-                                  const fVinc = fichas.find(
-                                    (f) => f.id === mapaUltimaFichaPorMesa[mesa.id]
-                                  );
-                                  return fVinc
-                                    ? ` • 🛡️ ${fVinc.nomePersonagem || 'Sem Nome'}`
-                                    : '';
-                                })()
+                                const fVinc = fichas.find(
+                                  (f) => f.id === mapaUltimaFichaPorMesa[mesa.id]
+                                );
+                                return fVinc
+                                  ? ` • 🛡️ ${fVinc.nomePersonagem || 'Sem Nome'}`
+                                  : '';
+                              })()
                               : ''}
                           </Text>
 
@@ -678,12 +681,12 @@ export const ListaFichasScreen: React.FC<Props> = ({
                             {ehMesaConectada
                               ? '🎲 Abrir Mesa'
                               : ehMestre
-                              ? aoVivo
-                                ? '🎲 Abrir Mesa'
-                                : '▶️ Iniciar Sessão'
-                              : aoVivo
-                              ? '🎲 Entrar na Mesa'
-                              : 'Abrir Mesa'}
+                                ? aoVivo
+                                  ? '🎲 Abrir Mesa'
+                                  : '▶️ Iniciar Sessão'
+                                : aoVivo
+                                  ? '🎲 Entrar na Mesa'
+                                  : 'Abrir Mesa'}
                           </Text>
                         </TouchableOpacity>
 
@@ -1287,7 +1290,7 @@ export const ListaFichasScreen: React.FC<Props> = ({
             const restantes = minhasMesas.filter((m) => m.id !== mesaId);
             setMinhasMesas(restantes);
             setMesaParaGerenciar(null);
-            removerUltimaFichaDaSessao(mesaId, AsyncStorage).catch(() => {});
+            removerUltimaFichaDaSessao(mesaId, AsyncStorage).catch(() => { });
             setMapaUltimaFichaPorMesa((prev) => {
               const copia = { ...prev };
               delete copia[mesaId];

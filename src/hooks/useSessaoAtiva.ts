@@ -12,12 +12,22 @@ import {
   OpcoesEntrarSessao,
   PapelNaMesa,
   SessaoAtivaManager,
+  TIMEOUT_BACKGROUND_MOBILE_MS,
   TIMEOUT_BACKGROUND_MS,
+  TIMEOUT_BACKGROUND_WEB_MS,
   TIMEOUT_INATIVIDADE_MS,
+  obterTimeoutBackgroundPorPlataforma,
 } from '../services/sessaoAtivaManager';
 
 export type { EstadoConexaoSessao, EstadoSessaoAtiva, OpcoesEntrarSessao, PapelNaMesa };
-export { DEBOUNCE_ESPELHAMENTO_MS, TIMEOUT_BACKGROUND_MS, TIMEOUT_INATIVIDADE_MS };
+export {
+  DEBOUNCE_ESPELHAMENTO_MS,
+  TIMEOUT_BACKGROUND_MOBILE_MS,
+  TIMEOUT_BACKGROUND_MS,
+  TIMEOUT_BACKGROUND_WEB_MS,
+  TIMEOUT_INATIVIDADE_MS,
+  obterTimeoutBackgroundPorPlataforma,
+};
 
 export interface UseSessaoAtivaRetorno extends EstadoSessaoAtiva {
   /** Verdadeiro quando o usuário está associado a uma mesa (mesmo pausada/em aviso) */
@@ -51,6 +61,7 @@ export function useSessaoAtiva(
   if (!managerRef.current) {
     managerRef.current = new SessaoAtivaManager({
       storage: AsyncStorage,
+      timeoutBackgroundMs: obterTimeoutBackgroundPorPlataforma(Platform.OS),
       onEstadoChange: (novoEstado) => {
         setEstado(novoEstado);
       },
