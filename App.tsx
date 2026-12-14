@@ -116,6 +116,7 @@ import {
 import {
   aplicarRevogacaoAcessoDaMesa,
   aplicarVisibilidadeFichaNaMesa,
+  invalidarCacheFichasInspecionadas,
   registrarPerfilUsuario,
 } from './src/services/sharingService';
 
@@ -613,6 +614,7 @@ function AppConteudo() {
         setVerificandoAuth(false);
         invalidarCacheMinhasMesas();
         invalidarCacheMembrosMesa();
+        invalidarCacheFichasInspecionadas();
         await AsyncStorage.removeItem(CHAVE_USUARIO_CONECTADO_UID).catch(() => { });
         await limparFichasAtivasAoDeslogar(uidAnterior).catch(() => { });
         await fazerLogout().catch(() => { });
@@ -665,6 +667,7 @@ function AppConteudo() {
       setFichas([]); // Limpa as fichas da tela imediatamente para evitar vazamento entre usuários
       setPainelMesaStandaloneAberto(false);
       setVerificandoAuth(false);
+      invalidarCacheFichasInspecionadas();
       AsyncStorage.removeItem(CHAVE_USUARIO_CONECTADO_UID).catch(() => { });
       limparFichasAtivasAoDeslogar(uidAnterior).catch(() => { });
     });

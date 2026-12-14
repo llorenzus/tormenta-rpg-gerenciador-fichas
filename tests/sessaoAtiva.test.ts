@@ -10,13 +10,16 @@ import {
   SessaoAtivaManager,
   SessionServiceAdapter,
   StorageAssincronoLeve,
+  TIMEOUT_BACKGROUND_MOBILE_MS,
   TIMEOUT_BACKGROUND_MS,
+  TIMEOUT_BACKGROUND_WEB_MS,
   TIMEOUT_INATIVIDADE_MS,
   TimerAdapter,
   aplicarAjusteMestreNaFicha,
   carregarMapaUltimaFichaPorSessao,
   determinarPapelNaMesa,
   gerarHashResumoCombate,
+  obterTimeoutBackgroundPorPlataforma,
   obterUltimaFichaDaSessao,
   removerUltimaFichaDaSessao,
   salvarUltimaFichaDaSessao,
@@ -233,9 +236,15 @@ function criarFichaExemplo(id = 'ficha-1', nome = 'Valeros'): FichaPersonagem {
 // ========================================================
 
 describe('sessaoAtivaManager - Constantes, Papéis e Persistência Local Leve', () => {
-  it('deve manter os tempos obrigatórios das travas de economia de cota', () => {
+  it('deve manter os tempos obrigatórios das travas de economia de cota (3 min mobile / 15 min Desktop-Web)', () => {
     assert.strictEqual(TIMEOUT_INATIVIDADE_MS, 2 * 60 * 60 * 1000);
     assert.strictEqual(TIMEOUT_BACKGROUND_MS, 3 * 60 * 1000);
+    assert.strictEqual(TIMEOUT_BACKGROUND_MOBILE_MS, 3 * 60 * 1000);
+    assert.strictEqual(TIMEOUT_BACKGROUND_WEB_MS, 15 * 60 * 1000);
+    assert.strictEqual(obterTimeoutBackgroundPorPlataforma('web'), 15 * 60 * 1000);
+    assert.strictEqual(obterTimeoutBackgroundPorPlataforma('android'), 3 * 60 * 1000);
+    assert.strictEqual(obterTimeoutBackgroundPorPlataforma('ios'), 3 * 60 * 1000);
+    assert.strictEqual(obterTimeoutBackgroundPorPlataforma(undefined), 3 * 60 * 1000);
     assert.strictEqual(DEBOUNCE_ESPELHAMENTO_MS, 1500);
   });
 
@@ -497,6 +506,41 @@ describe('sessaoAtivaManager - Trava 3 (Segundo Plano > 3 minutos)', () => {
 
     manager.destruir();
   });
+
+  it('deve usar 15 minutos no Desktop/Web evitando reconexões ao alternar janelas por até 15 min', async () => {
+    const timers = criarFakeTimers();
+    const fakeService = criarFakeSessionService();
+    const manager = new SessaoAtivaManager({
+      timers: timers.adapter,
+      sessionService: fakeService.adapter,
+      timeoutBackgroundMs: obterTimeoutBackgroundPorPlataforma('web'),
+    });
+    manager.definirUsuario({ uid: 'uid-jogador', displayName: 'Lorenzo' });
+
+    await manager.entrarNaSessao(criarMesaExemplo());
+    assert.strictEqual(fakeService.getListenersAtivos(), 3);
+
+    // Alternar janelas/abas no PC por 10 minutos (> 3 min mobile, porém < 15 min Web) NÃO deve desconectar
+    manager.aoIrParaSegundoPlano();
+    timers.avancarTempo(10 * 60 * 1000);
+    assert.strictEqual(manager.getEstado().estadoConexao, 'conectado');
+    assert.strictEqual(fakeService.getListenersAtivos(), 3);
+    manager.aoVoltarParaPrimeiroPlano();
+    assert.strictEqual(fakeService.contadores.observarSessao, 1);
+
+    // Após > 15 minutos em segundo plano no PC, aí sim pausa os listeners e reconecta ao voltar
+    manager.aoIrParaSegundoPlano();
+    timers.avancarTempo(TIMEOUT_BACKGROUND_WEB_MS + 1000);
+    assert.strictEqual(manager.getEstado().estadoConexao, 'pausado_background');
+    assert.strictEqual(fakeService.getListenersAtivos(), 0);
+
+    manager.aoVoltarParaPrimeiroPlano();
+    assert.strictEqual(manager.getEstado().estadoConexao, 'conectado');
+    assert.strictEqual(fakeService.contadores.observarSessao, 2);
+    assert.strictEqual(fakeService.getListenersAtivos(), 3);
+
+    manager.destruir();
+  });
 });
 
 describe('sessaoAtivaManager - Espelhamento de Ficha (Debounce 1,5s + Hash de Combate)', () => {
@@ -633,6 +677,7 @@ describe('Integração Estrutural da Fase 3 (Hook, Banners, Home e App)', () => 
     assert.ok(conteudo.includes('visibilitychange'));
     assert.ok(conteudo.includes('AsyncStorage'));
     assert.ok(conteudo.includes('SessaoAtivaManager'));
+    assert.ok(conteudo.includes('obterTimeoutBackgroundPorPlataforma(Platform.OS)'));
   });
 
   it('BannerSessaoAtiva.tsx deve conter textos das travas e do banner persistente na Home', () => {

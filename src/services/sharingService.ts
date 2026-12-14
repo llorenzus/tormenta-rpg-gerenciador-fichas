@@ -1,6 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
   doc,
+  getDoc,
   onSnapshot,
   setDoc,
   Unsubscribe,
@@ -284,14 +285,120 @@ function normalizarDocumentoInspecionado(
   });
 }
 
+export const CACHE_TTL_FICHA_INSPECIONADA_MS = 60 * 1000;
+
+interface EntradaCacheFichaInspecionada {
+  ficha: FichaPersonagem;
+  leitorUid: string;
+  expiraEm: number;
+}
+
+const cacheFichasInspecionadas = new Map<string, EntradaCacheFichaInspecionada>();
+
+function montarChaveCacheInspecao(characterId: string, leitorUid?: string): string {
+  const idLimpo = typeof characterId === 'string' ? characterId.trim() : '';
+  if (!idLimpo) return '';
+  const uidLimpo = typeof leitorUid === 'string' ? leitorUid.trim() : '';
+  return `${uidLimpo || '_'}:${idLimpo}`;
+}
+
+export function invalidarCacheFichasInspecionadas(characterId?: string): void {
+  const idLimpo = typeof characterId === 'string' ? characterId.trim() : '';
+  if (!idLimpo) {
+    cacheFichasInspecionadas.clear();
+    return;
+  }
+  for (const chave of Array.from(cacheFichasInspecionadas.keys())) {
+    if (chave.endsWith(`:${idLimpo}`)) {
+      cacheFichasInspecionadas.delete(chave);
+    }
+  }
+}
+
+export function obterCacheFichaInspecionada(
+  characterId: string,
+  leitorUid?: string,
+  agora: number = Date.now()
+): FichaPersonagem | null {
+  const chave = montarChaveCacheInspecao(characterId, leitorUid);
+  if (!chave) return null;
+  const entrada = cacheFichasInspecionadas.get(chave);
+  if (!entrada) return null;
+  if (entrada.expiraEm <= agora) {
+    cacheFichasInspecionadas.delete(chave);
+    return null;
+  }
+  return { ...entrada.ficha };
+}
+
+export function salvarCacheFichaInspecionada(
+  characterId: string,
+  ficha: FichaPersonagem,
+  leitorUid?: string,
+  agora: number = Date.now(),
+  ttlMs: number = CACHE_TTL_FICHA_INSPECIONADA_MS
+): void {
+  const chave = montarChaveCacheInspecao(characterId, leitorUid);
+  if (!chave || !ficha) return;
+  cacheFichasInspecionadas.set(chave, {
+    ficha: { ...ficha },
+    leitorUid: typeof leitorUid === 'string' ? leitorUid.trim() : '',
+    expiraEm: agora + ttlMs,
+  });
+}
+
+export interface OpcoesObterFichaSobDemanda {
+  /** Quando true (ex.: clique em `↻ Atualizar`), ignora o cache em memória e força `getDoc` no Firestore */
+  forcarAtualizacao?: boolean;
+  /** UID do usuário autenticado que está inspecionando (isola cache entre contas) */
+  leitorUid?: string;
+}
+
 /**
- * Observa sob demanda uma única ficha na coleção raiz `characters/{characterId}`
- * apenas enquanto o modal `👁️ Ver Ficha` estiver aberto (economizando cota do Firestore).
+ * Busca sob demanda uma única ficha na coleção raiz `characters/{characterId}` com 1 leitura (`getDoc`).
+ * Padrão para inspeção de ficha na mesa (`👁️ Ver Ficha`), evitando listeners permanentes e releituras
+ * a cada edição do jogador. O botão `↻ Atualizar` chama esta função com `forcarAtualizacao: true`.
+ */
+export async function obterFichaPorIdSobDemanda(
+  characterId: string,
+  opcoes?: OpcoesObterFichaSobDemanda
+): Promise<FichaPersonagem | null> {
+  const idLimpo = typeof characterId === 'string' ? characterId.trim() : '';
+  if (!isFirebaseConfigured() || !idLimpo) {
+    return null;
+  }
+
+  if (!opcoes?.forcarAtualizacao) {
+    const emCache = obterCacheFichaInspecionada(idLimpo, opcoes?.leitorUid);
+    if (emCache) {
+      return emCache;
+    }
+  }
+
+  const docRef = doc(db, COLECAO_CHARACTERS, idLimpo);
+  const docSnap = await getDoc(docRef);
+  if (!docSnap.exists()) {
+    invalidarCacheFichasInspecionadas(idLimpo);
+    return null;
+  }
+
+  const normalizada = normalizarDocumentoInspecionado(
+    docSnap.id,
+    docSnap.data() as FichaPersonagem
+  );
+  salvarCacheFichaInspecionada(idLimpo, normalizada, opcoes?.leitorUid);
+  return normalizada;
+}
+
+/**
+ * Observa opcionalmente em tempo real (`onSnapshot`) uma única ficha em `characters/{characterId}`
+ * enquanto a visualização estiver aberta com o modo tempo real ativado pelo usuário.
  */
 export function observarFichaPorIdSobDemanda(
   characterId: string,
   onAtualizacao: (ficha: FichaPersonagem | null) => void,
-  onError?: (error: Error & { code?: string }) => void
+  onError?: (error: Error & { code?: string }) => void,
+  leitorUid?: string
 ): Unsubscribe {
   const idLimpo = typeof characterId === 'string' ? characterId.trim() : '';
   if (!isFirebaseConfigured() || !idLimpo) {
@@ -305,12 +412,16 @@ export function observarFichaPorIdSobDemanda(
       docRef,
       (docSnap) => {
         if (!docSnap.exists()) {
+          invalidarCacheFichasInspecionadas(idLimpo);
           onAtualizacao(null);
           return;
         }
-        onAtualizacao(
-          normalizarDocumentoInspecionado(docSnap.id, docSnap.data() as FichaPersonagem)
+        const normalizada = normalizarDocumentoInspecionado(
+          docSnap.id,
+          docSnap.data() as FichaPersonagem
         );
+        salvarCacheFichaInspecionada(idLimpo, normalizada, leitorUid);
+        onAtualizacao(normalizada);
       },
       (error: any) => {
         console.warn('Erro ao observar ficha sob demanda:', error?.code, error?.message);

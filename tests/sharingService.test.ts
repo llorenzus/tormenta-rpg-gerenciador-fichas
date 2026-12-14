@@ -3,12 +3,17 @@ import assert from 'node:assert';
 import fs from 'node:fs';
 import path from 'node:path';
 import {
+  CACHE_TTL_FICHA_INSPECIONADA_MS,
   aplicarRevogacaoAcessoDaMesa,
   aplicarVisibilidadeFichaNaMesa,
   gerarHashPerfilPublico,
+  invalidarCacheFichasInspecionadas,
   observarFichaPorIdSobDemanda,
+  obterCacheFichaInspecionada,
+  obterFichaPorIdSobDemanda,
   perfilPublicoPrecisaSincronizar,
   registrarHashPerfilSincronizado,
+  salvarCacheFichaInspecionada,
 } from '../src/services/sharingService';
 import { FichaPersonagem, criarNovaFichaPadrao, normalizarFicha } from '../src/models/ficha';
 
@@ -132,7 +137,38 @@ describe('Serviço de Acesso e Visibilidade de Fichas na Mesa (sharingService)',
     assert.deepStrictEqual(res.fichaAtualizada.sharedWithUids?.sort(), ['colega-comum', 'gm-2']);
   });
 
-  it('observarFichaPorIdSobDemanda deve retornar unsubscribe seguro para ID vazio e não depender de shared_characters', () => {
+  it('obterFichaPorIdSobDemanda (getDoc) e observarFichaPorIdSobDemanda (opcional) devem tratar ID vazio, cache em memória e não depender de shared_characters', async () => {
+    const resVazio = await obterFichaPorIdSobDemanda('');
+    assert.strictEqual(resVazio, null);
+
+    // Cache em memória isolado por leitorUid e respeitando TTL e invalidação
+    invalidarCacheFichasInspecionadas();
+    const fichaCache = criarFichaBase('char-cache-1', 'Valeros');
+    salvarCacheFichaInspecionada('char-cache-1', fichaCache, 'leitor-1', 1_000_000);
+
+    assert.strictEqual(
+      obterCacheFichaInspecionada('char-cache-1', 'leitor-1', 1_000_000 + 10_000)?.nomePersonagem,
+      'Valeros'
+    );
+    assert.strictEqual(
+      obterCacheFichaInspecionada('char-cache-1', 'outro-leitor', 1_000_000 + 10_000),
+      null,
+      'Cache de ficha inspecionada deve ser isolado por usuário leitor'
+    );
+    assert.strictEqual(
+      obterCacheFichaInspecionada(
+        'char-cache-1',
+        'leitor-1',
+        1_000_000 + CACHE_TTL_FICHA_INSPECIONADA_MS + 1
+      ),
+      null,
+      'Cache expirado deve retornar null'
+    );
+
+    salvarCacheFichaInspecionada('char-cache-1', fichaCache, 'leitor-1', Date.now());
+    invalidarCacheFichasInspecionadas('char-cache-1');
+    assert.strictEqual(obterCacheFichaInspecionada('char-cache-1', 'leitor-1'), null);
+
     let recebido: FichaPersonagem | null | undefined = undefined;
     const unsub = observarFichaPorIdSobDemanda('', (f) => {
       recebido = f;
@@ -145,6 +181,7 @@ describe('Serviço de Acesso e Visibilidade de Fichas na Mesa (sharingService)',
       path.resolve(__dirname, '../src/services/sharingService.ts'),
       'utf8'
     );
+    assert.ok(src.includes('getDoc('), 'sharingService deve buscar ficha sob demanda via getDoc');
     assert.strictEqual(src.includes('shared_characters'), false, 'sharingService não deve mais acessar shared_characters');
     assert.strictEqual(
       fs.existsSync(path.resolve(__dirname, '../src/components/ModalCompartilharFicha.tsx')),

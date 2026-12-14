@@ -17,6 +17,7 @@ scratch/
 scripts/
 .gemini/
 .agent/
+.vscode/
 assets/expo_qr.png
 
 # Variáveis de ambiente locais (sensíveis)

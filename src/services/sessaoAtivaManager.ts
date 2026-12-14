@@ -123,8 +123,24 @@ export const MAX_SESSOES_PERSISTIDAS_LOCAL = 50;
 /** Trava 2: Timeout de inatividade padrão = 2 horas */
 export const TIMEOUT_INATIVIDADE_MS = 2 * 60 * 60 * 1000;
 
-/** Trava 3: Tempo máximo em segundo plano antes de pausar listeners = 3 minutos */
-export const TIMEOUT_BACKGROUND_MS = 3 * 60 * 1000;
+/** Trava 3 no Mobile (Android/iOS): Tempo máximo em segundo plano antes de pausar listeners = 3 minutos */
+export const TIMEOUT_BACKGROUND_MOBILE_MS = 3 * 60 * 1000;
+export const TIMEOUT_BACKGROUND_MS = TIMEOUT_BACKGROUND_MOBILE_MS;
+
+/**
+ * Trava 3 no Desktop/Web (Electron/Navegador): 15 minutos em segundo plano antes de pausar listeners.
+ * Evita reconexões e releituras repetidas de sessão/membros/rolagens ao alternar janelas ou abas no PC.
+ */
+export const TIMEOUT_BACKGROUND_WEB_MS = 15 * 60 * 1000;
+
+/**
+ * Retorna o timeout de segundo plano adequado para a plataforma:
+ * - `'web'` (Desktop Windows Electron e Navegador Web): 15 minutos
+ * - `'android'`, `'ios'` e demais plataformas mobile: 3 minutos
+ */
+export function obterTimeoutBackgroundPorPlataforma(plataformaOs?: string): number {
+  return plataformaOs === 'web' ? TIMEOUT_BACKGROUND_WEB_MS : TIMEOUT_BACKGROUND_MOBILE_MS;
+}
 
 /** Requisito 3: Debounce de espelhamento de resumo de combate = 1,5s (menos escritas intermediárias) */
 export const DEBOUNCE_ESPELHAMENTO_MS = 1500;
@@ -709,7 +725,8 @@ export class SessaoAtivaManager {
   }
 
   /**
-   * Trava 3: Executada quando o app/aba permanece em segundo plano por mais de 3 minutos.
+   * Trava 3: Executada quando o app/aba permanece em segundo plano além de `timeoutBackgroundMs`
+   * (3 min no mobile / 15 min no Desktop/Web).
    */
   private acionarTravaBackground(): void {
     if (this.estado.estadoConexao !== 'conectado') {
@@ -1214,7 +1231,7 @@ export class SessaoAtivaManager {
     // Se estava conectado e voltou antes do timer disparar, verifica se o SO suspendeu timers
     if (this.estado.estadoConexao === 'conectado') {
       if (backgroundDesde !== null && agora - backgroundDesde >= this.timeoutBackgroundMs) {
-        // Ficou > 3 min em background com timer suspenso pelo SO: reconecta limpo verificando status
+        // Ficou além de timeoutBackgroundMs em background com timer suspenso pelo SO: reconecta limpo verificando status
         this.desconectarTodosListeners();
         if (this.service.obterSessaoPorId) {
           this.emitirEstado({
