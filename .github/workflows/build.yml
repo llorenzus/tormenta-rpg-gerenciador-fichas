@@ -2,7 +2,7 @@ name: Compilar Aplicativo (Android e Windows)
 
 on:
   push:
-    branches: [ main, aplicacao-windows, 'feat/**' ]
+    branches: [ 'feat/**' ]
     tags:
       - 'v*'
   workflow_dispatch:
