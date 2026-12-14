@@ -214,7 +214,7 @@ describe('Ajustes de UX e Layout (Menu Hambúrguer, Abas Nítidas, Mestre, PE e 
     assert.ok(
       compendioSrc.includes('CATEGORIAS_TALENTO_COMPENDIO') &&
         compendioSrc.includes('TIPOS_EQUIPAMENTO_COMPENDIO') &&
-        compendioSrc.includes('TIPOS_REGRA_COMPENDIO'),
+        compendioSrc.includes('GRUPOS_REGRA'),
       'CompendioModal deve obrigar filtros específicos em Talentos, Equipamentos e Regras'
     );
   });
