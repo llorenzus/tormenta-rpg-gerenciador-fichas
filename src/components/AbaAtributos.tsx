@@ -23,6 +23,7 @@ import {
   obterBuffsTemporarios,
   obterCondicoesFicha,
   obterBbaTotal,
+  obterInfoLimiteDestreza,
   obterMeioNivel,
   obterModAtributo,
   obterPvMaxEfetivo,
@@ -126,7 +127,8 @@ export const AbaAtributos: React.FC<Props> = ({ ficha, onChange, onRolarRapido }
   const pmMaxEfetivo = obterPmMaxEfetivo(ficha);
 
   const meioNivel = obterMeioNivel(ficha.nivel);
-  const modDes = obterModAtributo(ficha, 'DES');
+  const infoLimiteDes = obterInfoLimiteDestreza(ficha);
+  const modDes = infoLimiteDes.modEfetivo;
   const modCon = obterModAtributo(ficha, 'CON');
   const modSab = obterModAtributo(ficha, 'SAB');
   const bonusArmadura = obterBonusArmaduraEquipada(ficha);
@@ -237,8 +239,9 @@ export const AbaAtributos: React.FC<Props> = ({ ficha, onChange, onRolarRapido }
               const valorBase = ficha[atrib.campo];
               const buff = buffs[atrib.campo];
               const valorTotal = valorBase + buff;
-              const modTotal = calcularModificador(valorTotal);
+              const modTotal = obterModAtributo(ficha, atrib.sigla);
               const temBuff = buff !== 0;
+              const ehDesLimitada = atrib.sigla === 'DES' && infoLimiteDes.limitado;
 
               return (
                 <View key={atrib.sigla} style={styles.atributoMiniCard}>
@@ -253,20 +256,23 @@ export const AbaAtributos: React.FC<Props> = ({ ficha, onChange, onRolarRapido }
                       style={[
                         styles.modBadgeCompact,
                         temBuff && styles.modBadgeAtivo,
+                        ehDesLimitada && styles.modBadgeLimitado,
                       ]}
                     >
                       <Text
                         style={[
                           styles.modBadgeLabelCompact,
                           temBuff && styles.modBadgeLabelTotal,
+                          ehDesLimitada && styles.modBadgeLabelLimitado,
                         ]}
                       >
-                        {temBuff ? `TOT ${valorTotal}` : 'MOD'}
+                        {ehDesLimitada ? 'MÁX ARM' : temBuff ? `TOT ${valorTotal}` : 'MOD'}
                       </Text>
                       <Text
                         style={[
                           styles.modBadgeValueCompact,
                           temBuff && styles.modBadgeValueBuff,
+                          ehDesLimitada && styles.modBadgeValueLimitado,
                         ]}
                       >
                         {formatarModificador(modTotal)}
@@ -290,6 +296,11 @@ export const AbaAtributos: React.FC<Props> = ({ ficha, onChange, onRolarRapido }
                       Base: {valorBase} ({formatarModificador(buff)})
                     </Text>
                   )}
+                  {ehDesLimitada && (
+                    <Text style={styles.atributoLimiteArmaduraNotaCenter} numberOfLines={2}>
+                      🛡️ Máx. {formatarModificador(infoLimiteDes.modEfetivo)} ({infoLimiteDes.fonteNome} • sem arm.: {formatarModificador(infoLimiteDes.modBruto)})
+                    </Text>
+                  )}
                 </View>
               );
             })}
@@ -299,8 +310,9 @@ export const AbaAtributos: React.FC<Props> = ({ ficha, onChange, onRolarRapido }
             const valorBase = ficha[atrib.campo];
             const buff = buffs[atrib.campo];
             const valorTotal = valorBase + buff;
-            const modTotal = calcularModificador(valorTotal);
+            const modTotal = obterModAtributo(ficha, atrib.sigla);
             const temBuff = buff !== 0;
+            const ehDesLimitada = atrib.sigla === 'DES' && infoLimiteDes.limitado;
 
             return (
               <View
@@ -316,7 +328,14 @@ export const AbaAtributos: React.FC<Props> = ({ ficha, onChange, onRolarRapido }
                     {atrib.nome}
                   </Text>
                   {temBuff && (
-                    <Text style={styles.atributoBaseNota}>Base: {valorBase}</Text>
+                    <Text style={styles.atributoBaseNota}>
+                      Base: {valorBase} ({formatarModificador(buff)} → {valorTotal})
+                    </Text>
+                  )}
+                  {ehDesLimitada && (
+                    <Text style={styles.atributoLimiteArmaduraNota} numberOfLines={2}>
+                      🛡️ Máx. {formatarModificador(infoLimiteDes.modEfetivo)} por {infoLimiteDes.fonteNome} (sem arm.: {formatarModificador(infoLimiteDes.modBruto)})
+                    </Text>
                   )}
                 </View>
 
@@ -329,8 +348,23 @@ export const AbaAtributos: React.FC<Props> = ({ ficha, onChange, onRolarRapido }
                   max={50}
                 />
 
-                <View style={[styles.modBadge, temBuff && styles.modBadgeAtivo]}>
-                  {temBuff ? (
+                <View
+                  style={[
+                    styles.modBadge,
+                    temBuff && styles.modBadgeAtivo,
+                    ehDesLimitada && styles.modBadgeLimitado,
+                  ]}
+                >
+                  {ehDesLimitada ? (
+                    <>
+                      <Text style={styles.modBadgeLabelLimitado} numberOfLines={1}>
+                        MÁX ARM
+                      </Text>
+                      <Text style={[styles.modBadgeValue, styles.modBadgeValueLimitado]}>
+                        {formatarModificador(modTotal)}
+                      </Text>
+                    </>
+                  ) : temBuff ? (
                     <>
                       <Text style={styles.modBadgeLabelTotal} numberOfLines={1}>
                         {valorTotal} ({formatarModificador(buff)})
@@ -672,7 +706,9 @@ export const AbaAtributos: React.FC<Props> = ({ ficha, onChange, onRolarRapido }
             <Text style={styles.caPillValue}>+{meioNivel}</Text>
           </View>
           <View style={styles.caPill}>
-            <Text style={styles.caPillLabel}>DES</Text>
+            <Text style={styles.caPillLabel}>
+              {infoLimiteDes.limitado ? 'DES (Máx)' : 'DES'}
+            </Text>
             <Text style={styles.caPillValue}>{formatarModificador(modDes)}</Text>
           </View>
           <View style={styles.caPill}>
@@ -1746,6 +1782,32 @@ const criarStyles = (COLORS: ThemeColors) => StyleSheet.create({
     fontSize: 8,
     fontWeight: 'bold',
     color: COLORS.successText,
+  },
+  modBadgeLimitado: {
+    backgroundColor: COLORS.warningBg,
+    borderColor: COLORS.warningBorder,
+    borderWidth: 1,
+  },
+  modBadgeLabelLimitado: {
+    fontSize: 7.5,
+    fontWeight: 'bold',
+    color: COLORS.warningTextStrong,
+  },
+  modBadgeValueLimitado: {
+    color: COLORS.warningTextStrong,
+  },
+  atributoLimiteArmaduraNota: {
+    fontSize: 9.5,
+    color: COLORS.warningTextStrong,
+    fontWeight: '600',
+    marginTop: 2,
+  },
+  atributoLimiteArmaduraNotaCenter: {
+    fontSize: 9,
+    color: COLORS.warningTextStrong,
+    fontWeight: '600',
+    textAlign: 'center',
+    marginTop: 4,
   },
   pvMaxBuffBadge: {
     marginTop: 5,

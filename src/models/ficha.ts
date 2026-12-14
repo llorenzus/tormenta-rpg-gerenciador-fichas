@@ -1,3 +1,5 @@
+import { equipamentos } from '../data/equipamentos';
+
 export type AtributoSigla = 'FOR' | 'DES' | 'CON' | 'INT' | 'SAB' | 'CAR';
 
 export interface AtributoInfo {
@@ -91,7 +93,56 @@ export interface ArmaduraEquipamento {
   nome: string;
   tipo: TipoProtecao;
   bonusCa: number;
+  destrezaMaxima?: number | null;
+  penalidadeArmadura?: number;
   equipada: boolean;
+}
+
+export function parsearDestrezaMaxima(
+  valor: string | number | null | undefined
+): number | null {
+  if (valor === null || valor === undefined) return null;
+  if (typeof valor === 'number') {
+    return Number.isFinite(valor) ? Math.trunc(valor) : null;
+  }
+  if (typeof valor === 'string') {
+    const limpo = valor.trim();
+    if (!limpo || /ilimitad/i.test(limpo) || limpo === '—' || limpo === '-') {
+      return null;
+    }
+    const match = limpo.match(/^[+-]?\d+$/);
+    if (match) {
+      return parseInt(limpo, 10);
+    }
+  }
+  return null;
+}
+
+export function buscarDestrezaMaximaCompendio(
+  nomeEquipamento: string | null | undefined
+): number | null {
+  if (!nomeEquipamento || typeof nomeEquipamento !== 'string') return null;
+  const alvo = nomeEquipamento
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .trim()
+    .toLowerCase();
+  if (!alvo) return null;
+
+  const encontrado = equipamentos.find((e) => {
+    if (e.bonusCa === undefined && e.tipo !== 'Armadura' && e.tipo !== 'Escudo') {
+      return false;
+    }
+    const nomeNorm = (e.nome || '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .trim()
+      .toLowerCase();
+    return nomeNorm === alvo;
+  });
+
+  if (!encontrado || encontrado.destrezaMaxima === undefined) return null;
+  return parsearDestrezaMaxima(encontrado.destrezaMaxima);
 }
 
 export interface ItemGeral {
@@ -379,7 +430,62 @@ export function obterBuffAtributo(ficha: FichaPersonagem, sigla: AtributoSigla):
   }
 }
 
+export interface InfoLimiteDestrezaArmadura {
+  /** Menor bônus máximo de Destreza imposto por armadura/escudo equipado (null se ilimitado) */
+  destrezaMaxima: number | null;
+  /** Nome da armadura ou escudo equipado que impõe o menor limite */
+  fonteNome: string | null;
+  /** Modificador bruto de Destreza (valor base + buffs temporários, sem limite de armadura) */
+  modBruto: number;
+  /** Modificador efetivo de Destreza após aplicar o limite da armadura equipada */
+  modEfetivo: number;
+  /** True apenas quando uma armadura/escudo equipado está reduzindo o modificador de Destreza */
+  limitado: boolean;
+}
+
+export function obterInfoLimiteDestreza(ficha: FichaPersonagem): InfoLimiteDestrezaArmadura {
+  const modBruto = calcularModificador(obterValorAtributo(ficha, 'DES'));
+  let menorLimite: number | null = null;
+  let fonteNome: string | null = null;
+
+  for (const item of ficha.armaduras || []) {
+    if (!item || !item.equipada) continue;
+    const lim =
+      item.destrezaMaxima !== undefined
+        ? parsearDestrezaMaxima(item.destrezaMaxima)
+        : buscarDestrezaMaximaCompendio(item.nome);
+
+    if (lim !== null && (menorLimite === null || lim < menorLimite)) {
+      menorLimite = lim;
+      const nomeLimpo = (item.nome || '').trim();
+      fonteNome =
+        nomeLimpo || (item.tipo === 'ESCUDO' ? 'Escudo equipado' : 'Armadura equipada');
+    }
+  }
+
+  if (menorLimite !== null && modBruto > menorLimite) {
+    return {
+      destrezaMaxima: menorLimite,
+      fonteNome,
+      modBruto,
+      modEfetivo: menorLimite,
+      limitado: true,
+    };
+  }
+
+  return {
+    destrezaMaxima: menorLimite,
+    fonteNome,
+    modBruto,
+    modEfetivo: modBruto,
+    limitado: false,
+  };
+}
+
 export function obterModAtributo(ficha: FichaPersonagem, sigla: AtributoSigla): number {
+  if (sigla === 'DES') {
+    return obterInfoLimiteDestreza(ficha).modEfetivo;
+  }
   return calcularModificador(obterValorAtributo(ficha, sigla));
 }
 
@@ -977,7 +1083,15 @@ export function normalizarFicha(ficha: FichaPersonagem): FichaPersonagem {
           habilidadesMagicas: Array.isArray(a.habilidadesMagicas) ? a.habilidadesMagicas : [],
         }))
       : [],
-    armaduras: Array.isArray(ficha.armaduras) ? ficha.armaduras : [],
+    armaduras: Array.isArray(ficha.armaduras)
+      ? ficha.armaduras.map((arm) => ({
+          ...arm,
+          destrezaMaxima:
+            arm.destrezaMaxima !== undefined
+              ? parsearDestrezaMaxima(arm.destrezaMaxima)
+              : buscarDestrezaMaximaCompendio(arm.nome),
+        }))
+      : [],
     itensGerais: Array.isArray(ficha.itensGerais) ? ficha.itensGerais : [],
     tibares: ficha.tibares || '',
     ordemAbas: Array.isArray(ficha.ordemAbas) ? ficha.ordemAbas : undefined,

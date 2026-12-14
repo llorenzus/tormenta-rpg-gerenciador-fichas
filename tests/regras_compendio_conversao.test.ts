@@ -14,6 +14,7 @@ import {
   filtrarEquipamentos,
   filtrarManobras,
   filtrarRegras,
+  buscarEquipamentosSugeridos,
   normalizarTexto,
   calcularSugestoesClasses,
   MANUAIS_CLASSES,
@@ -152,13 +153,30 @@ describe('Conversões e Consultas do Compêndio (TRPG)', () => {
     assert.strictEqual(itemArmadura.nome, 'Cota de Malha');
     assert.strictEqual(itemArmadura.tipo, 'ARMADURA');
     assert.strictEqual(itemArmadura.bonusCa, 5);
+    assert.strictEqual(itemArmadura.destrezaMaxima, 2);
     assert.strictEqual(itemArmadura.equipada, true);
+
+    const cotaDeTalas: EquipamentoData = {
+      id: 'cota-de-talas',
+      nome: 'Cota de Talas',
+      tipo: 'Armadura',
+      categoria: 'Pesada',
+      peso: '20kg',
+      descricao: 'Armadura pesada',
+      livroFonte: 'Módulo Básico',
+      bonusCa: 6,
+      destrezaMaxima: '+0',
+      penalidadeArmadura: -7,
+    };
+    const itemTalas = converterArmaduraParaItem(cotaDeTalas);
+    assert.strictEqual(itemTalas.destrezaMaxima, 0);
 
     const escudoPesado: EquipamentoData = {
       id: 'escudo-pesado',
       nome: 'Escudo Pesado',
       tipo: 'Escudo',
       bonusCa: 2,
+      destrezaMaxima: 'Ilimitada',
       penalidadeArmadura: -2,
     };
 
@@ -166,6 +184,7 @@ describe('Conversões e Consultas do Compêndio (TRPG)', () => {
     assert.strictEqual(itemEscudo.nome, 'Escudo Pesado');
     assert.strictEqual(itemEscudo.tipo, 'ESCUDO');
     assert.strictEqual(itemEscudo.bonusCa, 2);
+    assert.strictEqual(itemEscudo.destrezaMaxima, null);
     assert.strictEqual(itemEscudo.equipada, true);
   });
 
@@ -236,6 +255,26 @@ describe('Conversões e Consultas do Compêndio (TRPG)', () => {
     const posturasFiltradas = filtrarManobras('', 'Postura');
     assert.strictEqual(posturasFiltradas.length > 0, true);
     assert.strictEqual(posturasFiltradas.every((p) => p.tipo === 'Postura'), true);
+
+    const sugestoesArmas = buscarEquipamentosSugeridos('Espada Longa', 'arma');
+    assert.strictEqual(sugestoesArmas.length > 0, true);
+    assert.strictEqual(sugestoesArmas.every((e) => isEquipamentoArma(e)), true);
+
+    const sugestoesArmaduras = buscarEquipamentosSugeridos('Cota de Malha', 'armadura');
+    assert.strictEqual(sugestoesArmaduras.length > 0, true);
+    assert.strictEqual(
+      sugestoesArmaduras.every(
+        (e) => isEquipamentoArmaduraOuEscudo(e) && e.tipo !== 'Escudo'
+      ),
+      true
+    );
+
+    const sugestoesEscudos = buscarEquipamentosSugeridos('Escudo Pesado', 'escudo');
+    assert.strictEqual(sugestoesEscudos.length > 0, true);
+    assert.strictEqual(
+      sugestoesEscudos.every((e) => isEquipamentoArmaduraOuEscudo(e)),
+      true
+    );
   });
 
   it('deve conter e filtrar todas as 11 classes e variantes oficiais do Manual do Devoto', () => {
