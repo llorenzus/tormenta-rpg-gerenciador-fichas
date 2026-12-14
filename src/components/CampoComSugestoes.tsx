@@ -1,16 +1,20 @@
 import React, { useMemo, useState } from 'react';
 import {
   Platform,
+  StyleProp,
   StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
   View,
+  ViewStyle,
 } from 'react-native';
 import {
+  buscarEquipamentosSugeridos,
   buscarMagiasSugeridas,
   buscarTalentosSugeridos,
   buscarManobrasSugeridas,
+  EquipamentoData,
   MagiaData,
   TalentoData,
   PosturaData,
@@ -23,17 +27,28 @@ export type ItemSugestaoCompendio =
   | TalentoData
   | MagiaData
   | PosturaData
-  | GolpeMarcialData;
+  | GolpeMarcialData
+  | EquipamentoData;
+
+export type TipoCampoSugestao =
+  | 'talento'
+  | 'magia'
+  | 'manobra'
+  | 'arma'
+  | 'armadura'
+  | 'escudo'
+  | 'item_geral';
 
 interface Props {
   label: string;
   value: string;
   onChangeText: (text: string) => void;
-  tipo: 'talento' | 'magia' | 'manobra';
+  tipo: TipoCampoSugestao;
   nivelMagia?: number | null;
   onSelecionarSugestao: (item: ItemSugestaoCompendio) => void;
   onAbrirCompendio?: () => void;
   placeholder?: string;
+  style?: StyleProp<ViewStyle>;
 }
 
 export const CampoComSugestoes: React.FC<Props> = ({
@@ -45,6 +60,7 @@ export const CampoComSugestoes: React.FC<Props> = ({
   onSelecionarSugestao,
   onAbrirCompendio,
   placeholder,
+  style,
 }) => {
   const { colors: COLORS } = useTheme();
   const styles = useThemedStyles(criarStyles);
@@ -58,6 +74,13 @@ export const CampoComSugestoes: React.FC<Props> = ({
       return buscarTalentosSugeridos(value, undefined, 6);
     } else if (tipo === 'manobra') {
       return buscarManobrasSugeridas(value, undefined, 6);
+    } else if (
+      tipo === 'arma' ||
+      tipo === 'armadura' ||
+      tipo === 'escudo' ||
+      tipo === 'item_geral'
+    ) {
+      return buscarEquipamentosSugeridos(value, tipo, 6);
     } else {
       return buscarMagiasSugeridas(value, nivelMagia, 6);
     }
@@ -69,7 +92,7 @@ export const CampoComSugestoes: React.FC<Props> = ({
   };
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, style]}>
       <View style={styles.labelRow}>
         <Text style={styles.label}>{label}</Text>
         {onAbrirCompendio && (
@@ -106,11 +129,43 @@ export const CampoComSugestoes: React.FC<Props> = ({
               ? 'Talentos encontrados na base (toque para preencher):'
               : tipo === 'manobra'
               ? 'Manobras / Posturas encontradas na base (toque para preencher):'
+              : tipo === 'arma'
+              ? 'Armas encontradas no compêndio (toque para preencher):'
+              : tipo === 'armadura'
+              ? 'Armaduras encontradas no compêndio (toque para preencher):'
+              : tipo === 'escudo'
+              ? 'Escudos encontrados no compêndio (toque para preencher):'
+              : tipo === 'item_geral'
+              ? 'Itens encontrados no compêndio (toque para preencher):'
               : 'Magias encontradas na base (toque para preencher):'}
           </Text>
           {sugestoes.map((item) => {
             let detalhe = '';
-            if ('categoria' in item) {
+            if (
+              tipo === 'arma' ||
+              tipo === 'armadura' ||
+              tipo === 'escudo' ||
+              tipo === 'item_geral'
+            ) {
+              const eq = item as EquipamentoData;
+              if (tipo === 'arma') {
+                detalhe = `${eq.categoria || eq.tipo} • Dano ${eq.dano || '—'} (${eq.critico || '—'})`;
+              } else if (tipo === 'armadura' || tipo === 'escudo') {
+                const desTxt =
+                  eq.destrezaMaxima && eq.destrezaMaxima !== ''
+                    ? ` • Des Máx ${
+                        String(eq.destrezaMaxima).startsWith('+') ||
+                        String(eq.destrezaMaxima).startsWith('-') ||
+                        !/^\d+$/.test(String(eq.destrezaMaxima).trim())
+                          ? eq.destrezaMaxima
+                          : `+${eq.destrezaMaxima}`
+                      }`
+                    : '';
+                detalhe = `CA +${eq.bonusCa ?? 0}${desTxt}`;
+              } else {
+                detalhe = `${eq.tipo}${eq.preco ? ` • ${eq.preco}` : ''}`;
+              }
+            } else if ('categoria' in item) {
               detalhe = item.categoria;
             } else if ('escola' in item) {
               const magia = item as MagiaData;
@@ -155,6 +210,7 @@ const criarStyles = (COLORS: ThemeColors) => StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+    minHeight: 22,
     marginBottom: 4,
   },
   label: {

@@ -96,6 +96,7 @@ interface Props {
   abaInicial?: AbaCompendio;
   nivelFiltroInicial?: number | null;
   categoriaInicial?: CategoriaTalento | 'Todas';
+  tipoEquipamentoInicial?: TipoEquipamento;
 
   // Quando acionado a partir de uma ficha aberta:
   fichaAtual?: FichaPersonagem | null;
@@ -131,6 +132,7 @@ export const CompendioModal: React.FC<Props> = ({
   abaInicial = 'talentos',
   nivelFiltroInicial = null,
   categoriaInicial = 'Combate',
+  tipoEquipamentoInicial,
   fichaAtual,
   onAtualizarFichaAtual,
   onAdicionarTalentoAFicha,
@@ -179,7 +181,7 @@ export const CompendioModal: React.FC<Props> = ({
 
   // Filtros de Equipamentos (filtro obrigatório)
   const [tipoEquipSel, setTipoEquipSel] = useState<TipoEquipamento>(
-    TIPOS_EQUIPAMENTO_COMPENDIO[0]
+    tipoEquipamentoInicial ?? TIPOS_EQUIPAMENTO_COMPENDIO[0]
   );
   const [categoriaArmaSel, setCategoriaArmaSel] = useState<CategoriaArmaFiltro>('Todas');
   const [empunhaduraArmaSel, setEmpunhaduraArmaSel] = useState<EmpunhaduraArmaFiltro>('Todas');
@@ -228,8 +230,14 @@ export const CompendioModal: React.FC<Props> = ({
       } else {
         setCategoriaSel(CATEGORIAS_TALENTO_COMPENDIO[0]);
       }
+      if (tipoEquipamentoInicial) {
+        setTipoEquipSel(tipoEquipamentoInicial);
+        setCategoriaArmaSel('Todas');
+        setEmpunhaduraArmaSel('Todas');
+        setCategoriaArmaduraSel('Todas');
+      }
     }
-  }, [visivel, abaInicial, nivelFiltroInicial, categoriaInicial]);
+  }, [visivel, abaInicial, nivelFiltroInicial, categoriaInicial, tipoEquipamentoInicial]);
 
   const alternarExpandido = (id: string) => {
     setExpandidos((prev) => ({ ...prev, [id]: !prev[id] }));
@@ -1869,8 +1877,14 @@ export const CompendioModal: React.FC<Props> = ({
                         {isEquipamentoArmaduraOuEscudo(item) && (
                           <Text style={styles.cardItemResumo}>
                             CA: <Text style={styles.negrito}>+{item.bonusCa}</Text>
-                            {item.destrezaMaxima !== undefined && item.destrezaMaxima !== null
-                              ? ` • Des Máx: +${item.destrezaMaxima}`
+                            {item.destrezaMaxima !== undefined && item.destrezaMaxima !== null && item.destrezaMaxima !== ''
+                              ? ` • Des Máx: ${
+                                  String(item.destrezaMaxima).startsWith('+') ||
+                                  String(item.destrezaMaxima).startsWith('-') ||
+                                  !/^\d+$/.test(String(item.destrezaMaxima).trim())
+                                    ? item.destrezaMaxima
+                                    : `+${item.destrezaMaxima}`
+                                }`
                               : ''}
                             {item.penalidadeArmadura
                               ? ` • Penalidade: ${item.penalidadeArmadura}`
@@ -1987,11 +2001,15 @@ export const CompendioModal: React.FC<Props> = ({
                               <Text style={styles.paramVal}>+{item.bonusCa}</Text>
                             </View>
                           ) : null}
-                          {item.destrezaMaxima !== undefined && item.destrezaMaxima !== null ? (
+                          {item.destrezaMaxima !== undefined && item.destrezaMaxima !== null && item.destrezaMaxima !== '' ? (
                             <View style={styles.magiaParamItem}>
                               <Text style={styles.paramLabel}>Destreza Máxima:</Text>
                               <Text style={styles.paramVal}>
-                                +{item.destrezaMaxima}
+                                {String(item.destrezaMaxima).startsWith('+') ||
+                                String(item.destrezaMaxima).startsWith('-') ||
+                                !/^\d+$/.test(String(item.destrezaMaxima).trim())
+                                  ? item.destrezaMaxima
+                                  : `+${item.destrezaMaxima}`}
                               </Text>
                             </View>
                           ) : null}

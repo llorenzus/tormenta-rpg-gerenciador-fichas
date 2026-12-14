@@ -20,6 +20,7 @@ import {
   obterBbaTotal,
   obterPvMaxEfetivo,
   obterPmMaxEfetivo,
+  obterInfoLimiteDestreza,
   normalizarFicha,
   FichaPersonagem,
   ArmaduraEquipamento,
@@ -517,5 +518,92 @@ describe('Regras do Tormenta RPG - Cálculos e Modificadores', () => {
     assert.strictEqual(habs.some((h) => h.nome.includes('[Samurai ')), false);
     assert.strictEqual(habs.some((h) => h.id === 'manual-1'), true);
     assert.strictEqual(habs.some((h) => h.id === 'outra-1'), true);
+  });
+
+  it('deve limitar o modificador de Destreza pelo bônus máximo da armadura equipada e informar o motivo', () => {
+    const ficha = criarFichaBase();
+    ficha.nivel = 4; // 1/2 nível = +2
+    ficha.destreza = 18; // mod bruto = +4
+
+    // Sem armadura: mod DES = +4, não limitado
+    let info = obterInfoLimiteDestreza(ficha);
+    assert.strictEqual(info.limitado, false);
+    assert.strictEqual(info.modBruto, 4);
+    assert.strictEqual(info.modEfetivo, 4);
+    assert.strictEqual(obterModAtributo(ficha, 'DES'), 4);
+
+    // Equipa Armadura Completa (+8 CA, Máx DES +1)
+    ficha.armaduras = [
+      {
+        id: 'arm-comp',
+        nome: 'Armadura Completa',
+        tipo: 'ARMADURA',
+        bonusCa: 8,
+        destrezaMaxima: 1,
+        equipada: true,
+      },
+    ];
+
+    info = obterInfoLimiteDestreza(ficha);
+    assert.strictEqual(info.limitado, true);
+    assert.strictEqual(info.modBruto, 4);
+    assert.strictEqual(info.modEfetivo, 1);
+    assert.strictEqual(info.fonteNome, 'Armadura Completa');
+    assert.strictEqual(obterModAtributo(ficha, 'DES'), 1);
+    // CA = 10 + 2 (1/2 nív) + 1 (DES limitada) + 8 (armadura) = 21
+    assert.strictEqual(calcularCaTotal(ficha), 21);
+    // Reflexos = 2 (1/2 nív) + 1 (DES limitada) = 3
+    assert.strictEqual(calcularResistencia(ficha, 'reflexos'), 3);
+
+    // Desequipar restaura o modificador original (+4)
+    ficha.armaduras[0].equipada = false;
+    assert.strictEqual(obterInfoLimiteDestreza(ficha).limitado, false);
+    assert.strictEqual(obterModAtributo(ficha, 'DES'), 4);
+
+    // Quando o bônus máx da armadura não reduz a DES do personagem (ex: DES 12 = +1 com Cota de Malha máx +2)
+    ficha.destreza = 12; // mod = +1
+    ficha.armaduras = [
+      {
+        id: 'arm-malha',
+        nome: 'Cota de Malha',
+        tipo: 'ARMADURA',
+        bonusCa: 5,
+        destrezaMaxima: 2,
+        equipada: true,
+      },
+    ];
+    info = obterInfoLimiteDestreza(ficha);
+    assert.strictEqual(info.limitado, false);
+    assert.strictEqual(obterModAtributo(ficha, 'DES'), 1);
+
+    // Cota de Talas (destrezaMaxima: 0) reduz DES positiva para +0, mas mantém DES negativa (-1)
+    ficha.armaduras = [
+      {
+        id: 'arm-talas',
+        nome: 'Cota de Talas',
+        tipo: 'ARMADURA',
+        bonusCa: 6,
+        destrezaMaxima: 0,
+        equipada: true,
+      },
+    ];
+    ficha.destreza = 14; // mod bruto +2 -> limitado a 0
+    assert.strictEqual(obterInfoLimiteDestreza(ficha).limitado, true);
+    assert.strictEqual(obterModAtributo(ficha, 'DES'), 0);
+
+    ficha.destreza = 8; // mod bruto -1 -> permanece -1, não limitado
+    assert.strictEqual(obterInfoLimiteDestreza(ficha).limitado, false);
+    assert.strictEqual(obterModAtributo(ficha, 'DES'), -1);
+
+    // normalizarFicha preenche destrezaMaxima ausente a partir do compêndio e preserva null explícito
+    const legada = normalizarFicha({
+      ...ficha,
+      armaduras: [
+        { id: 'leg-1', nome: 'Armadura Completa', tipo: 'ARMADURA', bonusCa: 8, equipada: true },
+        { id: 'leg-2', nome: 'Armadura Completa', tipo: 'ARMADURA', bonusCa: 8, destrezaMaxima: null, equipada: true },
+      ],
+    });
+    assert.strictEqual(legada.armaduras[0].destrezaMaxima, 1);
+    assert.strictEqual(legada.armaduras[1].destrezaMaxima, null);
   });
 });

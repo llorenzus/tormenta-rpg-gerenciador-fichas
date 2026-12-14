@@ -9,9 +9,17 @@ import {
   obterClassesFicha,
   obterModAtributo,
   calcularPmInicialTexto,
+  parsearDestrezaMaxima,
+  buscarDestrezaMaximaCompendio,
 } from '../models/ficha';
 import { ClasseData, classes } from './classes';
-import { EquipamentoData, equipamentos, TipoEquipamento } from './equipamentos';
+import {
+  EquipamentoData,
+  equipamentos,
+  isEquipamentoArma,
+  isEquipamentoArmaduraOuEscudo,
+  TipoEquipamento,
+} from './equipamentos';
 import { MagiaData, magias } from './magias';
 import { RacaData, racas } from './racas';
 import { CategoriaTalento, TalentoData, talentos } from './talentos';
@@ -107,11 +115,19 @@ export const converterArmaParaItem = (equip: EquipamentoData): ArmaItem => {
 export const converterArmaduraParaItem = (equip: EquipamentoData): ArmaduraEquipamento => {
   const ehEscudo =
     equip.tipo === 'Escudo' || normalizarTexto(equip.nome).includes('escudo');
+  const destrezaMaxima =
+    equip.destrezaMaxima !== undefined
+      ? parsearDestrezaMaxima(equip.destrezaMaxima)
+      : buscarDestrezaMaximaCompendio(equip.nome);
   return {
     id: gerarId(),
     nome: equip.nome,
     tipo: ehEscudo ? 'ESCUDO' : 'ARMADURA',
-    bonusCa: equip.bonusCa || 1,
+    bonusCa: equip.bonusCa ?? 1,
+    destrezaMaxima,
+    ...(equip.penalidadeArmadura !== undefined
+      ? { penalidadeArmadura: equip.penalidadeArmadura }
+      : {}),
     equipada: true,
   };
 };
@@ -149,6 +165,53 @@ export const buscarTalentosSugeridos = (
       comecaCom.push(t);
     } else if (nomeNorm.includes(norm)) {
       contem.push(t);
+    }
+    if (exatos.length + comecaCom.length + contem.length >= limite * 2) break;
+  }
+
+  return [...exatos, ...comecaCom, ...contem].slice(0, limite);
+};
+
+export const buscarEquipamentosSugeridos = (
+  termo: string,
+  filtro?: TipoEquipamento | 'arma' | 'armadura' | 'escudo' | 'item_geral',
+  limite = 8
+): EquipamentoData[] => {
+  const norm = normalizarTexto(termo);
+  if (!norm || norm.length < 2) return [];
+
+  const lista = !filtro
+    ? equipamentos
+    : equipamentos.filter((e) => {
+        if (filtro === 'arma') return isEquipamentoArma(e);
+        if (filtro === 'armadura') {
+          const ehEscudo =
+            e.tipo === 'Escudo' || normalizarTexto(e.nome).includes('escudo');
+          return isEquipamentoArmaduraOuEscudo(e) && !ehEscudo;
+        }
+        if (filtro === 'escudo') {
+          const ehEscudo =
+            e.tipo === 'Escudo' || normalizarTexto(e.nome).includes('escudo');
+          return isEquipamentoArmaduraOuEscudo(e) && ehEscudo;
+        }
+        if (filtro === 'item_geral') {
+          return !isEquipamentoArma(e) && !isEquipamentoArmaduraOuEscudo(e);
+        }
+        return e.tipo === filtro;
+      });
+
+  const exatos: EquipamentoData[] = [];
+  const comecaCom: EquipamentoData[] = [];
+  const contem: EquipamentoData[] = [];
+
+  for (const eq of lista) {
+    const nomeNorm = normalizarTexto(eq.nome);
+    if (nomeNorm === norm) {
+      exatos.push(eq);
+    } else if (nomeNorm.startsWith(norm)) {
+      comecaCom.push(eq);
+    } else if (nomeNorm.includes(norm)) {
+      contem.push(eq);
     }
     if (exatos.length + comecaCom.length + contem.length >= limite * 2) break;
   }
@@ -203,24 +266,6 @@ export const buscarClassesSugeridas = (termo: string, limite = 8): ClasseData[] 
 
   return classes
     .filter((c) => normalizarTexto(c.nome).includes(norm))
-    .slice(0, limite);
-};
-
-export const buscarEquipamentosSugeridos = (
-  termo: string,
-  tipo?: TipoEquipamento,
-  limite = 8
-): EquipamentoData[] => {
-  const norm = normalizarTexto(termo);
-  if (!norm || norm.length < 2) return [];
-
-  let lista = equipamentos;
-  if (tipo) {
-    lista = lista.filter((e) => e.tipo === tipo);
-  }
-
-  return lista
-    .filter((e) => normalizarTexto(e.nome).includes(norm))
     .slice(0, limite);
 };
 

@@ -1,4 +1,5 @@
 import {
+  buscarDestrezaMaximaCompendio,
   calcularAtaqueArma,
   calcularCaTotal,
   calcularModificador,
@@ -8,8 +9,10 @@ import {
   formatarModificador,
   formatarResumoClasses,
   obterClassesFicha,
+  obterInfoLimiteDestreza,
   obterModAtributo,
   obterBbaTotal,
+  parsearDestrezaMaxima,
 } from '../models/ficha';
 import { VERSAO_ATUAL } from '../utils/updateChecker';
 
@@ -42,8 +45,9 @@ export function gerarHtmlFichaPdf(ficha: FichaPersonagem): string {
       .join(', ') || resumoClasses;
 
   const caTotal = calcularCaTotal(ficha);
+  const infoLimiteDes = obterInfoLimiteDestreza(ficha);
   const modFor = formatarModificador(obterModAtributo(ficha, 'FOR'));
-  const modDes = formatarModificador(obterModAtributo(ficha, 'DES'));
+  const modDes = formatarModificador(infoLimiteDes.modEfetivo);
   const modCon = formatarModificador(obterModAtributo(ficha, 'CON'));
   const modInt = formatarModificador(obterModAtributo(ficha, 'INT'));
   const modSab = formatarModificador(obterModAtributo(ficha, 'SAB'));
@@ -179,18 +183,25 @@ export function gerarHtmlFichaPdf(ficha: FichaPersonagem): string {
   const armadurasHtml =
     ficha.armaduras && ficha.armaduras.length > 0
       ? ficha.armaduras
-          .map(
-            (arm) => `
+          .map((arm) => {
+            const desMax =
+              arm.destrezaMaxima !== undefined
+                ? parsearDestrezaMaxima(arm.destrezaMaxima)
+                : buscarDestrezaMaximaCompendio(arm.nome);
+            const desMaxTexto =
+              desMax === null ? 'Ilimitada' : formatarModificador(desMax);
+            return `
         <tr>
           <td><strong>${escaparHtml(arm.nome)}</strong></td>
           <td style="text-align:center;">${arm.tipo === 'ARMADURA' ? 'Armadura' : 'Escudo'}</td>
           <td style="text-align:center; font-weight:bold;">+${escaparHtml(arm.bonusCa)}</td>
+          <td style="text-align:center;">${escaparHtml(desMaxTexto)}</td>
           <td style="text-align:center;">${arm.equipada ? 'Sim' : 'Não'}</td>
         </tr>
-      `
-          )
+      `;
+          })
           .join('')
-      : '<tr><td colspan="4" style="text-align:center; color:#777;">Nenhuma armadura/escudo</td></tr>';
+      : '<tr><td colspan="5" style="text-align:center; color:#777;">Nenhuma armadura/escudo</td></tr>';
 
   const itensGeraisHtml =
     ficha.itensGerais && ficha.itensGerais.length > 0
@@ -463,7 +474,7 @@ export function gerarHtmlFichaPdf(ficha: FichaPersonagem): string {
       <div class="secao-topo-combate">
         <div class="bloco-atributos">
           <div class="card-atributo"><div class="atr-sigla">FOR</div><div class="atr-valor">${escaparHtml(ficha.forca)}</div><div class="atr-mod">${escaparHtml(modFor)}</div></div>
-          <div class="card-atributo"><div class="atr-sigla">DES</div><div class="atr-valor">${escaparHtml(ficha.destreza)}</div><div class="atr-mod">${escaparHtml(modDes)}</div></div>
+          <div class="card-atributo"><div class="atr-sigla">DES</div><div class="atr-valor">${escaparHtml(ficha.destreza)}</div><div class="atr-mod">${escaparHtml(modDes)}${infoLimiteDes.limitado ? ' (Máx)' : ''}</div>${infoLimiteDes.limitado ? `<div style="font-size:8px; color:#92400E; margin-top:2px;">Máx. ${escaparHtml(infoLimiteDes.fonteNome || 'Armadura')}</div>` : ''}</div>
           <div class="card-atributo"><div class="atr-sigla">CON</div><div class="atr-valor">${escaparHtml(ficha.constituicao)}</div><div class="atr-mod">${escaparHtml(modCon)}</div></div>
           <div class="card-atributo"><div class="atr-sigla">INT</div><div class="atr-valor">${escaparHtml(ficha.inteligencia)}</div><div class="atr-mod">${escaparHtml(modInt)}</div></div>
           <div class="card-atributo"><div class="atr-sigla">SAB</div><div class="atr-valor">${escaparHtml(ficha.sabedoria)}</div><div class="atr-mod">${escaparHtml(modSab)}</div></div>
@@ -505,8 +516,9 @@ export function gerarHtmlFichaPdf(ficha: FichaPersonagem): string {
           <tr>
             <th>Nome do Equipamento</th>
             <th style="width:90px; text-align:center;">Tipo</th>
-            <th style="width:80px; text-align:center;">Bônus CA</th>
-            <th style="width:80px; text-align:center;">Equipada</th>
+            <th style="width:75px; text-align:center;">Bônus CA</th>
+            <th style="width:75px; text-align:center;">Máx. DES</th>
+            <th style="width:75px; text-align:center;">Equipada</th>
           </tr>
         </thead>
         <tbody>

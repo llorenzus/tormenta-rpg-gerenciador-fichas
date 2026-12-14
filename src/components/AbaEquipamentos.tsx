@@ -16,10 +16,12 @@ import {
   EquipamentoData,
   isEquipamentoArma,
   isEquipamentoArmaduraOuEscudo,
+  TipoEquipamento,
 } from '../data';
 import {
   ArmaItem,
   ArmaduraEquipamento,
+  buscarDestrezaMaximaCompendio,
   calcularAtaqueArma,
   calcularCaTotal,
   FichaPersonagem,
@@ -31,7 +33,9 @@ import {
   obterBonusArmaduraEquipada,
   obterBonusEscudoEquipado,
   obterHabilidadesMagicasArma,
+  obterInfoLimiteDestreza,
   obterModAtributo,
+  parsearDestrezaMaxima,
 } from '../models/ficha';
 import { ThemeColors } from '../theme/colors';
 import { useTheme, useThemedStyles } from '../theme/ThemeContext';
@@ -40,7 +44,8 @@ import {
   normalizarFormulaDanoArma,
   SolicitacaoRolagemRapida,
 } from '../utils/animacaoDadosUtils';
-import { CampoInteiro, CampoTexto, SecaoHeader } from './CommonInput';
+import { CampoComSugestoes } from './CampoComSugestoes';
+import { CampoInteiro, CampoTexto } from './CommonInput';
 import { CompendioModal } from './CompendioModal';
 import { ModalPoderesArma, PoderArmaSelecionado } from './ModalPoderesArma';
 
@@ -54,6 +59,11 @@ export const AbaEquipamentos: React.FC<Props> = ({ ficha, onChange, onRolarRapid
   const { colors: COLORS } = useTheme();
   const styles = useThemedStyles(criarStyles);
   const [compendioAberto, setCompendioAberto] = useState(false);
+  const [tipoCompendioEquip, setTipoCompendioEquip] = useState<TipoEquipamento>('Arma');
+  const [alvoVazioParaPreencher, setAlvoVazioParaPreencher] = useState<{
+    secao: 'arma' | 'armadura' | 'item';
+    id: string;
+  } | null>(null);
   const [modalPoderesArmaId, setModalPoderesArmaId] = useState<string | null>(null);
   const { width: windowWidth } = useWindowDimensions();
   const [larguraContainer, setLarguraContainer] = useState(windowWidth);
@@ -105,17 +115,102 @@ export const AbaEquipamentos: React.FC<Props> = ({ ficha, onChange, onRolarRapid
     onChange({ ...ficha, armas: armasAtualizadas });
   };
 
+  const abrirCompendioEquipamento = (
+    tipo: TipoEquipamento,
+    alvoVazio?: { secao: 'arma' | 'armadura' | 'item'; id: string } | null
+  ) => {
+    setTipoCompendioEquip(tipo);
+    setAlvoVazioParaPreencher(alvoVazio ?? null);
+    setCompendioAberto(true);
+  };
+
   const handleAdicionarEquipamentoCompendio = (equip: EquipamentoData) => {
     if (isEquipamentoArma(equip)) {
       const novaArma = converterArmaParaItem(equip);
-      onChange({ ...ficha, armas: [...ficha.armas, novaArma] });
+      if (
+        alvoVazioParaPreencher?.secao === 'arma' &&
+        ficha.armas.some((a) => a.id === alvoVazioParaPreencher.id && !a.nome.trim())
+      ) {
+        const idAlvo = alvoVazioParaPreencher.id;
+        const preenchida: ArmaItem = { ...novaArma, id: idAlvo };
+        preenchida.bonusAtaque = formatarModificador(calcularAtaqueArma(ficha, preenchida));
+        onChange({
+          ...ficha,
+          armas: ficha.armas.map((a) => (a.id === idAlvo ? preenchida : a)),
+        });
+        setAlvoVazioParaPreencher(null);
+      } else {
+        novaArma.bonusAtaque = formatarModificador(calcularAtaqueArma(ficha, novaArma));
+        onChange({ ...ficha, armas: [...ficha.armas, novaArma] });
+      }
     } else if (isEquipamentoArmaduraOuEscudo(equip)) {
       const novaArmadura = converterArmaduraParaItem(equip);
-      onChange({ ...ficha, armaduras: [...ficha.armaduras, novaArmadura] });
+      if (
+        alvoVazioParaPreencher?.secao === 'armadura' &&
+        ficha.armaduras.some((a) => a.id === alvoVazioParaPreencher.id && !a.nome.trim())
+      ) {
+        const idAlvo = alvoVazioParaPreencher.id;
+        onChange({
+          ...ficha,
+          armaduras: ficha.armaduras.map((a) =>
+            a.id === idAlvo ? { ...novaArmadura, id: idAlvo, equipada: a.equipada } : a
+          ),
+        });
+        setAlvoVazioParaPreencher(null);
+      } else {
+        onChange({ ...ficha, armaduras: [...ficha.armaduras, novaArmadura] });
+      }
     } else {
       const novoItem = converterItemGeralParaItem(equip);
-      onChange({ ...ficha, itensGerais: [...ficha.itensGerais, novoItem] });
+      if (
+        alvoVazioParaPreencher?.secao === 'item' &&
+        ficha.itensGerais.some((i) => i.id === alvoVazioParaPreencher.id && !i.nome.trim())
+      ) {
+        const idAlvo = alvoVazioParaPreencher.id;
+        onChange({
+          ...ficha,
+          itensGerais: ficha.itensGerais.map((i) =>
+            i.id === idAlvo ? { ...novoItem, id: idAlvo, quantidade: i.quantidade || '1' } : i
+          ),
+        });
+        setAlvoVazioParaPreencher(null);
+      } else {
+        onChange({ ...ficha, itensGerais: [...ficha.itensGerais, novoItem] });
+      }
     }
+  };
+
+  const handlePreencherArmaExistente = (armaAtual: ArmaItem, equip: EquipamentoData) => {
+    const base = converterArmaParaItem(equip);
+    const ehDistancia = Boolean(base.distancia && base.distancia.trim() !== '');
+    const atualizada: ArmaItem = {
+      ...armaAtual,
+      nome: base.nome,
+      dano: base.dano,
+      critico: base.critico,
+      distancia: base.distancia,
+      tipoDano: base.tipoDano,
+      usaDestreza: ehDistancia ? true : armaAtual.usaDestreza,
+    };
+    atualizada.bonusAtaque = formatarModificador(calcularAtaqueArma(ficha, atualizada));
+    atualizarArma(atualizada);
+  };
+
+  const handlePreencherArmaduraExistente = (
+    armaduraAtual: ArmaduraEquipamento,
+    equip: EquipamentoData
+  ) => {
+    const base = converterArmaduraParaItem(equip);
+    atualizarArmadura({
+      ...armaduraAtual,
+      nome: base.nome,
+      tipo: base.tipo,
+      bonusCa: base.bonusCa,
+      destrezaMaxima: base.destrezaMaxima,
+      ...(base.penalidadeArmadura !== undefined
+        ? { penalidadeArmadura: base.penalidadeArmadura }
+        : {}),
+    });
   };
 
   const adicionarArma = () => {
@@ -155,6 +250,7 @@ export const AbaEquipamentos: React.FC<Props> = ({ ficha, onChange, onRolarRapid
       nome: '',
       tipo: 'ARMADURA',
       bonusCa: 0,
+      destrezaMaxima: null,
       equipada: true,
     };
     onChange({ ...ficha, armaduras: [...ficha.armaduras, nova] });
@@ -201,6 +297,7 @@ export const AbaEquipamentos: React.FC<Props> = ({ ficha, onChange, onRolarRapid
 
   const bonusArmadura = obterBonusArmaduraEquipada(ficha);
   const bonusEscudo = obterBonusEscudoEquipado(ficha);
+  const infoLimiteDes = obterInfoLimiteDestreza(ficha);
   const caTotal = calcularCaTotal(ficha);
 
   return (
@@ -214,38 +311,50 @@ export const AbaEquipamentos: React.FC<Props> = ({ ficha, onChange, onRolarRapid
       keyboardShouldPersistTaps="handled"
       onLayout={handleLayout}
     >
-      {/* Banner de Atalho para o Compêndio de Equipamentos */}
-      <View style={styles.compendioBanner}>
-        <View style={styles.compendioBannerTextCol}>
-          <Text style={styles.compendioBannerTitle}>Compêndio de Equipamentos</Text>
-          <Text style={styles.compendioBannerSubtitle}>
-            Consulte armas, armaduras, escudos e itens oficiais dos livros
-          </Text>
-        </View>
-        <TouchableOpacity
-          style={styles.btnCompendioEquip}
-          onPress={() => setCompendioAberto(true)}
-          activeOpacity={0.8}
-        >
-          <Text style={styles.btnCompendioEquipText}>📖 Buscar Itens</Text>
-        </TouchableOpacity>
-      </View>
-
       <View style={isDesktop2Col ? styles.desktop2ColRow : undefined}>
         <View style={isDesktop2Col ? styles.colArmasDesktop : undefined}>
       {/* 1. ARMAS */}
       <View style={styles.card}>
-        <SecaoHeader
-          titulo="Armas"
-          subtitulo="Ataques corpo-a-corpo e à distância"
-          acaoTexto="Nova Arma"
-          onAcaoPress={adicionarArma}
-        />
+        <View style={styles.cardHeaderWithAction}>
+          <View style={styles.cardHeaderTitleCol}>
+            <View style={styles.tituloRow}>
+              <Text style={styles.cardHeaderTitle}>Armas</Text>
+              <View style={styles.badgeQtd}>
+                <Text style={styles.badgeQtdText}>
+                  {ficha.armas.length} {ficha.armas.length === 1 ? 'arma' : 'armas'}
+                </Text>
+              </View>
+            </View>
+            <Text style={styles.cardHeaderSubtitle}>
+              Ataques corpo-a-corpo e à distância
+            </Text>
+          </View>
+          <View style={styles.headerButtonsRow}>
+            <TouchableOpacity
+              style={styles.btnCompendio}
+              onPress={() => abrirCompendioEquipamento('Arma')}
+              activeOpacity={0.8}
+            >
+              <Text style={styles.btnCompendioText}>📖 Compêndio de Armas</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={styles.btnAdicionarHeader}
+              onPress={adicionarArma}
+              activeOpacity={0.8}
+            >
+              <Text style={styles.btnAdicionarHeaderText}>+ Manual</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
         <View style={styles.cardBody}>
           {ficha.armas.length === 0 ? (
-            <Text style={styles.emptyText}>
-              Nenhuma arma cadastrada. Toque em "+ Nova Arma" para adicionar.
-            </Text>
+            <View style={styles.emptyWrap}>
+              <Text style={styles.emptyIcon}>⚔️</Text>
+              <Text style={styles.emptyTitle}>Nenhuma arma equipada</Text>
+              <Text style={styles.emptyText}>
+                Toque em "📖 Compêndio de Armas" para escolher armas oficiais dos livros ou use "+ Manual" para criar uma personalizada.
+              </Text>
+            </View>
           ) : (
             ficha.armas.map((arma) => {
               const bba = obterBbaTotal(ficha);
@@ -298,13 +407,23 @@ export const AbaEquipamentos: React.FC<Props> = ({ ficha, onChange, onRolarRapid
 
               return (
                 <View key={arma.id} style={styles.subCard}>
-                  {/* Linha superior: Nome e Excluir */}
-                  <View style={styles.rowTop}>
-                    <CampoTexto
+                  {/* Linha superior: Nome (com sugestões + Compêndio) e Excluir */}
+                  <View style={styles.rowSugestao}>
+                    <CampoComSugestoes
                       label="Nome da Arma"
                       value={arma.nome}
                       onChangeText={(v) => atualizarArma({ ...arma, nome: v })}
-                      placeholder="Ex: Espada Longa"
+                      tipo="arma"
+                      placeholder="Ex: Espada Longa, Arco Longo..."
+                      onSelecionarSugestao={(eq) =>
+                        handlePreencherArmaExistente(arma, eq as EquipamentoData)
+                      }
+                      onAbrirCompendio={() =>
+                        abrirCompendioEquipamento(
+                          'Arma',
+                          !arma.nome.trim() ? { secao: 'arma', id: arma.id } : null
+                        )
+                      }
                       style={styles.colFlex}
                     />
                     <TouchableOpacity
@@ -594,12 +713,45 @@ export const AbaEquipamentos: React.FC<Props> = ({ ficha, onChange, onRolarRapid
         <View style={isDesktop2Col ? styles.colDefesaMochilaDesktop : undefined}>
       {/* 2. ARMADURAS E ESCUDOS EQUIPADOS (CÁLCULO DA CA) */}
       <View style={styles.card}>
-        <SecaoHeader
-          titulo="Armaduras e Escudos Equipados"
-          subtitulo="Seus bônus entram automaticamente no cálculo da CA"
-          acaoTexto="Adicionar"
-          onAcaoPress={adicionarArmadura}
-        />
+        <View style={styles.cardHeaderWithAction}>
+          <View style={styles.cardHeaderTitleCol}>
+            <View style={styles.tituloRow}>
+              <Text style={styles.cardHeaderTitle}>Armaduras e Escudos</Text>
+              <View style={styles.badgeQtd}>
+                <Text style={styles.badgeQtdText}>
+                  {ficha.armaduras.length}{' '}
+                  {ficha.armaduras.length === 1 ? 'proteção' : 'proteções'}
+                </Text>
+              </View>
+            </View>
+            <Text style={styles.cardHeaderSubtitle}>
+              Seus bônus entram automaticamente no cálculo da CA
+            </Text>
+          </View>
+          <View style={styles.headerButtonsRow}>
+            <TouchableOpacity
+              style={styles.btnCompendio}
+              onPress={() => abrirCompendioEquipamento('Armadura')}
+              activeOpacity={0.8}
+            >
+              <Text style={styles.btnCompendioText}>📖 Armaduras</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={styles.btnCompendio}
+              onPress={() => abrirCompendioEquipamento('Escudo')}
+              activeOpacity={0.8}
+            >
+              <Text style={styles.btnCompendioText}>🛡️ Escudos</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={styles.btnAdicionarHeader}
+              onPress={adicionarArmadura}
+              activeOpacity={0.8}
+            >
+              <Text style={styles.btnAdicionarHeaderText}>+ Manual</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
         <View style={styles.cardBody}>
           <View style={styles.caSummaryBar}>
             <Text style={styles.caSummaryText}>
@@ -609,9 +761,13 @@ export const AbaEquipamentos: React.FC<Props> = ({ ficha, onChange, onRolarRapid
           </View>
 
           {ficha.armaduras.length === 0 ? (
-            <Text style={styles.emptyText}>
-              Nenhuma armadura ou escudo cadastrado. Toque em "+ Adicionar" para incluir.
-            </Text>
+            <View style={styles.emptyWrap}>
+              <Text style={styles.emptyIcon}>🛡️</Text>
+              <Text style={styles.emptyTitle}>Nenhuma armadura ou escudo</Text>
+              <Text style={styles.emptyText}>
+                Toque em "📖 Armaduras" ou "🛡️ Escudos" para equipar proteções do compêndio, ou use "+ Manual" para cadastrar uma própria.
+              </Text>
+            </View>
           ) : (
             ficha.armaduras.map((armadura) => (
               <View key={armadura.id} style={styles.subCard}>
@@ -689,8 +845,8 @@ export const AbaEquipamentos: React.FC<Props> = ({ ficha, onChange, onRolarRapid
                   </View>
                 </View>
 
-                <View style={styles.row}>
-                  <CampoTexto
+                <View style={styles.rowSugestao}>
+                  <CampoComSugestoes
                     label={
                       armadura.tipo === 'ARMADURA'
                         ? 'Nome da Armadura'
@@ -700,10 +856,25 @@ export const AbaEquipamentos: React.FC<Props> = ({ ficha, onChange, onRolarRapid
                     onChangeText={(v) =>
                       atualizarArmadura({ ...armadura, nome: v })
                     }
+                    tipo={armadura.tipo === 'ARMADURA' ? 'armadura' : 'escudo'}
                     placeholder={
                       armadura.tipo === 'ARMADURA'
-                        ? 'Ex: Cota de Malha'
-                        : 'Ex: Escudo Pesado'
+                        ? 'Ex: Cota de Malha, Armadura Completa...'
+                        : 'Ex: Escudo Pesado, Escudo Leve...'
+                    }
+                    onSelecionarSugestao={(eq) =>
+                      handlePreencherArmaduraExistente(
+                        armadura,
+                        eq as EquipamentoData
+                      )
+                    }
+                    onAbrirCompendio={() =>
+                      abrirCompendioEquipamento(
+                        armadura.tipo === 'ARMADURA' ? 'Armadura' : 'Escudo',
+                        !armadura.nome.trim()
+                          ? { secao: 'armadura', id: armadura.id }
+                          : null
+                      )
                     }
                     style={styles.colWide}
                   />
@@ -718,6 +889,111 @@ export const AbaEquipamentos: React.FC<Props> = ({ ficha, onChange, onRolarRapid
                     style={styles.colSmall}
                   />
                 </View>
+
+                {(() => {
+                  const desMaxItem =
+                    armadura.destrezaMaxima !== undefined
+                      ? parsearDestrezaMaxima(armadura.destrezaMaxima)
+                      : buscarDestrezaMaximaCompendio(armadura.nome);
+                  const estaLimitandoDes =
+                    armadura.equipada &&
+                    desMaxItem !== null &&
+                    infoLimiteDes.limitado &&
+                    desMaxItem === infoLimiteDes.destrezaMaxima;
+
+                  return (
+                    <View style={styles.desMaxRow}>
+                      <View style={styles.desMaxLabelCol}>
+                        <Text style={styles.desMaxLabel}>Bônus Máx. de Destreza</Text>
+                        {estaLimitandoDes ? (
+                          <Text style={styles.desMaxAvisoAtivo}>
+                            🛡️ Limitando mod. DES da ficha em {formatarModificador(desMaxItem)} (sem arm.: {formatarModificador(infoLimiteDes.modBruto)})
+                          </Text>
+                        ) : (
+                          <Text style={styles.desMaxSub}>
+                            {desMaxItem === null
+                              ? 'Sem limite no modificador de Destreza'
+                              : `Limita o mod. DES a ${formatarModificador(desMaxItem)} quando equipada`}
+                          </Text>
+                        )}
+                      </View>
+
+                      {desMaxItem === null ? (
+                        <View style={styles.desMaxControls}>
+                          <View style={styles.desMaxBadgeIlimitado}>
+                            <Text style={styles.desMaxBadgeIlimitadoText}>Ilimitado</Text>
+                          </View>
+                          <TouchableOpacity
+                            style={styles.desMaxToggleBtn}
+                            onPress={() =>
+                              atualizarArmadura({
+                                ...armadura,
+                                destrezaMaxima: armadura.tipo === 'ARMADURA' ? 2 : 2,
+                              })
+                            }
+                            activeOpacity={0.8}
+                          >
+                            <Text style={styles.desMaxToggleBtnText}>Limitar</Text>
+                          </TouchableOpacity>
+                        </View>
+                      ) : (
+                        <View style={styles.desMaxControls}>
+                          <View style={styles.desMaxStepperRow}>
+                            <TouchableOpacity
+                              style={styles.desMaxStepBtn}
+                              onPress={() =>
+                                atualizarArmadura({
+                                  ...armadura,
+                                  destrezaMaxima: Math.max(-5, desMaxItem - 1),
+                                })
+                              }
+                              activeOpacity={0.75}
+                            >
+                              <Text style={styles.desMaxStepBtnText}>−</Text>
+                            </TouchableOpacity>
+                            <View
+                              style={[
+                                styles.desMaxValorBox,
+                                estaLimitandoDes && styles.desMaxValorBoxAtivo,
+                              ]}
+                            >
+                              <Text
+                                style={[
+                                  styles.desMaxValorText,
+                                  estaLimitandoDes && styles.desMaxValorTextAtivo,
+                                ]}
+                              >
+                                {formatarModificador(desMaxItem)}
+                              </Text>
+                            </View>
+                            <TouchableOpacity
+                              style={styles.desMaxStepBtn}
+                              onPress={() =>
+                                atualizarArmadura({
+                                  ...armadura,
+                                  destrezaMaxima: Math.min(20, desMaxItem + 1),
+                                })
+                              }
+                              activeOpacity={0.75}
+                            >
+                              <Text style={styles.desMaxStepBtnText}>+</Text>
+                            </TouchableOpacity>
+                          </View>
+
+                          <TouchableOpacity
+                            style={styles.desMaxToggleBtn}
+                            onPress={() =>
+                              atualizarArmadura({ ...armadura, destrezaMaxima: null })
+                            }
+                            activeOpacity={0.8}
+                          >
+                            <Text style={styles.desMaxToggleBtnText}>Ilimitado</Text>
+                          </TouchableOpacity>
+                        </View>
+                      )}
+                    </View>
+                  );
+                })()}
               </View>
             ))
           )}
@@ -726,12 +1002,38 @@ export const AbaEquipamentos: React.FC<Props> = ({ ficha, onChange, onRolarRapid
 
       {/* 3. OUTROS EQUIPAMENTOS E TIBARES */}
       <View style={styles.card}>
-        <SecaoHeader
-          titulo="Mochila e Tibares"
-          subtitulo="Itens gerais, consumíveis e dinheiro"
-          acaoTexto="Item"
-          onAcaoPress={adicionarItemGeral}
-        />
+        <View style={styles.cardHeaderWithAction}>
+          <View style={styles.cardHeaderTitleCol}>
+            <View style={styles.tituloRow}>
+              <Text style={styles.cardHeaderTitle}>Mochila e Tibares</Text>
+              <View style={styles.badgeQtd}>
+                <Text style={styles.badgeQtdText}>
+                  {ficha.itensGerais.length}{' '}
+                  {ficha.itensGerais.length === 1 ? 'item' : 'itens'}
+                </Text>
+              </View>
+            </View>
+            <Text style={styles.cardHeaderSubtitle}>
+              Itens gerais, consumíveis e dinheiro
+            </Text>
+          </View>
+          <View style={styles.headerButtonsRow}>
+            <TouchableOpacity
+              style={styles.btnCompendio}
+              onPress={() => abrirCompendioEquipamento('Item Geral')}
+              activeOpacity={0.8}
+            >
+              <Text style={styles.btnCompendioText}>📖 Compêndio de Itens</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={styles.btnAdicionarHeader}
+              onPress={adicionarItemGeral}
+              activeOpacity={0.8}
+            >
+              <Text style={styles.btnAdicionarHeaderText}>+ Manual</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
         <View style={styles.cardBody}>
           <CampoTexto
             label="Tibares / Riqueza (TO, TP, TC)"
@@ -741,11 +1043,25 @@ export const AbaEquipamentos: React.FC<Props> = ({ ficha, onChange, onRolarRapid
           />
 
           {ficha.itensGerais.map((item) => (
-            <View key={item.id} style={styles.rowTop}>
-              <CampoTexto
+            <View key={item.id} style={styles.rowSugestao}>
+              <CampoComSugestoes
                 label="Item"
                 value={item.nome}
                 onChangeText={(v) => atualizarItemGeral({ ...item, nome: v })}
+                tipo="item_geral"
+                placeholder="Ex: Corda, Mochila, Bálsamo..."
+                onSelecionarSugestao={(eq) =>
+                  atualizarItemGeral({
+                    ...item,
+                    nome: (eq as EquipamentoData).nome,
+                  })
+                }
+                onAbrirCompendio={() =>
+                  abrirCompendioEquipamento(
+                    'Item Geral',
+                    !item.nome.trim() ? { secao: 'item', id: item.id } : null
+                  )
+                }
                 style={styles.colWide}
               />
               <CampoTexto
@@ -772,8 +1088,12 @@ export const AbaEquipamentos: React.FC<Props> = ({ ficha, onChange, onRolarRapid
       {/* Modal do Compêndio */}
       <CompendioModal
         visivel={compendioAberto}
-        onFechar={() => setCompendioAberto(false)}
+        onFechar={() => {
+          setCompendioAberto(false);
+          setAlvoVazioParaPreencher(null);
+        }}
         abaInicial="equipamentos"
+        tipoEquipamentoInicial={tipoCompendioEquip}
         fichaAtual={ficha}
         onAtualizarFichaAtual={onChange}
         onAdicionarEquipamentoAFicha={handleAdicionarEquipamentoCompendio}
@@ -823,42 +1143,6 @@ const criarStyles = (COLORS: ThemeColors) => StyleSheet.create({
     flex: 0.95,
     minWidth: 360,
   },
-  compendioBanner: {
-    backgroundColor: COLORS.surface,
-    borderRadius: 10,
-    borderWidth: 1,
-    borderColor: COLORS.border,
-    padding: 12,
-    marginBottom: 16,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: 8,
-  },
-  compendioBannerTextCol: {
-    flex: 1,
-  },
-  compendioBannerTitle: {
-    fontSize: 15,
-    fontWeight: 'bold',
-    color: COLORS.accentText,
-  },
-  compendioBannerSubtitle: {
-    fontSize: 12,
-    color: COLORS.textSecondary,
-    marginTop: 2,
-  },
-  btnCompendioEquip: {
-    backgroundColor: COLORS.primary,
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    borderRadius: 6,
-  },
-  btnCompendioEquipText: {
-    color: COLORS.white,
-    fontWeight: 'bold',
-    fontSize: 12,
-  },
   card: {
     backgroundColor: COLORS.surface,
     borderRadius: 10,
@@ -867,19 +1151,115 @@ const criarStyles = (COLORS: ThemeColors) => StyleSheet.create({
     borderColor: COLORS.border,
     overflow: 'hidden',
   },
+  cardHeaderWithAction: {
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    backgroundColor: COLORS.surfaceVariant,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    borderBottomWidth: 1,
+    borderBottomColor: COLORS.border,
+    flexWrap: 'wrap',
+    gap: 8,
+  },
+  cardHeaderTitleCol: {
+    flex: 1,
+    minWidth: 170,
+  },
+  tituloRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  cardHeaderTitle: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: COLORS.accentText,
+  },
+  badgeQtd: {
+    backgroundColor: 'rgba(200,157,60,0.18)',
+    borderColor: COLORS.gold,
+    borderWidth: 1,
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+    borderRadius: 12,
+  },
+  badgeQtdText: {
+    color: COLORS.goldText,
+    fontSize: 11,
+    fontWeight: 'bold',
+  },
+  cardHeaderSubtitle: {
+    fontSize: 11,
+    color: COLORS.textSecondary,
+    marginTop: 2,
+  },
+  headerButtonsRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 6,
+    alignItems: 'center',
+  },
+  btnCompendio: {
+    backgroundColor: COLORS.gold,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    borderRadius: 6,
+  },
+  btnCompendioText: {
+    color: '#3B2900',
+    fontWeight: 'bold',
+    fontSize: 12,
+  },
+  btnAdicionarHeader: {
+    backgroundColor: COLORS.primary,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    borderRadius: 6,
+  },
+  btnAdicionarHeaderText: {
+    color: COLORS.white,
+    fontWeight: 'bold',
+    fontSize: 12,
+  },
   cardBody: {
     padding: 12,
+  },
+  emptyWrap: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 18,
+    paddingHorizontal: 12,
+  },
+  emptyIcon: {
+    fontSize: 30,
+    marginBottom: 6,
+  },
+  emptyTitle: {
+    fontSize: 14,
+    fontWeight: 'bold',
+    color: COLORS.text,
+    marginBottom: 4,
   },
   emptyText: {
     fontSize: 12,
     color: COLORS.textSecondary,
-    fontStyle: 'italic',
+    textAlign: 'center',
+    lineHeight: 18,
+    maxWidth: 420,
   },
   subCard: {
     backgroundColor: COLORS.surfaceVariant,
     borderRadius: 8,
     padding: 10,
     marginTop: 8,
+  },
+  rowSugestao: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 8,
+    marginTop: 6,
   },
   rowTop: {
     flexDirection: 'row',
@@ -906,7 +1286,7 @@ const criarStyles = (COLORS: ThemeColors) => StyleSheet.create({
     flex: 0.8,
   },
   btnRemove: {
-    marginBottom: 4,
+    marginTop: 26,
     width: 42,
     height: 42,
     borderRadius: 8,
@@ -1009,6 +1389,111 @@ const criarStyles = (COLORS: ThemeColors) => StyleSheet.create({
     fontSize: 12,
     fontWeight: '600',
     color: COLORS.text,
+  },
+  desMaxRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    flexWrap: 'wrap',
+    gap: 8,
+    marginTop: 6,
+    paddingTop: 8,
+    borderTopWidth: 1,
+    borderTopColor: COLORS.border,
+  },
+  desMaxLabelCol: {
+    flex: 1,
+    minWidth: 150,
+  },
+  desMaxLabel: {
+    fontSize: 11.5,
+    fontWeight: 'bold',
+    color: COLORS.text,
+  },
+  desMaxSub: {
+    fontSize: 10,
+    color: COLORS.textSecondary,
+    marginTop: 1,
+  },
+  desMaxAvisoAtivo: {
+    fontSize: 10,
+    fontWeight: '600',
+    color: COLORS.warningTextStrong,
+    marginTop: 1,
+  },
+  desMaxControls: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+  },
+  desMaxBadgeIlimitado: {
+    paddingHorizontal: 9,
+    paddingVertical: 4,
+    borderRadius: 6,
+    backgroundColor: COLORS.surfaceVariant,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+  },
+  desMaxBadgeIlimitadoText: {
+    fontSize: 11,
+    fontWeight: '600',
+    color: COLORS.textSecondary,
+  },
+  desMaxToggleBtn: {
+    paddingHorizontal: 9,
+    paddingVertical: 5,
+    borderRadius: 6,
+    borderWidth: 1,
+    borderColor: COLORS.primary,
+    backgroundColor: COLORS.surface,
+  },
+  desMaxToggleBtnText: {
+    fontSize: 11,
+    fontWeight: 'bold',
+    color: COLORS.accentText,
+  },
+  desMaxStepperRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+  },
+  desMaxStepBtn: {
+    width: 28,
+    height: 28,
+    borderRadius: 6,
+    backgroundColor: COLORS.surfaceVariant,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  desMaxStepBtnText: {
+    fontSize: 15,
+    fontWeight: 'bold',
+    color: COLORS.text,
+  },
+  desMaxValorBox: {
+    minWidth: 38,
+    paddingHorizontal: 8,
+    height: 28,
+    borderRadius: 6,
+    backgroundColor: COLORS.surface,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  desMaxValorBoxAtivo: {
+    backgroundColor: COLORS.warningBg,
+    borderColor: COLORS.warningBorder,
+  },
+  desMaxValorText: {
+    fontSize: 12.5,
+    fontWeight: 'bold',
+    color: COLORS.text,
+  },
+  desMaxValorTextAtivo: {
+    color: COLORS.warningTextStrong,
   },
   // Radio Buttons Força vs Destreza
   radioGroupWrap: {
