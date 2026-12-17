@@ -456,6 +456,7 @@ describe('Bestiário Oficial e Customizado', () => {
     assert.ok(MANUAIS_BESTIARIO.includes('Só Aventuras vol. 3'));
     assert.ok(MANUAIS_BESTIARIO.includes('Só Aventuras vol. 4'));
     assert.ok(MANUAIS_BESTIARIO.includes('Bestiário de Arton Vol. 1'));
+    assert.ok(MANUAIS_BESTIARIO.includes('Bestiário de Arton Vol. 2'));
     assert.deepEqual(getMonstroOficialPorId('aparicao')?.aventuras, ['Mergulho no Passado', 'O Disco dos Três']);
     assert.deepEqual(getMonstroOficialPorId('aparicao')?.livrosFonte, ['Só Aventuras vol. 2', 'Só Aventuras vol. 3', 'Bestiário de Arton Vol. 1']);
     assert.deepEqual(getMonstroOficialPorId('gargula')?.aventuras, ['O Disco dos Três']);
@@ -466,7 +467,7 @@ describe('Bestiário Oficial e Customizado', () => {
     assert.deepEqual(getMonstroOficialPorId('goblin_o_teste')?.aventuras, ['O Teste']);
     assert.deepEqual(getMonstroOficialPorId('campeao_da_familia_martius')?.aventuras, ['O Teste']);
     assert.deepEqual(getMonstroOficialPorId('elasmossauro')?.aventuras, ['O Teste', 'A Invasão de Lamnor', 'O Disco dos Três']);
-    assert.deepEqual(getMonstroOficialPorId('elasmossauro')?.livrosFonte, ['Só Aventuras vol. 2', 'Só Aventuras vol. 3']);
+    assert.deepEqual(getMonstroOficialPorId('elasmossauro')?.livrosFonte, ['Só Aventuras vol. 2', 'Só Aventuras vol. 3', 'Bestiário de Arton Vol. 2']);
     assert.deepEqual(getMonstroOficialPorId('selako')?.aventuras, ['O Teste', 'A Invasão de Lamnor']);
     assert.deepEqual(getMonstroOficialPorId('elfo_do_mar_saqueador')?.aventuras, ['O Teste', 'A Invasão de Lamnor']);
     assert.deepEqual(getMonstroOficialPorId('aranha_gigante')?.aventuras, ['A Invasão de Lamnor']);

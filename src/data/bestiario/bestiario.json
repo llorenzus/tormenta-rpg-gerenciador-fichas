@@ -72,49 +72,56 @@
   {
     "id": "asa_assassina",
     "nome": "Asa-Assassina",
-    "nd": "1/2",
+    "nd": 1,
     "tipo": "Animal",
     "dadosVida": "Animal 1",
     "tamanho": "Mínimo",
     "tendencia": "Neutro",
-    "iniciativa": 4,
-    "sentidos": "Percepção +5, visão na penumbra.",
-    "ca": 16,
+    "iniciativa": 7,
+    "sentidos": "Percepção +2, visão na penumbra.",
+    "ca": 17,
     "pv": 4,
     "resistencias": {
       "fortitude": 2,
-      "reflexos": 6,
-      "vontade": 1
+      "reflexos": 5,
+      "vontade": 2
     },
-    "deslocamento": "voo 15m",
+    "deslocamento": "6m, voo 12m",
     "ataquesCorpoACorpo": [
       {
         "nome": "asa",
-        "acerto": 6,
+        "acerto": 3,
         "dano": "1d6",
-        "critico": "18-20/x3",
-        "efeito_especial": [
-          {
-            "nome": "Asas Afiadas",
-            "descricao": "as asas da mariposa são metálicas e afiadas; o dano delas não é reduzido pelo modificador de Força da criatura."
-          }
-        ]
+        "critico": "18-20/x3"
       }
     ],
     "ataquesDistancia": [],
     "atributos": {
-      "for": 6,
-      "des": 19,
+      "for": 5,
+      "des": 16,
       "con": 10,
       "int": 1,
-      "sab": 12,
+      "sab": 14,
       "car": 4
     },
     "pericias": [],
-    "habilidadesEspeciais": [],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Asas Afiadas",
+        "descricao": "as asas da mariposa são metálicas e afiadas; o dano delas não é reduzido pelo modificador de Força da criatura."
+      },
+      {
+        "nome": "Asas Mortais",
+        "descricao": "caso role um 20 natural na jogada de ataque durante uma investida, pode decepar a cabeça do oponente (Fort CD 15 evita, sofrendo apenas o dano crítico normal)."
+      }
+    ],
     "tesouro": "nenhum",
-    "descricao": "Essa grande mariposa tem o tamanho de um pardal, com asas de cor metálica que atingem meio metro de envergadura. Essas asas são cortantes e extremamente afiadas. Mesmo o mais leve roçar pode cortar profundamente a carne, enquanto um golpe certeiro é capaz de decapitar um ser humano.\nA asa-assassina alimenta-se de frutas e insetos, mas ataca qualquer criatura que invadir seu território. O inseto ataca voando ao redor da vítima, e golpeando com as asas cortantes.",
-    "livroFonte": "Manual Básico"
+    "descricao": "“Não importa o tamanho! Mariposas não podem ferir um anão de armadura!”\n— Volthar Peito-de-Aço, aventureiro anão (falecido)\n\nAsas-assassinas parecem mariposas enormes, do tamanho de um pardal, com asas metálicas de meio metro de envergadura extremamente afiadas. Alimentam-se de frutas e insetos, mas atacam qualquer criatura que invada seu território.",
+    "livroFonte": "Manual Básico",
+    "livrosFonte": [
+      "Manual Básico",
+      "Bestiário de Arton Vol. 2"
+    ]
   },
   {
     "id": "kill_bone",
@@ -5846,7 +5853,7 @@
   },
   {
     "id": "elasmossauro",
-    "nome": "Elasmossauro",
+    "nome": "Dinossauro, Elasmossauro",
     "nd": 8,
     "tipo": "Animal",
     "dadosVida": "Animal 14",
@@ -5870,7 +5877,7 @@
         "efeito_especial": [
           {
             "nome": "Agarrar Aprimorado",
-            "descricao": "se o elasmossauro acerta um ataque de mordida, pode usar a manobra agarrar como uma ação livre (bônus +26)."
+            "descricao": "se acerta a mordida, pode agarrar como ação livre (bônus +26)."
           }
         ]
       }
@@ -5887,7 +5894,7 @@
     "pericias": [],
     "habilidadesEspeciais": [],
     "tesouro": "nenhum",
-    "descricao": "Elasmossauros são répteis carnívoros que vivem na água, embora só consigam respirar ar. Seu corpo é comprido — tem cerca de 14 metros, dos quais a maior parte corresponde ao pescoço — e coberto de escamas azuladas. O pescoço termina em uma cabeça pequena, mas com dentes afiados, capazes de retalhar um ser humano. Quando luta contra uma presa na superfície, é normal que apenas seu pescoço fique fora da água; por isso, muitos marinheiros confundem-no com serpentes marinhas.\nUm elasmossauro é um caçador rápido e ágil. Quando luta contra uma criatura que está em terra firme (ou no convés de um navio), sua tática favorita é abocanhá-la (com a habilidade agarrar aprimorado) e largá-la na água, onde será uma presa mais fácil.",
+    "descricao": "“Esses bichos estão por toda parte!”\n— Tyto Mellandrin, halfling explorador\n\nRéptil marinho de cerca de 9m e 2.500 kg com pescoço serpentino longo, quatro nadadeiras e corpo atarracado. Encontrado nas águas próximas a Galrasia, ataca embarcações para abocanhar presas e largá-las na água.",
     "livroFonte": "Só Aventuras vol. 2",
     "aventuras": [
       "O Teste",
@@ -5896,7 +5903,8 @@
     ],
     "livrosFonte": [
       "Só Aventuras vol. 2",
-      "Só Aventuras vol. 3"
+      "Só Aventuras vol. 3",
+      "Bestiário de Arton Vol. 2"
     ]
   },
   {
@@ -6529,7 +6537,7 @@
   },
   {
     "id": "pterodactilo",
-    "nome": "Pterodáctilo",
+    "nome": "Dinossauro, Pterodáctilo",
     "nd": 3,
     "tipo": "Animal",
     "dadosVida": "Animal 6",
@@ -6564,10 +6572,14 @@
     "pericias": [],
     "habilidadesEspeciais": [],
     "tesouro": "nenhum",
-    "descricao": "Os dinossauros voadores de Galrasia. Seu corpo tem aproximadamente 2m, com cabeça comprida. Sua envergadura chega a 10m. Seus ossos são ocos, como os das aves, o que os torna pouco resistentes. Mesmo assim, a combinação de asas com presas pontudas torna-os bem perigosos!",
+    "descricao": "“Filho, você viu o passarinho voando lá longe? Filho...?”\n— Laura Prismon (ainda procurando seu filho)\n\nO mais conhecido dos dinossauros voadores de Arton, com até 2m de altura e 10m de envergadura. Habita principalmente Galrasia, embora alguns voem até as montanhas mais altas do continente.",
     "livroFonte": "Só Aventuras vol. 2",
     "aventuras": [
       "A Invasão de Lamnor"
+    ],
+    "livrosFonte": [
+      "Só Aventuras vol. 2",
+      "Bestiário de Arton Vol. 2"
     ]
   },
   {
@@ -8094,40 +8106,34 @@
   {
     "id": "cocatriz",
     "nome": "Cocatriz",
-    "nd": 5,
+    "nd": 4,
     "tipo": "Monstro",
     "dadosVida": "Monstro 7",
     "tamanho": "Pequeno",
     "tendencia": "Neutro",
     "iniciativa": 14,
-    "sentidos": "Percepção +11, visão na penumbra.",
+    "sentidos": "Percepção +4, visão no escuro.",
     "ca": 20,
-    "pv": 49,
+    "pv": 42,
     "resistencias": {
-      "fortitude": 6,
+      "fortitude": 5,
       "reflexos": 9,
       "vontade": 4
     },
-    "deslocamento": "6m, voo 9m",
+    "deslocamento": "6m",
     "ataquesCorpoACorpo": [
       {
         "nome": "bicada",
         "acerto": 13,
         "dano": "1d4+1",
-        "observacao": "mais petrificação",
-        "efeito_especial": [
-          {
-            "nome": "Bicada Petrificadora",
-            "descricao": "toda criatura que sofrer dano do ataque de bico da cocatriz deve fazer um teste de Fortitude CD 20 ou será transformada em pedra. A magia pedra em carne é capaz de trazer de volta uma criatura petrificada. A cocatriz é imune a esta habilidade (inclui as bicadas das outras cocatrizes)."
-          }
-        ]
+        "observacao": "mais petrificação"
       }
     ],
     "ataquesDistancia": [],
     "atributos": {
       "for": 6,
       "des": 18,
-      "con": 12,
+      "con": 11,
       "int": 2,
       "sab": 12,
       "car": 10
@@ -8135,14 +8141,23 @@
     "pericias": [],
     "habilidadesEspeciais": [
       {
-        "nome": "Defesas",
-        "descricao": "evasão, imunidade a petrificação."
+        "nome": "Evasão",
+        "descricao": "evasão."
+      },
+      {
+        "nome": "Bicada Petrificante",
+        "descricao": "toda criatura que sofrer dano do bico do cocatriz deve passar em Fortitude (CD 15) ou é transformada em pedra (reversível com pedra em carne). Cocatrizes são imunes."
       }
     ],
-    "tesouro": "nenhum. Entretanto, ovos de cocatriz são feitos de metais ou gemas preciosas. Quando um ninho é encontrado, ele irá conter 1d6 ovos. Cada ovo vale 2d8x1d100 TO.",
+    "tesouro": "nenhum (1d3–1 ovos no ninho; cada ovo vale 1.000 TO)",
     "livroFonte": "Só Aventuras vol. 3",
     "aventuras": [
       "O Disco dos Três"
+    ],
+    "descricao": "“Não me diga para ter cuidado com uma galinha! Eu sei o que estou fazendo!”\n— Narwell Ur, aventureiro (últimas palavras)\n\nSemelhante a um galo distorcido com cauda de lagarto/serpente, asas de morcego e olhos vermelhos brilhantes. Evita petrificar presas quando caça, usando a bicada petrificante apenas quando se sente muito ameaçado.",
+    "livrosFonte": [
+      "Só Aventuras vol. 3",
+      "Bestiário de Arton Vol. 2"
     ]
   },
   {
@@ -8620,7 +8635,7 @@
   },
   {
     "id": "tiranossauro",
-    "nome": "Tiranossauro",
+    "nome": "Dinossauro, Tiranossauro Rex",
     "nd": 9,
     "tipo": "Animal",
     "dadosVida": "Animal 18",
@@ -8644,11 +8659,7 @@
         "efeito_especial": [
           {
             "nome": "Agarrar Aprimorado",
-            "descricao": "se o tiranossauro acerta um ataque de mordida, pode fazer a manobra agarrar como uma ação livre (bônus +29)."
-          },
-          {
-            "nome": "Engolir",
-            "descricao": "se o tiranossauro começar seu turno agarrando uma criatura Média ou menor, poderá realizar um teste de agarrar contra ela. Se for bem-sucedido, engolirá a criatura. Uma vez dentro do tiranossauro, a criatura sofre 2d8+9 pontos de dano de esmagamento mais 9 pontos de dano de ácido no início de cada rodada. Uma criatura engolida pode escapar causando 25 pontos de dano à barriga do tiranossauro (CA 12). Depois de sair, reações químicas fecharão a abertura; outras criaturas terão de abrir seu próprio caminho."
+            "descricao": "se acerta a mordida, pode agarrar como ação livre (bônus +29)."
           }
         ]
       }
@@ -8663,11 +8674,21 @@
       "car": 8
     },
     "pericias": [],
-    "habilidadesEspeciais": [],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Engolir",
+        "descricao": "se começar seu turno agarrando criatura Média ou menor, pode tentar agarrá-la para engolir. Dentro do tiranossauro, sofre 2d8+9 de dano de esmagamento mais 9 de ácido por rodada. Pode escapar causando 25 de dano à barriga (CA 12)."
+      }
+    ],
     "tesouro": "nenhum",
     "livroFonte": "Só Aventuras vol. 3",
     "aventuras": [
       "O Disco dos Três"
+    ],
+    "descricao": "“Tem certeza que esse também não é parente seu? O temperamento é o mesmo!”\n— Sandro Galtran, para um Tork cada vez mais irritado\n\nO mais temido dos dinossauros carnívoros (até 13m de comprimento e 6m de altura). Solitário e veloz, investe correndo e arranca mais de 200 kg de carne com uma única mordida.",
+    "livrosFonte": [
+      "Só Aventuras vol. 3",
+      "Bestiário de Arton Vol. 2"
     ]
   },
   {
@@ -10694,13 +10715,7 @@
         "nome": "mordida",
         "acerto": 12,
         "dano": "2d8+10",
-        "observacao": "mais 1d4 de Constituição ou 1d4 na CA",
-        "efeito_especial": [
-          {
-            "nome": "Mandíbulas Poderosas",
-            "descricao": "as mandíbulas do besouro gigante são grandes e afiadas. Cortam carne com extrema facilidade, e quebram e amassam armaduras — até mesmo de aço — com apenas um pouco mais de esforço.\nQuando um personagem é atingido pela mordida do besouro gigante, se não estiver usando armadura (ou se estiver usando uma armadura destruída), sofre 1d4 pontos de dano de Constituição.\nSe estiver usando armadura, a armadura perde 1d4 pontos de bônus na CA. Armaduras danificadas podem ser consertadas (veja a perícia Ofício, no Capítulo 4 de Tormenta RPG), mas uma armadura que seja reduzida a bônus de CA +0 é completamente destruída."
-          }
-        ]
+        "observacao": "mais 1d4 de Constituição ou 1d4 na CA"
       }
     ],
     "ataquesDistancia": [],
@@ -10715,15 +10730,23 @@
     "pericias": [],
     "habilidadesEspeciais": [
       {
-        "nome": "Defesas",
-        "descricao": "redução de dano 5/adamante, resistência a ácido, eletricidade, fogo, frio e sônico 10."
+        "nome": "Defesas e Resistências",
+        "descricao": "redução de dano 5/adamante; resistência a ácido, eletricidade, fogo, frio e sônico 10."
+      },
+      {
+        "nome": "Mandíbulas Poderosas",
+        "descricao": "quando atinge um personagem sem armadura (ou com armadura destruída), causa 1d4 de dano de Constituição. Se estiver usando armadura, a armadura perde 1d4 pontos de bônus na CA (se reduzida a +0, é destruída)."
       }
     ],
     "tesouro": "nenhum",
-    "descricao": "Tão compridos quanto uma mesa de taverna, estes animais são verdadeiros encouraçados. São equipados com mandíbulas grandes e afiadas, capazes de cortar o tronco de uma árvore, e protegidos por uma carapaça feita de quitina negra e reluzente.\nBesouros gigantes são fortes e agressivos, alimentando-se de tudo que veem pela frente. Felizmente, são encontrados apenas nas profundezas das maiores florestas. Besouros gigantes possuem asas, mas, devido ao seu peso, não conseguem voar.",
+    "descricao": "“Graças ao deuses! É apenas um besouro gigante comum!”\n— Frank Luin, tornando sua irmã Tylara a única sobrevivente da tragédia da aldeia de Ghodart\n\nTão compridos quanto uma mesa de taverna, protegidos por carapaça de quitina negra e mandíbulas capazes de cortar troncos e quebrar armaduras. Encontrados nas profundezas das maiores florestas.",
     "livroFonte": "Só Aventuras vol. 3",
     "aventuras": [
       "A Rebelião dos Insetos"
+    ],
+    "livrosFonte": [
+      "Só Aventuras vol. 3",
+      "Bestiário de Arton Vol. 2"
     ]
   },
   {
@@ -22441,5 +22464,2703 @@
     "tesouro": "padrão",
     "descricao": "Senhor das Tropas do Fosso Profundo e Líder Incontestável dos Rhayrachay. O maior e mais poderoso entre os Lordes das Profundezas conhecidos, responsável pelo ritual que permitiu aos diabos sobreviverem após a destruição do Reino sem Nome.",
     "livroFonte": "Bestiário de Arton Vol. 1"
+  },
+  {
+    "id": "abelha_grifo",
+    "nome": "Abelha-Grifo",
+    "nd": 4,
+    "tipo": "Animal",
+    "dadosVida": "Animal 8",
+    "tamanho": "Grande (comprido)",
+    "tendencia": "Neutro",
+    "iniciativa": 7,
+    "sentidos": "Percepção +4, visão na penumbra.",
+    "ca": 23,
+    "pv": 56,
+    "resistencias": {
+      "fortitude": 9,
+      "reflexos": 9,
+      "vontade": 4
+    },
+    "deslocamento": "18m, voo 24m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "mordida",
+        "acerto": 11,
+        "dano": "2d6+9",
+        "efeito_especial": [
+          {
+            "nome": "Agarrar Aprimorado",
+            "descricao": "se a abelha-grifo acerta um ataque de mordida, pode fazer a manobra agarrar como uma ação livre (bônus de +15). A abelha-grifo pode usar esta habilidade quando estiver voando, mas apenas contra alvos de tamanho Médio ou menor."
+          }
+        ]
+      },
+      {
+        "nome": "ferrão",
+        "acerto": 10,
+        "dano": "1d8",
+        "observacao": "mais veneno",
+        "efeito_especial": [
+          {
+            "nome": "Ferrão",
+            "descricao": "se a abelha-grifo começar seu turno agarrada a um oponente e estiver com menos de 28 pontos de vida, tentará finalizá-lo com uma ferroada. O ataque causa 1d8 pontos de dano e injeta veneno que paralisa a vítima por 1 minuto (Fort CD 19 evita). Na próxima rodada, fará golpe de misericórdia. A abelha-grifo morre 1d6 horas depois de soltar seu ferrão."
+          }
+        ]
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 20,
+      "des": 16,
+      "con": 16,
+      "int": 2,
+      "sab": 10,
+      "car": 6
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Imunidade a Encantamento",
+        "descricao": "imunidade a encantamento."
+      }
+    ],
+    "tesouro": "nenhum",
+    "descricao": "“Não bastassem aqueles grifos devoradores de cavalos, vocês ainda me aparecem com uma... Abelha-grifo?”\n— Galtan Silversong, bardo da Gazeta do Reinado\n\nAbelhas-grifo têm a forma e tamanho de um grande felino, mas são na verdade insetos. Têm seis patas, antenas, olhos compostos e asas de abelha. O corpo é recoberto por uma carapaça, com pelos em alguns pontos. Sua coloração é preta e amarela, a mesma dos insetos que lhe emprestam o nome.\n\nAbelhas-grifo podem voar. No solo, caminham com as quatro patas traseiras, deixando as duas da frente recolhidas na base do pescoço — usando-as apenas para agarrar suas presas. Assim como as abelhas, também possuem um ferrão no abdome — um ferrão que carrega um veneno poderoso. Entretanto, abelhas-grifo só usam esse terrível ataque em último recurso, pois ele provoca a perda do ferrão e a morte da criatura poucas (e agonizantes) horas depois.\n\nAbelhas-grifo vivem em colmeias gigantescas, verdadeiras cidadelas com paredes de cera rígida, que abrigam centenas de indivíduos. No interior dessas colmeias, há vastas quantidades de mel de abelhas-grifo, um alimento altamente nutritivo, capaz de sustentar uma criatura humanoide por um dia inteiro com um mero gole. A cera usada para construir a colmeia também é valiosa — pode ser usada na fabricação de placas de armadura levíssimas, mas tão resistentes quanto o aço.\n\nSua estrutura social é quase idêntica à de uma colmeia normal: há operárias (sem ferrão), guerreiras (as únicas que deixam a colmeia) e zangões (pequenos e inofensivos). Quando uma larva é capturada, pode ser alimentada com mel até tornar-se uma guerreira adulta — e leal a quem a criou. Abelhas-grifo adultas podem ser cavalgadas por criaturas de tamanho Médio ou menor.",
+    "livroFonte": "Bestiário de Arton Vol. 2"
+  },
+  {
+    "id": "aboleth",
+    "nome": "Aboleth",
+    "nd": 11,
+    "tipo": "Monstro",
+    "dadosVida": "Monstro 12",
+    "tamanho": "Enorme (comprido)",
+    "tendencia": "Caótico e Maligno",
+    "iniciativa": 16,
+    "sentidos": "Percepção +18, visão no escuro.",
+    "ca": 23,
+    "pv": 180,
+    "pm": 39,
+    "resistencias": {
+      "fortitude": 16,
+      "reflexos": 9,
+      "vontade": 13
+    },
+    "deslocamento": "6m, natação 15m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "2 tentáculos",
+        "acerto": 17,
+        "dano": "1d8+14",
+        "observacao": "mais gosma"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 26,
+      "des": 12,
+      "con": 26,
+      "int": 19,
+      "sab": 17,
+      "car": 19
+    },
+    "pericias": [
+      "Conhecimento (arcano) +19",
+      "Conhecimento (religião) +19",
+      "Enganação +19",
+      "Intimidação +19"
+    ],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Imunidades e Resistências",
+        "descricao": "imunidade a encantamento e ilusão; resistência a dano 10; resistência a energia 10."
+      },
+      {
+        "nome": "Aura de Medo",
+        "descricao": "qualquer criatura a até 18m do aboleth deve fazer um teste de Vontade (CD 20). Em caso de falha, fica apavorada por 1d4 rodadas e então abalada por um minuto. Em caso de sucesso, fica abalada por um minuto e imune a esta habilidade por um dia."
+      },
+      {
+        "nome": "Devorador de Conhecimento",
+        "descricao": "ao consumir completamente o corpo de uma vítima (cerca de um dia para criaturas Médias), o aboleth adquire seu conhecimento. Qualquer aboleth encontrado possui 1d6 perícias treinadas, talentos ou magias além das normais, à escolha do mestre."
+      },
+      {
+        "nome": "Gosma",
+        "descricao": "ao atingir uma criatura com seus tentáculos, o aboleth passa um muco que tenta envolvê-la em um casulo. Para evitar, a vítima deve gastar uma ação padrão e passar em Reflexos (CD 20). Se não remover a gosma em 3 rodadas, o casulo se fecha e ela começa a se sufocar. O casulo pode ser atacado por fora (CA 10, 10 PV), mas a vítima sofre o mesmo dano causado ao casulo. Se morrer sufocada, entra em incubação por uma semana e se transforma em um skum."
+      },
+      {
+        "nome": "Magias (M)",
+        "descricao": "1º — alarme; 2º — padrão hipnótico; 4º — assassino fantasmagórico; 5º — cone de frio, dominar pessoa, imagem persistente, miragem arcana; 6º — véu. PM: 39. CD: 14 + nível da magia."
+      },
+      {
+        "nome": "Magias em Combate",
+        "descricao": "um aboleth não fica desprevenido quando lança uma magia."
+      }
+    ],
+    "tesouro": "dobro do padrão",
+    "descricao": "“Não é apenas um monstro. Para os homens-peixe, é uma criatura sagrada.”\n— Delanna, caçadora de monstros\n\nO aboleth é uma criatura aquática parecida com um peixe monstruoso de cerca de seis metros e mais de três toneladas. Tem três olhos em forma de fenda protegidos por casca óssea (um de cada lado e um na testa), barriga rosada, escamas cinza e verdes, dois tentáculos compridos e quatro orifícios na barriga que secretam muco fétido.\n\nHabitam lagos, rios subterrâneos e cavernas subaquáticas (em água doce ou salgada) e desprezam criaturas não aquáticas. Herdam todo o conhecimento dos pais ainda no ovo e assimilam as memórias das presas que devoram. Usam ilusões e dominação mental, além de seus lacaios skum (vítimas transformadas pela gosma). São venerados pelos homens-peixe como arautos de Piscigeros, uma divindade falsa criada pelos próprios aboleths — embora relatos recentes falem de alguém nas profundezas afirmando ser o verdadeiro Piscigeros.",
+    "livroFonte": "Bestiário de Arton Vol. 2"
+  },
+  {
+    "id": "alfgeld",
+    "nome": "Alfgeld",
+    "nd": 5,
+    "tipo": "Espírito",
+    "dadosVida": "Espírito 8",
+    "tamanho": "Grande (alto)",
+    "tendencia": "Neutro e Maligno",
+    "iniciativa": 16,
+    "sentidos": "Percepção +11, visão no escuro.",
+    "ca": 21,
+    "pv": 40,
+    "resistencias": {
+      "fortitude": 7,
+      "reflexos": 11,
+      "vontade": 6
+    },
+    "deslocamento": "voo 24m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "2 garras",
+        "acerto": 13,
+        "dano": "1d6+4"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 10,
+      "des": 20,
+      "con": 12,
+      "int": 6,
+      "sab": 11,
+      "car": 10
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Corpo Difuso",
+        "descricao": "qualquer ataque ou magia (até mesmo efeitos de área) contra o alfgeld tem 20% de chance de erro. Possui aura de fumaça com raio de 6m: no início do turno, cada personagem na área deve fazer um teste de Fortitude (CD 10 + 1 por teste já realizado); em caso de falha, perde a rodada engasgando-se e tossindo. Falhar em dois testes seguidos causa 1d6 pontos de dano."
+      },
+      {
+        "nome": "Força dos Ventos",
+        "descricao": "em meio a uma tempestade, a Força de um alfgeld torna-se 20, podendo realizar manobras de combate (agarrar, derrubar, empurrar) com bônus total de +17."
+      },
+      {
+        "nome": "Fumaça Asfixiante",
+        "descricao": "com uma ação padrão, o alfgeld tenta encher os pulmões de um oponente com fumaça (Fort CD 19). Se falhar, a vítima cai inconsciente e sofre 1 ponto de dano de Constituição por rodada até ser removida da área de fumaça (6m) ou até o alfgeld ser morto."
+      }
+    ],
+    "tesouro": "nenhum",
+    "descricao": "“O mapa diz que deveria haver uma aldeia aqui. Acho que estamos perdidos.”\n— Colleen Caldwell, exploradora\n\nAlfgelds são uma espécie de elementais do ar malignos cujo corpo é formado de fumaça escura. Surgem em Arton durante grandes tempestades de vento, deixando destruição total por onde passam — dizimando aldeias, plantações e construções. Usam sua fumaça para formar garras e asas semelhantes às de demônios, cortando ou asfixiando suas vítimas. Falam auran, e alguns aprendem valkar.",
+    "livroFonte": "Bestiário de Arton Vol. 2"
+  },
+  {
+    "id": "afogado",
+    "nome": "Afogado",
+    "nd": 7,
+    "tipo": "Morto-Vivo",
+    "dadosVida": "Morto-Vivo 12",
+    "tamanho": "Médio",
+    "tendencia": "Caótico e Maligno",
+    "iniciativa": 17,
+    "sentidos": "Percepção +14, visão no escuro.",
+    "ca": 22,
+    "pv": 144,
+    "resistencias": {
+      "fortitude": 6,
+      "reflexos": 8,
+      "vontade": 7
+    },
+    "deslocamento": "6m, natação 9m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "âncora",
+        "acerto": 13,
+        "dano": "2d8+18",
+        "critico": "x3"
+      },
+      {
+        "nome": "2 pancadas",
+        "acerto": 11,
+        "dano": "1d8+12"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 22,
+      "des": 14,
+      "con": null,
+      "int": 8,
+      "sab": 8,
+      "car": 8
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Redução de Dano",
+        "descricao": "redução de dano 10/corte e mágica."
+      },
+      {
+        "nome": "Aura de Afogamento",
+        "descricao": "no início de cada turno do afogado, todos os personagens a até 6m dele devem fazer um teste de Fortitude (CD 15 + 1 por teste anterior). Em caso de falha, o personagem se afoga e fica inconsciente com 0 PV. Se continuar na aura no próximo turno, vai para –1 PV; no turno seguinte, morre."
+      },
+      {
+        "nome": "Muito Durão",
+        "descricao": "acostumados à existência difícil no mar, os afogados têm o dobro dos PV que teriam normalmente (já calculados na ficha)."
+      }
+    ],
+    "tesouro": "nenhum",
+    "descricao": "“Yo, ho, ho, e uma garrafa de sangue!”\n— Cântico de uma tripulação de afogados\n\nAfogados parecem vítimas de afogamento, com marcas de mordidas de peixes, algas e cracas presas ao corpo, sempre molhados. São uma espécie de zumbi animados pela energia negativa da morte por afogamento — quanto mais “sem sentido” a morte, maior sua raiva. Andam em bando e frequentemente integram tripulações de navios-fantasma, buscando matar outras criaturas afogadas mesmo em terra firme.",
+    "livroFonte": "Bestiário de Arton Vol. 2"
+  },
+  {
+    "id": "anciao_das_rochas",
+    "nome": "Ancião das Rochas",
+    "nd": 8,
+    "tipo": "Espírito",
+    "dadosVida": "Espírito 10",
+    "tamanho": "Médio",
+    "tendencia": "Neutro",
+    "iniciativa": 3,
+    "sentidos": "Percepção +18, sentido sísmico 9m, visão no escuro.",
+    "ca": 22,
+    "pv": 100,
+    "resistencias": {
+      "fortitude": 12,
+      "reflexos": 5,
+      "vontade": 12
+    },
+    "deslocamento": "6m, escavar 6m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "pancada",
+        "acerto": 14,
+        "dano": "1d8+9",
+        "observacao": "mais toque pedregoso",
+        "efeito_especial": [
+          {
+            "nome": "Toque Pedregoso (M)",
+            "descricao": "uma criatura atingida deve fazer um teste de Fortitude (CD 22). Em caso de sucesso, fica lenta por 1 minuto. Em caso de falha, é petrificada (como carne para pedra). O ancião pode terminar este efeito à vontade."
+          }
+        ]
+      },
+      {
+        "nome": "2 pancadas",
+        "acerto": 10,
+        "dano": "1d8+9",
+        "observacao": "mais toque pedregoso"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 18,
+      "des": 6,
+      "con": 20,
+      "int": 14,
+      "sab": 20,
+      "car": 10
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Imunidades e Resistências",
+        "descricao": "imunidade a encantamento, eletricidade e frio; redução de dano 10/esmagamento e mágica."
+      },
+      {
+        "nome": "Comunhão com a Natureza",
+        "descricao": "está permanentemente sob efeito da magia comunhão com a natureza (não pode ser dissipado)."
+      },
+      {
+        "nome": "Conhecimento das Eras",
+        "descricao": "pode fazer testes de qualquer perícia de Conhecimento como se fosse treinado nela, com modificador +18."
+      },
+      {
+        "nome": "Imobilidade",
+        "descricao": "quando imóvel, exige um teste de Percepção (CD 40) para perceber que é uma criatura e não uma pedra (anões recebem +8 neste teste)."
+      },
+      {
+        "nome": "Senhor da Pedra (M)",
+        "descricao": "pode lançar as magias moldar rocha e muralha de pedra à vontade."
+      }
+    ],
+    "tesouro": "padrão (apenas gemas)",
+    "descricao": "“Uma pedra que fala? Finalmente um interlocutor à minha altura!”\n— Katabrok, o Eloquente\n\nAnciões das rochas parecem humanos feitos de pedra, com feições bem definidas e tamanho que varia de pouco mais de 1,20m até montanhas inteiras, muitas vezes cobertos de musgo, arbustos ou árvores. Criaturas pacíficas e contemplativas, passam a maior parte da vida imóveis, às vezes cantando como o vento nas montanhas. Possuem vastos conhecimentos sobre lendas antigas e veios de metais preciosos e gemas da região.",
+    "livroFonte": "Bestiário de Arton Vol. 2"
+  },
+  {
+    "id": "luminar",
+    "nome": "Anjo, Luminar",
+    "nd": "—",
+    "tipo": "Espírito",
+    "dadosVida": "Espírito 5",
+    "tamanho": "Diminuto",
+    "tendencia": "Leal e Bondoso",
+    "iniciativa": 8,
+    "sentidos": "Percepção +8, visão no escuro.",
+    "ca": 21,
+    "pv": 1,
+    "resistencias": {
+      "fortitude": 4,
+      "reflexos": 9,
+      "vontade": 4
+    },
+    "deslocamento": "voo 9m",
+    "ataquesCorpoACorpo": [],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": null,
+      "des": 20,
+      "con": null,
+      "int": 6,
+      "sab": 10,
+      "car": 10
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Imunidade a Dano",
+        "descricao": "imunidade a dano, exceto à magia escuridão e dano Maligno."
+      },
+      {
+        "nome": "Alívio",
+        "descricao": "como uma ação completa, o luminar pode emitir uma luz suave e morna na direção de um alvo a até 6m. Se o alvo for um ser vivo, recupera 1d6+2 pontos de vida. Se for um morto-vivo, sofre 1d6+2 pontos de dano."
+      },
+      {
+        "nome": "Bênção",
+        "descricao": "concede um bônus de +1 em jogadas de ataque e testes de resistência contra medo (como a magia bênção) para todas as criaturas Bondosas a até 6m."
+      },
+      {
+        "nome": "Martírio",
+        "descricao": "como uma ação completa, o luminar passa a emitir luz igual à magia luz do dia (raio de 18m), curando 1d6+2 PV de todos os aliados na área (e causando dano equivalente a mortos-vivos) por 1d4+1 rodadas. Ao fim deste tempo, o luminar se desvanece para sempre."
+      },
+      {
+        "nome": "Um Ser de Luz",
+        "descricao": "o luminar não tem corpo físico, manifestando-se apenas como luz (raio de 6m, igual a uma tocha). É destruído se sofrer qualquer dano de uma arma ou magia Maligna, ou se entrar em uma área de escuridão ou escuridão profunda."
+      }
+    ],
+    "tesouro": "nenhum",
+    "descricao": "“O que são aquelas luzes?”\n— Ghaldor, cultista zumbi (desaparecido)\n\nLuminares revelam-se como pequenas esferas flutuantes de luz branca e pura, com brilho mais intenso que o de uma tocha. Muito amistosos, estão sempre dispostos a ajudar lançando bênçãos e magias de cura ou trazendo inspiração e esperança. Falam celestial, infernal e dracônico, mas comunicam-se com praticamente todas as criaturas com voz leve, musical e melodiosa. Campeões do bem contra demônios e criaturas malignas, em casos extremos sacrificam-se para salvar heróis valorosos ou derrotar um inimigo.",
+    "livroFonte": "Bestiário de Arton Vol. 2"
+  },
+  {
+    "id": "anjo_protetor",
+    "nome": "Anjo, Protetor",
+    "nd": 7,
+    "tipo": "Espírito",
+    "dadosVida": "Espírito 10",
+    "tamanho": "Médio",
+    "tendencia": "Leal e Bondoso",
+    "iniciativa": 15,
+    "sentidos": "Percepção +16, visão no escuro.",
+    "ca": 24,
+    "pv": 80,
+    "resistencias": {
+      "fortitude": 10,
+      "reflexos": 9,
+      "vontade": 10
+    },
+    "deslocamento": "9m, voo 18m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "lança de falange",
+        "acerto": 16,
+        "dano": "1d8+9",
+        "observacao": "arma de haste"
+      },
+      {
+        "nome": "maça",
+        "acerto": 15,
+        "dano": "1d8+9"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 18,
+      "des": 14,
+      "con": 16,
+      "int": 12,
+      "sab": 16,
+      "car": 14
+    },
+    "pericias": [
+      "Conhecimento (religião) +14",
+      "Diplomacia +15",
+      "Intuição +16"
+    ],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Defesas e Imunidades",
+        "descricao": "esquiva sobrenatural; redução de dano 10/Maligna; resistência a ácido, eletricidade e frio 10."
+      },
+      {
+        "nome": "Arma de Haste",
+        "descricao": "a lança de falange permite atacar inimigos a 3m de distância, mas não inimigos adjacentes (para os quais usa a maça)."
+      },
+      {
+        "nome": "Aura Protetora",
+        "descricao": "todas as criaturas Bondosas a até 6m de um protetor recebem +2 na CA e nos testes de resistência. O próprio anjo não é afetado por esta habilidade."
+      },
+      {
+        "nome": "Rasante",
+        "descricao": "quando o protetor realiza uma investida contra um oponente que está no solo, causa dano dobrado."
+      },
+      {
+        "nome": "Voo em Formação",
+        "descricao": "quando dois ou mais protetores combatem lado a lado voando, todos recebem +2 nas jogadas de ataque e na CA, e não podem ser flanqueados."
+      },
+      {
+        "nome": "Equipamento",
+        "descricao": "escudo pesado, lança de falange obra-prima, maça obra-prima."
+      }
+    ],
+    "tesouro": "nenhum",
+    "descricao": "“Alto, demônio! Esta mortal está sob minha proteção!”\n— Dhauriel, anjo protetor\n\nAnjos protetores têm aparência humanoide (podendo adotar a aparência da raça daqueles que protegem), asas de penas, mantos brancos com corda na cintura, escudo, maça e longas lanças. Estão entre os anjos mais atuantes em Arton, defendendo inocentes contra demônios e forças do mal e formando paredes de escudos em pleno ar quando agem em conjunto.",
+    "livroFonte": "Bestiário de Arton Vol. 2"
+  },
+  {
+    "id": "anjo_orel",
+    "nome": "Anjo, Orel",
+    "nd": 16,
+    "tipo": "Espírito",
+    "dadosVida": "Espírito 18",
+    "tamanho": "Grande",
+    "tendencia": "Leal e Bondoso",
+    "iniciativa": 21,
+    "sentidos": "Percepção +26, visão da verdade, visão no escuro.",
+    "ca": 32,
+    "pv": 90,
+    "resistencias": {
+      "fortitude": 16,
+      "reflexos": 15,
+      "vontade": 20
+    },
+    "deslocamento": "voo 18m",
+    "ataquesCorpoACorpo": [],
+    "ataquesDistancia": [
+      {
+        "nome": "mísseis mágicos maior",
+        "acerto": 0,
+        "dano": "3d6+15"
+      }
+    ],
+    "atributos": {
+      "for": 10,
+      "des": 10,
+      "con": 12,
+      "int": 20,
+      "sab": 20,
+      "car": 18
+    },
+    "pericias": [
+      "Conhecimento (todos) +26",
+      "Diplomacia +26",
+      "Identificar Magia +26",
+      "Intuição +26"
+    ],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Defesas e Imunidades",
+        "descricao": "imunidade a eletricidade; redução de dano 15/Maligna; resistência a ácido, fogo e frio 20; resistência a magia +4."
+      },
+      {
+        "nome": "Aura Sagrada",
+        "descricao": "permanentemente sob efeito de aura sagrada. Qualquer criatura Maligna que ataque o orel deve passar em Fortitude (CD 23) ou fica cega por um minuto."
+      },
+      {
+        "nome": "Geometria Arcana",
+        "descricao": "o orel só interage com o mundo físico através de magias. Pode lançar à vontade: coluna de chamas (CD 20), corrente de relâmpagos (CD 21), curar ferimentos críticos, curar ferimentos leves em massa, mísseis mágicos maior (3 esferas de 1d6+2) e imobilizar monstro (CD 20). Pode gastar uma ação completa para lançar duas magias."
+      },
+      {
+        "nome": "Recomposição Divina",
+        "descricao": "no início de seu turno, se não tiver sido reduzido a 0 PV ou menos, o orel se recompõe totalmente, voltando a ter 90 PV."
+      }
+    ],
+    "tesouro": "nenhum",
+    "descricao": "“Graças aos deuses! Agora é a sua vez de orar, demônio!”\n— Nimmis, prisioneiro prestes a ser sacrificado\n\nOs orel são anjos que se revelam como formas geométricas perfeitas (círculos, triângulos, quadrados, pirâmides, esferas, cubos ou combinações delas) com brilho metálico e claridade intensa. Especialistas em rastrear cabalas de demônios escondidas entre mortais, são os maiores conjuradores entre os anjos.",
+    "livroFonte": "Bestiário de Arton Vol. 2"
+  },
+  {
+    "id": "anjo_furia",
+    "nome": "Anjo, Fúria",
+    "nd": 20,
+    "tipo": "Espírito",
+    "dadosVida": "Espírito 20",
+    "tamanho": "Grande (alto)",
+    "tendencia": "Leal e Bondoso",
+    "iniciativa": 37,
+    "sentidos": "Percepção +29, visão da verdade, visão no escuro.",
+    "ca": 40,
+    "pv": 300,
+    "resistencias": {
+      "fortitude": 22,
+      "reflexos": 22,
+      "vontade": 18
+    },
+    "deslocamento": "12m, voo 18m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "2 espadas de chamas",
+        "acerto": 36,
+        "dano": "2d6+23",
+        "critico": "17-20",
+        "observacao": "ou +31/+31; mais 4d6 de fogo sagrado, mais 4d6 contra criaturas Malignas"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 30,
+      "des": 30,
+      "con": 30,
+      "int": 18,
+      "sab": 22,
+      "car": 22
+    },
+    "pericias": [
+      "Conhecimento (arcano) +27",
+      "Conhecimento (história) +27",
+      "Conhecimento (religião) +27",
+      "Diplomacia +29",
+      "Identificar Magia +27",
+      "Intuição +29"
+    ],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Defesas e Imunidades",
+        "descricao": "imunidade a eletricidade e fogo; resistência a ácido e frio 20; redução de dano 20/Maligno."
+      },
+      {
+        "nome": "Celeridade Divina",
+        "descricao": "a cada duas rodadas, como uma ação livre, pode se desfazer e se recompor em qualquer ponto a até 90m (como porta dimensional). Uma vez por dia, como ação livre, pode lançar em si mesma viagem planar."
+      },
+      {
+        "nome": "Céu em Chamas",
+        "descricao": "uma vez por dia, como ação completa, pode lançar uma tempestade de fogo potencializada (16d6+10 mais 50%; Ref CD 26 reduz à metade) centrada em si mesma, curando-se com o dano graças a Fogo Sagrado."
+      },
+      {
+        "nome": "Fogo Sagrado",
+        "descricao": "todo o dano das espadas de chamas é de fogo sagrado (ignora resistência ou imunidade a fogo). Qualquer dano de fogo que a fúria recebe é convertido em cura."
+      },
+      {
+        "nome": "Liberar a Essência Celestial",
+        "descricao": "quando a fúria morre, explode em chamas sagradas: todas as criaturas a até 36m sofrem 30d6+10 pontos de dano de fogo sagrado (Ref CD 30 reduz à metade)."
+      },
+      {
+        "nome": "Olhar Fumegante",
+        "descricao": "uma vez por rodada, como ação livre, pode olhar para um oponente a até 30m e causar efeito igual à magia coluna de chamas (10d6+10 pontos de dano, Ref CD 26 reduz à metade)."
+      }
+    ],
+    "tesouro": "nenhum",
+    "descricao": "“Não ouviram as trombetas? Fujam! Fujam!”\n— Rhyrthar, humano algoz\n\nFúrias são anjos humanoides feitos de fogo, com espadas no lugar de antebraços e mantos de chamas. Sua chegada é anunciada pelo soar de gongos e trombetas, descendo como raios de fogo para punir o Mal e seus asseclas com suas espadas de fogo sagrado e olhar fumegante.",
+    "livroFonte": "Bestiário de Arton Vol. 2"
+  },
+  {
+    "id": "ankheg",
+    "nome": "Ankheg",
+    "nd": 4,
+    "tipo": "Animal",
+    "dadosVida": "Animal 7",
+    "tamanho": "Grande (comprido)",
+    "tendencia": "Neutro",
+    "iniciativa": 12,
+    "sentidos": "Percepção +3, sentido sísmico 12m, visão no escuro.",
+    "ca": 22,
+    "pv": 63,
+    "resistencias": {
+      "fortitude": 9,
+      "reflexos": 7,
+      "vontade": 3
+    },
+    "deslocamento": "12m, escavar 6m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "mordida",
+        "acerto": 10,
+        "dano": "1d8+8",
+        "observacao": "mais 1d8 de ácido",
+        "efeito_especial": [
+          {
+            "nome": "Agarrar Aprimorado",
+            "descricao": "se o ankheg acerta um ataque de mordida, pode fazer a manobra agarrar como uma ação livre (bônus de +15)."
+          }
+        ]
+      }
+    ],
+    "ataquesDistancia": [
+      {
+        "nome": "cuspe ácido",
+        "acerto": 7,
+        "dano": "3d8+3 de ácido",
+        "observacao": "toque"
+      }
+    ],
+    "atributos": {
+      "for": 20,
+      "des": 14,
+      "con": 18,
+      "int": 1,
+      "sab": 10,
+      "car": 4
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Cuspe Ácido",
+        "descricao": "pode cuspir ácido em uma criatura a até 9m como um ataque de toque à distância (+8). Causa 3d8+3 de dano de ácido na 1ª rodada, 2d8+2 na 2ª e 1d8+1 na 3ª. Recarga: 1d4 rodadas."
+      }
+    ],
+    "tesouro": "nenhum",
+    "descricao": "“Esta aldeia é um ótimo lugar para morar... O único problema são os malditos ankhegs.”\n— Rubb, fazendeiro de Sambúrdia\n\nO ankheg é um inseto enorme com mais de três metros e cerca de 400 kg, seis patas serrilhadas e carapaça quitinosa marrom ou esverdeada. Escavadores naturais, passam boa parte do tempo sob o solo abaixo de florestas e plantações, abrindo túneis serpenteantes para emboscar presas.",
+    "livroFonte": "Bestiário de Arton Vol. 2"
+  },
+  {
+    "id": "aracnarcano",
+    "nome": "Aracnarcano",
+    "nd": 9,
+    "tipo": "Monstro",
+    "dadosVida": "Monstro 9",
+    "tamanho": "Médio",
+    "tendencia": "Leal e Maligno",
+    "iniciativa": 15,
+    "sentidos": "Percepção +20, visão no escuro.",
+    "ca": 23,
+    "pv": 72,
+    "pm": 30,
+    "resistencias": {
+      "fortitude": 7,
+      "reflexos": 9,
+      "vontade": 12
+    },
+    "deslocamento": "9m, escalar 9m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "mordida",
+        "acerto": 6,
+        "dano": "1d4+3",
+        "observacao": "mais veneno",
+        "efeito_especial": [
+          {
+            "nome": "Veneno",
+            "descricao": "ferimento; Fort CD 15, 1d8 de dano de Força."
+          }
+        ]
+      },
+      {
+        "nome": "6 garras",
+        "acerto": 6,
+        "dano": "1d4+3"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 9,
+      "des": 16,
+      "con": 12,
+      "int": 19,
+      "sab": 18,
+      "car": 16
+    },
+    "pericias": [
+      "Conhecimento (arcano) +16",
+      "Enganação +15",
+      "Identificar Magia +20",
+      "Intuição +16"
+    ],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Imunidades e Resistências",
+        "descricao": "imunidade a veneno; resistência a magia +4."
+      },
+      {
+        "nome": "Magias (M)",
+        "descricao": "1º — enfeitiçar pessoa; 3º — sugestão, relâmpago, toque vampírico; 4º — pele rochosa, porta dimensional; 5º — cone glacial. PM: 30. CD: 13 + nível da magia."
+      },
+      {
+        "nome": "Magias em Combate",
+        "descricao": "um aracnarcano não fica desprevenido quando lança uma magia."
+      },
+      {
+        "nome": "Membros Múltiplos",
+        "descricao": "graças aos seus seis braços, pode lançar duas magias com cada ação padrão."
+      }
+    ],
+    "tesouro": "dobro do padrão",
+    "descricao": "“Planos dentro de planos... Ele está sempre um passo à frente. Acho que nunca vou capturá-lo.”\n— Raldazur, anão clérigo de Khalmyr\n\nCriaturas pérfidas do subterrâneo de Arton, aracnarcanos são humanoides com características de aranhas (cerca de 2m, pele negra arroxeada, oito olhos vermelhos e seis braços finos). Dotados de grande intelecto e paciência, tecem planos malignos elaborados e apreciam riqueza e escravos.",
+    "livroFonte": "Bestiário de Arton Vol. 2"
+  },
+  {
+    "id": "basilisco_maior",
+    "nome": "Basilisco Maior",
+    "nd": 9,
+    "tipo": "Monstro",
+    "dadosVida": "Monstro 12",
+    "tamanho": "Enorme",
+    "tendencia": "Neutro e Maligno",
+    "iniciativa": 5,
+    "sentidos": "Percepção +16, faro, visão no escuro.",
+    "ca": 26,
+    "pv": 144,
+    "resistencias": {
+      "fortitude": 13,
+      "reflexos": 7,
+      "vontade": 7
+    },
+    "deslocamento": "9m, natação 12m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "mordida",
+        "acerto": 19,
+        "dano": "2d8+14",
+        "critico": "19-20"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 26,
+      "des": 8,
+      "con": 20,
+      "int": 4,
+      "sab": 12,
+      "car": 12
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Resistência a Fogo",
+        "descricao": "resistência a fogo 20."
+      },
+      {
+        "nome": "Baforada Petrificante",
+        "descricao": "como ação completa, cospe um cone de 12m. Todos na área devem passar em Fortitude (CD 21) ou são transformados em pedra (reversível com pedra em carne). Não funciona embaixo d’água. Recarga: 1d4 rodadas."
+      }
+    ],
+    "tesouro": "nenhum",
+    "descricao": "“Algo que aprendi ao custo de muito sangue: não importa o tamanho dos monstrengos que você já enfrentou, sempre existe um monstrengo maior.”\n— Ghurath, aventureiro aposentado e taverneiro\n\nVersão ainda mais terrível, agressiva e poderosa do basilisco comum — possivelmente corrompida pelo contato com Reinos de diabos e demônios ou remanescente da Era dos Monstros.",
+    "livroFonte": "Bestiário de Arton Vol. 2"
+  },
+  {
+    "id": "baleia",
+    "nome": "Baleia",
+    "nd": 7,
+    "tipo": "Animal",
+    "dadosVida": "Animal 12",
+    "tamanho": "Descomunal (comprido)",
+    "tendencia": "Neutro",
+    "iniciativa": 7,
+    "sentidos": "Percepção +16.",
+    "ca": 17,
+    "pv": 132,
+    "resistencias": {
+      "fortitude": 14,
+      "reflexos": 9,
+      "vontade": 6
+    },
+    "deslocamento": "natação 18m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "mordida",
+        "acerto": 18,
+        "dano": "4d6+18",
+        "efeito_especial": [
+          {
+            "nome": "Agarrar Aprimorado",
+            "descricao": "se acerta a mordida, pode agarrar como ação livre (bônus de +30)."
+          }
+        ]
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 35,
+      "des": 13,
+      "con": 22,
+      "int": 3,
+      "sab": 13,
+      "car": 7
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Engolir",
+        "descricao": "se começar o turno agarrando uma criatura Grande ou menor, pode tentar agarrá-la para engolir. Dentro do monstro, sofre 2d6+6 de dano de ácido por rodada. Pode escapar causando 40 pontos de dano ao estômago (CA 15); se alguma criatura sair, a baleia morre."
+      },
+      {
+        "nome": "Rabada",
+        "descricao": "como ação padrão, atinge todas as criaturas num raio de 6m causando 1d12+18 pontos de dano (Ref CD 28 reduz à metade)."
+      }
+    ],
+    "tesouro": "nenhum",
+    "descricao": "“Combater uma baleia? Essa é a coisa mais maligna que já ouvi!”\n— Ishmaeel, elfo-do-mar com bom senso\n\nBaleias são mamíferos marinhos pacíficos que figuram entre os maiores animais de Arton (20m a 30m de comprimento), atacando apenas quando ameaçadas ou em batalhas titânicas contra lulas e polvos gigantes.",
+    "livroFonte": "Bestiário de Arton Vol. 2"
+  },
+  {
+    "id": "besouro_do_oleo",
+    "nome": "Besouro do Óleo",
+    "nd": 11,
+    "tipo": "Animal",
+    "dadosVida": "Animal 22",
+    "tamanho": "Enorme (comprido)",
+    "tendencia": "Neutro",
+    "iniciativa": 10,
+    "sentidos": "Percepção +27, faro, visão na penumbra.",
+    "ca": 28,
+    "pv": 286,
+    "resistencias": {
+      "fortitude": 20,
+      "reflexos": 12,
+      "vontade": 13
+    },
+    "deslocamento": "12m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "mordida",
+        "acerto": 26,
+        "dano": "2d8+23",
+        "observacao": "mais 4d6 de fogo"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 35,
+      "des": 9,
+      "con": 24,
+      "int": 1,
+      "sab": 14,
+      "car": 4
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Resistência a Fogo",
+        "descricao": "resistência a fogo 10."
+      },
+      {
+        "nome": "Couraça Cáustica",
+        "descricao": "uma criatura que atinja o besouro do óleo com ataque corpo-a-corpo sofre 2d6+11 pontos de dano de fogo devido ao muco que recobre seu corpo."
+      },
+      {
+        "nome": "Rajada Flamejante",
+        "descricao": "como ação padrão, gera um cone de fogo de 18m causando 12d10+11 pontos de dano de fogo (Ref CD 28 reduz à metade). Recarga: 1d4 rodadas."
+      }
+    ],
+    "tesouro": "nenhum",
+    "descricao": "“O inferno... Achei que estava no inferno...”\n— Tylara Luin, única sobrevivente da tragédia da aldeia de Ghodart\n\nEnorme besouro predador de carapaça verde reluzente que habita selvas profundas. Dispara uma enzima cáustica extremamente inflamável que arde em chamas leitosas macabras. Seus casulos produzem seda valiosa (100 PO/m²) e seu líquido inflamável rende até 250 PO (Sobrevivência CD 20).",
+    "livroFonte": "Bestiário de Arton Vol. 2"
+  },
+  {
+    "id": "bodak",
+    "nome": "Bodak",
+    "nd": 8,
+    "tipo": "Morto-Vivo",
+    "dadosVida": "Morto-Vivo 10",
+    "tamanho": "Médio",
+    "tendencia": "Caótico e Maligno",
+    "iniciativa": 18,
+    "sentidos": "Percepção +14, detectar o bem, visão no escuro.",
+    "ca": 26,
+    "pv": 60,
+    "resistencias": {
+      "fortitude": 5,
+      "reflexos": 10,
+      "vontade": 8
+    },
+    "deslocamento": "12m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "garras",
+        "acerto": 11,
+        "dano": "1d6+10",
+        "critico": "19-20"
+      },
+      {
+        "nome": "2 garras",
+        "acerto": 9,
+        "dano": "1d6+10",
+        "critico": "19-20"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 20,
+      "des": 20,
+      "con": null,
+      "int": 12,
+      "sab": 12,
+      "car": 14
+    },
+    "pericias": [
+      "Acrobacia +18",
+      "Atletismo +18",
+      "Furtividade +18"
+    ],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Defesas e Resistências",
+        "descricao": "redução de dano 10/adamante; resistência a eletricidade e frio 10."
+      },
+      {
+        "nome": "Olhar à Força",
+        "descricao": "se acertar ambas as garras no mesmo oponente, pode agarrar como ação livre (bônus +10) para forçá-lo a encarar seus olhos (novo teste de Reflexos). Se a vítima estiver de olhos fechados, causa 2d6+10 de dano adicional."
+      },
+      {
+        "nome": "Olhar Letal",
+        "descricao": "no início de seu turno, cada personagem a até 9m deve fazer Reflexos (CD 19) ou cai sangrando com –10 PV. Fechar os olhos concede imunidade, mas aplica os efeitos de estar cego."
+      },
+      {
+        "nome": "Vulnerabilidade a Luz",
+        "descricao": "fica abalado (–2 em jogadas e testes) sob luz solar ou luz do dia, e sofre 10 pontos de dano por rodada sob luz do sol."
+      }
+    ],
+    "tesouro": "nenhum",
+    "descricao": "“A clériga de Lena estava concluindo o casamento, quando começou o massacre.”\n— Jenny Silver, ladina, contando sobre um ataque de bodaks\n\nHumanoides de pele cinza e lisa, crânio longo sem nariz e olhos brancos vazios. Surgem quando um humanoide é destruído por uma criatura absolutamente maligna. Cheios de ódio contra tudo que é vivo, atacam principalmente momentos de prazer e celebração.",
+    "livroFonte": "Bestiário de Arton Vol. 2"
+  },
+  {
+    "id": "bruxa_do_crepusculo",
+    "nome": "Bruxa do Crepúsculo",
+    "nd": 5,
+    "tipo": "Espírito",
+    "dadosVida": "Espírito 8",
+    "tamanho": "Médio",
+    "tendencia": "Caótico e Maligno",
+    "iniciativa": 11,
+    "sentidos": "Percepção +13, visão no escuro.",
+    "ca": 18,
+    "pv": 80,
+    "resistencias": {
+      "fortitude": 11,
+      "reflexos": 8,
+      "vontade": 8
+    },
+    "deslocamento": "6m (15m em combate)",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "cajado maldito",
+        "acerto": 13,
+        "dano": "1d6+6",
+        "observacao": "+13/+13; mais 1d4+1 de Constituição",
+        "efeito_especial": [
+          {
+            "nome": "Cajado Maldito",
+            "descricao": "a cada ataque que acerta com seu cajado, retorce a carne da vítima causando 1d4+1 pontos de dano de Constituição (além do dano normal). Para cada ponto de dano de Constituição causado, a bruxa recebe 5 PV temporários."
+          }
+        ]
+      },
+      {
+        "nome": "2 garras",
+        "acerto": 12,
+        "dano": "1d4+6"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 15,
+      "des": 10,
+      "con": 20,
+      "int": 15,
+      "sab": 15,
+      "car": 10
+    },
+    "pericias": [
+      "Conhecimento (arcano) +13",
+      "Enganação +15",
+      "Identificar Magia +13",
+      "Ofício (alquimia) +13"
+    ],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Resistência a Magia",
+        "descricao": "resistência a magia +2."
+      },
+      {
+        "nome": "Duro de Matar",
+        "descricao": "uma vez por dia, quando sofre dano que poderia levá-la a 0 ou menos PV, pode ignorar completamente esse dano."
+      },
+      {
+        "nome": "Velocidade Sobrenatural (M)",
+        "descricao": "em combate, fica permanentemente sob efeito de velocidade (+2 em ataque, CA e Reflexos; ataca duas vezes por rodada; bônus já incluídos na ficha)."
+      }
+    ],
+    "tesouro": "padrão",
+    "descricao": "“Um doce? Claro que aceito!”\n— Hansel, garoto halfling (desaparecido)\n\nA bruxa do crepúsculo normalmente se apresenta como uma senhora idosa com histórias trágicas para despertar piedade e simpatia. Recebe visitas em sua casinha isolada oferecendo pratos feitos de carne “questionável”, então ataca com seu cajado maldito, acorrenta as vítimas no porão e as devora. Quando aliada a uma bruxa da noite e uma bruxa das trevas, forma um Sabá.",
+    "livroFonte": "Bestiário de Arton Vol. 2"
+  },
+  {
+    "id": "bruxa_da_noite",
+    "nome": "Bruxa da Noite",
+    "nd": 7,
+    "tipo": "Espírito",
+    "dadosVida": "Espírito 13",
+    "tamanho": "Médio",
+    "tendencia": "Caótico e Maligno",
+    "iniciativa": 15,
+    "sentidos": "Percepção +22, visão no escuro.",
+    "ca": 17,
+    "pv": 117,
+    "pm": 47,
+    "resistencias": {
+      "fortitude": 12,
+      "reflexos": 7,
+      "vontade": 12
+    },
+    "deslocamento": "6m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "2 garras",
+        "acerto": 13,
+        "dano": "1d6+1 de Inteligência",
+        "observacao": "toque"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 10,
+      "des": 8,
+      "con": 18,
+      "int": 18,
+      "sab": 18,
+      "car": 10
+    },
+    "pericias": [
+      "Conhecimento (arcano) +20",
+      "Conhecimento (história) +20",
+      "Conhecimento (religião) +20",
+      "Enganação +16",
+      "Furtividade +15",
+      "Ofício (alquimia) +20"
+    ],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Imunidades e Resistências",
+        "descricao": "imunidade a encantamento e ilusão; redução de dano 10/mágica; resistência a magia +2."
+      },
+      {
+        "nome": "Em Busca da Loucura",
+        "descricao": "distrai as vítimas com ilusões e drena seu intelecto com seu toque (geralmente invisível com invisibilidade maior). Recebe 5 PV temporários por ponto de Inteligência drenado. Um personagem reduzido a 0 de Inteligência vira uma casca vazia (só recupera com restauração)."
+      },
+      {
+        "nome": "Magias (M)",
+        "descricao": "3º — confusão; 4º — assassino fantasmagórico, invisibilidade maior, medo, terreno ilusório; 6º — imagem programada. PM: 47. CD: 14 + nível da magia."
+      }
+    ],
+    "tesouro": "padrão",
+    "descricao": "“Hansel? Hansel? É você, irmãozinho?”\n— Gretel, garota halfling (desaparecida)\n\nAnciã horrenda, muito alta e corcunda, de pele negra e cabelos púrpura. Usa ilusões sutis para atrair heróis, fazer companheiros parecerem monstros uns aos outros e distorcer suas crenças enquanto drena suas mentes.",
+    "livroFonte": "Bestiário de Arton Vol. 2"
+  },
+  {
+    "id": "bruxa_das_trevas",
+    "nome": "Bruxa das Trevas",
+    "nd": 13,
+    "tipo": "Espírito",
+    "dadosVida": "Espírito 18",
+    "tamanho": "Grande (alto)",
+    "tendencia": "Caótico e Maligno",
+    "iniciativa": 21,
+    "sentidos": "Percepção +26, visão no escuro.",
+    "ca": 30,
+    "pv": 198,
+    "pm": 85,
+    "resistencias": {
+      "fortitude": 17,
+      "reflexos": 11,
+      "vontade": 16
+    },
+    "deslocamento": "9m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "2 garras",
+        "acerto": 23,
+        "dano": "1d8+13",
+        "observacao": "mais 1 nível negativo"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 20,
+      "des": 10,
+      "con": 22,
+      "int": 20,
+      "sab": 20,
+      "car": 14
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Imunidades e Resistências",
+        "descricao": "imunidade a encantamento, ilusão e necromancia; redução de dano 15/Bondosa; resistência a magia +4."
+      },
+      {
+        "nome": "Acelerar Magias",
+        "descricao": "uma vez por rodada, pode lançar uma magia como ação livre, com custo de +4 PM (tempo de execução máximo de ação completa)."
+      },
+      {
+        "nome": "Devoradora de Almas",
+        "descricao": "sempre que mata uma criatura inteligente, pode usar ação completa para sugar sua alma. Vítimas não podem ser ressuscitadas até a bruxa ser morta. Cada alma concede 1 uso de Duro de Matar (geralmente possui 1d3+1 usos guardados)."
+      },
+      {
+        "nome": "Garras Negativas",
+        "descricao": "unhas de ferro negro causam 1 nível negativo por acerto (–1 em ataques e testes; conjurador perde magia de maior nível; dura 1 hora, acumulável)."
+      },
+      {
+        "nome": "Magias (M)",
+        "descricao": "3º — toque vampírico; 4º — drenar temporário; 5º — mísseis mágicos supremos*; 6º — ataque visual, muralha de trevas*; 7º — onda da exaustão (*Manual do Arcano). PM: 85. CD: 15 + nível da magia."
+      },
+      {
+        "nome": "Magias em Combate",
+        "descricao": "a bruxa das trevas não fica desprevenida quando lança uma magia."
+      }
+    ],
+    "tesouro": "padrão",
+    "descricao": "“Fujam, fujam! Não há nada que possamos fazer!”\n— Jack, lenhador de Tollon\n\nCom mais de dois metros, pele verde coberta de pústulas e dentes e unhas de ferro negro, a bruxa das trevas busca almas de grandes heróis — muitas vezes testando-os e “cuidando” deles por anos antes de destruí-los.",
+    "livroFonte": "Bestiário de Arton Vol. 2"
+  },
+  {
+    "id": "bulette",
+    "nome": "Bulette",
+    "nd": 7,
+    "tipo": "Monstro",
+    "dadosVida": "Monstro 10",
+    "tamanho": "Enorme",
+    "tendencia": "Neutro",
+    "iniciativa": 15,
+    "sentidos": "Percepção +6, sentido sísmico 90m.",
+    "ca": 25,
+    "pv": 110,
+    "resistencias": {
+      "fortitude": 12,
+      "reflexos": 9,
+      "vontade": 6
+    },
+    "deslocamento": "9m, natação 15m (apenas em areia)",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "mordida",
+        "acerto": 19,
+        "dano": "4d6+15",
+        "critico": "15-20",
+        "efeito_especial": [
+          {
+            "nome": "Agarrar Aprimorado",
+            "descricao": "se acerta a mordida, pode agarrar como ação livre (bônus de +27)."
+          }
+        ]
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 30,
+      "des": 14,
+      "con": 20,
+      "int": 2,
+      "sab": 12,
+      "car": 4
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Defesas e Resistências",
+        "descricao": "redução de dano 5/adamante; resistência a fogo 10."
+      },
+      {
+        "nome": "Engolir",
+        "descricao": "se começar a rodada agarrando criatura Média ou menor, pode engolir com teste de agarrar. Dentro do monstro, sofre 2d6+15 de dano de esmagamento por rodada. Pode escapar causando 20 pontos de dano ao estômago (CA 18)."
+      },
+      {
+        "nome": "Espreitador das Dunas",
+        "descricao": "enquanto “nada” na areia, é considerado invisível (Percepção CD 50 para notar pelos tremores)."
+      }
+    ],
+    "tesouro": "nenhum",
+    "descricao": "“Os camelos estão agitados! Reze para que seja só uma tempestade que se aproxima...”\n— Zufihd, guerreiro da tribo Sar-Allan\n\nTambém chamado de tubarão de areia, o bulette parece um tubarão com quatro patas curtas e grossas e cabeça blindada. Nada sob as dunas do Deserto da Perdição caçando caravanas e devorando suas presas por completo.",
+    "livroFonte": "Bestiário de Arton Vol. 2"
+  },
+  {
+    "id": "camelo",
+    "nome": "Camelo",
+    "nd": 1,
+    "tipo": "Animal",
+    "dadosVida": "Animal 3",
+    "tamanho": "Grande (comprido)",
+    "tendencia": "Neutro",
+    "iniciativa": 3,
+    "sentidos": "Percepção +6, faro, visão na penumbra.",
+    "ca": 15,
+    "pv": 18,
+    "resistencias": {
+      "fortitude": 5,
+      "reflexos": 5,
+      "vontade": 1
+    },
+    "deslocamento": "15m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "mordida",
+        "acerto": 5,
+        "dano": "1d6+5"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 18,
+      "des": 14,
+      "con": 14,
+      "int": 2,
+      "sab": 10,
+      "car": 4
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Adaptação ao Deserto",
+        "descricao": "recebe +4 em testes de resistência contra calor e em testes de Constituição para evitar dano por fome ou sede."
+      }
+    ],
+    "tesouro": "nenhum",
+    "descricao": "“Quem foi o espertalhão que colocou aquela coisa bem onde a gente senta no cavalo?”\n— Katabrok, o Ninja Biólogo\n\nMamíferos quadrúpedes com corcovas de gordura nas costas (dromedários de uma corcova e camelos-bactrianos de duas), capazes de passar longos períodos sem água. Notórios pelo mau humor, mordem ou cospem quando irritados.",
+    "livroFonte": "Bestiário de Arton Vol. 2"
+  },
+  {
+    "id": "caranguejo_de_guerra",
+    "nome": "Caranguejo de Guerra",
+    "nd": 16,
+    "tipo": "Monstro",
+    "dadosVida": "Monstro 20",
+    "tamanho": "Colossal (comprido)",
+    "tendencia": "Neutro",
+    "iniciativa": 8,
+    "sentidos": "Percepção +23, visão no escuro.",
+    "ca": 30,
+    "pv": 300,
+    "resistencias": {
+      "fortitude": 21,
+      "reflexos": 10,
+      "vontade": 10
+    },
+    "deslocamento": "15m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "4 pinças",
+        "acerto": 25,
+        "dano": "2d12+24",
+        "critico": "19-20"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 38,
+      "des": 6,
+      "con": 28,
+      "int": null,
+      "sab": 10,
+      "car": 2
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Imunidades e Resistências",
+        "descricao": "imunidade a encantamento; redução de dano 20; resistência a energia 20."
+      },
+      {
+        "nome": "Abordagem",
+        "descricao": "possui escotilha na barriga (3 testes de Atletismo CD 30 para escalar, Força ou Ladinagem CD 30 para abrir). Dentro há 2 a 5 homens-peixe e o capitão na sala de comando com a concha de comando; se o capitão morrer ou a concha for tomada, o caranguejo para de lutar."
+      },
+      {
+        "nome": "Agarrar e Pinçar",
+        "descricao": "se acerta pinça, pode agarrar como ação livre (bônus +43). No início do turno, se estiver agarrando criatura Enorme ou menor, tenta cortá-la ao meio em teste oposto de agarrar (se vencer, a criatura morre). A garra tem CA 34 e solta a vítima se sofrer mais de 50 de dano antes do próximo turno."
+      },
+      {
+        "nome": "Atropelar",
+        "descricao": "como ação completa, percorre até o dobro do deslocamento passando por criaturas Descomunais ou menores, causando 4d6+24 pontos de dano (Ref CD 34 reduz à metade)."
+      },
+      {
+        "nome": "Frenesi",
+        "descricao": "com 150 PV ou menos, recebe +4 em ataque e dano com pinças e seu atropelar causa dano dobrado."
+      }
+    ],
+    "tesouro": "nenhum",
+    "descricao": "“Nenhuma criatura merece ser transformada em máquina.”\n— Balthus, druida\n\nCaranguejo gigante de mais de 10m de diâmetro e 60 toneladas modificado por cirurgias e alquimia de homens-peixe para servir como embarcação de combate e transporte de tropas, controlado pela concha de comando.",
+    "livroFonte": "Bestiário de Arton Vol. 2"
+  },
+  {
+    "id": "carcaju",
+    "nome": "Carcaju",
+    "nd": 1,
+    "tipo": "Animal",
+    "dadosVida": "Animal 3",
+    "tamanho": "Pequeno",
+    "tendencia": "Neutro",
+    "iniciativa": 8,
+    "sentidos": "Percepção +2, faro, visão na penumbra.",
+    "ca": 17,
+    "pv": 27,
+    "resistencias": {
+      "fortitude": 7,
+      "reflexos": 5,
+      "vontade": 1
+    },
+    "deslocamento": "12m, escalar 9m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "2 garras",
+        "acerto": 3,
+        "dano": "1d3+3"
+      },
+      {
+        "nome": "mordida",
+        "acerto": 3,
+        "dano": "1d4+3"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 14,
+      "des": 14,
+      "con": 18,
+      "int": 2,
+      "sab": 12,
+      "car": 10
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Fúria",
+        "descricao": "quando sofre dano, entra em fúria até o fim do combate: CA 15; 2 garras +5 (1d3+5) e mordida +5 (1d4+5)."
+      }
+    ],
+    "tesouro": "nenhum",
+    "descricao": "“Olha que fofinho, Lisandra! Yikes!”\n— Sandro Galtran, logo antes de ser mordido por um carcaju\n\nMamífero de clima frio (70 a 110 cm) com pelagem castanha grossa que lembra um pequeno urso com cauda. Tímido com humanoides, mas extremamente feroz quando encurralado; costuma roubar presas de armadilhas, lobos e ursos polares.",
+    "livroFonte": "Bestiário de Arton Vol. 2"
+  },
+  {
+    "id": "catoblepas",
+    "nome": "Catoblepas",
+    "nd": 8,
+    "tipo": "Monstro",
+    "dadosVida": "Monstro 9",
+    "tamanho": "Enorme (comprido)",
+    "tendencia": "Neutro",
+    "iniciativa": 3,
+    "sentidos": "Percepção +13, faro, visão no escuro.",
+    "ca": 20,
+    "pv": 117,
+    "resistencias": {
+      "fortitude": 12,
+      "reflexos": 5,
+      "vontade": 5
+    },
+    "deslocamento": "12m, natação 6m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "cabeçada",
+        "acerto": 16,
+        "dano": "3d6+12"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 26,
+      "des": 9,
+      "con": 22,
+      "int": 2,
+      "sab": 13,
+      "car": 8
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Redução de Dano",
+        "descricao": "redução de dano 10/mágica."
+      },
+      {
+        "nome": "Olhar Letal",
+        "descricao": "no início de seu turno, cada personagem a até 9m deve passar em Reflexos (CD 15) ou morre ao cruzar o olhar. Fechar os olhos concede imunidade, mas aplica efeitos de cegueira."
+      },
+      {
+        "nome": "Mugido Enganador",
+        "descricao": "uma vez a cada 3 rodadas, como ação padrão, todas as criaturas a até 18m devem passar em Vontade (CD 15) ou olharão para o catoblepas (ainda tendo direito ao teste de Reflexos)."
+      }
+    ],
+    "tesouro": "nenhum",
+    "descricao": "“Curvem-se todos ao avatar do pântano!”\n— Glop, xamã do povo-sapo\n\nCriatura pantanosa com corpo de búfalo inchado, pernas de hipopótamo, pescoço comprido e fraco e cabeça deformada de javali. Normalmente pacato e onívoro, mas letal quando ameaçado ou quando adquire gosto por carne fresca.",
+    "livroFonte": "Bestiário de Arton Vol. 2"
+  },
+  {
+    "id": "cemiterio_vivo",
+    "nome": "Cemitério Vivo",
+    "nd": 17,
+    "tipo": "Morto-Vivo",
+    "dadosVida": "Morto-Vivo 30",
+    "tamanho": "Descomunal (alto)",
+    "tendencia": "Caótico e Maligno",
+    "iniciativa": 29,
+    "sentidos": "Percepção +33, sentido sísmico 18m, visão no escuro.",
+    "ca": 37,
+    "pv": 240,
+    "resistencias": {
+      "fortitude": 17,
+      "reflexos": 16,
+      "vontade": 19
+    },
+    "deslocamento": "12m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "2 pancadas",
+        "acerto": 25,
+        "dano": "4d8+24",
+        "observacao": "mais 2d8 de energia negativa"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 36,
+      "des": 8,
+      "con": null,
+      "int": 10,
+      "sab": 11,
+      "car": 14
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Defesas e Resistências",
+        "descricao": "redução de dano 10/Bondosa; resistência a magia +8."
+      },
+      {
+        "nome": "Adquirir Cadáver",
+        "descricao": "segura um humanoide morto ou inconsciente e no início do turno seguinte abre um sarcófago no peito para anexá-lo, ganhando 5 PV temporários por nível da criatura. Enquanto anexada, a criatura está sob efeito de prender a alma."
+      },
+      {
+        "nome": "Aura de Profanação",
+        "descricao": "raio de 30m: mortos-vivos recebem +2 em ataque, dano e resistências (já inclusos); canalizar energia positiva reduzido em 50% e negativa aumentada em 50%; gera efeito de silêncio. O efeito permanece permanentemente no local após sua destruição."
+      },
+      {
+        "nome": "Livres, Finalmente",
+        "descricao": "ao ser destruído, ergue dos escombros 2d10 inumanos, 1d4 inumanos generais, 2d10 aparições e 1d4 mortalhas dentro da área de profanação."
+      }
+    ],
+    "tesouro": "nenhum",
+    "descricao": "“Vamos para trás daquela lápide. Vai ser divertido! Ei, você ouviu algum barulho estranho?”\n— Jod, jovem aldeão\n\nUm cemitério conspurcado e animado por um espírito maligno invejoso dos vivos, formando um colosso humanoide feito de terra, cadáveres, lápides, lajes e sepulturas que aprisiona as almas de suas vítimas até ser destruído.",
+    "livroFonte": "Bestiário de Arton Vol. 2"
+  },
+  {
+    "id": "chuul",
+    "nome": "Chuul",
+    "nd": 7,
+    "tipo": "Monstro",
+    "dadosVida": "Monstro 11",
+    "tamanho": "Grande (alto)",
+    "tendencia": "Caótico e Maligno",
+    "iniciativa": 16,
+    "sentidos": "Percepção +15, visão no escuro.",
+    "ca": 26,
+    "pv": 110,
+    "resistencias": {
+      "fortitude": 11,
+      "reflexos": 9,
+      "vontade": 6
+    },
+    "deslocamento": "9m, natação 9m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "2 pinças",
+        "acerto": 15,
+        "dano": "2d8+10"
+      },
+      {
+        "nome": "mordida",
+        "acerto": 15,
+        "dano": "1d6+10",
+        "observacao": "mais 2d6 de ácido",
+        "efeito_especial": [
+          {
+            "nome": "Agarrar Aprimorado",
+            "descricao": "se acerta a mordida, pode agarrar como ação livre (bônus de +16)."
+          }
+        ]
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 20,
+      "des": 15,
+      "con": 18,
+      "int": 8,
+      "sab": 12,
+      "car": 4
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Redução de Dano",
+        "descricao": "redução de dano 10/perfuração e mágico."
+      },
+      {
+        "nome": "Anfíbio",
+        "descricao": "pode permanecer na superfície indefinidamente."
+      },
+      {
+        "nome": "Constrição",
+        "descricao": "no início de cada rodada, causa o dano de uma mordida (1d6+10 mais 2d6 de ácido) em qualquer criatura que estiver agarrando."
+      },
+      {
+        "nome": "Dilacerar",
+        "descricao": "se acertar as duas pinças na mesma criatura na mesma rodada, causa mais 4d8+10 pontos de dano."
+      }
+    ],
+    "tesouro": "padrão",
+    "descricao": "“Faça o que fizer, nunca tente negociar com um chuul.”\n— Delanna, caçadora de monstros\n\nChamados de homens-lagosta, são crustáceos monstruosos anfíbios de 2,40m, extremamente violentos e voláteis, muitas vezes usados como servos por aboleths. Falam aquan.",
+    "livroFonte": "Bestiário de Arton Vol. 2"
+  },
+  {
+    "id": "cipo_assassino",
+    "nome": "Cipó Assassino",
+    "nd": 4,
+    "tipo": "Monstro",
+    "dadosVida": "Monstro 5",
+    "tamanho": "Médio",
+    "tendencia": "Neutro",
+    "iniciativa": 0,
+    "sentidos": "Percepção +8, percepção às cegas 12m.",
+    "ca": 15,
+    "pv": 45,
+    "resistencias": {
+      "fortitude": 7,
+      "reflexos": 2,
+      "vontade": 2
+    },
+    "deslocamento": "3m, escalar 3m, nadar 3m (apenas boia)",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "2 tentáculos",
+        "acerto": 8,
+        "dano": "2d6+6",
+        "efeito_especial": [
+          {
+            "nome": "Agarrar Aprimorado",
+            "descricao": "se acerta um tentáculo, pode agarrar como ação livre (bônus de +10)."
+          }
+        ]
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 18,
+      "des": 6,
+      "con": 16,
+      "int": 1,
+      "sab": 11,
+      "car": 4
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Imunidades e Resistências",
+        "descricao": "imunidade a atordoamento, sônico e metamorfose; redução de dano 10/cortante; resistência a eletricidade e frio 10; vulnerabilidade a fogo."
+      },
+      {
+        "nome": "Estrangular",
+        "descricao": "a cada rodada que começar agarrando uma criatura, tenta estrangulá-la (agarrar +10 oposto a Fortitude da vítima). Se vencer, a vítima cai inconsciente; se perder, causa 2d6+6 de dano."
+      },
+      {
+        "nome": "Parte da Paisagem",
+        "descricao": "criaturas a até 6m devem passar em Sobrevivência (CD 30) para perceber que não é uma planta comum e não serem surpreendidas."
+      }
+    ],
+    "tesouro": "metade do padrão",
+    "descricao": "“Na floresta mais escura, até as plantas tentam nos matar.”\n— Ditado da União Púrpura\n\nPlanta carnívora de caule fibroso (6m) que produz frutinhas doces parecidas com amoras para atrair presas e estrangulá-las com seus tentáculos. Sua seiva pulsa com leve brilho metálico na escuridão total.",
+    "livroFonte": "Bestiário de Arton Vol. 2"
+  },
+  {
+    "id": "cocatriz_imperador",
+    "nome": "Cocatriz-Imperador",
+    "nd": 7,
+    "tipo": "Monstro",
+    "dadosVida": "Monstro 13",
+    "tamanho": "Médio",
+    "tendencia": "Neutro",
+    "iniciativa": 20,
+    "sentidos": "Percepção +8, visão no escuro.",
+    "ca": 24,
+    "pv": 104,
+    "resistencias": {
+      "fortitude": 8,
+      "reflexos": 12,
+      "vontade": 8
+    },
+    "deslocamento": "9m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "bicada",
+        "acerto": 18,
+        "dano": "1d6+8",
+        "observacao": "mais petrificação"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 14,
+      "des": 18,
+      "con": 15,
+      "int": 2,
+      "sab": 14,
+      "car": 12
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Defesas",
+        "descricao": "evasão; redução de dano 10/mágica."
+      },
+      {
+        "nome": "Bicada Petrificante",
+        "descricao": "toda criatura que sofrer dano do bico deve passar em Fortitude (CD 18) ou é transformada em pedra (reversível com pedra em carne). Cocatrizes são imunes."
+      }
+    ],
+    "tesouro": "nenhum (1d3–1 ovos no ninho; cada ovo vale 2.000 TO)",
+    "descricao": "“Todo o gado semidevorado... Todas as pessoas petrificadas... O que pode ter acontecido aqui?”\n— Quintus, centurião de Tapista\n\nVersão gigante do cocatriz, com mais de um metro de comprimento, que comanda e protege famílias de cocatrizes normais.",
+    "livroFonte": "Bestiário de Arton Vol. 2"
+  },
+  {
+    "id": "cogumelo_anao",
+    "nome": "Cogumelo Anão",
+    "nd": 2,
+    "tipo": "Humanoide",
+    "dadosVida": "Humanoide 4",
+    "tamanho": "Médio",
+    "tendencia": "Neutro",
+    "iniciativa": 1,
+    "sentidos": "Percepção +7, visão no escuro.",
+    "ca": 12,
+    "pv": 24,
+    "resistencias": {
+      "fortitude": 5,
+      "reflexos": 1,
+      "vontade": 2
+    },
+    "deslocamento": "6m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "2 pancadas",
+        "acerto": 3,
+        "dano": "1d6+3"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 12,
+      "des": 8,
+      "con": 16,
+      "int": 9,
+      "sab": 10,
+      "car": 11
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Imunidades",
+        "descricao": "imunidade a atordoamento e metamorfose."
+      },
+      {
+        "nome": "Esporos",
+        "descricao": "como ação padrão, dispara uma nuvem de esporos em um alvo a até 9m, causando 1d6 pontos de dano de Destreza (Fort CD 15 reduz à metade). Recarga: 1d4 rodadas."
+      },
+      {
+        "nome": "Telepatia",
+        "descricao": "pode se comunicar telepaticamente com qualquer criatura viva a até 30m."
+      }
+    ],
+    "tesouro": "metade do padrão",
+    "descricao": "“Alguém mais viu um cogumelo ambulante? Está decidido, vou parar de beber.”\n— Mad Mulligan, bardo\n\nPovo pacífico de fungos humanoides das camadas mais profundas do mundo subterrâneo (Camprini), sem linguagem falada mas com telepatia natural. Infelizmente, são escravizados e controlados mentalmente pelos finntroll como soldados rasos.",
+    "livroFonte": "Bestiário de Arton Vol. 2"
+  },
+  {
+    "id": "cogumelo_anao_sentinela",
+    "nome": "Cogumelo Anão Sentinela",
+    "nd": 4,
+    "tipo": "Humanoide",
+    "dadosVida": "Humanoide 8",
+    "tamanho": "Médio",
+    "tendencia": "Neutro",
+    "iniciativa": 3,
+    "sentidos": "Percepção +11, visão no escuro.",
+    "ca": 14,
+    "pv": 56,
+    "resistencias": {
+      "fortitude": 8,
+      "reflexos": 3,
+      "vontade": 4
+    },
+    "deslocamento": "6m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "2 pancadas",
+        "acerto": 8,
+        "dano": "1d6+7"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 16,
+      "des": 8,
+      "con": 18,
+      "int": 9,
+      "sab": 10,
+      "car": 11
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Esporos",
+        "descricao": "como ação padrão, dispara uma nuvem de esporos em um alvo a até 9m, causando 1d6 pontos de dano de Destreza (Fort CD 18 reduz à metade). Recarga: 1d4 rodadas."
+      },
+      {
+        "nome": "Telepatia",
+        "descricao": "pode se comunicar telepaticamente com qualquer criatura viva a até 30m."
+      }
+    ],
+    "tesouro": "metade do padrão",
+    "descricao": "Variante combatente e protetora dos cogumelos anões (Camprini), dotada de maior vigor físico e esporos mais potentes.",
+    "livroFonte": "Bestiário de Arton Vol. 2"
+  },
+  {
+    "id": "cogumelo_anao_druida",
+    "nome": "Cogumelo Anão Druida",
+    "nd": 5,
+    "tipo": "Humanoide",
+    "dadosVida": "Humanoide 8",
+    "tamanho": "Médio",
+    "tendencia": "Neutro",
+    "iniciativa": 4,
+    "sentidos": "Percepção +14, visão no escuro.",
+    "ca": 14,
+    "pv": 48,
+    "pm": 25,
+    "resistencias": {
+      "fortitude": 7,
+      "reflexos": 3,
+      "vontade": 9
+    },
+    "deslocamento": "6m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "pancada",
+        "acerto": 7,
+        "dano": "1d6+5"
+      }
+    ],
+    "ataquesDistancia": [
+      {
+        "nome": "pedra encantada",
+        "acerto": 6,
+        "dano": "1d6+6"
+      }
+    ],
+    "atributos": {
+      "for": 12,
+      "des": 8,
+      "con": 16,
+      "int": 10,
+      "sab": 16,
+      "car": 12
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Esporos",
+        "descricao": "como ação padrão, dispara uma nuvem de esporos em um alvo a até 9m, causando 1d6 pontos de dano de Destreza (Fort CD 17 reduz à metade). Recarga: 1d4 rodadas."
+      },
+      {
+        "nome": "Magias (M)",
+        "descricao": "1º — bom fruto, constrição, pedra encantada; 2º — força do touro, pele de árvore; 3º — ampliar plantas, curar ferimentos críticos, envenenamento, luz do dia; 4º — pedras afiadas. PM: 25. CD: 13 + nível da magia."
+      },
+      {
+        "nome": "Telepatia",
+        "descricao": "pode se comunicar telepaticamente com qualquer criatura viva a até 30m."
+      }
+    ],
+    "tesouro": "metade do padrão",
+    "descricao": "Líder espiritual e guardião das fazendas de fungos de Camprini, capaz de conjurar magias divinas ligadas à natureza e aos fungos.",
+    "livroFonte": "Bestiário de Arton Vol. 2"
+  },
+  {
+    "id": "coruja_gigante",
+    "nome": "Coruja Gigante",
+    "nd": 2,
+    "tipo": "Animal",
+    "dadosVida": "Animal 4",
+    "tamanho": "Grande (comprido)",
+    "tendencia": "Neutro e Bondoso",
+    "iniciativa": 10,
+    "sentidos": "Percepção +15, visão no escuro.",
+    "ca": 17,
+    "pv": 20,
+    "resistencias": {
+      "fortitude": 5,
+      "reflexos": 7,
+      "vontade": 6
+    },
+    "deslocamento": "12m, voo 24m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "garras",
+        "acerto": 6,
+        "dano": "1d8+5"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 16,
+      "des": 16,
+      "con": 12,
+      "int": 6,
+      "sab": 18,
+      "car": 10
+    },
+    "pericias": [
+      "Furtividade +5 (+13 voando)"
+    ],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Investida Aérea",
+        "descricao": "quando a coruja ataca com suas garras durante o voo, causa dano dobrado."
+      },
+      {
+        "nome": "Treinamento e Montaria",
+        "descricao": "Exige atitude Amistosa (empatia selvagem) e teste estendido de Adestrar Animais (CD 25, 9 sucessos; 1 semana/teste) ou 500 TO por treinamento profissional. Sela e arreios especiais custam 50 TO. O cavaleiro só pode lutar se passar em Cavalgar (CD 20, ação de movimento) por rodada."
+      }
+    ],
+    "tesouro": "nenhum (ovo 1.000 TO; filhote 2.000 TO)",
+    "descricao": "“Uma coruja? Finalmente fui aceito na escola de magia?”\n— Harr’Old, hobgoblin aprendiz de mago (falecido)\n\nAves de rapina notívagas inteligentes e sábias, com mais de 2m de altura e 6m de envergadura. Caçam pairando em silêncio absoluto antes de mergulhar sobre a presa. Frequentemente associam-se a criaturas Bondosas e eram usadas como montarias aladas em Lenórienn; filhotes alcançam altos preços em Vectora e Tiberus.",
+    "livroFonte": "Bestiário de Arton Vol. 2"
+  },
+  {
+    "id": "crocodilo_gigante",
+    "nome": "Crocodilo Gigante",
+    "nd": 5,
+    "tipo": "Animal",
+    "dadosVida": "Animal 8",
+    "tamanho": "Enorme (comprido)",
+    "tendencia": "Neutro",
+    "iniciativa": 5,
+    "sentidos": "Percepção +11.",
+    "ca": 22,
+    "pv": 72,
+    "resistencias": {
+      "fortitude": 10,
+      "reflexos": 7,
+      "vontade": 4
+    },
+    "deslocamento": "12m, natação 12m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "mordida",
+        "acerto": 11,
+        "dano": "2d6+11",
+        "efeito_especial": [
+          {
+            "nome": "Agarrar Aprimorado",
+            "descricao": "se acerta a mordida, pode agarrar como ação livre (bônus de +21)."
+          }
+        ]
+      },
+      {
+        "nome": "cauda",
+        "acerto": 11,
+        "dano": "1d12+11"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 24,
+      "des": 12,
+      "con": 18,
+      "int": 1,
+      "sab": 10,
+      "car": 4
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Cauda Esperta",
+        "descricao": "uma vez por rodada, sempre que alguém se mover para tentar flanquear o crocodilo gigante, ele pode atacar este oponente com sua cauda como ação livre. Se acertar, o alvo termina sua ação de movimento a 1,5m de distância, sem conseguir ficar adjacente para flanquear."
+      }
+    ],
+    "tesouro": "nenhum",
+    "descricao": "“Algum parente seu?”\n— Sandro Galtran, para o troglodita Tork\n\nTambém chamado de fossobuco, é um réptil imenso originário da Era dos Monstros, atingindo até 15m de comprimento. Hoje ainda pode ser encontrado em Galrasia (e seu parente próximo, o crocodilo marinho, nas regiões costeiras de Lamnor).",
+    "livroFonte": "Bestiário de Arton Vol. 2"
+  },
+  {
+    "id": "dancarino_da_agua",
+    "nome": "Dançarino da Água",
+    "nd": 8,
+    "tipo": "Construto",
+    "dadosVida": "Construto 10",
+    "tamanho": "Médio",
+    "tendencia": "Caótico e Neutro",
+    "iniciativa": 25,
+    "sentidos": "Percepção +13, visão no escuro.",
+    "ca": 32,
+    "pv": 70,
+    "resistencias": {
+      "fortitude": 5,
+      "reflexos": 15,
+      "vontade": 5
+    },
+    "deslocamento": "18m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "braço-florete",
+        "acerto": 18,
+        "dano": "1d6+9",
+        "critico": "14-20"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 18,
+      "des": 26,
+      "con": null,
+      "int": 13,
+      "sab": 10,
+      "car": 10
+    },
+    "pericias": [
+      "Acrobacia +21"
+    ],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Defesas e Imunidades",
+        "descricao": "esquiva sobrenatural aprimorada; evasão aprimorada; imunidade a eletricidade e frio; redução de dano 10; resistência a fogo 20."
+      },
+      {
+        "nome": "Braço-Florete",
+        "descricao": "o florete faz parte do braço do dançarino da água, concedendo +2 nos ataques (já contabilizado) e impossibilitando o desarme."
+      },
+      {
+        "nome": "Programado para a Finta",
+        "descricao": "faz fintas como ação de movimento com bônus de +13 em Enganação. Se bem-sucedido, além de deixar o alvo desprevenido, recebe +4 no dano (1d6+13) e +2 na margem de ameaça (12-20) até o fim da rodada."
+      }
+    ],
+    "tesouro": "nenhum",
+    "descricao": "“Calmo como águas paradas.”\n— Inscrição encontrada no interior de um dançarino da água\n\nEspíritos elementais da água de Pelágia aprisionados em corpos artificiais de placas e engrenagens metálicas, quase sempre disfarçados para missões de guarda, espionagem e assassinato. Extremamente ágeis, lutam com um florete retrátil embutido no braço.",
+    "livroFonte": "Bestiário de Arton Vol. 2"
+  },
+  {
+    "id": "dinamo",
+    "nome": "Dínamo",
+    "nd": 12,
+    "tipo": "Construto",
+    "dadosVida": "Construto 20",
+    "tamanho": "Enorme (comprido)",
+    "tendencia": "Neutro",
+    "iniciativa": 8,
+    "sentidos": "Percepção +23, visão no escuro.",
+    "ca": 26,
+    "pv": 140,
+    "resistencias": {
+      "fortitude": 10,
+      "reflexos": 8,
+      "vontade": 10
+    },
+    "deslocamento": "9m",
+    "ataquesCorpoACorpo": [],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 40,
+      "des": 6,
+      "con": null,
+      "int": null,
+      "sab": 10,
+      "car": 1
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Defesas e Resistências",
+        "descricao": "redução de dano 20/esmagamento e mágica; resistência a ácido, eletricidade, fogo e frio 30; resistência a magia +4."
+      },
+      {
+        "nome": "Aura de Lentidão",
+        "descricao": "raio de 27m: todo personagem deve passar em Vontade (CD 18) ou sofre –2 em ataques, CA e Reflexos e tem deslocamento reduzido à metade por 1 minuto (sucesso concede imunidade por 1 dia)."
+      },
+      {
+        "nome": "Canhão",
+        "descricao": "uma vez por rodada, como ação livre, dispara para qualquer ponto entre 3m e 60m, causando 6d6+6 de dano de fogo em área de 6m de raio (Ref CD 16 reduz à metade)."
+      },
+      {
+        "nome": "Piloto",
+        "descricao": "cabine interna (Ladinagem ou Força CD 30 para abrir) comporta piloto e até 3 passageiros Médios. Com piloto treinado em Conhecimento (engenharia), a CD de rolo compressor e canhão aumenta em +4."
+      },
+      {
+        "nome": "Rolo Compressor",
+        "descricao": "como ação completa, percorre até o dobro do deslocamento ignorando obstáculos e passando por criaturas Grandes ou menores, causando 6d10+21 de dano (Ref CD 31 reduz à metade). Recupera 10 PV por criatura viva esmagada."
+      }
+    ],
+    "tesouro": "nenhum",
+    "descricao": "“Essas manchas no chão? Eram nossos inimigos...”\n— Gohrk, hobgoblin engenheiro da Aliança Negra\n\nPoderosa máquina de guerra usada especialmente pela Aliança Negra, semelhante a um prédio achatado de rocha com frente esculpida em forma monstruosa, torre com canhão metálico no topo e rolo compressor de pedra que absorve sangue para se reparar.",
+    "livroFonte": "Bestiário de Arton Vol. 2"
+  },
+  {
+    "id": "braquiossauro",
+    "nome": "Dinossauro, Braquiossauro",
+    "nd": 11,
+    "tipo": "Animal",
+    "dadosVida": "Animal 30",
+    "tamanho": "Colossal (comprido)",
+    "tendencia": "Neutro",
+    "iniciativa": 14,
+    "sentidos": "Percepção +35, faro, visão na penumbra.",
+    "ca": 22,
+    "pv": 600,
+    "resistencias": {
+      "fortitude": 27,
+      "reflexos": 16,
+      "vontade": 17
+    },
+    "deslocamento": "9m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "rabada",
+        "acerto": 29,
+        "dano": "4d12+30"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 40,
+      "des": 9,
+      "con": 30,
+      "int": 1,
+      "sab": 14,
+      "car": 8
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Pisão",
+        "descricao": "como ação padrão, pode pisotear um quadrado de 3m de lado a até 6m de distância. Todas as criaturas de tamanho Grande ou menor na área devem passar em Reflexos (CD 25) ou morrem."
+      }
+    ],
+    "tesouro": "nenhum",
+    "descricao": "“Ótimo! Mais um adversário gigantesco!”\n— Gercurius, caçador minotauro\n\nO maior dos dinossauros de Arton (até 30m de comprimento e 7m de altura na cernelha). Herbívoro pacífico com pescoço longo e câmara de ar no alto da cabeça para amplificar mugidos. Nunca ataca com mordidas, mas pisoteia e chicoteia com a cauda se ameaçado.",
+    "livroFonte": "Bestiário de Arton Vol. 2"
+  },
+  {
+    "id": "deinonico",
+    "nome": "Dinossauro, Deinonico",
+    "nd": 3,
+    "tipo": "Animal",
+    "dadosVida": "Animal 4",
+    "tamanho": "Grande (comprido)",
+    "tendencia": "Neutro",
+    "iniciativa": 10,
+    "sentidos": "Percepção +9, faro, visão na penumbra.",
+    "ca": 18,
+    "pv": 32,
+    "resistencias": {
+      "fortitude": 8,
+      "reflexos": 7,
+      "vontade": 4
+    },
+    "deslocamento": "18m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "2 garras",
+        "acerto": 4,
+        "dano": "1d4+6"
+      },
+      {
+        "nome": "mordida",
+        "acerto": 4,
+        "dano": "2d4+6"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 19,
+      "des": 17,
+      "con": 19,
+      "int": 2,
+      "sab": 14,
+      "car": 10
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Garras Traseiras",
+        "descricao": "quando faz uma investida, salta sobre a presa usando as garras traseiras curvadas como foices: ataque +8 (já com +2 da investida), dano 2d6+10, crítico 19-20."
+      }
+    ],
+    "tesouro": "nenhum",
+    "descricao": "“Parece impossível, mas acho que essas criaturas é que estão nos caçando!”\n— Leon Parrah, explorador (desaparecido)\n\nDinossauro bípede carnívoro de couro tropical vivo e cauda ereta (cerca de 300 kg), que caça em grupo usando velocidade, ferocidade e estratégias elaboradas.",
+    "livroFonte": "Bestiário de Arton Vol. 2"
+  },
+  {
+    "id": "triceratops",
+    "nome": "Dinossauro, Triceratops",
+    "nd": 8,
+    "tipo": "Animal",
+    "dadosVida": "Animal 14",
+    "tamanho": "Enorme (comprido)",
+    "tendencia": "Neutro",
+    "iniciativa": 6,
+    "sentidos": "Percepção +18, faro, visão na penumbra.",
+    "ca": 24,
+    "pv": 168,
+    "resistencias": {
+      "fortitude": 16,
+      "reflexos": 8,
+      "vontade": 6
+    },
+    "deslocamento": "12m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "chifres",
+        "acerto": 18,
+        "dano": "3d6+18"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 32,
+      "des": 8,
+      "con": 24,
+      "int": 1,
+      "sab": 12,
+      "car": 6
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Redução de Dano",
+        "descricao": "redução de dano 5."
+      },
+      {
+        "nome": "Investida Vagarosa Mas Poderosa",
+        "descricao": "quando faz uma investida, recebe +8 em ataque e dano. Contudo, o alvo tem direito a Reflexos (CD 28) para anular esse bônus (alvos com evasão ou esquiva sobrenatural têm sucesso automático)."
+      }
+    ],
+    "tesouro": "nenhum",
+    "descricao": "“É como um unicórnio, mas com três chifres. E réptil. E não mágico. E mais feroz. E...”\n— Rozgellirr, goblin estudioso\n\nFera herbívora de 7,5m e 10 toneladas com grande placa óssea na fronte e três chifres. Temperamental e territorialista, persegue e atropela intrusos.",
+    "livroFonte": "Bestiário de Arton Vol. 2"
+  },
+  {
+    "id": "velociraptor",
+    "nome": "Dinossauro, Velociraptor (Enxame)",
+    "nd": 3,
+    "tipo": "Animal",
+    "dadosVida": "Animal 7",
+    "tamanho": "Grande (comprido)",
+    "tendencia": "Neutro",
+    "iniciativa": 14,
+    "sentidos": "Percepção +4, faro, visão na penumbra.",
+    "ca": 17,
+    "pv": 35,
+    "resistencias": {
+      "fortitude": 5,
+      "reflexos": 9,
+      "vontade": 4
+    },
+    "deslocamento": "18m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "enxame",
+        "acerto": 0,
+        "dano": "3d10+3"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 5,
+      "des": 18,
+      "con": 10,
+      "int": 2,
+      "sab": 13,
+      "car": 6
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Distração",
+        "descricao": "qualquer ser vivo que inicie seu turno no mesmo espaço do enxame deve passar em Fortitude (CD 20) ou fica enjoado por 1 rodada."
+      },
+      {
+        "nome": "Enxame",
+        "descricao": "funciona como criatura Grande que pode entrar no espaço de um personagem, causando o dano de enxame (3d10+3) automaticamente no início de seu turno. Imune a efeitos de alvo único e manobras de combate; sofre apenas metade do dano de armas."
+      }
+    ],
+    "tesouro": "nenhum",
+    "descricao": "“Tirem esses bichos de cima de miiim...”\n— Luke Byrne, aventureiro (falecido)\n\nPequenos dinossauros bípedes carnívoros (pouco mais de 50 cm de altura, mais de 2m com a cauda) com garras curvas nos pés. Caçam em bandos inteligentes que preparam ciladas e atacam como um enxame.",
+    "livroFonte": "Bestiário de Arton Vol. 2"
+  },
+  {
+    "id": "elefante_da_savana",
+    "nome": "Elefante da Savana",
+    "nd": 7,
+    "tipo": "Animal",
+    "dadosVida": "Animal 12",
+    "tamanho": "Enorme (comprido)",
+    "tendencia": "Neutro",
+    "iniciativa": 6,
+    "sentidos": "Percepção +21, faro, visão na penumbra.",
+    "ca": 18,
+    "pv": 120,
+    "resistencias": {
+      "fortitude": 13,
+      "reflexos": 8,
+      "vontade": 10
+    },
+    "deslocamento": "12m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "presas",
+        "acerto": 15,
+        "dano": "2d8+16"
+      },
+      {
+        "nome": "2 pancadas",
+        "acerto": 15,
+        "dano": "2d6+16"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 30,
+      "des": 10,
+      "con": 20,
+      "int": 3,
+      "sab": 14,
+      "car": 10
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Atropelar",
+        "descricao": "como ação completa, percorre até o dobro do deslocamento passando por qualquer criatura Grande ou menor, causando 2d6+15 pontos de dano (Ref CD 26 reduz à metade)."
+      },
+      {
+        "nome": "Tromba",
+        "descricao": "como ação de movimento, pode usar a tromba para agarrar ou derrubar qualquer oponente a até 4,5m (bônus +23)."
+      }
+    ],
+    "tesouro": "nenhum",
+    "descricao": "“Incrível, nunca tinha pensado em construir uma casa em cima de um bicho antes!”\n— Katabrok, o Engenheiro\n\nEspécie mais comum de elefante de Arton, encontrada na Grande Savana. Inteligentes e relativamente dóceis, servem como montaria, animal de carga e veículo de guerra. Possuem memória excelente e medo terrível de ratos.",
+    "livroFonte": "Bestiário de Arton Vol. 2"
+  },
+  {
+    "id": "mamute",
+    "nome": "Elefante, Mamute",
+    "nd": 8,
+    "tipo": "Animal",
+    "dadosVida": "Animal 15",
+    "tamanho": "Enorme (comprido)",
+    "tendencia": "Neutro",
+    "iniciativa": 7,
+    "sentidos": "Percepção +23, faro, visão na penumbra.",
+    "ca": 21,
+    "pv": 165,
+    "resistencias": {
+      "fortitude": 15,
+      "reflexos": 9,
+      "vontade": 10
+    },
+    "deslocamento": "12m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "presas",
+        "acerto": 18,
+        "dano": "2d8+18",
+        "critico": "19-20"
+      },
+      {
+        "nome": "2 pancadas",
+        "acerto": 18,
+        "dano": "2d6+18"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 33,
+      "des": 10,
+      "con": 22,
+      "int": 2,
+      "sab": 12,
+      "car": 8
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Resistência a Frio",
+        "descricao": "resistência a frio 10."
+      },
+      {
+        "nome": "Atropelar",
+        "descricao": "como ação completa, percorre até o dobro do deslocamento passando por qualquer criatura Grande ou menor, causando 2d6+18 pontos de dano (Ref CD 28 reduz à metade)."
+      }
+    ],
+    "tesouro": "nenhum",
+    "descricao": "“Já vi um bicho parecido com esse lá em Galrasia.”\n— Justin Case, halfling explorador\n\nMaior e mais forte que o elefante da savana, com pelagem espessa e camada de gordura contra o frio. Habita as Montanhas Uivantes, onde é usado como animal de carga e montaria pelos esquimós.",
+    "livroFonte": "Bestiário de Arton Vol. 2"
+  },
+  {
+    "id": "escavador",
+    "nome": "Escavador",
+    "nd": 9,
+    "tipo": "Monstro",
+    "dadosVida": "Monstro 16",
+    "tamanho": "Descomunal (comprido)",
+    "tendencia": "Neutro",
+    "iniciativa": 6,
+    "sentidos": "Percepção +19, sentido sísmico 18m, visão no escuro.",
+    "ca": 24,
+    "pv": 288,
+    "resistencias": {
+      "fortitude": 20,
+      "reflexos": 8,
+      "vontade": 8
+    },
+    "deslocamento": "12m, escavar 12m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "mordida",
+        "acerto": 22,
+        "dano": "4d6+18"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 30,
+      "des": 6,
+      "con": 30,
+      "int": 2,
+      "sab": 10,
+      "car": 10
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Imunidades e Resistências",
+        "descricao": "imunidade a ácido; redução de dano 15/esmagamento e mágico."
+      },
+      {
+        "nome": "Gigante Gentil",
+        "descricao": "nunca ataca outras criaturas, mas no início de cada rodada (1 em 1d4) avança até o dobro do deslocamento atrás de comida, atropelando criaturas Enormes ou menores: 4d8+18 de dano e atordoado por 1 rodada (Ref CD 28 reduz à metade e evita atordoamento)."
+      },
+      {
+        "nome": "Rastro do Tesouro",
+        "descricao": "ficar perto de um escavador por pelo menos 1 minuto permite Percepção (CD 20) para encontrar gemas (tabela de gemas) expelidas em seu rastro."
+      }
+    ],
+    "tesouro": "nenhum (veja Rastro do Tesouro)",
+    "descricao": "“Tragam os baús! Um escavador passou por aqui!”\n— Fannarfin, mestre minerador do clã Cerveja Áspera\n\nVerme cilíndrico subterrâneo enorme de couro duro como rocha e dentes de dureza semelhante a diamantes. Pacífico, alimenta-se de terra e rocha, expelindo joias e pedras preciosas que não consegue metabolizar.",
+    "livroFonte": "Bestiário de Arton Vol. 2"
+  },
+  {
+    "id": "esmaga_ossos",
+    "nome": "Esmaga-Ossos",
+    "nd": 7,
+    "tipo": "Monstro",
+    "dadosVida": "Monstro 10",
+    "tamanho": "Grande",
+    "tendencia": "Neutro",
+    "iniciativa": 11,
+    "sentidos": "Percepção +6, visão no escuro.",
+    "ca": 24,
+    "pv": 130,
+    "resistencias": {
+      "fortitude": 13,
+      "reflexos": 5,
+      "vontade": 6
+    },
+    "deslocamento": "6m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "2 pancadas",
+        "acerto": 18,
+        "dano": "2d6+20"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 31,
+      "des": 7,
+      "con": 22,
+      "int": 5,
+      "sab": 12,
+      "car": 8
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Pancada Quebra-Ossos",
+        "descricao": "se acertar ambas as pancadas no mesmo oponente, o alvo faz Fortitude (CD 25). Se falhar, role 1d10: 1-2 perna (metade do deslocamento, –4 Acrobacia/Atletismo/Furtividade/Iniciativa); 3-7 tronco (4 dano de Con e enjoado 1 min); 8-9 braço (inutilizado); 10 cabeça (morte)."
+      },
+      {
+        "nome": "Pernas Fracas",
+        "descricao": "sofre –10 para resistir a derrubar (bônus total +12) e precisa de ação completa para se levantar."
+      }
+    ],
+    "tesouro": "metade do padrão",
+    "descricao": "“Após perder alguns companheiros, você aprende os truques para vencer cada criatura.”\n— Delanna, caçadora de monstros\n\nRéptil humanoide massivo e lento de 2,5m e 700 kg que habita selvas e subterrâneos. Possui braços descomunais capazes de estraçalhar ossos, mas pernas curtas e frágeis que são seu ponto fraco. Fala terran.",
+    "livroFonte": "Bestiário de Arton Vol. 2"
+  },
+  {
+    "id": "espirito_da_terra",
+    "nome": "Espírito da Terra",
+    "nd": 18,
+    "tipo": "Espírito",
+    "dadosVida": "Espírito 22",
+    "tamanho": "Enorme (alto)",
+    "tendencia": "Neutro",
+    "iniciativa": 33,
+    "sentidos": "Percepção +33, ver o invisível, visão no escuro.",
+    "ca": 35,
+    "pv": 352,
+    "pm": 87,
+    "resistencias": {
+      "fortitude": 23,
+      "reflexos": 21,
+      "vontade": 21
+    },
+    "deslocamento": "18m, escalar 18m, escavar 18m, natação 18m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "2 pancadas",
+        "acerto": 30,
+        "dano": "2d10+22",
+        "critico": "x3",
+        "observacao": "mais 3d6 de energia"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 28,
+      "des": 28,
+      "con": 30,
+      "int": 18,
+      "sab": 26,
+      "car": 18
+    },
+    "pericias": [
+      "Conhecimento (geografia) +29",
+      "Conhecimento (história) +29",
+      "Conhecimento (natureza) +33",
+      "Intuição +30",
+      "Sobrevivência +30"
+    ],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Imunidades e Resistências",
+        "descricao": "imunidade a acertos críticos, atordoamento, doenças, paralisia, sono e venenos; resistência a energia 20; redução de dano 20."
+      },
+      {
+        "nome": "Conhecedor dos Caminhos",
+        "descricao": "dentro de seu domínio, tem terreno predileto (+8 na CA e perícias), caminho da floresta e rastro invisível."
+      },
+      {
+        "nome": "Magias (M)",
+        "descricao": "6º — corrente de relâmpagos, mover terra; 7º — controlar o clima; 8º — tempestade de fogo, terremoto. PM: 87. CD: 18 + nível da magia."
+      },
+      {
+        "nome": "Pancadas Mágicas",
+        "descricao": "sob efeito permanente de presa mágica maior (já incluso) e causam +3d6 de dano de energia de acordo com o domínio."
+      },
+      {
+        "nome": "Telepatia",
+        "descricao": "comunica-se telepaticamente com qualquer criatura viva dentro de seu domínio."
+      },
+      {
+        "nome": "Vínculo Nutritivo",
+        "descricao": "enquanto estiver dentro de seu domínio, possui cura acelerada 30."
+      }
+    ],
+    "tesouro": "nenhum",
+    "descricao": "“Ele esteve aqui muito antes que nossos antepassados chegassem, e estará muito depois que nossos descendentes forem embora.”\n— Zubraz, xamã da União Púrpura\n\nForça primordial da natureza que materializa tudo o que um local específico (lagos, cavernas, aldeias, bairros, florestas) representa. Jaz dormente até que uma ameaça grave coloque a região em risco.",
+    "livroFonte": "Bestiário de Arton Vol. 2"
+  },
+  {
+    "id": "esqueleto_enxame",
+    "nome": "Esqueleto-Enxame",
+    "nd": 4,
+    "tipo": "Morto-Vivo",
+    "dadosVida": "Morto-Vivo 6",
+    "tamanho": "Grande (comprido)",
+    "tendencia": "Neutro",
+    "iniciativa": 5,
+    "sentidos": "Percepção +3, visão no escuro.",
+    "ca": 16,
+    "pv": 30,
+    "resistencias": {
+      "fortitude": 3,
+      "reflexos": 5,
+      "vontade": 3
+    },
+    "deslocamento": "9m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "enxame",
+        "acerto": 0,
+        "dano": "3d6+7"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 18,
+      "des": 14,
+      "con": null,
+      "int": null,
+      "sab": 10,
+      "car": 1
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Imunidades e Defesas",
+        "descricao": "cura acelerada 5; imunidade a frio; redução de dano 5/esmagamento."
+      },
+      {
+        "nome": "Enxame",
+        "descricao": "funciona como criatura Grande que pode entrar no espaço de um personagem, causando 3d6+7 de dano automaticamente no início de seu turno. Imune a efeitos de alvo único e manobras de combate; sofre metade do dano de armas."
+      },
+      {
+        "nome": "Necrorregeneração",
+        "descricao": "se reduzido a 0 PV ou menos, ergue-se no início da rodada seguinte (age na outra), a menos que suas caixas torácicas sejam destruídas (CA 8, 15 de dano; imunidade a frio e RD 5/esmagamento)."
+      },
+      {
+        "nome": "Vulnerável a Ataques de Área",
+        "descricao": "sofre 50% a mais de dano de efeitos de área. Trespassar/Trespassar Aprimorado concedem ataques adicionais; Ataque Giratório causa dano dobrado."
+      }
+    ],
+    "tesouro": "nenhum",
+    "descricao": "“Vamos lá, são apenas mais uns esqueletos!”\n— Galtorix, explorador de tumbas (últimas palavras)\n\nHorda de esqueletos unidos de forma sobrenatural para lutar como uma só criatura. Só permanece destruído se suas caixas torácicas forem destruídas ou removidas.",
+    "livroFonte": "Bestiário de Arton Vol. 2"
+  },
+  {
+    "id": "fada_dragao",
+    "nome": "Fada-Dragão",
+    "nd": 4,
+    "tipo": "Espírito",
+    "dadosVida": "Espírito 7",
+    "tamanho": "Pequeno",
+    "tendencia": "Caótico e Neutro",
+    "iniciativa": 14,
+    "sentidos": "Percepção +12, detectar magia, visão no escuro.",
+    "ca": 21,
+    "pv": 35,
+    "resistencias": {
+      "fortitude": 6,
+      "reflexos": 9,
+      "vontade": 7
+    },
+    "deslocamento": "voo 15m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "2 garras",
+        "acerto": 10,
+        "dano": "1d4+3"
+      },
+      {
+        "nome": "mordida",
+        "acerto": 10,
+        "dano": "1d6+3"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 10,
+      "des": 19,
+      "con": 12,
+      "int": 8,
+      "sab": 14,
+      "car": 17
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Imunidades e Resistências",
+        "descricao": "imunidade a paralisia e sono; redução de dano 10/adamante; resistência a magia +4."
+      },
+      {
+        "nome": "Baforada Iridescente",
+        "descricao": "como ação padrão, sopra pó iridescente num cone de 6m aplicando leque cromático (Von CD 18 anula) e fogo das fadas. Recarga: 1d4 rodadas."
+      },
+      {
+        "nome": "Detectar Magia",
+        "descricao": "permanentemente sob efeito de detectar magia (não pode ser dissipado)."
+      },
+      {
+        "nome": "Invisibilidade Aprimorada (M)",
+        "descricao": "uma vez por dia, apenas sobre si mesma."
+      },
+      {
+        "nome": "Roubar Magias",
+        "descricao": "uma vez por rodada, como reação, pode “roubar” uma magia lançada sobre ou afetando uma criatura a até 6m, transferindo o efeito e a duração restante para si."
+      }
+    ],
+    "tesouro": "padrão",
+    "descricao": "“O quê? Há um dragão nesta floresta? Fujam todos! Vamos morrer!”\n— Nardax, ladino goblin alarmista\n\nDragões em miniatura com asas de borboleta e escamas arco-íris. Amistosas, vivem com sprites e fadas da floresta e falam dracônico e silvestre (às vezes valkar e élfico).",
+    "livroFonte": "Bestiário de Arton Vol. 2"
+  },
+  {
+    "id": "fantasma",
+    "nome": "Fantasma",
+    "nd": 7,
+    "tipo": "Morto-Vivo",
+    "dadosVida": "Morto-Vivo 10",
+    "tamanho": "Médio",
+    "tendencia": "Caótico e Maligno",
+    "iniciativa": 16,
+    "sentidos": "Percepção +16, visão no escuro.",
+    "ca": 18,
+    "pv": 60,
+    "resistencias": {
+      "fortitude": 5,
+      "reflexos": 8,
+      "vontade": 8
+    },
+    "deslocamento": "voo 12m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "toque espectral",
+        "acerto": 9,
+        "dano": "1d6+5 de energia negativa",
+        "observacao": "mais drenar energia",
+        "efeito_especial": [
+          {
+            "nome": "Drenar Energia",
+            "descricao": "causa 2 níveis negativos (fantasma recebe 5 PV temporários por nível). Um dia depois, Fort CD 18 por nível negativo evita perda permanente de nível."
+          }
+        ]
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": null,
+      "des": 16,
+      "con": null,
+      "int": 12,
+      "sab": 13,
+      "car": 17
+    },
+    "pericias": [
+      "Conhecimento (varia) +14",
+      "Furtividade +16 (+28 dentro de objeto)",
+      "Ofício (varia) +14"
+    ],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Incorpóreo",
+        "descricao": "só afetado por armas mágicas, magias ou criaturas incorpóreas (50% de chance de ignorar, exceto essência). Atravessa objetos sólidos; ataques são sempre de toque; imune a manobras de combate."
+      },
+      {
+        "nome": "Aura Antinatural",
+        "descricao": "raio de 9m: animais ficam apavorados e não se aproximam; crianças sentem inquietação e medo instintivo."
+      },
+      {
+        "nome": "Susto",
+        "descricao": "oculto dentro de um objeto (Furtividade +28 oposta por Percepção), revela-se de repente: alvos surpreendidos fazem Vontade (CD 20). Sucesso: abalado 1 min; falha: apavorado 1 min e 2d4 de dano em Des e Car; falha por 5+: também envelhece 2d4 anos."
+      }
+    ],
+    "tesouro": "nenhum",
+    "descricao": "“Eu vejo gente morta.”\n— Yehal Mosont, jovem aldeão\n\nRestos espectrais translúcidos e incorpóreos de criaturas inteligentes presas a Arton por assuntos inacabados, vingança ou sentimentos intensos.",
+    "livroFonte": "Bestiário de Arton Vol. 2"
   }
 ]

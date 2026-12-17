@@ -383,5 +383,32 @@
     "descricao": "“Diabos” e “demônios” são os nomes dados pelos mortais de Arton a duas espécies extraplanares malignas que chamam a si mesmas de rhayrachay e lacharel, respectivamente. Ambas estão presas em uma guerra planar infinita chamada o Expurgo.",
     "detalhes": "Rhayrachay (Diabos):\n• Encarnam a tendência Leal e Maligna: mal pérfido, sedutor, ordeiro e corruptor, guiado por intriga, estratégia, manipulação e pactos.\n• Surgiram originalmente no Reino sem Nome de Kallyadranoch. Com o apagamento do Reino, fugiram para Reinos de divindades Leais e Neutras: Sora (Lin-Wu), Terápolis (Tanna-Toh) e Kundali (Tauron).\n• Sem seu Reino natal, não nascem novos rhayrachay — mas quando um é destruído fora de lá, ressurge em outro Reino, tornando-os imortais. Mantêm em segredo que não surgem novos diabos.\n• Comandados pelo General Abahddon (Senhor das Tropas do Fosso Profundo, ND 30).\n\nLacharel (Demônios):\n• Encarnam a tendência Caótica e Maligna: caos, violência, selvageria e destruição física pelo simples prazer.\n• Originam-se nos Reinos de deuses Caóticos e Malignos: Werra (Keenn), Chacina (Megalokk) e Deathok (Ragnar).\n• Lutam principalmente pela superioridade numérica.\n• Comandados por Lamashtu (Senhora do Genocídio, Rainha dos Massacres, ND 27).\n\nO Expurgo & Sszzaas:\n• Guerra eterna entre rhayrachay e lacharel que consome recursos imensos e impede que invadam Arton em massa.\n• Disputam almas mortais (usadas como poder e “bucha de canhão”) e artefatos planares, manipulando até celestiais e mortais indiretamente.\n• E Sszzaas?: Não surgem nem lacharel nem rhayrachay em Venomia (Reino de Sszzaas, Neutro e Maligno — o mal egoísta), levantando a suspeita de que possa existir uma terceira raça maligna voltada exclusivamente para Arton.",
     "livroFonte": "Bestiário de Arton Vol. 1"
+  },
+  {
+    "id": "celestiais_anjos_neladriel",
+    "nome": "Celestiais: Anjos e Neladriel",
+    "tipo": "Criaturas",
+    "subtipo": "Tipos de Criaturas",
+    "descricao": "Os celestiais são as forças do Bem que descem a Arton para revelar as maquinações de diabos e demônios e devolvê-los aos seus Reinos de origem (ou destruí-los), guiando os mortais pelo exemplo e pela liberdade. Dividem-se em duas espécies principais: anjos e neladriel.",
+    "detalhes": "Anjos (Leais e Bondosos):\n• Celestiais disciplinados que acreditam que fazer o bem exige leis, regras, códigos de conduta, sabedoria e estratégia.\n• Inimigos naturais dos demônios (lacharel).\n• Originam-se em Reinos Leais e Bondosos: Solaris (Azgher), Ordine (Khalmyr) e Pyra (Thyatis), refletindo o estilo de seu Reino de origem.\n\nNeladriel (Caóticos e Bondosos):\n• Celestiais instintivos que fazem o que é certo simplesmente por ser o correto, mesmo que precisem burlar leis (sem jamais prejudicar inocentes).\n• Inimigos naturais dos diabos (rhayrachay).\n• Originam-se em Reinos Caóticos e Bondosos: com a queda de Nivenciuén (Glórienn) para a Tormenta, apenas Odisseia (Valkaria) possui essa inclinação; muitos neladriel se estabeleceram em Arbória (Allihanna), Vitalia (Lena) e Serena (Marah).\n\nExtraplanares Neutros e Bondosos:\n• Pela lógica planar, deveria existir um terceiro tipo de celestial ligado à tendência Neutra e Bondosa, atuando de forma mais discreta do que anjos e neladriel.",
+    "livroFonte": "Bestiário de Arton Vol. 2"
+  },
+  {
+    "id": "bruxas_o_saba",
+    "nome": "Bruxas & O Sabá",
+    "tipo": "Criaturas",
+    "subtipo": "Habilidades de Criaturas",
+    "descricao": "Espíritos que parecem anciãs horrendas e adoram devorar crianças e heróis: a bruxa do crepúsculo prefere carne/corpos, a bruxa da noite prefere a mente e a bruxa das trevas deseja a alma. Quando pelo menos uma bruxa de cada tipo se alia, formam um Sabá.",
+    "detalhes": "Benefícios do Sabá:\n• Todas as bruxas do sabá recebem redução de dano 10 (cumulativa com qualquer RD que já possuam) e resistência a energia 20.\n• Todas passam a poder lançar, 1 vez por dia cada (CD 25): bola de fogo, controlar o clima, detectar pensamentos, miragem arcana, rogar maldição e véu.\n\nCriação de Servos:\n• O sabá pode unir corpo, mente e alma de vítimas para criar servos poderosos (inumanos, golens e até demônios) eternamente à sua disposição, desde que cada bruxa abra mão de consumir a “parte” da vítima que mais lhe apetece.",
+    "livroFonte": "Bestiário de Arton Vol. 2"
+  },
+  {
+    "id": "treinando_coruja_gigante",
+    "nome": "Treinando uma Coruja Gigante",
+    "tipo": "Criaturas",
+    "subtipo": "Montarias & Treinamento",
+    "descricao": "Regras para conquistar, treinar e cavalgar uma coruja gigante como montaria alada, além de preços de ovos, filhotes, sela e treinamento profissional.",
+    "detalhes": "Passo a Passo do Treinamento:\n• 1º Passo: conquistar atitude Amistosa da coruja gigante (ex.: testes de empatia selvagem).\n• 2º Passo: teste estendido de Adestrar Animais (CD 25, nove sucessos exigidos; cada teste representa uma semana de trabalho).\n\nEquipamento e Combate Montado:\n• Sela e arreios especiais: 50 TO.\n• A coruja gigante pode lutar carregando alguém, mas o cavaleiro só pode lutar se passar em um teste de Cavalgar por rodada (CD 20, ação de movimento).\n\nPreços:\n• Ovo de coruja gigante: 1.000 TO.\n• Filhote de coruja gigante: 2.000 TO.\n• Treinamento profissional: ~500 TO.",
+    "livroFonte": "Bestiário de Arton Vol. 2"
   }
 ]
