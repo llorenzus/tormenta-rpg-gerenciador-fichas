@@ -410,5 +410,23 @@
     "descricao": "Regras para conquistar, treinar e cavalgar uma coruja gigante como montaria alada, além de preços de ovos, filhotes, sela e treinamento profissional.",
     "detalhes": "Passo a Passo do Treinamento:\n• 1º Passo: conquistar atitude Amistosa da coruja gigante (ex.: testes de empatia selvagem).\n• 2º Passo: teste estendido de Adestrar Animais (CD 25, nove sucessos exigidos; cada teste representa uma semana de trabalho).\n\nEquipamento e Combate Montado:\n• Sela e arreios especiais: 50 TO.\n• A coruja gigante pode lutar carregando alguém, mas o cavaleiro só pode lutar se passar em um teste de Cavalgar por rodada (CD 20, ação de movimento).\n\nPreços:\n• Ovo de coruja gigante: 1.000 TO.\n• Filhote de coruja gigante: 2.000 TO.\n• Treinamento profissional: ~500 TO.",
     "livroFonte": "Bestiário de Arton Vol. 2"
+  },
+  {
+    "id": "maldicao_da_licantropia",
+    "nome": "Maldição da Licantropia",
+    "tipo": "Criaturas",
+    "subtipo": "Habilidades de Criaturas",
+    "descricao": "Regras para personagens que contraem a maldição da licantropia, controle da transformação sob a lua cheia, mudança voluntária de forma e cura.",
+    "detalhes": "• Contágio e Lua Cheia: Um personagem que contraia licantropia não apresenta nenhum sintoma até a primeira lua cheia. Quando essa noite chega, o lobisomem assume sua forma híbrida e parte em uma caçada selvagem, matando tantas criaturas quanto puder (dando preferência a vítimas inteligentes). Se não for morto, o lobisomem volta à sua forma humanoide ao amanhecer, sem lembrar nada do que fez.\n\n• Controle e Transformação Voluntária: Um personagem com licantropia que esteja ciente de sua condição pode tentar controlá-la. Isso exige um teste de Vontade (CD 25). Em caso de sucesso, o personagem não evita a transformação, mas pode controlar suas ações até o amanhecer. O personagem também pode fazer o mesmo teste para mudar de forma em um momento que não seja uma noite de lua cheia. Se falhar no teste, não muda de forma. Se falhar por 5 ou mais, muda, mas perde o controle de suas ações. Em qualquer caso, ele volta à sua forma humanoide no início da manhã seguinte.\n\n• Limitações e Cura: Um personagem amaldiçoado segue as mesmas regras de um licantropo puro, mas não pode contaminar outras criaturas com a maldição da licantropia. Licantropia pode ser curada com remover doença ou remover maldição.",
+    "livroFonte": "Bestiário de Arton Vol. 2"
+  },
+  {
+    "id": "modelo_lobisomem",
+    "nome": "Criando um Lobisomem (Modelo)",
+    "tipo": "Criaturas",
+    "subtipo": "Modelos de Criaturas",
+    "descricao": "Para aplicar o modelo lobisomem, escolha um humano, elfo ou anão (ou outro humanoide, de acordo com o mestre) e faça as alterações abaixo em suas estatísticas.",
+    "detalhes": "• Sentidos: adquire faro, visão na penumbra e um bônus de +4 em Percepção.\n• Resistências: adquire redução de dano 10/prata (veja Armas de Prata).\n• Habilidades: Con +4.\n• Empatia com Lobos: adquire a habilidade empatia selvagem, mas pode usá-la apenas contra lobos. Se já possuía esta habilidade, recebe um bônus de +4 em testes contra lobos.\n• Maldição da Licantropia: um humanoide atingido pela mordida de um lobisomem deve ser bem-sucedido num teste de Fortitude (CD = 10 + 1/2 do nível do lobisomem + mod. Con) ou irá contrair licantropia.\n• Mudança de Forma: como uma ação completa, pode alternar entre suas três formas: humanoide, híbrida ou de lobo. Pode mudar de forma à vontade, mas se morrer reverte à forma humanoide.\n  - Forma Humanoide: usa as mesmas estatísticas da criatura-base, com exceção dos modificadores acima.\n  - Forma Híbrida: recebe +4 em Força, +2 na CA, dois ataques naturais de garra (1d4 para criatura Média) e um ataque natural de mordida (1d6 para criatura Média).\n  - Forma de Lobo: recebe +4 em Destreza, +2 na CA, um ataque natural de mordida (1d6 para criatura Média) e +6m no deslocamento.\n• ND: +2.",
+    "livroFonte": "Bestiário de Arton Vol. 2"
   }
 ]

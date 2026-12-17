@@ -67,5 +67,15 @@
     "descricao": "Resumo comparativo dos custos adicionais (em TO) para confeccionar armas, armaduras e escudos com materiais especiais.",
     "detalhes": "[Arma*]\n  Aço-Rubi: +1.000 TO\n  Adamante: +1.500 TO\n  Gelo Eterno: +1.000 TO\n  Madeira Tollon: +100 TO\n  Matéria Vermelha: +1.000 TO\n  Mitral: +1.000 TO\n\n[Armadura Leve]\n  Adamante: +1.500 TO\n  Gelo Eterno: +500 TO\n  Matéria Vermelha: +500 TO\n  Mitral: +1.000 TO\n  Aço-Rubi / Madeira Tollon: —\n\n[Armadura Média]\n  Adamante: +3.000 TO\n  Gelo Eterno: +1.000 TO\n  Matéria Vermelha: +750 TO\n  Mitral: +2.000 TO\n  Aço-Rubi / Madeira Tollon: —\n\n[Armadura Pesada]\n  Adamante: +7.000 TO\n  Gelo Eterno: +2.000 TO\n  Matéria Vermelha: +1.000 TO\n  Mitral: +4.000 TO\n  Aço-Rubi / Madeira Tollon: —\n\n[Escudo Leve]\n  Madeira Tollon: +1.000 TO\n  Matéria Vermelha: +500 TO\n  Demais materiais: —\n\n[Escudo Pesado]\n  Adamante: +1.500 TO\n  Gelo Eterno: +500 TO\n  Matéria Vermelha: +500 TO\n  Mitral: +1.000 TO\n  Aço-Rubi / Madeira Tollon: —",
     "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "material_especial_prata",
+    "nome": "Armas de Prata",
+    "tipo": "Materiais Especiais",
+    "subtipo": "Material Especial — Armas",
+    "preco": "Arma corpo-a-corpo ou 50 projéteis: +300 TO",
+    "descricao": "Homens-rato e licantropos no geral são resistentes a qualquer tipo de arma, com exceção de armas banhadas em prata. A prata é um metal intimamente ligado com a lua e com Tenebra, o que explica esta vulnerabilidade.",
+    "detalhes": "• Revestimento: Revestir de prata uma arma de ataque corpo-a-corpo ou 50 projéteis custa 300 TO.\n• Efeito: Uma arma revestida de prata mantém as mesmas estatísticas, mas passa a ser capaz de ferir gravemente licantropos (ultrapassando redução de dano/prata).",
+    "livroFonte": "Bestiário de Arton Vol. 2"
   }
 ]

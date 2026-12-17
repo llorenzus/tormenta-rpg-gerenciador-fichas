@@ -563,9 +563,10 @@ describe('Conversões e Consultas do Compêndio (TRPG)', () => {
     assert.ok(regrasItensMagicos.some((r) => r.id === 'varinhas_regras_e_tabela'));
 
     const materiais = filtrarRegras('', 'Materiais Especiais');
-    assert.strictEqual(materiais.length, 7);
+    assert.strictEqual(materiais.length, 8);
     assert.ok(materiais.some((r) => r.id === 'material_especial_aco_rubi'));
     assert.ok(materiais.some((r) => r.id === 'material_especial_mitral'));
+    assert.ok(materiais.some((r) => r.id === 'material_especial_prata'));
     assert.ok(materiais.some((r) => r.id === 'materiais_especiais_tabela_precos'));
 
     const couraca = getEquipamentoPorId('couraca');
