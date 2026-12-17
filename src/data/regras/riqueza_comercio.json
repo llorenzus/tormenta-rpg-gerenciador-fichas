@@ -14,7 +14,7 @@
     "tipo": "Riqueza e Comércio",
     "subtipo": "Criação de Personagem",
     "descricao": "Um personagem de 1º nível começa o jogo com 100 TO. Para personagens criados em níveis elevados, utilize a tabela abaixo (valores em Tibares de Ouro).",
-    "detalhes": "• 1º nível: 100 TO | 11º nível: 19.000 TO\n• 2º nível: 300 TO | 12º nível: 27.000 TO\n• 3º nível: 600 TO | 13º nível: 36.000 TO\n• 4º nível: 1.000 TO | 14º nível: 49.000 TO\n• 5º nível: 2.000 TO | 15º nível: 66.000 TO\n• 6º nível: 3.000 TO | 16º nível: 88.000 TO\n• 7º nível: 5.000 TO | 17º nível: 110.000 TO\n• 8º nível: 7.000 TO | 18º nível: 150.000 TO\n• 9º nível: 10.000 TO | 19º nível: 200.000 TO\n• 10º nível: 13.000 TO | 20º nível: 260.000 TO",
+    "detalhes": "1º nível — 100 TO\n2º nível — 300 TO\n3º nível — 600 TO\n4º nível — 1.000 TO\n5º nível — 2.000 TO\n6º nível — 3.000 TO\n7º nível — 5.000 TO\n8º nível — 7.000 TO\n9º nível — 10.000 TO\n10º nível — 13.000 TO\n11º nível — 19.000 TO\n12º nível — 27.000 TO\n13º nível — 36.000 TO\n14º nível — 49.000 TO\n15º nível — 66.000 TO\n16º nível — 88.000 TO\n17º nível — 110.000 TO\n18º nível — 150.000 TO\n19º nível — 200.000 TO\n20º nível — 260.000 TO",
     "livroFonte": "Manual Básico"
   },
   {

@@ -25,6 +25,8 @@ import { useTheme, useThemedStyles } from '../theme/ThemeContext';
 import { ModalSobre } from '../components/ModalSobre';
 import { ModalGerenciarMesa } from '../components/ModalGerenciarMesa';
 import { BannerSessaoAtivaHome } from '../components/BannerSessaoAtiva';
+import { AbaBestiario } from '../components/AbaBestiario';
+import { bestiarioOficial, MonstroData } from '../data/bestiario';
 import { MesaCampanha } from '../models/sessao';
 import {
   EstadoConexaoSessao,
@@ -79,6 +81,11 @@ interface Props {
   onAbrirFicha: (ficha: FichaPersonagem) => void;
   onExcluirFicha: (id: string) => void;
   onAbrirCompendio: () => void;
+  monstrosCustomizados?: MonstroData[];
+  onSalvarMonstroCustomizado?: (monstro: MonstroData) => Promise<void> | void;
+  onExcluirMonstroCustomizado?: (id: string) => Promise<void> | void;
+  podeAdicionarMonstroNaSessao?: boolean;
+  onAdicionarMonstroNaSessao?: (monstro: MonstroData) => Promise<void> | void;
 }
 
 export const ListaFichasScreen: React.FC<Props> = ({
@@ -101,12 +108,18 @@ export const ListaFichasScreen: React.FC<Props> = ({
   onAbrirFicha,
   onExcluirFicha,
   onAbrirCompendio,
+  monstrosCustomizados = [],
+  onSalvarMonstroCustomizado,
+  onExcluirMonstroCustomizado,
+  podeAdicionarMonstroNaSessao = false,
+  onAdicionarMonstroNaSessao,
 }) => {
   const { width } = useWindowDimensions();
   const isDesktop = width >= 800;
   const numColumns = width >= 1200 ? 3 : width >= 800 ? 2 : 1;
 
   const [abaAtiva, setAbaAtiva] = useState<AbaHomeKey>(abaInicial);
+  const [subAbaMestre, setSubAbaMestre] = useState<'mesas' | 'monstros'>('mesas');
   const [fichaParaExcluir, setFichaParaExcluir] = useState<FichaPersonagem | null>(null);
   const { colors: COLORS, temaMeta, abrirSeletorTema } = useTheme();
   const styles = useThemedStyles(criarStyles);
@@ -474,14 +487,47 @@ export const ListaFichasScreen: React.FC<Props> = ({
             activeOpacity={0.8}
           >
             <Text style={[styles.mainTabText, abaAtiva === 'mesas' && styles.mainTabTextActive]}>
-              🎲 Mesas Online{usuarioAtual ? ` (${minhasMesas.length})` : ''}
+              🎲 Área do Mestre
             </Text>
           </TouchableOpacity>
         </ScrollView>
       </View>
 
       {abaAtiva === 'mesas' ? (
-        !usuarioAtual ? (
+        <View style={{ flex: 1 }}>
+          <View style={[styles.subTabsBar, isDesktop && styles.desktopMaxWidth]}>
+            <TouchableOpacity
+              style={[styles.subTabBtn, subAbaMestre === 'mesas' && styles.subTabBtnActive]}
+              onPress={() => setSubAbaMestre('mesas')}
+              activeOpacity={0.8}
+            >
+              <Text style={[styles.subTabText, subAbaMestre === 'mesas' && styles.subTabTextActive]}>
+                🎲 Mesas Online{usuarioAtual ? ` (${minhasMesas.length})` : ''}
+              </Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={[styles.subTabBtn, subAbaMestre === 'monstros' && styles.subTabBtnActive]}
+              onPress={() => setSubAbaMestre('monstros')}
+              activeOpacity={0.8}
+            >
+              <Text
+                style={[styles.subTabText, subAbaMestre === 'monstros' && styles.subTabTextActive]}
+              >
+                🐉 Meus Monstros ({monstrosCustomizados.length})
+              </Text>
+            </TouchableOpacity>
+          </View>
+
+          {subAbaMestre === 'monstros' ? (
+            <AbaBestiario
+              monstrosCustomizados={monstrosCustomizados}
+              isDesktop={isDesktop}
+              onSalvarMonstroCustomizado={onSalvarMonstroCustomizado || (() => {})}
+              onExcluirMonstroCustomizado={onExcluirMonstroCustomizado || (() => {})}
+              podeAdicionarNaSessao={podeAdicionarMonstroNaSessao}
+              onAdicionarMonstroNaSessao={onAdicionarMonstroNaSessao}
+            />
+          ) : !usuarioAtual ? (
           <View style={styles.emptyWrap}>
             <View style={[styles.emptyCard, isDesktop && styles.emptyCardDesktop]}>
               <Text style={styles.emptyTitle}>🎲 Mesas Online de Tormenta RPG</Text>
@@ -732,7 +778,8 @@ export const ListaFichasScreen: React.FC<Props> = ({
               </View>
             )}
           </ScrollView>
-        )
+          )}
+        </View>
       ) : abaAtiva === 'meus' && fichas.length === 0 ? (
         <View style={styles.emptyWrap}>
           <View style={[styles.emptyCard, isDesktop && styles.emptyCardDesktop]}>
@@ -2434,6 +2481,37 @@ const criarStyles = (COLORS: ThemeColors) => StyleSheet.create({
     fontSize: 12,
     fontWeight: '700',
     color: COLORS.text,
+  },
+  subTabsBar: {
+    flexDirection: 'row',
+    gap: 8,
+    paddingHorizontal: 14,
+    paddingTop: 10,
+    paddingBottom: 6,
+    width: '100%',
+    alignSelf: 'center',
+  },
+  subTabBtn: {
+    flex: 1,
+    paddingVertical: 8,
+    paddingHorizontal: 12,
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    backgroundColor: COLORS.surfaceVariant,
+    alignItems: 'center',
+  },
+  subTabBtnActive: {
+    backgroundColor: COLORS.primary,
+    borderColor: COLORS.primary,
+  },
+  subTabText: {
+    fontSize: 13,
+    fontWeight: '700',
+    color: COLORS.textSecondary,
+  },
+  subTabTextActive: {
+    color: COLORS.white,
   },
 });
 

@@ -1,0 +1,176 @@
+[
+  {
+    "id": "hab_criatura_cura_acelerada",
+    "nome": "Cura Acelerada",
+    "tipo": "Criaturas",
+    "subtipo": "Habilidades de Criaturas",
+    "descricao": "No início de cada turno, a criatura recupera certa quantidade de PV (por exemplo, 5 PV se tem cura acelerada 5). Cura acelerada não recupera PV perdidos por inanição, desidratação ou asfixia.",
+    "detalhes": "Em alguns casos, a cura acelerada não pode recuperar certo tipo de dano — que vai aparecer após uma barra. Por exemplo, uma criatura com cura acelerada 5/ácido ou fogo recupera 5 PV no início de cada turno, a menos que o dano tenha sido causado por ácido ou fogo.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "hab_criatura_faro",
+    "nome": "Faro",
+    "tipo": "Criaturas",
+    "subtipo": "Habilidades de Criaturas",
+    "descricao": "A criatura recebe +4 em testes de Sobrevivência para rastrear usando o faro, e também detecta automaticamente a presença de outras criaturas a até 9m.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "hab_criatura_incorporeo",
+    "nome": "Incorpóreo",
+    "tipo": "Criaturas",
+    "subtipo": "Habilidades de Criaturas",
+    "descricao": "A criatura não tem corpo físico. Assim, só pode ser afetada por armas mágicas, magias ou outras criaturas incorpóreas. Mesmo quando atingida por uma arma mágica ou magia, tem 50% de chance de ignorar o ataque (exceto se for um ataque de essência, como mísseis mágicos).",
+    "detalhes": "Criaturas incorpóreas podem atravessar objetos sólidos, mas não manipulá-los — elas não têm valor de Força. Seus ataques são sempre ataques de toque (contra um teste de Reflexos do alvo, não sua CA). São imunes a manobras de combate, como agarrar e empurrar.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "hab_criatura_percepcao_as_cegas",
+    "nome": "Percepção às Cegas",
+    "tipo": "Criaturas",
+    "subtipo": "Habilidades de Criaturas",
+    "descricao": "A criatura usa sentidos especiais, diferentes da visão. Escuridão e invisibilidade não a afetam. Esta habilidade tem certo alcance (descrito nas estatísticas da criatura).",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "hab_criatura_reducao_de_dano",
+    "nome": "Redução de Dano",
+    "tipo": "Criaturas",
+    "subtipo": "Habilidades de Criaturas",
+    "descricao": "A criatura ignora parte do dano de ataques físicos (corte, esmagamento ou perfuração). Então, se uma criatura com redução de dano 5 recebe um ataque que causa 8 pontos de dano de corte, vai perder apenas 3 pv.",
+    "detalhes": "Em alguns casos, certo tipo de dano é capaz de ultrapassar a RD — nesse caso, ele estará descrito após uma barra. Por exemplo, uma criatura com redução de dano 10/mágica ignora 10 pontos de dano de qualquer ataque físico, exceto aqueles realizados por armas mágicas. Redução de dano não afeta ataques de energia (ácido, eletricidade, fogo, frio, sônico ou energia negativa).",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "hab_criatura_resistencia_a_energia",
+    "nome": "Resistência a Energia",
+    "tipo": "Criaturas",
+    "subtipo": "Habilidades de Criaturas",
+    "descricao": "A criatura ignora parte do dano causado por um tipo de energia. Por exemplo, uma criatura com resistência a fogo 10 que sofra um ataque que cause 15 pontos de dano de fogo perde apenas 5 PV.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "hab_criatura_visao_no_escuro",
+    "nome": "Visão no Escuro",
+    "tipo": "Criaturas",
+    "subtipo": "Habilidades de Criaturas",
+    "descricao": "A criatura pode enxergar no escuro a até 18 metros, apenas em preto e branco. Ignora camuflagem (incluindo camuflagem total) por escuridão.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "hab_criatura_visao_na_penumbra",
+    "nome": "Visão na Penumbra",
+    "tipo": "Criaturas",
+    "subtipo": "Habilidades de Criaturas",
+    "descricao": "A criatura ignora camuflagem (mas não camuflagem total) por escuridão. Pode ver duas vezes mais longe que os humanos em condições de pouca iluminação, como luz das estrelas e tochas.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "hab_criatura_vulnerabilidade_a_energia",
+    "nome": "Vulnerabilidade a Energia",
+    "tipo": "Criaturas",
+    "subtipo": "Habilidades de Criaturas",
+    "descricao": "A criatura sofre 1,5 vezes (+50%) o dano causado por um tipo de energia. Por exemplo, uma criatura com vulnerabilidade a frio sofrendo um ataque que cause 20 pontos de dano de frio perde 30 PV.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "tipo_criatura_animais",
+    "nome": "Animais",
+    "tipo": "Criaturas",
+    "subtipo": "Tipos de Criaturas",
+    "descricao": "A maior parte dos animais reais conhecidos (cães, gatos, cavalos...) também existe aqui. No entanto, a influência de forças mágicas e deuses caprichosos também provocou o surgimento de bestas espantosas. De lagartos-trovão a insetos gigantes, Arton é habitado por um sem-número de feras fantásticas — que, no entanto, são ainda consideradas animais normais. Mesmo que tenham sido criados por forças mágicas no passado, hoje eles se reproduzem e fazem parte do mundo natural.\nDe modo geral, animais são todos os seres vivos sem inteligência suficiente para desenvolver uma linguagem, e sem habilidades sobrenaturais. Um animal inteligente, ou com poderes mágicos, é considerado um monstro.",
+    "detalhes": "• Valor de Inteligência 1 ou 2.\n• Tendência sempre Neutra.\n• Visão na penumbra.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "tipo_criatura_construtos",
+    "nome": "Construtos",
+    "tipo": "Criaturas",
+    "subtipo": "Tipos de Criaturas",
+    "descricao": "São objetos animados, ou criaturas fabricadas artificialmente. Normalmente, construtos não possuem inteligência real; em vez disso, são programados para realizar apenas certas tarefas (como proteger um lugar).",
+    "detalhes": "• Valor nulo de Constituição. Construtos nunca fazem testes de Fortitude, exceto contra efeitos que também afetem objetos.\n• Imunidade a atordoamento, dano de habilidade, dano não letal, doença, encantamento, fadiga, paralisia, necromancia, sono e veneno.\n• Não precisam respirar, se alimentar e dormir.\n• Não recuperam pontos de vida com descanso ou curas mágicas (embora alguns possam ser consertados, ou recuperar-se de outras formas).\n• Construtos são destruídos quando seus PV chegam a 0. Um construto destruído não pode ser revivido (pois nem estava vivo em primeiro lugar).\n• Visão no escuro.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "objetos_animados_regras",
+    "nome": "Objetos Animados (Regras Gerais e Habilidades)",
+    "tipo": "Objetos Animados",
+    "subtipo": "Regras de Objetos Animados",
+    "descricao": "A magia animar objetos — e algumas outras habilidades — podem dar vida a objetos mundanos, como castiçais, armários, estátuas e até casas inteiras. Objetos animados seguem fielmente as ordens de seu criador, sendo asseclas eficazes.",
+    "detalhes": "• Cegar: um objeto achatado e flexível (como um tapete ou cortina) que use a manobra agarrar deixa a vítima cega, até ela se soltar.\n• Constrição: um objeto flexível (como uma corda ou corrente) que use a manobra agarrar causa dano automático igual a seu ataque de pancada, a cada rodada que consiga manter-se agarrado.\n• Deslocamento aprimorado: os deslocamentos nas estatísticas presumem objetos que precisam se arrastar. Objetos com duas pernas (ou similares, como estátuas ou escadas de mão) recebem deslocamento +3m. Objetos com várias pernas (mesas e cadeiras) recebem deslocamento +6m. Por fim, objetos com rodas recebem deslocamento +12m.\n• Redução de dano: depende do material de que o objeto é feito. RD 0 para papel, tecido ou corda; RD 1 para vidro; RD 5 para madeira; RD 8 para pedra; e RD 10 para metal.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "tipo_criatura_espiritos",
+    "nome": "Espíritos",
+    "tipo": "Criaturas",
+    "subtipo": "Tipos de Criaturas",
+    "descricao": "Espíritos são seres nativos de outros planos — lugares muito além do plano material. Têm uma profunda conexão com as energias primais do multiverso, desde os próprios elementos até as forças primordiais do bem, mal, ordem e caos.\nDiferente de outras criaturas, espíritos não possuem uma natureza dualista — seu corpo e alma são um só. Assim, quando um espírito morre, sua alma não abandona o corpo; em vez disso, é destruída. Por isso, espíritos não podem ser revividos por meios convencionais.",
+    "detalhes": "• Magias como reviver os mortos não afetam espíritos. Apenas desejo ou milagre podem trazer um espírito de volta à vida.\n• Visão no escuro.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "subtipo_criatura_elementais",
+    "nome": "Elementais",
+    "tipo": "Criaturas",
+    "subtipo": "Tipos de Criaturas",
+    "descricao": "Estas criaturas de energia pura são nativas de planos onde tudo é formado pelos quatro elementos clássicos: terra, água, ar, ou fogo. Elementais quase nunca visitam nosso mundo material, exceto quando invocados — o que geralmente só ocorre contra a sua vontade. Caso não sejam contidos, irrompem em fúria destrutiva contra aqueles que os raptaram (ou contra tudo ao redor). Invocar um elemental, sem os meios adequados para prendê-lo ou controlá-lo, é uma das coisas mais imprudentes que um conjurador pode tentar.\nElementais são apenas semi-inteligentes — ou melhor, sua inteligência é muito diferente da nossa. Seus mundos nativos são os ambientes mais hostis no multiverso, matariam em segundos qualquer humano desprotegido. Se essas criaturas são boas ou malignas, se têm cultura ou sociedade, não se sabe. A única certeza sobre eles é que são tremendamente violentos quando arrastados até aqui.",
+    "detalhes": "• Imunidades de elemental: elementais são imunes a acertos críticos, atordoamento, doença, paralisia, sono e veneno.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "tipo_criatura_humanoides",
+    "nome": "Humanoides",
+    "tipo": "Criaturas",
+    "subtipo": "Tipos de Criaturas",
+    "descricao": "Este grupo inclui membros de raças que lembram os humanos, com a mesma anatomia básica. Têm cabeça, tronco, dois braços e duas pernas. Ou quase tudo isso.\nTodos os humanoides são inteligentes, com sua própria linguagem, cultura e sociedade — mesmo seres monstruosos como os ogros e trogs. Alguns são aliados dos humanos, mas é bem mais comum que sejam inimigos.",
+    "detalhes": "• Todas as raças para personagens jogadores deste livro são do tipo humanoide — exceto os lefou, que pertencem ao tipo monstro.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "tipo_criatura_monstros",
+    "nome": "Monstros",
+    "tipo": "Criaturas",
+    "subtipo": "Tipos de Criaturas",
+    "descricao": "Dos majestosos dragões aos invasores lefeu, monstros são criaturas de anatomia estranha, ou com habilidades mágicas.\nMuitos monstros em Arton têm origem ligada à Tormenta, mesmo que não tenham características lefeu — a própria existência da tempestade alienígena causa o surgimento de seres aberrantes. Outros, como dragões e entes, são criação dos próprios deuses.",
+    "detalhes": "• Visão no escuro.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "criatura_dragao_lore",
+    "nome": "Dragões",
+    "tipo": "Criaturas",
+    "subtipo": "Tipos de Criaturas",
+    "descricao": "As crias de Kallyadranoch, o Terceiro, sempre estiveram entre os seres mais poderosos e perigosos de Arton — mas sua majestade tem sido ofuscada por outras ameaças mais atuantes. Agora, o retorno de sua divindade padroeira promete mudar essa condição.\nOculto em seu covil como uma lenda, ou venerado abertamente por populações inteiras, um dragão é sempre influente em qualquer lugar. Sua presença afasta outros monstros, que não ousam disputar território. Portanto, ao caçar e exterminar um dragão, é possível que heróis aventureiros estejam colocando a região em perigo, em vez de salvá-la — de fato, mesmo quando o dragão demanda ocasionais sacrifícios em ouro ou vidas, muitas comunidades aceitam de bom grado sua “proteção”. O exemplo mais conhecido é Sckhar, Rei dos Dragões Vermelhos e regente de Sckhar shantallas; sua presença é aterrorizante, mas também afasta inimigos e torna a nação extremamente segura.\nDragões vivem e existem em um mundo à parte. Por seu poder, orgulho e longevidade, quase não se relacionam com outros seres — exceto como predador e presa. Conflitos como a Grande Batalha, a ascensão da Aliança Negra e as Guerras Táuricas mal despertam sua atenção: para os dragões, a ascensão e queda de impérios humanoides são passageiras como dia e noite.\nA chegada da Tormenta é ainda recente demais em sua percepção de tempo; os dragões mais antigos ainda estão ponderando a respeito. A própria ausência de sua divindade patrona durante oitocentos anos talvez tenha lhes parecido “breve”.",
+    "detalhes": "Dragões existem em vários tipos, com características variando conforme sua cor. As estatísticas do Manual Básico são para dragões vermelhos, os mais conhecidos e perigosos.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "subtipo_criatura_lefeu",
+    "nome": "Lefeu (Os Demônios da Tormenta)",
+    "tipo": "Criaturas",
+    "subtipo": "Tipos de Criaturas",
+    "descricao": "A maior ameaça aos povos de Arton são os demônios da Tormenta, conhecidos coletivamente como lefeu. Uma raça aberrante, composta por seres tão diferentes e estranhos que nem podemos vê-los como realmente são; aos nossos olhos, parecem monstros insetoides horrendos — apenas uma sombra do terror e loucura ocultos em sua forma verdadeira.\nOs lefeu atacam manifestando partes de sua Criação nativa — sua Anticriação — em nosso mundo. Nesses lugares, as áreas de Tormenta, nossa realidade foi conspurcada e devorada. São terras de pesadelo, onde os demônios rondam e a vida humana é quase impossível.\nVárias áreas de Tormenta existem em Arton, algumas em pleno Reinado; a infame Cidade na Tormenta, próxima à capital Valkaria, é uma lembrança terrível e constante do poder destes monstros. Estes lugares servem de covil a aberrações de poder incrível, os Lordes da Tormenta, capazes de intimidar os próprios deuses. Até o momento, apenas uma tentativa de eliminá-las teve sucesso. Mas a chave para vencer o invasor está em conhecer suas fraquezas; grupos de aventureiros são enviados regularmente ao território inimigo, para colher dados e capturar espécimes para estudos. Poucos retornam.\nOs lefeu existem em variedade infinita — e embora sejam mais numerosos nas áreas de Tormenta, muitos deles cruzam suas fronteiras para trazer horror a nosso mundo. Seus planos são indecifráveis. Uns escondem-se em templos secretos, recebendo adoração e sacrifícios de cultistas. Outros corrompem ou contaminam uma região, provocando o surgimento de monstros aberrantes (incluindo os lefou). E outros apenas chacinam e devoram povoados inteiros.",
+    "detalhes": "• Não precisam respirar, se alimentar e dormir. Também não envelhecem, e só morrem por causas violentas.\n• Imunidade a acertos críticos, ácido, dano de habilidade, doença, eletricidade, fogo, frio, metamorfose, paralisia, petrificação, sônico, sono e veneno.\n• Por seus múltiplos olhos, não podem ser flanqueados.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "tipo_criatura_mortos_vivos",
+    "nome": "Mortos-Vivos",
+    "tipo": "Criaturas",
+    "subtipo": "Tipos de Criaturas",
+    "descricao": "Duvidosa “dádiva” oferecida por Tenebra a este mundo, mortos-vivos são cadáveres animados através de energia negativa.\nEstas criaturas existem em variedade fantástica — parece haver tantos tipos de mortos-vivos quanto seres vivos. Alguns não apenas conservam a inteligência que tinham em vida, mas também a superam. Outros ficam insanos, presos a recordações passadas. Mas quase todos perdem toda e qualquer capacidade de pensar.\nDebates sobre a “moralidade” dos mortos-vivos são constantes entre os acadêmicos. A maior parte destas criaturas não é capaz de processos racionais — portanto, não poderiam fazer escolhas boas ou más, certas ou erradas. Só fazem aquilo que foram ordenados a fazer por seus criadores. No entanto, quando não estão sob controle de alguém, sua tendência é atacar e devorar os vivos. Este é o caso de mortos-vivos encontrados em masmorras e lugares assombrados.\nDevotos de Tenebra, e também muitos magos ilustres, argumentam que mortos-vivos deveriam ser empregados como soldados e força de trabalho, deixando os vivos livres para praticar suas artes e ciências. Como resultado, é comum que conjuradores — mesmo aqueles vivendo em grandes cidades — tenham esqueletos e zumbis como servos e guardas pessoais. Devido ao respeito geral inspirado por magos e clérigos, essa “excentricidade” é aceita até certo ponto.\nMas servos de deuses bondosos, sobretudo paladinos e muitos clérigos, são adversários ferrenhos dos mortos-vivos. Vários de seus poderes são baseados em energia positiva, a própria força da vida — enquanto as criaturas são movidas por seu oposto, a energia negativa.",
+    "detalhes": "• Valor nulo de Constituição.\n• Imunidade a atordoamento, dano de habilidade (apenas Força, Destreza ou Constituição), dano não letal, doença, encantamento, fadiga, paralisia, necromancia, sono e veneno.\n• Não precisa respirar, se alimentar e dormir.\n• Não recupera pontos de vida normalmente.\n• Sofre dano com magias de cura e recupera pontos de vida com magias de necromancia.\n• Destruído quando seus PV chegam a 0.\n• Um morto-vivo não é afetado pelas magias reviver os mortos e ressurreição. A magia ressurreição verdadeira o transforma na criatura que era quando vivo.\n• Independente de sua tendência verdadeira, mortos-vivos reagem a habilidades (como destruir o mal dos paladinos) e magias (como proteção contra o mal) como se fossem Malignos.\n• Visão no escuro.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "criatura_moda_esqueletica",
+    "nome": "Moda Esquelética",
+    "tipo": "Criaturas",
+    "subtipo": "Tipos de Criaturas",
+    "descricao": "As fichas dos esqueletos arcanos não incluem nenhum equipamento. Contudo, estes mortos-vivos podem usar qualquer armadura, escudo ou arma não exótica que lhes for entregue. Eles não tomam a iniciativa de saquear equipamentos de inimigos caídos.\nO conjunto de equipamentos mais comum para um esqueleto arcano é um escudo pesado (15 TO, CA +2), uma armadura brunea (50 TO, CA +4) e um machado de batalha (10 TO, dano 1d8, crítico x3). Um esqueleto arcano com estes equipamentos fica com os valores de combate a seguir.",
+    "detalhes": "• Classe de Armadura: 22.\n• Ataques Corpo-a-Corpo: machado de batalha +4 (1d8+4 mais 1d6 de energia, x3).\nLembre-se de que uma brunea é suficiente para camuflar a natureza de um esqueleto arcano. Personagens jogadores podem equipar seus esqueletos arcanos desta forma à vontade, desde que tenham o dinheiro necessário. Quando esqueletos equipados desta forma forem usados contra os jogadores, considere que seu ND aumenta em 1.",
+    "livroFonte": "Manual do Arcano"
+  }
+]

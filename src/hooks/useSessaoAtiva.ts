@@ -3,6 +3,7 @@ import { AppState, AppStateStatus, Platform } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { FichaPersonagem } from '../models/ficha';
 import { MesaCampanha, MembroSessao, RolagemSessao } from '../models/sessao';
+import { EstadoCombatePrivadoMestre, EstadoCombateSessao } from '../models/combate';
 import { NovaRolagemSessaoInput, UsuarioSessaoInput } from '../services/sessionService';
 import {
   DEBOUNCE_ESPELHAMENTO_MS,
@@ -48,6 +49,8 @@ export interface UseSessaoAtivaRetorno extends EstadoSessaoAtiva {
   flushEspelhamentoFicha: (fichaAtual?: FichaPersonagem | null) => Promise<void>;
   sincronizarHashCombateAtual: (ficha: FichaPersonagem) => void;
   enviarRolagemNaSessao: (rolagem: NovaRolagemSessaoInput) => Promise<RolagemSessao | null>;
+  salvarCombateSessao: (estado: EstadoCombateSessao) => Promise<void>;
+  salvarCombatePrivadoSessao: (privado: EstadoCombatePrivadoMestre) => Promise<void>;
 }
 
 const THROTTLE_ATIVIDADE_UI_MS = 30_000;
@@ -226,6 +229,14 @@ export function useSessaoAtiva(
     []
   );
 
+  const salvarCombateSessao = useCallback(async (novoEstado: EstadoCombateSessao) => {
+    await managerRef.current?.salvarCombateSessao(novoEstado);
+  }, []);
+
+  const salvarCombatePrivadoSessao = useCallback(async (privado: EstadoCombatePrivadoMestre) => {
+    await managerRef.current?.salvarCombatePrivadoSessao(privado);
+  }, []);
+
   return {
     ...estado,
     possuiSessaoAtiva: Boolean(estado.mesaAtiva && estado.estadoConexao !== 'desconectado'),
@@ -242,5 +253,7 @@ export function useSessaoAtiva(
     flushEspelhamentoFicha,
     sincronizarHashCombateAtual,
     enviarRolagemNaSessao,
+    salvarCombateSessao,
+    salvarCombatePrivadoSessao,
   };
 }

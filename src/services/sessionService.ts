@@ -28,6 +28,14 @@ import {
   normalizarMembroSessao,
   normalizarRolagemSessao,
 } from '../models/sessao';
+import {
+  ESTADO_COMBATE_INICIAL,
+  ESTADO_COMBATE_PRIVADO_INICIAL,
+  EstadoCombatePrivadoMestre,
+  EstadoCombateSessao,
+  normalizarEstadoCombatePrivado,
+  normalizarEstadoCombateSessao,
+} from '../models/combate';
 import { MAX_DADOS_POR_ROLAGEM, MAX_TAMANHO_FORMULA } from '../utils/diceRoller';
 import { db, isFirebaseConfigured } from './firebase';
 
@@ -126,8 +134,8 @@ export const MAX_TAMANHO_ORIGEM_ROLAGEM = 120;
 export const MAX_TAMANHO_CHARACTER_ID = 64;
 export const MAX_CONDICOES_MEMBRO = 30;
 export const MAX_TENTATIVAS_CODIGO_UNICO = 5;
-/** Subcoleções vinculadas à sessão limpas automaticamente ao excluir a mesa (extensível na Fase 4) */
-export const SUBCOLECOES_SESSAO_LIMPEZA = ['rolls', 'members'] as const;
+/** Subcoleções vinculadas à sessão limpas automaticamente ao excluir a mesa */
+export const SUBCOLECOES_SESSAO_LIMPEZA = ['rolls', 'members', 'combat', 'combat_private'] as const;
 
 export interface UsuarioSessaoInput {
   uid: string;
@@ -1467,6 +1475,116 @@ export function observarRolagensSessao(
   } catch (error: any) {
     console.warn('Falha ao iniciar listener de rolagens da sessão:', error);
     if (opcoes?.onError) opcoes.onError(error);
+    return () => { };
+  }
+}
+
+/**
+ * Salva o estado público de combate em `sessions/{sessionId}/combat/atual`.
+ * Apenas o Mestre tem permissão de escrita segundo `firestore.rules`.
+ */
+export async function salvarEstadoCombateSessao(
+  sessionId: string,
+  estado: EstadoCombateSessao
+): Promise<void> {
+  if (!isFirebaseConfigured()) return;
+  const idSessao = validarIdSessao(sessionId);
+  const combatRef = doc(db, 'sessions', idSessao, 'combat', 'atual');
+  const normalizado = normalizarEstadoCombateSessao({
+    ...estado,
+    atualizadoEm: estado.atualizadoEm || Date.now(),
+  });
+  await setDoc(combatRef, normalizado);
+}
+
+/**
+ * Salva os dados privados de NPCs/inimigos em `sessions/{sessionId}/combat_private/npcs`.
+ * Leitura e escrita restritas exclusivamente ao Mestre.
+ */
+export async function salvarEstadoCombatePrivado(
+  sessionId: string,
+  privado: EstadoCombatePrivadoMestre
+): Promise<void> {
+  if (!isFirebaseConfigured()) return;
+  const idSessao = validarIdSessao(sessionId);
+  const privRef = doc(db, 'sessions', idSessao, 'combat_private', 'npcs');
+  const normalizado = normalizarEstadoCombatePrivado({
+    ...privado,
+    atualizadoEm: privado.atualizadoEm || Date.now(),
+  });
+  await setDoc(privRef, normalizado);
+}
+
+/**
+ * Observa em tempo real o estado público do combate da sessão (`combat/atual`).
+ */
+export function observarCombateSessao(
+  sessionId: string,
+  callback: (estado: EstadoCombateSessao) => void,
+  onError?: (error: Error) => void
+): Unsubscribe {
+  if (!isFirebaseConfigured() || typeof sessionId !== 'string' || !sessionId.trim()) {
+    callback({ ...ESTADO_COMBATE_INICIAL, ordemCombatentes: [] });
+    return () => { };
+  }
+
+  try {
+    const idSessao = validarIdSessao(sessionId);
+    const combatRef = doc(db, 'sessions', idSessao, 'combat', 'atual');
+    return onSnapshot(
+      combatRef,
+      (snap) => {
+        if (!snap.exists()) {
+          callback({ ...ESTADO_COMBATE_INICIAL, ordemCombatentes: [] });
+          return;
+        }
+        callback(normalizarEstadoCombateSessao(snap.data()));
+      },
+      (error) => {
+        console.warn('Erro ao observar combate da sessão:', error);
+        if (onError) onError(error);
+      }
+    );
+  } catch (error: any) {
+    console.warn('Falha ao iniciar listener de combate da sessão:', error);
+    if (onError) onError(error);
+    return () => { };
+  }
+}
+
+/**
+ * Observa em tempo real os dados privados dos NPCs/inimigos (uso exclusivo do Mestre).
+ */
+export function observarCombatePrivadoMestre(
+  sessionId: string,
+  callback: (privado: EstadoCombatePrivadoMestre) => void,
+  onError?: (error: Error) => void
+): Unsubscribe {
+  if (!isFirebaseConfigured() || typeof sessionId !== 'string' || !sessionId.trim()) {
+    callback({ ...ESTADO_COMBATE_PRIVADO_INICIAL, npcs: [] });
+    return () => { };
+  }
+
+  try {
+    const idSessao = validarIdSessao(sessionId);
+    const privRef = doc(db, 'sessions', idSessao, 'combat_private', 'npcs');
+    return onSnapshot(
+      privRef,
+      (snap) => {
+        if (!snap.exists()) {
+          callback({ ...ESTADO_COMBATE_PRIVADO_INICIAL, npcs: [] });
+          return;
+        }
+        callback(normalizarEstadoCombatePrivado(snap.data()));
+      },
+      (error) => {
+        console.warn('Erro ao observar combate privado do Mestre:', error);
+        if (onError) onError(error);
+      }
+    );
+  } catch (error: any) {
+    console.warn('Falha ao iniciar listener de combate privado:', error);
+    if (onError) onError(error);
     return () => { };
   }
 }

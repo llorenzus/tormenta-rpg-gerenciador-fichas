@@ -1,0 +1,3956 @@
+[
+  {
+    "id": "aranha_gigante",
+    "nome": "Aranha Gigante",
+    "nd": 2,
+    "tipo": "Animal",
+    "dadosVida": "Animal 4",
+    "tamanho": "Grande (comprido)",
+    "tendencia": "Neutro",
+    "iniciativa": 5,
+    "sentidos": "Percepção +2, visão na penumbra.",
+    "ca": 16,
+    "pv": 20,
+    "resistencias": {
+      "fortitude": 5,
+      "reflexos": 8,
+      "vontade": 2
+    },
+    "deslocamento": "12m, escalar 12m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "mordida",
+        "acerto": 5,
+        "dano": "1d8+4",
+        "observacao": "mais veneno",
+        "efeito_especial": [
+          {
+            "nome": "Veneno",
+            "descricao": "ferimento; Fort CD 15, 1d8 de dano de Força."
+          }
+        ]
+      }
+    ],
+    "ataquesDistancia": [
+      {
+        "nome": "teia",
+        "acerto": 5,
+        "dano": "",
+        "observacao": "toque (enredado)",
+        "efeito_especial": [
+          {
+            "nome": "Teia",
+            "descricao": "a aranha gigante pode disparar teia com um ataque de toque à distância. Se acertar, o alvo fica enredado (–2 nas jogadas de ataque, –4 em Destreza, metade do deslocamento, não pode correr ou realizar investidas). A vítima pode se soltar com uma ação completa e um teste de Força ou Acrobacia (contra CD 20), ou cortando a teia (PV 5, redução de dano 5).\nA aranha gigante também pode cobrir de teia uma área quadrada com 6m de lado. Por sua semitransparência, a teia pode ser difícil de ver (Percepção, CD 20) até ser tarde demais. Qualquer criatura que entre na área fica enredada. Cada espaço de 1,5m de teia tem PV 5 e redução de dano 5. A aranha pode andar na própria teia sem se enredar. Ela percebe automaticamente (como se tivesse percepção às cegas) qualquer criatura na teia."
+          }
+        ]
+      }
+    ],
+    "atributos": {
+      "for": 15,
+      "des": 17,
+      "con": 12,
+      "int": 1,
+      "sab": 10,
+      "car": 2
+    },
+    "pericias": [
+      "Furtividade +10"
+    ],
+    "habilidadesEspeciais": [],
+    "tesouro": "nenhum",
+    "descricao": "Quase do tamanho de um cavalo, a aranha gigante habita cavernas, florestas e outros pontos isolados de Arton. São agressivas, territoriais e solitárias por natureza, reunindo-se apenas na época do acasalamento, mas pequenos bandos não chegam a ser incomuns. Há ainda relatos sobre vastas colônias destas criaturas, governadas por druidas Malignos ou grandes rainhas-mães — verdadeiro pesadelo para exploradores.\nApesar do tamanho, a aranha gigante prefere a tática clássica: tecer teias através de passagens entre árvores ou corredores. Por sua semi-transparência (além de galhos ou detritos à volta), a teia pode ser difícil de ver até ser tarde demais. Assim que a vítima fica presa, a aranha ataca inoculando veneno paralisante. A recuperação leva dias, mas a maioria das vítimas é devorada muito antes...\nEm lugares habitados por grandes monstros, que poderiam destruir a teia sem problemas, a aranha adota outra tática. Aguarda escondida, disparando teia apenas quando surge uma vítima em potencial (criaturas Médias ou menores).\nUma aranha gigante também pode abandonar as táticas furtivas e perseguir a vítima, especialmente aquelas de tamanho Pequeno.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "asa_assassina",
+    "nome": "Asa-Assassina",
+    "nd": "1/2",
+    "tipo": "Animal",
+    "dadosVida": "Animal 1",
+    "tamanho": "Mínimo",
+    "tendencia": "Neutro",
+    "iniciativa": 4,
+    "sentidos": "Percepção +5, visão na penumbra.",
+    "ca": 16,
+    "pv": 4,
+    "resistencias": {
+      "fortitude": 2,
+      "reflexos": 6,
+      "vontade": 1
+    },
+    "deslocamento": "voo 15m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "asa",
+        "acerto": 6,
+        "dano": "1d6",
+        "critico": "18-20/x3",
+        "efeito_especial": [
+          {
+            "nome": "Asas Afiadas",
+            "descricao": "as asas da mariposa são metálicas e afiadas; o dano delas não é reduzido pelo modificador de Força da criatura."
+          }
+        ]
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 6,
+      "des": 19,
+      "con": 10,
+      "int": 1,
+      "sab": 12,
+      "car": 4
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [],
+    "tesouro": "nenhum",
+    "descricao": "Essa grande mariposa tem o tamanho de um pardal, com asas de cor metálica que atingem meio metro de envergadura. Essas asas são cortantes e extremamente afiadas. Mesmo o mais leve roçar pode cortar profundamente a carne, enquanto um golpe certeiro é capaz de decapitar um ser humano.\nA asa-assassina alimenta-se de frutas e insetos, mas ataca qualquer criatura que invadir seu território. O inseto ataca voando ao redor da vítima, e golpeando com as asas cortantes.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "kill_bone",
+    "nome": "Kill’bone",
+    "nd": 2,
+    "tipo": "Animal",
+    "dadosVida": "Animal 4",
+    "tamanho": "Médio",
+    "tendencia": "Neutro",
+    "iniciativa": 4,
+    "sentidos": "Percepção +8, faro, visão na penumbra.",
+    "ca": 20,
+    "pv": 32,
+    "resistencias": {
+      "fortitude": 7,
+      "reflexos": 6,
+      "vontade": 3
+    },
+    "deslocamento": "9m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "mordida",
+        "acerto": 4,
+        "dano": "1d6+5"
+      },
+      {
+        "nome": "cauda",
+        "acerto": 4,
+        "dano": "1d4+5"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 17,
+      "des": 15,
+      "con": 17,
+      "int": 2,
+      "sab": 12,
+      "car": 6
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Redução de Dano",
+        "descricao": "5/esmagamento."
+      },
+      {
+        "nome": "Espinhos",
+        "descricao": "como uma ação padrão, um kill’bone pode rolar sobre uma criatura adjacente, atingindo-a com seus espinhos. A vítima sofre 2d4+5 pontos de dano, mas pode realizar um teste de Reflexos contra CD 15 para reduzir o dano à metade."
+      }
+    ],
+    "tesouro": "nenhum",
+    "descricao": "Esta estranha espécie de cão selvagem tem uma armadura óssea externa, revestida de espinhos, e uma longa cauda espinhosa. Essa couraça torna o bicho bastante resistente, e bem mais perigoso que um lobo comum. Ele pode atacar com a mordida e a cauda, ou rolar sobre o inimigo para rasgá-lo com seus espinhos.\nSeu nome vem de um antigo dialeto anão, e significa “osso assassino”. O kill’bone é um bicho de estimação popular em Doherimm, onde são usados pelas patrulhas para farejar e atacar invasores. Kill’bones odeiam os trolls, e começam a rosnar furiosamente quando sentem seu cheiro — mais uma razão para que os anões apreciem muito esses bichos.\nEm estado selvagem, kill’bones vivem em matilhas que caçam nas cavernas de Doherimm. Eles jamais atacam anões, mas serão agressivos com quaisquer outras criaturas. Podem, contudo, ser amansados com um teste bem-sucedido de Adestrar Animais (CD 25) ou Empatia Selvagem (CD 20).",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "lobo_das_cavernas",
+    "nome": "Lobo-das-Cavernas",
+    "nd": 3,
+    "tipo": "Animal",
+    "dadosVida": "Animal 6",
+    "tamanho": "Grande (comprido)",
+    "tendencia": "Neutro",
+    "iniciativa": 5,
+    "sentidos": "Percepção +10, faro, visão na penumbra.",
+    "ca": 20,
+    "pv": 54,
+    "resistencias": {
+      "fortitude": 9,
+      "reflexos": 7,
+      "vontade": 4
+    },
+    "deslocamento": "15m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "mordida",
+        "acerto": 10,
+        "dano": "1d8+9",
+        "efeito_especial": [
+          {
+            "nome": "Derrubar",
+            "descricao": "se o lobo-das-cavernas acerta um ataque de mordida, pode fazer a manobra derrubar como uma ação livre (bônus +14)."
+          }
+        ]
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 23,
+      "des": 15,
+      "con": 19,
+      "int": 2,
+      "sab": 12,
+      "car": 6
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [],
+    "tesouro": "nenhum",
+    "descricao": "Este ancestral pré-histórico do lobo ainda pode ser encontrado em numerosas regiões de Arton, especialmente Galrasia. Tem pelagem cinza-azulada, olhos vermelhos e uma fila dorsal de placas ósseas cortantes, que muitos povos tribais usam para fabricar lanças. Para os lobos, elas não servem como arma: estudiosos acreditam que são atrativos sexuais (apenas machos as possuem). Lobos-das-cavernas formam haréns com um macho no comando de várias fêmeas.\nGoblins costumam capturar filhotes destes lobos e treiná-los como montarias. Apenas as fêmeas podem ser cavalgadas (a crista cortante dos machos tornaria essa tarefa um tanto dolorida...), mas os machos também podem ser treinados para guarda e ataque. Na verdade, a Favela dos Goblins em Valkaria costuma abrigar algumas destas feras em lugares secretos: a guarda da cidade realiza expedições regulares para encontrar e exterminar os bichos, mas nunca conseguiu acabar com todos eles.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "rato_gigante",
+    "nome": "Rato Gigante",
+    "nd": "1/3",
+    "tipo": "Animal",
+    "dadosVida": "Animal 1",
+    "tamanho": "Pequeno",
+    "tendencia": "Neutro",
+    "iniciativa": 3,
+    "sentidos": "Percepção +5, faro, visão na penumbra.",
+    "ca": 15,
+    "pv": 5,
+    "resistencias": {
+      "fortitude": 3,
+      "reflexos": 5,
+      "vontade": 1
+    },
+    "deslocamento": "12m, escalar 6m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "mordida",
+        "acerto": 4,
+        "dano": "1d4",
+        "observacao": "mais doença",
+        "efeito_especial": [
+          {
+            "nome": "Doença",
+            "descricao": "ser mordido por um rato gigante exige um teste de Fortitude (CD 14). Em caso de falha, a vítima contrai febre do esgoto (veja a página 236)."
+          }
+        ]
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 10,
+      "des": 17,
+      "con": 12,
+      "int": 1,
+      "sab": 12,
+      "car": 4
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [],
+    "tesouro": "nenhum",
+    "descricao": "Versão maior e mais agressiva das ratazanas, o rato gigante tem o tamanho de um cachorro, atingindo até um metro e pesando até 25kg. Ratos gigantes têm pelagem grossa, olhos vermelhos e presas amareladas. Podem ser encontrados em quase qualquer lugar — dos pântanos mais ermos aos esgotos das metrópoles.\nRatos gigantes são carniceiros, mas atacam criaturas maiores quando famintos ou em defesa do ninho, mordendo com os dentes afiados.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "urso_coruja",
+    "nome": "Urso-Coruja",
+    "nd": 5,
+    "tipo": "Animal",
+    "dadosVida": "Animal 7",
+    "tamanho": "Grande (alto)",
+    "tendencia": "Neutro",
+    "iniciativa": 4,
+    "sentidos": "Percepção +11, faro, visão no escuro.",
+    "ca": 20,
+    "pv": 77,
+    "resistencias": {
+      "fortitude": 10,
+      "reflexos": 8,
+      "vontade": 4
+    },
+    "deslocamento": "9m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "bicada",
+        "acerto": 13,
+        "dano": "1d8+11"
+      },
+      {
+        "nome": "2 bicadas",
+        "acerto": 11,
+        "dano": "1d8+11"
+      },
+      {
+        "nome": "2 garras",
+        "acerto": 10,
+        "dano": "1d6+11",
+        "efeito_especial": [
+          {
+            "nome": "Agarrar Aprimorado",
+            "descricao": "se o urso-coruja acerta um ataque de garra, pode fazer a manobra agarrar como uma ação livre (bônus +16)."
+          }
+        ]
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 27,
+      "des": 17,
+      "con": 21,
+      "int": 2,
+      "sab": 12,
+      "car": 6
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [],
+    "tesouro": "nenhum",
+    "descricao": "Este animal lembra um grande urso coberto de penas, e com cabeça de coruja. Sua origem é desconhecida, embora quase todos concordem ser resultado dos experimentos de um mago louco. Hoje, estas feras rondam florestas e outras áreas selvagens do Reinado.\nUrsos-coruja são famosos por seu temperamento agressivo — atacam praticamente tudo que se move e, ao contrário da maioria dos animais, sempre lutam até a morte. Aventureiros que sobrevivem a encontros com a criatura quase sempre mencionam a loucura bestial em seus olhos injetados de sangue.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "gargula",
+    "nome": "Gárgula",
+    "nd": 4,
+    "tipo": "Construto",
+    "dadosVida": "Construto 4",
+    "tamanho": "Médio",
+    "tendencia": "Caótico e Maligno",
+    "iniciativa": 4,
+    "sentidos": "Percepção +7, visão no escuro.",
+    "ca": 20,
+    "pv": 40,
+    "resistencias": {
+      "fortitude": 2,
+      "reflexos": 4,
+      "vontade": 2
+    },
+    "deslocamento": "12m, voo 18m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "mordida",
+        "acerto": 7,
+        "dano": "1d6+5"
+      },
+      {
+        "nome": "mordida (completo)",
+        "acerto": 5,
+        "dano": "1d6+5"
+      },
+      {
+        "nome": "2 garras",
+        "acerto": 4,
+        "dano": "1d4+5"
+      },
+      {
+        "nome": "chifres",
+        "acerto": 4,
+        "dano": "1d6+5"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 16,
+      "des": 14,
+      "con": null,
+      "int": 6,
+      "sab": 11,
+      "car": 7
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Redução de Dano",
+        "descricao": "5."
+      },
+      {
+        "nome": "Imobilidade",
+        "descricao": "gárgulas podem permanecer tão imóveis quanto uma estátua. Se o gárgula estiver assim, um personagem deve ser bem-sucedido num teste de Percepção (CD 40) para perceber que ele é uma criatura, e não uma estátua."
+      }
+    ],
+    "tesouro": "padrão",
+    "descricao": "Gárgulas são predadores alados que aproveitam sua semelhança com estátuas humanoides grotescas para esconder-se bem à vista de todos. Possuem chifres, presas e garras, que usam com ferocidade para morder e rasgar as vítimas. Empoleirados no alto de templos, tribunais e outros prédios, perscrutam as ruas, escolhendo os próximos alvos.\nGárgulas podem permanecer imóveis por tempo indefinido. Não precisam de água, comida ou ar, mas devoram inimigos abatidos pelo prazer de sentirem-se superiores. Apreciam especialmente a carne de filhotes, crianças e bebês de todas as espécies, mas preferem raças inteligentes, como humanos, halflings e elfos.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "golem_de_ferro",
+    "nome": "Golem de Ferro",
+    "nd": 13,
+    "tipo": "Construto",
+    "dadosVida": "Construto 20",
+    "tamanho": "Grande (alto)",
+    "tendencia": "Neutro",
+    "iniciativa": 9,
+    "sentidos": "Percepção +10, visão no escuro.",
+    "ca": 35,
+    "pv": 130,
+    "resistencias": {
+      "fortitude": 10,
+      "reflexos": 9,
+      "vontade": 10
+    },
+    "deslocamento": "9m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "pancada",
+        "acerto": 28,
+        "dano": "2d10+24"
+      },
+      {
+        "nome": "2 pancadas",
+        "acerto": 24,
+        "dano": "2d10+24"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 38,
+      "des": 9,
+      "con": null,
+      "int": null,
+      "sab": 11,
+      "car": 1
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Redução de Dano",
+        "descricao": "15."
+      },
+      {
+        "nome": "Imunidade a Magia",
+        "descricao": "um golem de ferro é imune a magia, com as seguintes exceções. Magias de eletricidade deixam o golem de ferro lento (como a magia lentidão) por 1d6 rodadas. Magias de fogo anulam a lentidão e curam um ponto de vida para cada três pontos de dano que causariam. Um golem de ferro é afetado normalmente por ataques de ferrugem, como os ataques de um monstro da ferrugem e da magia toque enferrujante."
+      },
+      {
+        "nome": "Sopro",
+        "descricao": "como uma ação padrão, o golem de ferro pode expelir uma nuvem de gás venenoso que preenche um cubo de 3m de lado. Criaturas dentro da área sofrem 3d4 pontos de dano de Constituição. Um teste de Fortitude bem-sucedido (CD 20) anula o efeito. Depois de usada, esta habilidade estará disponível novamente em 1d4 rodadas."
+      }
+    ],
+    "tesouro": "nenhum",
+    "descricao": "Golens são criaturas artificiais, semelhantes a estátuas vivas de grande poder. São criados por conjuradores poderosos através de uma combinação de magia e forças elementais, a partir de materiais diversos, como rochas, metal, madeira e até mesmo carne. O golem é uma espécie de robô medieval.\nO golem de ferro é um tipo poderoso de golem. Com três metros de altura e três toneladas, à distância pode ser confundido com um gigante trajando armadura completa — cada passo seu faz o chão tremer. Seus golpes têm precisão mortal e potência incrível, e seus corpos quase invulneráveis enchem seus oponentes de pavor.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "objeto_animado_minimo",
+    "nome": "Objeto Animado Mínimo",
+    "nd": "1/2",
+    "tipo": "Construto",
+    "dadosVida": "Construto 1",
+    "tamanho": "Mínimo",
+    "tendencia": "Neutro",
+    "iniciativa": 2,
+    "sentidos": "Percepção –5.",
+    "ca": 14,
+    "pv": 5,
+    "resistencias": {
+      "fortitude": 0,
+      "reflexos": 2,
+      "vontade": -5
+    },
+    "deslocamento": "12m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "pancada",
+        "acerto": 1,
+        "dano": "1d3-1"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 8,
+      "des": 14,
+      "con": null,
+      "int": null,
+      "sab": 1,
+      "car": 1
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [],
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "objeto_animado_pequeno",
+    "nome": "Objeto Animado Pequeno",
+    "nd": 1,
+    "tipo": "Construto",
+    "dadosVida": "Construto 1",
+    "tamanho": "Pequeno",
+    "tendencia": "Neutro",
+    "iniciativa": 1,
+    "sentidos": "Percepção –5.",
+    "ca": 13,
+    "pv": 15,
+    "resistencias": {
+      "fortitude": 0,
+      "reflexos": 1,
+      "vontade": -5
+    },
+    "deslocamento": "9m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "pancada",
+        "acerto": 1,
+        "dano": "1d4"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 10,
+      "des": 12,
+      "con": null,
+      "int": null,
+      "sab": 1,
+      "car": 1
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [],
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "objeto_animado_medio",
+    "nome": "Objeto Animado Médio",
+    "nd": 2,
+    "tipo": "Construto",
+    "dadosVida": "Construto 2",
+    "tamanho": "Médio",
+    "tendencia": "Neutro",
+    "iniciativa": 1,
+    "sentidos": "Percepção –4.",
+    "ca": 14,
+    "pv": 30,
+    "resistencias": {
+      "fortitude": 1,
+      "reflexos": 1,
+      "vontade": -4
+    },
+    "deslocamento": "9m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "pancada",
+        "acerto": 2,
+        "dano": "1d6+2"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 12,
+      "des": 10,
+      "con": null,
+      "int": null,
+      "sab": 1,
+      "car": 1
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [],
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "objeto_animado_grande",
+    "nome": "Objeto Animado Grande",
+    "nd": 3,
+    "tipo": "Construto",
+    "dadosVida": "Construto 4",
+    "tamanho": "Grande",
+    "tendencia": "Neutro",
+    "iniciativa": 2,
+    "sentidos": "Percepção –3.",
+    "ca": 15,
+    "pv": 50,
+    "resistencias": {
+      "fortitude": 2,
+      "reflexos": 2,
+      "vontade": -3
+    },
+    "deslocamento": "6m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "pancada",
+        "acerto": 5,
+        "dano": "1d8+5"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 16,
+      "des": 10,
+      "con": null,
+      "int": null,
+      "sab": 1,
+      "car": 1
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [],
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "objeto_animado_enorme",
+    "nome": "Objeto Animado Enorme",
+    "nd": 5,
+    "tipo": "Construto",
+    "dadosVida": "Construto 8",
+    "tamanho": "Enorme",
+    "tendencia": "Neutro",
+    "iniciativa": 4,
+    "sentidos": "Percepção –1.",
+    "ca": 18,
+    "pv": 80,
+    "resistencias": {
+      "fortitude": 4,
+      "reflexos": 3,
+      "vontade": -1
+    },
+    "deslocamento": "6m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "pancada",
+        "acerto": 9,
+        "dano": "2d6+9"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 20,
+      "des": 8,
+      "con": null,
+      "int": null,
+      "sab": 1,
+      "car": 1
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [],
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "objeto_animado_descomunal",
+    "nome": "Objeto Animado Descomunal",
+    "nd": 7,
+    "tipo": "Construto",
+    "dadosVida": "Construto 16",
+    "tamanho": "Descomunal",
+    "tendencia": "Neutro",
+    "iniciativa": 7,
+    "sentidos": "Percepção +3.",
+    "ca": 20,
+    "pv": 140,
+    "resistencias": {
+      "fortitude": 8,
+      "reflexos": 6,
+      "vontade": 3
+    },
+    "deslocamento": "3m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "pancada",
+        "acerto": 9,
+        "dano": "2d6+9"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 24,
+      "des": 6,
+      "con": null,
+      "int": null,
+      "sab": 1,
+      "car": 1
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [],
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "objeto_animado_colossal",
+    "nome": "Objeto Animado Colossal",
+    "nd": 10,
+    "tipo": "Construto",
+    "dadosVida": "Construto 32",
+    "tamanho": "Colossal",
+    "tendencia": "Neutro",
+    "iniciativa": 14,
+    "sentidos": "Percepção +11.",
+    "ca": 26,
+    "pv": 240,
+    "resistencias": {
+      "fortitude": 16,
+      "reflexos": 13,
+      "vontade": 11
+    },
+    "deslocamento": "3m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "pancada",
+        "acerto": 25,
+        "dano": "4d6+25"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 28,
+      "des": 4,
+      "con": null,
+      "int": null,
+      "sab": 1,
+      "car": 1
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [],
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "soldado_mecanico",
+    "nome": "Soldado Mecânico",
+    "nd": 3,
+    "tipo": "Construto",
+    "dadosVida": "Construto 4",
+    "tamanho": "Médio",
+    "tendencia": "Neutro",
+    "iniciativa": 1,
+    "sentidos": "Percepção +2.",
+    "ca": 21,
+    "pv": 40,
+    "resistencias": {
+      "fortitude": 2,
+      "reflexos": 1,
+      "vontade": 2
+    },
+    "deslocamento": "6m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "espada longa",
+        "acerto": 7,
+        "dano": "1d8+6",
+        "critico": "19-20"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 19,
+      "des": 9,
+      "con": null,
+      "int": null,
+      "sab": 11,
+      "car": 1
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Redução de Dano",
+        "descricao": "5."
+      },
+      {
+        "nome": "Jato de vapor",
+        "descricao": "como uma ação padrão, o soldado mecânico pode disparar vapor em forma de cone com 4,5m, causando 4d4+2 pontos de dano (Ref CD 12 reduz à metade). Depois de usada, esta habilidade estará disponível novamente em 1d4 rodadas."
+      },
+      {
+        "nome": "Equipamento",
+        "descricao": "escudo pesado, espada longa."
+      }
+    ],
+    "tesouro": "nenhum",
+    "descricao": "A cada dia, os engenhosos goblins de Arton inventam novos dispositivos — a maioria completamente inútil, outros nem tanto. O soldado mecânico pertence ao segundo grupo. Talvez.\nUm autômato movido a vapor, o soldado mecânico não tem qualquer tipo de inteligência, mas consegue seguir ordens simples como “proteja essa casa contra todos que não forem da família”. Assim, estes autômatos têm sido usados como guardas leais e incorruptíveis — substituindo humanos, e despertando ainda mais ressentimento destes contra os goblins. Em grandes metrópoles, como Valkaria e Thartann, está se tornando comum ver soldados mecânicos protegendo as propriedades de ricos burgueses.\nUm soldado mecânico tem a aparência de um guerreiro humano em roupas de cores muito vivas (o senso estético dos goblins deixa a desejar), mas com engrenagens e pistões à mostra. Eles são lentos e, devido ao clangor do metal e chiar do vapor, bastante barulhentos.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "elemental_ar_pequeno",
+    "nome": "Elemental do Ar Pequeno",
+    "nd": 1,
+    "tipo": "Espírito",
+    "dadosVida": "Espírito 2",
+    "tamanho": "Pequeno",
+    "tendencia": "Neutro",
+    "iniciativa": 4,
+    "sentidos": "Percepção +5, visão no escuro.",
+    "ca": 18,
+    "pv": 8,
+    "resistencias": {
+      "fortitude": 3,
+      "reflexos": 6,
+      "vontade": 3
+    },
+    "deslocamento": "voo 30m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "pancada",
+        "acerto": 6,
+        "dano": "1d4+1"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 10,
+      "des": 17,
+      "con": 10,
+      "int": 4,
+      "sab": 11,
+      "car": 11
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Maestria Aérea",
+        "descricao": "todas as criaturas sofrem –1 nas jogadas de ataque e dano contra um elemental do ar."
+      },
+      {
+        "nome": "Vendaval",
+        "descricao": "o elemental do ar pode se transformar momentaneamente em um forte vendaval, que derruba e machuca as criaturas ao redor. Todas as criaturas a até 3m caem no chão e sofrem 1d4+1 de dano. Um teste de Reflexos bem-sucedido (CD 11) evita a queda e reduz o dano à metade. Usar esta habilidade é uma ação livre, e ela pode ser usada uma vez por minuto."
+      }
+    ],
+    "tesouro": "nenhum",
+    "descricao": "Uma nuvem amorfa e mutável, com áreas de vapor escuro que sugerem a existência de dois olhos e boca.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "elemental_fogo_pequeno",
+    "nome": "Elemental do Fogo Pequeno",
+    "nd": 1,
+    "tipo": "Espírito",
+    "dadosVida": "Espírito 2",
+    "tamanho": "Pequeno",
+    "tendencia": "Neutro",
+    "iniciativa": 2,
+    "sentidos": "Percepção +5, visão no escuro.",
+    "ca": 16,
+    "pv": 8,
+    "resistencias": {
+      "fortitude": 3,
+      "reflexos": 4,
+      "vontade": 3
+    },
+    "deslocamento": "15m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "pancada",
+        "acerto": 4,
+        "dano": "1d4+1+1d4",
+        "observacao": "inclui 1d4 de fogo",
+        "efeito_especial": [
+          {
+            "nome": "Incendiar",
+            "descricao": "ao sofrer dano de fogo do elemental, a vítima deve ser bem-sucedida em um teste de Reflexos (CD 11) ou pegará fogo. As labaredas queimam por 1d4 rodadas, causando 1d4 de dano por rodada. A vítima (ou um aliado) pode gastar uma ação completa para apagar as chamas (se batendo, rolando no chão, abafando o fogo com um manto...)."
+          }
+        ]
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 10,
+      "des": 13,
+      "con": 10,
+      "int": 4,
+      "sab": 11,
+      "car": 11
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Imunidade e Vulnerabilidade",
+        "descricao": "imunidade a fogo, vulnerabilidade a frio."
+      }
+    ],
+    "tesouro": "nenhum",
+    "descricao": "Uma pequena coluna de chamas que avança deslizando sobre o chão, queimando tudo em seu caminho.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "elemental_agua_medio",
+    "nome": "Elemental da Água Médio",
+    "nd": 3,
+    "tipo": "Espírito",
+    "dadosVida": "Espírito 4",
+    "tamanho": "Médio",
+    "tendencia": "Neutro",
+    "iniciativa": 3,
+    "sentidos": "Percepção +7, visão no escuro.",
+    "ca": 19,
+    "pv": 28,
+    "resistencias": {
+      "fortitude": 7,
+      "reflexos": 5,
+      "vontade": 4
+    },
+    "deslocamento": "6m, natação 27m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "pancada",
+        "acerto": 7,
+        "dano": "1d8+5"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 16,
+      "des": 12,
+      "con": 17,
+      "int": 4,
+      "sab": 11,
+      "car": 11
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Enxurrada",
+        "descricao": "o toque de um elemental da água apaga automaticamente qualquer fogo mundano. Contra um fogo mágico, o toque funciona como dissipar magia (nível de conjurador igual ao nível do elemental). Esta habilidade funciona apenas contra chamas de tamanho igual ou menor que o elemental."
+      },
+      {
+        "nome": "Maestria Aquática",
+        "descricao": "um elemental da água recebe +1 nas jogadas de ataque e dano quando ele e seu adversário estão em contato com a água, mas sofre –4 se ambos estiverem em terra firme."
+      },
+      {
+        "nome": "Vórtice",
+        "descricao": "um elemental da água submerso pode adquirir a forma de um redemoinho. Nessa forma ele não pode fazer ataques de pancada, mas pode entrar no espaço ocupado por outras criaturas de tamanho igual ou menor. Se fizer isso, a vítima deve ser bem-sucedida em um teste de Reflexos (CD 15) ou ficará agarrada, girando nas águas do redemoinho (conforme a manobra agarrar) e sofrerá 1d6+2 pontos de dano. Usar esta habilidade é uma ação livre, ela dura um minuto e pode ser usada uma vez por dia."
+      }
+    ],
+    "tesouro": "nenhum",
+    "descricao": "Este elemental tem um corpo feito de água, com uma forma vagamente humanoide. Mesmo andando sobre terra seca, sua água não se espalha pelo solo.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "elemental_terra_medio",
+    "nome": "Elemental da Terra Médio",
+    "nd": 3,
+    "tipo": "Espírito",
+    "dadosVida": "Espírito 4",
+    "tamanho": "Médio",
+    "tendencia": "Neutro",
+    "iniciativa": 1,
+    "sentidos": "Percepção +7, visão no escuro.",
+    "ca": 20,
+    "pv": 28,
+    "resistencias": {
+      "fortitude": 7,
+      "reflexos": 3,
+      "vontade": 4
+    },
+    "deslocamento": "6m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "pancada",
+        "acerto": 9,
+        "dano": "1d8+7"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 21,
+      "des": 8,
+      "con": 17,
+      "int": 4,
+      "sab": 11,
+      "car": 11
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Empurrar",
+        "descricao": "um elemental da terra recebe +4 em jogadas de ataque para empurrar (total +17)."
+      },
+      {
+        "nome": "Maestria Terrestre",
+        "descricao": "um elemental da terra recebe +1 nas jogadas de ataque e dano se ele e seu adversário estão em terra firme, mas sofre –4 se ambos estão voando ou nadando."
+      }
+    ],
+    "tesouro": "nenhum",
+    "descricao": "Uma criatura de forma humanoide, feita de terra compacta, com feições simples.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "elemental_ar_enorme",
+    "nome": "Elemental do Ar Enorme",
+    "nd": 7,
+    "tipo": "Espírito",
+    "dadosVida": "Espírito 16",
+    "tamanho": "Enorme (alto)",
+    "tendencia": "Neutro",
+    "iniciativa": 28,
+    "sentidos": "Percepção +19, visão no escuro.",
+    "ca": 30,
+    "pv": 128,
+    "resistencias": {
+      "fortitude": 14,
+      "reflexos": 19,
+      "vontade": 10
+    },
+    "deslocamento": "voo 30m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "pancada",
+        "acerto": 24,
+        "dano": "2d8+12"
+      },
+      {
+        "nome": "2 pancadas",
+        "acerto": 20,
+        "dano": "2d8+12"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 18,
+      "des": 29,
+      "con": 18,
+      "int": 6,
+      "sab": 11,
+      "car": 11
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Ataque em Movimento",
+        "descricao": "o elemental pode se mover antes e depois do ataque, desde que a distância total percorrida não seja maior que seu deslocamento."
+      },
+      {
+        "nome": "Maestria Aérea",
+        "descricao": "todas as criaturas sofrem –1 nas jogadas de ataque e dano contra um elemental do ar."
+      },
+      {
+        "nome": "Vendaval",
+        "descricao": "como o elemental do ar pequeno, mas Reflexos CD 22 e dano 2d8+8."
+      }
+    ],
+    "tesouro": "nenhum",
+    "descricao": "Uma grande e densa nuvem, que levanta terra e poeira por onde passa e emana um uivo alto.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "elemental_agua_enorme",
+    "nome": "Elemental da Água Enorme",
+    "nd": 7,
+    "tipo": "Espírito",
+    "dadosVida": "Espírito 16",
+    "tamanho": "Enorme (alto)",
+    "tendencia": "Neutro",
+    "iniciativa": 23,
+    "sentidos": "Percepção +19, visão no escuro.",
+    "ca": 28,
+    "pv": 160,
+    "resistencias": {
+      "fortitude": 15,
+      "reflexos": 14,
+      "vontade": 12
+    },
+    "deslocamento": "9m, natação 36m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "pancada",
+        "acerto": 22,
+        "dano": "2d10+15"
+      },
+      {
+        "nome": "2 pancadas",
+        "acerto": 18,
+        "dano": "2d10+15"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 24,
+      "des": 18,
+      "con": 21,
+      "int": 6,
+      "sab": 11,
+      "car": 11
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Enxurrada",
+        "descricao": "como o elemental da água Médio."
+      },
+      {
+        "nome": "Maestria Aquática",
+        "descricao": "como o elemental da água Médio."
+      },
+      {
+        "nome": "Vórtice",
+        "descricao": "como o elemental da água Médio, mas Reflexos CD 25 e dano 2d8+8."
+      }
+    ],
+    "tesouro": "nenhum",
+    "descricao": "Este elemental parece uma grande onda, com pseudópodos líquidos que atacam com a força de um maremoto.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "elemental_fogo_enorme",
+    "nome": "Elemental do Fogo Enorme",
+    "nd": 7,
+    "tipo": "Espírito",
+    "dadosVida": "Espírito 16",
+    "tamanho": "Enorme (alto)",
+    "tendencia": "Neutro",
+    "iniciativa": 26,
+    "sentidos": "Percepção +19, visão no escuro.",
+    "ca": 27,
+    "pv": 128,
+    "resistencias": {
+      "fortitude": 14,
+      "reflexos": 17,
+      "vontade": 10
+    },
+    "deslocamento": "18m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "pancada",
+        "acerto": 22,
+        "dano": "2d8+12+2d8",
+        "observacao": "inclui 2d8 de fogo",
+        "efeito_especial": [
+          {
+            "nome": "Incendiar",
+            "descricao": "ao sofrer dano de fogo do elemental, a vítima deve ser bem-sucedida em um teste de Reflexos (CD 22) ou pegará fogo. As labaredas queimam por 1d4 rodadas, causando 2d8 de dano por rodada. A vítima (ou um aliado) pode gastar uma ação completa para apagar as chamas."
+          }
+        ]
+      },
+      {
+        "nome": "2 pancadas",
+        "acerto": 18,
+        "dano": "2d8+12+2d8",
+        "observacao": "inclui 2d8 de fogo",
+        "efeito_especial": [
+          {
+            "nome": "Incendiar",
+            "descricao": "ao sofrer dano de fogo do elemental, a vítima deve ser bem-sucedida em um teste de Reflexos (CD 22) ou pegará fogo. As labaredas queimam por 1d4 rodadas, causando 2d8 de dano por rodada. A vítima (ou um aliado) pode gastar uma ação completa para apagar as chamas."
+          }
+        ]
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 18,
+      "des": 25,
+      "con": 18,
+      "int": 6,
+      "sab": 11,
+      "car": 11
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Imunidade e Vulnerabilidade",
+        "descricao": "imunidade a fogo, vulnerabilidade a frio."
+      },
+      {
+        "nome": "Ataque em Movimento",
+        "descricao": "o elemental pode se mover antes e depois do ataque, desde que a distância total percorrida não seja maior que seu deslocamento."
+      }
+    ],
+    "tesouro": "nenhum",
+    "descricao": "Um monstro de chamas com braços feitos de labaredas que derretem tudo que tocam.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "elemental_terra_enorme",
+    "nome": "Elemental da Terra Enorme",
+    "nd": 7,
+    "tipo": "Espírito",
+    "dadosVida": "Espírito 16",
+    "tamanho": "Enorme (alto)",
+    "tendencia": "Neutro",
+    "iniciativa": 7,
+    "sentidos": "Percepção +19, visão no escuro.",
+    "ca": 26,
+    "pv": 160,
+    "resistencias": {
+      "fortitude": 15,
+      "reflexos": 9,
+      "vontade": 10
+    },
+    "deslocamento": "9m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "pancada",
+        "acerto": 24,
+        "dano": "2d10+17"
+      },
+      {
+        "nome": "2 pancadas",
+        "acerto": 20,
+        "dano": "2d10+17"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 29,
+      "des": 8,
+      "con": 21,
+      "int": 6,
+      "sab": 11,
+      "car": 11
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Redução de Dano",
+        "descricao": "5."
+      },
+      {
+        "nome": "Empurrar",
+        "descricao": "como o elemental da terra médio, mas com bônus total +36."
+      },
+      {
+        "nome": "Maestria Terrestre",
+        "descricao": "um elemental da terra recebe +1 nas jogadas de ataque e dano se ele e seu adversário estão em terra firme, mas sofre –4 se ambos estão voando ou nadando."
+      }
+    ],
+    "tesouro": "nenhum",
+    "descricao": "Esta criatura pesada parece um morro de pedras e rochas, com forma vagamente humanoide e braços poderosos, no formato de maças imensas.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "guerreiro_de_chifres",
+    "nome": "Guerreiro de Chifres",
+    "nd": 4,
+    "tipo": "Espírito",
+    "dadosVida": "Espírito 7",
+    "tamanho": "Médio",
+    "tendencia": "Caótico e Maligno",
+    "iniciativa": 11,
+    "sentidos": "Percepção +3, faro, visão no escuro (funciona até mesmo em escuridão gerada por magia).",
+    "ca": 20,
+    "pv": 56,
+    "resistencias": {
+      "fortitude": 8,
+      "reflexos": 6,
+      "vontade": 5
+    },
+    "deslocamento": "9m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "machado grande",
+        "acerto": 12,
+        "dano": "1d12+7",
+        "critico": "x3"
+      },
+      {
+        "nome": "machado grande (completo)",
+        "acerto": 10,
+        "dano": "1d12+7",
+        "critico": "x3"
+      },
+      {
+        "nome": "chifres",
+        "acerto": 10,
+        "dano": "1d6+7"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 19,
+      "des": 12,
+      "con": 17,
+      "int": 6,
+      "sab": 11,
+      "car": 8
+    },
+    "pericias": [
+      "Atletismo +14"
+    ],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Defesas e Imunidades",
+        "descricao": "imunidade a ácido e venenos, redução de dano 5/Bondosa, resistência a fogo e frio 10."
+      },
+      {
+        "nome": "Equipamento",
+        "descricao": "machado grande."
+      }
+    ],
+    "tesouro": "padrão",
+    "descricao": "Diversos tipos de demônios — servos de divindades malignas — habitam os Reinos de Deuses. Alguns chegam até Arton, enviados por seus mestres, através de antigos portais mágicos ou invocados por cultistas. O guerreiro de chifres é um tipo fraco e comum de demônio, mas ainda assim um inimigo perigoso.\nGuerreiros de chifres têm corpo humanoide e cabeça de bode. São cobertos de pêlos, e têm cascos e chifres. São criaturas brutais, cujo único prazer é destruir e causar sofrimento a outros.\nApesar da dificuldade em mantê-los sob controle, não é raro encontrar estes demônios atuando a serviço de cultistas e clérigos malignos, oferecidos por seus deuses como recompensa.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "centauro",
+    "nome": "Centauro",
+    "nd": 1,
+    "tipo": "Humanoide",
+    "dadosVida": "Humanoide 3",
+    "tamanho": "Grande (comprido)",
+    "tendencia": "Caótico e Neutro",
+    "iniciativa": 1,
+    "sentidos": "Percepção +6.",
+    "ca": 12,
+    "pv": 18,
+    "resistencias": {
+      "fortitude": 3,
+      "reflexos": 1,
+      "vontade": 1
+    },
+    "deslocamento": "12m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "lança",
+        "acerto": 4,
+        "dano": "1d8+4"
+      },
+      {
+        "nome": "lança (completo)",
+        "acerto": 0,
+        "dano": "1d8+4"
+      },
+      {
+        "nome": "cascos",
+        "acerto": 0,
+        "dano": "1d6+4"
+      }
+    ],
+    "ataquesDistancia": [
+      {
+        "nome": "arco curto",
+        "acerto": 1,
+        "dano": "1d8+1",
+        "critico": "x3"
+      }
+    ],
+    "atributos": {
+      "for": 16,
+      "des": 11,
+      "con": 14,
+      "int": 8,
+      "sab": 11,
+      "car": 8
+    },
+    "pericias": [
+      "Sobrevivência +5"
+    ],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Medo de altura",
+        "descricao": "um centauro a até 3m de uma queda de 3m ou mais de altura sofre –4 em jogadas e testes."
+      },
+      {
+        "nome": "Equipamento",
+        "descricao": "arco curto, 20 flechas, lança."
+      }
+    ],
+    "tesouro": "padrão",
+    "descricao": "Povo nativo das planícies do Reinado, os centauros formam comunidades silvestres, vivendo em grandes cabanas coletivas. Os machos atuam como caçadores e guardas enquanto as fêmeas se ocupam da colheita, artesanato e cuidados com os filhotes. O comando pertence ao caçador mais forte, ou um xamã — um clérigo ou druida. Allihanna é a divindade principal da raça.\nAlgumas aldeias, próximas de comunidades humanas, podem manter relações pacíficas de comércio ou proteção mútua contra outras ameaças. Em certas regiões, centauros podem ser contratados para escoltar caravanas através de grandes extensões selvagens. Mas no geral eles evitam contato com povos civilizados; incursões de humanos em seus territórios de caça podem resultar em confrontos violentos.\nCentauros têm afinidade com elfos e halflings, por seus espíritos livres e sua ligação com a natureza. Seus maiores inimigos são os kobolds — esses pequenos covardes atacam e roubam suas aldeias, então se escondem em lugares de acesso impossível para os centauros.\nNão chegam a ser raros os casos de centauros que abandonam os modos de sua gente para viver em povoados humanos, ou mesmo atuar como aventureiros. Mas um centauro nunca aceita ser cavalgado, mesmo por um amigo.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "centauro_chefe",
+    "nome": "Centauro Chefe",
+    "nd": 8,
+    "tipo": "Humanoide",
+    "dadosVida": "Humanoide 10",
+    "tamanho": "Grande (comprido)",
+    "tendencia": "Caótico e Neutro",
+    "iniciativa": 15,
+    "sentidos": "Percepção +14.",
+    "ca": 19,
+    "pv": 72,
+    "resistencias": {
+      "fortitude": 9,
+      "reflexos": 9,
+      "vontade": 6
+    },
+    "deslocamento": "15m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "pique",
+        "acerto": 13,
+        "dano": "2d6+8"
+      },
+      {
+        "nome": "pique (completo)",
+        "acerto": 11,
+        "dano": "2d6+8"
+      },
+      {
+        "nome": "cascos",
+        "acerto": 10,
+        "dano": "1d6+8"
+      }
+    ],
+    "ataquesDistancia": [
+      {
+        "nome": "arco composto",
+        "acerto": 13,
+        "dano": "1d8+10",
+        "critico": "x3"
+      },
+      {
+        "nome": "arco composto (Tiro Rápido)",
+        "acerto": 11,
+        "dano": "1d8+10",
+        "critico": "x3",
+        "observacao": "2 disparos (+11/+11)"
+      },
+      {
+        "nome": "arco composto (Tiro Rápido e Tiro Múltiplo)",
+        "acerto": 7,
+        "dano": "2d8+20",
+        "critico": "x3",
+        "observacao": "2 disparos (+7/+7)"
+      }
+    ],
+    "atributos": {
+      "for": 16,
+      "des": 14,
+      "con": 14,
+      "int": 8,
+      "sab": 12,
+      "car": 8
+    },
+    "pericias": [
+      "Atletismo +16",
+      "Furtividade +15",
+      "Sobrevivência +18"
+    ],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Evasão",
+        "descricao": "possui evasão."
+      },
+      {
+        "nome": "Caminho da Floresta",
+        "descricao": "pode atravessar terrenos difíceis sem sofrer redução no deslocamento. Esta habilidade só funciona em terrenos naturais."
+      },
+      {
+        "nome": "Inimigo Predileto",
+        "descricao": "+4 em jogadas de dano e testes de Percepção, Intuição e Sobrevivência contra monstros e mortos-vivos e +2 contra humanoides."
+      },
+      {
+        "nome": "Medo de Altura",
+        "descricao": "–4 em jogadas e testes se estiver a 3m de uma queda de 3m ou mais de altura."
+      },
+      {
+        "nome": "Terreno Predileto",
+        "descricao": "+4 na classe de armadura e testes de Acrobacia, Atletismo, Furtividade, Percepção e Sobrevivência em florestas e +2 em planícies."
+      },
+      {
+        "nome": "Tiro Certeiro",
+        "descricao": "+1 nas jogadas de ataque e dano com armas de ataque à distância contra inimigos a até 9m."
+      },
+      {
+        "nome": "Tiro Preciso",
+        "descricao": "pode fazer ataques à distância contra inimigos envolvidos em combate corpo-a-corpo sem sofrer a penalidade de –4."
+      },
+      {
+        "nome": "Equipamento",
+        "descricao": "arco composto obra-prima, 20 flechas, pique obra-prima."
+      }
+    ],
+    "tesouro": "padrão",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "elfo_do_mar",
+    "nome": "Elfo-do-Mar",
+    "nd": "1/2",
+    "tipo": "Humanoide",
+    "dadosVida": "Humanoide 2",
+    "tamanho": "Médio",
+    "tendencia": "Caótico e Maligno",
+    "iniciativa": 3,
+    "sentidos": "Percepção +4, percepção às cegas 12m (apenas embaixo d’água), visão na penumbra.",
+    "ca": 12,
+    "pv": 10,
+    "resistencias": {
+      "fortitude": 3,
+      "reflexos": 3,
+      "vontade": 0
+    },
+    "deslocamento": "9m, natação 9m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "tridente",
+        "acerto": 3,
+        "dano": "1d8+2"
+      },
+      {
+        "nome": "rede",
+        "acerto": 2,
+        "dano": "",
+        "observacao": "especial"
+      }
+    ],
+    "ataquesDistancia": [
+      {
+        "nome": "azagaia",
+        "acerto": 3,
+        "dano": "1d6+2"
+      }
+    ],
+    "atributos": {
+      "for": 13,
+      "des": 15,
+      "con": 14,
+      "int": 8,
+      "sab": 9,
+      "car": 8
+    },
+    "pericias": [
+      "Atletismo +2 (+10 para natação)",
+      "Sobrevivência +8"
+    ],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Dependência de Água",
+        "descricao": "um elfo-do-mar pode respirar fora d’água durante até 14 horas. Esgotado esse prazo, ele começa a sufocar. O elfo deve permanecer imerso em água durante pelo menos oito horas antes de um novo período em terra seca."
+      },
+      {
+        "nome": "Terreno Predileto",
+        "descricao": "+4 na classe de armadura e testes de Acrobacia, Atletismo, Furtividade, Percepção e Sobrevivência embaixo d’água."
+      },
+      {
+        "nome": "Equipamento",
+        "descricao": "tridente, rede, azagaia."
+      }
+    ],
+    "tesouro": "padrão",
+    "descricao": "Muito diferentes de suas contrapartes terrestres, elfos-do-mar são bárbaros poderosos e perigosos. Lançam ataques contra embarcações e comunidades costeiras para matar, saquear e — principalmente — roubar objetos de metal, que eles próprios não podem forjar em seu habitat.\nEstes são fatos mais conhecidos sobre os elfos-do-mar. A verdade é que quase todos são pacíficos, cuidando da própria vida em suas comunidades submarinas, sem interesse no Reinado. Alguns, na verdade, podem acabar unindo-se a aventureiros. Apenas os membros mais rebeldes e malignos da raça tornam-se saqueadores — e infelizmente, são estes que trazem infâmia aos demais.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "gnoll",
+    "nome": "Gnoll",
+    "nd": "1/2",
+    "tipo": "Humanoide",
+    "dadosVida": "Humanoide 2",
+    "tamanho": "Médio",
+    "tendencia": "Caótico e Maligno",
+    "iniciativa": 1,
+    "sentidos": "Percepção +1, faro, visão na penumbra.",
+    "ca": 17,
+    "pv": 12,
+    "resistencias": {
+      "fortitude": 4,
+      "reflexos": 1,
+      "vontade": 1
+    },
+    "deslocamento": "9m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "machado de batalha",
+        "acerto": 3,
+        "dano": "1d8+3",
+        "critico": "x3"
+      },
+      {
+        "nome": "machado de batalha (completo)",
+        "acerto": -1,
+        "dano": "1d8+3",
+        "critico": "x3"
+      },
+      {
+        "nome": "mordida",
+        "acerto": -1,
+        "dano": "1d6+3"
+      }
+    ],
+    "ataquesDistancia": [
+      {
+        "nome": "arco curto",
+        "acerto": 1,
+        "dano": "1d6+1",
+        "critico": "x3"
+      }
+    ],
+    "atributos": {
+      "for": 14,
+      "des": 11,
+      "con": 16,
+      "int": 8,
+      "sab": 11,
+      "car": 8
+    },
+    "pericias": [
+      "Atletismo +5"
+    ],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Equipamento",
+        "descricao": "arco curto, couro batido, escudo leve, 20 flechas, machado de batalha."
+      }
+    ],
+    "tesouro": "padrão",
+    "descricao": "Meio humanos e meio hienas, os gnolls são uma ameaça constante no Reinado. Formam matilhas errantes para atacar caravanas, acampamentos e vilarejos.\nGnolls gostam de acreditar que são “guerreiros valorosos”, mas no fundo são preguiçosos e covardes. Confiam em emboscadas e vantagem numérica, raramente insistindo em uma luta se perdem essas vantagens. Quando vitoriosos, tomam os pertences das vítimas e as deixam viver — não por honra ou piedade, mas por temer que suas mortes atraiam a vingança de outros.\nTalvez como parte de sua “covardia cultural”, gnolls consideram a rendição um ato de honra. Perdendo uma luta, ou percebendo que o inimigo é muito superior, eles imediatamente se rendem. Da mesma forma, um gnoll quase sempre aceita a rendição de um inimigo. Aceitar ou oferecer rendição é uma maneira de tentar dialogar com eles (ou pelo menos conseguir um instante de hesitação).",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "goblin",
+    "nome": "Goblin",
+    "nd": "1/3",
+    "tipo": "Humanoide",
+    "dadosVida": "Humanoide 1",
+    "tamanho": "Pequeno",
+    "tendencia": "Caótico e Maligno",
+    "iniciativa": 6,
+    "sentidos": "Percepção +3, visão no escuro.",
+    "ca": 16,
+    "pv": 5,
+    "resistencias": {
+      "fortitude": 2,
+      "reflexos": 2,
+      "vontade": -1
+    },
+    "deslocamento": "9m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "maça",
+        "acerto": 3,
+        "dano": "1d6+1"
+      }
+    ],
+    "ataquesDistancia": [
+      {
+        "nome": "arco curto",
+        "acerto": 3,
+        "dano": "1d4",
+        "critico": "x3"
+      }
+    ],
+    "atributos": {
+      "for": 13,
+      "des": 15,
+      "con": 14,
+      "int": 10,
+      "sab": 9,
+      "car": 6
+    },
+    "pericias": [
+      "Furtividade +6"
+    ],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Resistência a Doenças e Venenos",
+        "descricao": "Fort +6 contra doenças e venenos."
+      },
+      {
+        "nome": "Equipamento",
+        "descricao": "arco curto, corselete de couro, escudo leve, 20 flechas, maça."
+      }
+    ],
+    "tesouro": "padrão",
+    "descricao": "O goblin urbano é bem conhecido e aceito nas cidades do Reinado; se nem todos gostam deles, pelo menos trabalham por baixo preço. Mas estes mesmos goblins também infestam túneis e ruínas, vasculhando-as em busca de tesouros antigos. São ameaça constante aos viajantes e habitantes de pequenos vilarejos.\nPequenos e fracos, goblins recorrem à engenhosidade natural para vencer sem precisar de força. Atacam à distância, lutam próximos de passagens estreitas, por onde escapam quando alcançados e usam a escuridão a seu favor.\nGoblins desconfiam de magia e magos; diante de um conjurador, tanto podem fugir assustados como atacá-lo em fúria insana. Goblins também odeiam cavalos, uma vez que estes animais conseguem farejá-los.\nTribos formadas apenas por goblins podem estar sob comando de um rei, que cavalga um lobo-das-cavernas ou outro tipo de criatura. A autoridade desse “rei” é bem limitada; caóticos, os goblins seguem ordens apenas sob ameaça, e muitas vezes abandonam seus afazeres sempre que encontram algo mais interessante.\nQuando trabalham com outros monstros, goblins usam seu pequeno tamanho e furtividade natural para agir como rastreadores, caçadores, sabotadores e espiões. Antes de atacar um povoado, uma tática goblinoide comum é enviar batedores goblins para atear fogo às estruturas e criar pânico.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "hobgoblin",
+    "nome": "Hobgoblin",
+    "nd": "1/2",
+    "tipo": "Humanoide",
+    "dadosVida": "Humanoide 2",
+    "tamanho": "Médio",
+    "tendencia": "Leal e Maligno",
+    "iniciativa": 6,
+    "sentidos": "Percepção +4, visão no escuro.",
+    "ca": 18,
+    "pv": 12,
+    "resistencias": {
+      "fortitude": 4,
+      "reflexos": 2,
+      "vontade": 0
+    },
+    "deslocamento": "9m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "espada longa",
+        "acerto": 3,
+        "dano": "1d8+3",
+        "critico": "19-20"
+      }
+    ],
+    "ataquesDistancia": [
+      {
+        "nome": "arco composto",
+        "acerto": 2,
+        "dano": "1d6+3",
+        "critico": "x3"
+      }
+    ],
+    "atributos": {
+      "for": 14,
+      "des": 13,
+      "con": 16,
+      "int": 10,
+      "sab": 9,
+      "car": 6
+    },
+    "pericias": [
+      "Furtividade +3"
+    ],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Equipamento",
+        "descricao": "arco composto, couro batido, escudo pesado, espada longa, 20 flechas."
+      }
+    ],
+    "tesouro": "padrão",
+    "descricao": "Maiores e mais fortes que os goblins, hobgoblins lembram humanos robustos e ferozes, de focinho vermelho e presas amareladas. A aparência bestial pode levar a crer que são estúpidos — um grande engano. Membros desta raça são inteligentes, disciplinados e talentosos nas artes da guerra.\nHobgoblins são belicosos por natureza. Suas comunidades lembram acampamentos militares, suas armas e armaduras são mantidas em bom estado, sua cultura é baseada em conquistas e pilhagens. Esta raça parece não ter qualquer outra razão para existir, exceto fazer guerra com outros povos.\nDurante séculos suas tropas lançaram ataques a Lenórienn, antiga nação dos elfos — seus maiores inimigos. Esse conflito ficou conhecido como a Infinita Guerra, porque os hobgoblins nunca conseguiram sobrepujar as defesas élficas. A vitória veio apenas quando um misterioso e hábil bugbear entrou furtivamente na cidade dos elfos e raptou sua princesa, entregando-a como oferenda aos hobgoblins. Era Thwor Ironfist. Assim teve início a Aliança Negra.\nFelizmente, hobgoblins não existem no Reinado em número suficiente para formar grandes exércitos. Em grupos goblinoides mistos, usam sua inteligência, instinto guerreiro e maestria em forjar armas para manter o comando — embora muitas vezes tenham que disputar esse posto com os bugbears.\nEm combate, hobgoblins fazem uso de sua destreza natural para atacar à distância, com arcos e bestas. Armas de pólvora também têm grande apelo entre eles, não sendo raro o ocasional hobgoblin pistoleiro ou granadeiro.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "bugbear",
+    "nome": "Bugbear",
+    "nd": 1,
+    "tipo": "Humanoide",
+    "dadosVida": "Humanoide 3",
+    "tamanho": "Médio",
+    "tendencia": "Caótico e Maligno",
+    "iniciativa": 11,
+    "sentidos": "Percepção +5, visão no escuro.",
+    "ca": 18,
+    "pv": 15,
+    "resistencias": {
+      "fortitude": 4,
+      "reflexos": 2,
+      "vontade": 0
+    },
+    "deslocamento": "9m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "maça",
+        "acerto": 6,
+        "dano": "1d8+4"
+      }
+    ],
+    "ataquesDistancia": [
+      {
+        "nome": "azagaia",
+        "acerto": 3,
+        "dano": "1d6+4"
+      }
+    ],
+    "atributos": {
+      "for": 17,
+      "des": 13,
+      "con": 14,
+      "int": 10,
+      "sab": 9,
+      "car": 6
+    },
+    "pericias": [
+      "Furtividade +3"
+    ],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Equipamento",
+        "descricao": "azagaia, couro batido, escudo pesado, maça."
+      }
+    ],
+    "tesouro": "padrão",
+    "descricao": "Eles são os maiores goblinoides, quase alcançando 2,5m de altura. E são também os mais subestimados: é senso comum acreditar que grandes humanoides são lentos e estúpidos — quanto maiores, mais lentos e mais estúpidos. Mas, quando falamos dos bugbears, nada poderia estar mais longe da verdade.\nApesar da corpulência e andar desajeitado, um bugbear é mais ágil que um humano. Move-se com destreza incrível para uma criatura do seu tamanho, preferindo ataques furtivos aos brutais. Quando você espera que ele venha rosnando a passos estrondosos para devorá-lo, o monstro já esgueirou-se pelas sombras e esmagou sua cabeça com um golpe certeiro da maça.\nA inteligência bugbear é igual à humana. O que muitos confundem com “estupidez” é sua violência extrema, seu ímpeto assassino; nenhum outro goblinoide é tão cruel, tão ansioso por causar dor e sofrimento. Quando um bugbear mata, ele o faz da forma mais sanguinária possível — não apenas para eliminar a vítima, mas também para levar terror a seus aliados. É comum que carreguem “troféus” feitos com partes de suas vítimas, especialmente orelhas.\nDiferente de outros goblinoides, o típico bugbear prefere agir sozinho — ele é um matador silencioso e soturno. Apenas o exemplo e liderança de Thwor Ironfist leva-os a trabalhar com outros goblinoides.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "kobold",
+    "nome": "Kobold",
+    "nd": "1/3",
+    "tipo": "Humanoide",
+    "dadosVida": "Humanoide 1",
+    "tamanho": "Pequeno",
+    "tendencia": "Leal e Maligno",
+    "iniciativa": 9,
+    "sentidos": "Percepção +3, visão no escuro.",
+    "ca": 15,
+    "pv": 3,
+    "resistencias": {
+      "fortitude": 0,
+      "reflexos": 1,
+      "vontade": -1
+    },
+    "deslocamento": "9m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "lança",
+        "acerto": 0,
+        "dano": "1d4-1"
+      }
+    ],
+    "ataquesDistancia": [
+      {
+        "nome": "funda",
+        "acerto": 2,
+        "dano": "1d3-1"
+      }
+    ],
+    "atributos": {
+      "for": 9,
+      "des": 13,
+      "con": 10,
+      "int": 10,
+      "sab": 9,
+      "car": 8
+    },
+    "pericias": [
+      "Ofício (carpintaria) +4"
+    ],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Sensibilidade à Luz",
+        "descricao": "kobolds ficam ofuscados (–1 em ataques) sob luz solar ou a magia luz do dia."
+      },
+      {
+        "nome": "Equipamento",
+        "descricao": "20 balas, corselete de couro, funda, lança."
+      }
+    ],
+    "tesouro": "padrão",
+    "descricao": "Pequenos monstros aparentados aos dragões, os kobolds parecem estar aumentando em número e atividade — possivelmente devido à volta de Kallyadranoch, Deus dos Dragões, ao posto de divindade maior. Eles infestam os subterrâneos aos milhares, mas também existem em grupos menores escondidos em ruínas.\nKobolds são muito menores e mais fracos que os humanos, mas sempre atacam em bando. Nos túneis habitados por suas tribos, aventureiros devem esperar todo tipo de emboscada — a típica estratégia kobold é atacar assim que a vítima cai em uma de suas armadilhas. Começam a luta atirando com suas fundas, chegando mais perto apenas quando os inimigos estão enfraquecidos. Quando percebem que não estão em larga vantagem, fogem.\nComunidades kobolds costumam ser lideradas por um clérigo de Kallyadranoch; o retorno de sua divindade tem levado os kobolds a acreditar que chegou seu tão aguardado momento de supremacia, sua vez de governar os outros povos ao lado dos dragões. Ataques kobolds têm aumentado, em tentativas de capturar vítimas para sacrifícios rituais ao Deus dos Dragões.\nAlguns dragões, especialmente os mais jovens, usam kobolds como servos. Outros apenas deixam que eles fiquem por perto, eliminando ameaças menores. Mas a maior parte dos dragões pensa nos kobolds como pulgas. Ou caspa.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "nagah",
+    "nome": "Nagah",
+    "nd": 1,
+    "tipo": "Humanoide",
+    "dadosVida": "Humanoide 3",
+    "tamanho": "Grande (alto)",
+    "tendencia": "Neutro e Maligno",
+    "iniciativa": 3,
+    "sentidos": "Percepção +5, visão na penumbra.",
+    "ca": 17,
+    "pv": 12,
+    "resistencias": {
+      "fortitude": 2,
+      "reflexos": 3,
+      "vontade": 0
+    },
+    "deslocamento": "9m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "cimitarra",
+        "acerto": 4,
+        "dano": "1d8+4",
+        "critico": "18-20"
+      },
+      {
+        "nome": "cimitarra (completo)",
+        "acerto": 0,
+        "dano": "1d8+4",
+        "critico": "18-20"
+      },
+      {
+        "nome": "cauda",
+        "acerto": 0,
+        "dano": "1d6+4"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 17,
+      "des": 14,
+      "con": 12,
+      "int": 8,
+      "sab": 9,
+      "car": 8
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Vulnerabilidade",
+        "descricao": "vulnerabilidade a frio."
+      },
+      {
+        "nome": "Equipamento",
+        "descricao": "cimitarra, escudo pesado."
+      }
+    ],
+    "tesouro": "padrão",
+    "descricao": "Durante longos anos, este povo-serpente foi considerado gentil e honrado. Suas pequenas comunidades viviam em paz nas florestas, cultuando a natureza, produzindo artesanato e comerciando com outras raças. Respeitadas pela força de seus guerreiros e sabedoria de suas clérigas, nagahs eram bem-vindas em povoados humanos. Também eram comuns em grupos de aventureiros, lutando contra todo tipo de mal.\nHoje, tudo isso revelou-se mentira. Uma farsa elaborada para enganar os povos do Reinado, para assegurar a sobrevivência e soberania dos maiores servos de Sszzaas.\nQuando o Deus da Traição teve seus planos arruinados, as várias criaturas-serpente que o cultuavam foram caçadas em uma grande inquisição, levadas quase ao extermínio. Para escapar a esse destino, as nagahs representaram um papel. Apresentaram-se como seres ilustres, honrados e cheios de boa vontade, dispostos não apenas a viver em paz com outros, mas também lutar a seu lado. Sua beleza exótica (natural, e não produto de magia ilusória, como fazem outros homens-serpente) certamente ajudou.\nEnquanto aguardavam a volta de seu criador, as nagahs tramavam. Realizavam cultos secretos, que jamais nenhum membro de qualquer outra raça testemunhou (exceto como vítima de sacrifício). E seus espiões, atuando como “aventureiros”, relatavam qualquer descoberta importante.\nMais numerosas e influentes que todos os outros povos-serpente, as nagahs são uma ameaça real, mas sutil — pois até hoje a maioria das pessoas acredita em sua bondade. De fato, apenas uns poucos heróis estão cientes da conspiração, mas não têm provas (ou acabam sendo assassinados antes de apresentá-las).",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "nagah_cultista",
+    "nome": "Nagah Cultista",
+    "nd": 8,
+    "tipo": "Humanoide",
+    "dadosVida": "Humanoide 10",
+    "tamanho": "Grande (alto)",
+    "tendencia": "Neutro e Maligno",
+    "iniciativa": 12,
+    "sentidos": "Percepção +8, visão na penumbra.",
+    "ca": 15,
+    "pv": 62,
+    "pm": 33,
+    "resistencias": {
+      "fortitude": 8,
+      "reflexos": 4,
+      "vontade": 10
+    },
+    "deslocamento": "9m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "adaga",
+        "acerto": 3,
+        "dano": "1d6+5",
+        "critico": "19-20"
+      },
+      {
+        "nome": "cauda",
+        "acerto": 2,
+        "dano": "1d6+5"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 10,
+      "des": 8,
+      "con": 12,
+      "int": 14,
+      "sab": 17,
+      "car": 12
+    },
+    "pericias": [
+      "Conhecimento (religião) +15",
+      "Enganação +18",
+      "Identificar Magia +15",
+      "Intuição +16"
+    ],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Vulnerabilidade",
+        "descricao": "vulnerabilidade a frio."
+      },
+      {
+        "nome": "Canalizar Energia Negativa",
+        "descricao": "como uma ação padrão, a nagah cultista pode liberar uma onda de energia negativa que causa 5d6 pontos de dano em todas as criaturas vivas a até 9m."
+      },
+      {
+        "nome": "Magias de Clérigo Preparadas (M)",
+        "descricao": "1º — perdição; 2º — curar ferimentos moderados x2, força do touro, imobilizar pessoa x2; 3º — dissipar magia, envenenamento x2; 4º — curar ferimentos críticos x2; 5º — coluna de chamas. PM: 33. CD: 13 + nível da magia, 14 + nível da magia para personagens Bondosos."
+      },
+      {
+        "nome": "Magias em Combate",
+        "descricao": "uma nagah cultista não fica desprevenida quando lança uma magia."
+      },
+      {
+        "nome": "Equipamento",
+        "descricao": "adaga obra-prima."
+      }
+    ],
+    "tesouro": "padrão",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "sprite",
+    "nome": "Sprite",
+    "nd": "1/3",
+    "tipo": "Humanoide",
+    "dadosVida": "Humanoide 1",
+    "tamanho": "Mínimo",
+    "tendencia": "Caótico e Neutro",
+    "iniciativa": 2,
+    "sentidos": "Percepção +3.",
+    "ca": 14,
+    "pv": 2,
+    "resistencias": {
+      "fortitude": -1,
+      "reflexos": 2,
+      "vontade": 0
+    },
+    "deslocamento": "3m, voo 12m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "lança",
+        "acerto": 4,
+        "dano": "1d3-1"
+      }
+    ],
+    "ataquesDistancia": [
+      {
+        "nome": "arco curto",
+        "acerto": 4,
+        "dano": "1d3-1",
+        "critico": "x3"
+      }
+    ],
+    "atributos": {
+      "for": 6,
+      "des": 15,
+      "con": 8,
+      "int": 11,
+      "sab": 10,
+      "car": 15
+    },
+    "pericias": [
+      "Enganação +6",
+      "Furtividade +10"
+    ],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Língua da Natureza",
+        "descricao": "sprites podem se comunicar com animais, como se estivessem sob efeito da magia falar com animais."
+      },
+      {
+        "nome": "Magias de Fada (M)",
+        "descricao": "um sprite pode lançar globos de luz, som fantasma e prestidigitação livremente."
+      },
+      {
+        "nome": "Equipamento",
+        "descricao": "arco curto, 20 flechas, lança."
+      }
+    ],
+    "tesouro": "padrão",
+    "descricao": "O povo-fada de Arton é formado por pequenos humanoides medindo não mais de 30cm de altura — embora alguns tenham a habilidade mágica de alterar seu tamanho. Têm orelhas pontiagudas (parecem elfos em miniatura), um ou dois pares de asas translúcidas de inseto, e olhos totalmente negros, feito olhos de lagartixa. Alguns têm antenas.\nSprites têm um reino próprio: Pondsmânia, pequeno país perdido na imensidão de Greenaria, a grande floresta no extremo leste do Reinado. Embora reconhecido pelos demais regentes, o reino sprite não tem qualquer forma de comércio ou tratados com as demais nações.\nEstas fadas apreciam a vida na floresta, mas não têm nada de tímidas. Quando os humanos começaram sua expansão a partir de Valkaria, foram logo recebidos pelos minúsculos “vizinhos” — e nunca mais se livraram deles! Sprites podem ser vistos zumbindo em quase todos os pontos do Reinado.\nSprites são curiosos e imprevisíveis. Raramente causam dor ou sofrimento, mas gostam de enganar viajantes com charadas, truques e ilusões. O sprite típico concorda em ajudar aventureiros depois de rir um pouco às suas custas.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "sprite_encantadora",
+    "nome": "Sprite Encantadora",
+    "nd": 8,
+    "tipo": "Humanoide",
+    "dadosVida": "Humanoide 10",
+    "tamanho": "Mínimo",
+    "tendencia": "Caótico e Neutro",
+    "iniciativa": 7,
+    "sentidos": "Percepção +5, visão na penumbra.",
+    "ca": 19,
+    "pv": 16,
+    "pm": 35,
+    "resistencias": {
+      "fortitude": 4,
+      "reflexos": 7,
+      "vontade": 7
+    },
+    "deslocamento": "3m, voo 12m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "adaga",
+        "acerto": 4,
+        "dano": "1d2+2",
+        "critico": "18-20"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 4,
+      "des": 14,
+      "con": 8,
+      "int": 12,
+      "sab": 11,
+      "car": 21
+    },
+    "pericias": [
+      "Conhecimento (arcano) +14",
+      "Enganação +22",
+      "Identificar Magia +14"
+    ],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Acelerar Magias",
+        "descricao": "uma vez por rodada, uma sprite encantadora pode lançar uma magia como uma ação livre, com custo de +4 PM."
+      },
+      {
+        "nome": "Enfeitiçar (M)",
+        "descricao": "com uma ação padrão, a sprite encantadora pode enfeitiçar uma criatura a até 9m com um olhar. A vítima deve fazer um teste de Vontade (CD 22). Se falhar, sua atitude em relação a sprite se torna prestativa até o dia seguinte. Se tiver sucesso, a criatura não pode mais ser enfeitiçada durante 24 horas."
+      },
+      {
+        "nome": "Impostor",
+        "descricao": "sete vezes por dia, a sprite encantadora pode substituir um teste de perícia qualquer por um teste de Enganação."
+      },
+      {
+        "nome": "Invisibilidade Aprimorada (M)",
+        "descricao": "uma vez por dia, com uma ação padrão, a sprite encantadora pode se tornar invisível como a magia invisibilidade aprimorada durante 1 minuto."
+      },
+      {
+        "nome": "Língua da Natureza",
+        "descricao": "um sprite pode se comunicar com animais, como se estivesse sob efeito da magia falar com animais."
+      },
+      {
+        "nome": "Magias de Fada (M)",
+        "descricao": "um sprite pode lançar globos de luz, som fantasma e prestidigitação livremente."
+      },
+      {
+        "nome": "Magia sem Gestos",
+        "descricao": "a sprite encantadora pode lançar uma magia sem componentes gestuais, com custo de +1 PM."
+      },
+      {
+        "nome": "Magia Silenciosa",
+        "descricao": "a sprite encantadora pode lançar uma magia sem componentes verbais, com custo de +1 PM."
+      },
+      {
+        "nome": "Magias de Feiticeiro (M)",
+        "descricao": "0 — brilho, globos de luz, mãos mágicas, prestidigitação; 1º — área escorregadia, armadura arcana, aura mágica, enfeitiçar pessoa, mísseis mágicos, reduzir pessoa, sono; 2º — reflexos, riso histérico (CD 21); 3º — relâmpago, sugestão; 4º — esfera resiliente, porta dimensional; 5º — imagem persistente, dominar pessoa. PM: 35; CD: 15 + nível da magia."
+      },
+      {
+        "nome": "Equipamento",
+        "descricao": "adaga de mitral obra-prima."
+      }
+    ],
+    "tesouro": "padrão",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "ogro",
+    "nome": "Ogro",
+    "nd": 2,
+    "tipo": "Humanoide",
+    "dadosVida": "Humanoide 4",
+    "tamanho": "Grande (alto)",
+    "tendencia": "Caótico e Maligno",
+    "iniciativa": 1,
+    "sentidos": "Percepção +2, visão no escuro.",
+    "ca": 17,
+    "pv": 28,
+    "resistencias": {
+      "fortitude": 5,
+      "reflexos": 1,
+      "vontade": 1
+    },
+    "deslocamento": "9m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "tacape",
+        "acerto": 9,
+        "dano": "2d8+8"
+      }
+    ],
+    "ataquesDistancia": [
+      {
+        "nome": "azagaia",
+        "acerto": 1,
+        "dano": "1d8+8"
+      }
+    ],
+    "atributos": {
+      "for": 23,
+      "des": 9,
+      "con": 16,
+      "int": 6,
+      "sab": 9,
+      "car": 4
+    },
+    "pericias": [
+      "Atletismo +11"
+    ],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Equipamento",
+        "descricao": "azagaia, gibão de peles, tacape."
+      }
+    ],
+    "tesouro": "padrão",
+    "descricao": "Primitivos, brutais e estúpidos, ogros são aparentados com os gigantes, embora sejam menores — medem entre 2,5 e 3m de altura — e mais fracos.\nOgros vestem peles de animais como se fossem roupas, vivem em cavernas e preferem usar clavas como armas. Não sabem praticar qualquer forma de agricultura, artesanato ou pecuária — só conseguem comida e itens através de caça e pilhagem. Carnívoros, costumam capturar e matar seres menores.\nPor todos esses motivos, é muito fácil contratar ogros como guardas, soldados e mercenários; para ter sua lealdade basta oferecer boa comida, armas, armaduras e oportunidades de combate. Chega a ser raro encontrar um vilão ou lorde maligno que não tenha pelo menos um punhado de ogros a seu serviço. Ogros falam a língua rústica dos gigantes, mas os mais inteligentes também conhecem o valkar.\nOgros são inteligentes o suficiente para atacar primeiro com armas de arremesso, antes de entrar em combate corpo-a-corpo. No entanto, grupos de ogros lutam sem nenhuma outra estratégia, cada um por si.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "trog",
+    "nome": "Trog",
+    "nd": "1/2",
+    "tipo": "Humanoide",
+    "dadosVida": "Humanoide 2",
+    "tamanho": "Médio",
+    "tendencia": "Caótico e Maligno",
+    "iniciativa": 1,
+    "sentidos": "Percepção +5, visão no escuro.",
+    "ca": 15,
+    "pv": 12,
+    "resistencias": {
+      "fortitude": 4,
+      "reflexos": 1,
+      "vontade": 0
+    },
+    "deslocamento": "9m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "clava",
+        "acerto": 4,
+        "dano": "1d6+4"
+      },
+      {
+        "nome": "clava (completo)",
+        "acerto": 0,
+        "dano": "1d6+4"
+      },
+      {
+        "nome": "mordida",
+        "acerto": 0,
+        "dano": "1d6+4"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 16,
+      "des": 11,
+      "con": 16,
+      "int": 7,
+      "sab": 10,
+      "car": 8
+    },
+    "pericias": [
+      "Furtividade +9"
+    ],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Vulnerabilidade",
+        "descricao": "vulnerabilidade a frio."
+      },
+      {
+        "nome": "Mau-Cheiro",
+        "descricao": "uma vez por dia, como uma ação de movimento, um trog pode expelir uma secreção oleosa de odor nauseante. Todas as criaturas a até 9m devem ser bem-sucedidas em um teste de Fortitude (CD 14) ou ficam enjoadas por 1d6 rodadas."
+      },
+      {
+        "nome": "Pele Camaleônica",
+        "descricao": "a pele dos trogs muda de cor para se adaptar ao ambiente, fornecendo +8 em Furtividade (apenas se o trog estiver sem armadura)."
+      },
+      {
+        "nome": "Equipamento",
+        "descricao": "clava."
+      }
+    ],
+    "tesouro": "padrão",
+    "descricao": "Diz a lenda que os trogloditas foram criados pela deusa Tenebra, enciumada com a devoção dos anões por Khalmyr. Como resultado, estes ferozes homens-lagarto são grandes inimigos do povo anão — mas também perigosos para outros seres. Carnívoros, alimentam-se de qualquer criatura que consigam apanhar, mas preferem carne de humanoides.\nTrogs vivem nos subterrâneos. Em grandes números, infestam boa parte dos túneis que levam a Doherimm, tornando qualquer jornada ao reino secreto dos anões ainda mais perigosa. Mas muitas de suas colônias também ficam próximas da superfície, de onde lançam ataques contra os povos do Reinado.\nFora de seus túneis, trogs preferem agir à noite. Usam seu poder camaleônico para se esconder, armar emboscadas e atacar à distância, com azagaias. Os sobreviventes são confrontados em combate corporal, enfraquecidos pelo óleo fedorento que as criaturas excretam através da pele.\nAo contrário dos anões, trogloditas não sabem forjar metais — e isso parece motivo de grande raiva e frustração para eles. Trogs chacinam povoados humanos para roubar suas armas, ferramentas e outras peças metálicas. Eles usam objetos de aço como joias e símbolo de status.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "dragao_filhote",
+    "nome": "Dragão Filhote",
+    "nd": 4,
+    "tipo": "Monstro",
+    "dadosVida": "Monstro 7",
+    "tamanho": "Médio",
+    "tendencia": "Caótico e Maligno",
+    "iniciativa": 12,
+    "sentidos": "Percepção +10, percepção às cegas 18m, visão no escuro.",
+    "ca": 21,
+    "pv": 63,
+    "resistencias": {
+      "fortitude": 7,
+      "reflexos": 7,
+      "vontade": 3
+    },
+    "deslocamento": "12m, voo 18m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "mordida",
+        "acerto": 11,
+        "dano": "1d8+6"
+      },
+      {
+        "nome": "mordida (completo)",
+        "acerto": 9,
+        "dano": "1d8+6"
+      },
+      {
+        "nome": "2 garras",
+        "acerto": 8,
+        "dano": "1d6+6"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 17,
+      "des": 15,
+      "con": 15,
+      "int": 10,
+      "sab": 11,
+      "car": 10
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Imunidades e Vulnerabilidade",
+        "descricao": "imunidade a fogo, paralisia e sono, vulnerabilidade a frio."
+      },
+      {
+        "nome": "Sopro",
+        "descricao": "como uma ação padrão, o dragão pode cuspir fogo como um cone de 9m. Todas as criaturas na área sofrem 2d12+3 pontos de dano. Um teste de Reflexos (CD 15) reduz o dano à metade. Depois de usada, esta habilidade estará disponível novamente em 1d4 rodadas."
+      }
+    ],
+    "tesouro": "padrão",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "dragao_jovem",
+    "nome": "Dragão Jovem",
+    "nd": 10,
+    "tipo": "Monstro",
+    "dadosVida": "Monstro 16",
+    "tamanho": "Grande (comprido)",
+    "tendencia": "Caótico e Maligno",
+    "iniciativa": 24,
+    "sentidos": "Percepção +21, percepção às cegas 18m, visão no escuro.",
+    "ca": 28,
+    "pv": 176,
+    "resistencias": {
+      "fortitude": 14,
+      "reflexos": 11,
+      "vontade": 12
+    },
+    "deslocamento": "12m, voo 18m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "mordida",
+        "acerto": 23,
+        "dano": "2d6+15",
+        "critico": "19-20"
+      },
+      {
+        "nome": "mordida (completo)",
+        "acerto": 21,
+        "dano": "2d6+15",
+        "critico": "19-20"
+      },
+      {
+        "nome": "2 garras",
+        "acerto": 21,
+        "dano": "1d8+15"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 25,
+      "des": 13,
+      "con": 19,
+      "int": 14,
+      "sab": 15,
+      "car": 14
+    },
+    "pericias": [
+      "Conhecimento (arcano) +21",
+      "Intimidação +21"
+    ],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Imunidades e Vulnerabilidade",
+        "descricao": "imunidade a fogo, paralisia e sono, vulnerabilidade a frio."
+      },
+      {
+        "nome": "Sopro",
+        "descricao": "como uma ação padrão, o dragão pode cuspir fogo como um cone de 9m. Todas as criaturas na área sofrem 8d12+8 pontos de dano. Um teste de Reflexos (CD 22) reduz o dano à metade. Depois de usada, esta habilidade estará disponível novamente em 1d4 rodadas."
+      },
+      {
+        "nome": "Sugestão (M)",
+        "descricao": "um dragão vermelho jovem pode lançar sugestão (CD 20) livremente."
+      }
+    ],
+    "tesouro": "dobro do padrão",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "dragao_adulto",
+    "nome": "Dragão Adulto",
+    "nd": 16,
+    "tipo": "Monstro",
+    "dadosVida": "Monstro 22",
+    "tamanho": "Enorme (comprido)",
+    "tendencia": "Caótico e Maligno",
+    "iniciativa": 29,
+    "sentidos": "Percepção +29, percepção às cegas 18m, visão no escuro.",
+    "ca": 33,
+    "pv": 286,
+    "resistencias": {
+      "fortitude": 18,
+      "reflexos": 13,
+      "vontade": 15
+    },
+    "deslocamento": "12m, voo 24m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "mordida",
+        "acerto": 32,
+        "dano": "2d8+22",
+        "critico": "19-20"
+      },
+      {
+        "nome": "mordida (completo)",
+        "acerto": 30,
+        "dano": "2d8+22",
+        "critico": "19-20"
+      },
+      {
+        "nome": "2 garras",
+        "acerto": 30,
+        "dano": "2d6+22",
+        "critico": "19-20"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 33,
+      "des": 11,
+      "con": 21,
+      "int": 16,
+      "sab": 19,
+      "car": 16
+    },
+    "pericias": [
+      "Conhecimento (arcano) +28",
+      "Enganação +28",
+      "Intimidação +28"
+    ],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Imunidades e Vulnerabilidade",
+        "descricao": "imunidade a fogo, paralisia e sono, vulnerabilidade a frio."
+      },
+      {
+        "nome": "Presença Aterradora",
+        "descricao": "a mera visão de um dragão adulto amedronta o mais valente dos aventureiros. Qualquer criatura a até 60m do dragão deve ser bem-sucedida em um teste de Vontade (CD 24). Em caso de falha, fica apavorada (se tiver 5 níveis ou menos) ou abalada (se tiver 6 níveis ou mais) por 1 minuto. Uma criatura bem-sucedida no teste fica imune a esta habilidade por um dia."
+      },
+      {
+        "nome": "Sopro",
+        "descricao": "como uma ação padrão, o dragão pode cuspir fogo como um cone de 9m. Todas as criaturas na área sofrem 12d12+11 pontos de dano. Um teste de Reflexos (CD 26) reduz o dano à metade. Depois de usada, esta habilidade estará disponível novamente em 1d4 rodadas."
+      },
+      {
+        "nome": "Sugestão (M)",
+        "descricao": "um dragão vermelho adulto pode lançar sugestão (CD 24) livremente."
+      }
+    ],
+    "tesouro": "triplo do padrão",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "dragao_veneravel",
+    "nome": "Dragão Venerável",
+    "nd": 22,
+    "tipo": "Monstro",
+    "dadosVida": "Monstro 31",
+    "tamanho": "Descomunal (comprido)",
+    "tendencia": "Caótico e Maligno",
+    "iniciativa": 38,
+    "sentidos": "Percepção +40, percepção às cegas 18m, visão no escuro.",
+    "ca": 39,
+    "pv": 527,
+    "pm": 46,
+    "resistencias": {
+      "fortitude": 25,
+      "reflexos": 17,
+      "vontade": 23
+    },
+    "deslocamento": "12m, voo 24m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "mordida",
+        "acerto": 43,
+        "dano": "3d8+30",
+        "critico": "19-20"
+      },
+      {
+        "nome": "mordida (completo)",
+        "acerto": 41,
+        "dano": "3d8+30",
+        "critico": "19-20"
+      },
+      {
+        "nome": "2 garras",
+        "acerto": 41,
+        "dano": "3d6+30",
+        "critico": "19-20"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 41,
+      "des": 10,
+      "con": 27,
+      "int": 22,
+      "sab": 23,
+      "car": 22
+    },
+    "pericias": [
+      "Conhecimento (arcano) +40",
+      "Diplomacia +40",
+      "Enganação +40",
+      "Identificar Magia +40",
+      "Intimidação +40",
+      "Intuição +40"
+    ],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Imunidades e Defesas",
+        "descricao": "imunidade a fogo, paralisia e sono, resistência a magia +4, vulnerabilidade a frio."
+      },
+      {
+        "nome": "Potencializar Magias",
+        "descricao": "pode lançar uma magia com seus efeitos numéricos variáveis aumentados em 50%, com custo de +2 PM."
+      },
+      {
+        "nome": "Magias (M)",
+        "descricao": "0 — detectar magia; 1º — alarme, identificação; 3º — dissipar magia, escuridão profunda, velocidade; 4º — imunidade a magia, restauração; 6º — cura completa, imagem programada; 7º — bola de fogo controlável. PM: 46. CD: 16 + nível da magia."
+      },
+      {
+        "nome": "Presença Aterradora",
+        "descricao": "a mera visão de um dragão venerável amedronta o mais valente dos aventureiros. Qualquer criatura a até 60m do dragão deve ser bem-sucedida em um teste de Vontade (CD 31). Em caso de falha, fica apavorada (se tiver 5 níveis ou menos) ou abalada (se tiver 6 níveis ou mais) por 1 minuto. Uma criatura bem-sucedida no teste fica imune a esta habilidade por um dia."
+      },
+      {
+        "nome": "Sopro",
+        "descricao": "como uma ação padrão, o dragão pode cuspir fogo como um cone de 9m. Todas as criaturas na área sofrem 18d12+15 pontos de dano. Um teste de Reflexos (CD 33) reduz o dano à metade. Depois de usada, esta habilidade estará disponível novamente em 1d4 rodadas."
+      },
+      {
+        "nome": "Sugestão (M)",
+        "descricao": "um dragão vermelho venerável pode lançar sugestão (CD 31) livremente, sem gastar pontos de magia."
+      },
+      {
+        "nome": "Trespassar Aprimorado",
+        "descricao": "quando o dragão derruba uma criatura com um ataque corpo-a-corpo (reduzindo seus PV para 0 ou menos), pode realizar um ataque adicional contra outra criatura adjacente. O ataque adicional usa os mesmos bônus de ataque e dano do primeiro, mas os dados devem ser rolados novamente."
+      }
+    ],
+    "tesouro": "triplo do padrão",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "ente",
+    "nome": "Ente",
+    "nd": 8,
+    "tipo": "Monstro",
+    "dadosVida": "Monstro 7",
+    "tamanho": "Enorme (alto)",
+    "tendencia": "Neutro e Bondoso",
+    "iniciativa": 2,
+    "sentidos": "Percepção +13, visão no escuro.",
+    "ca": 20,
+    "pv": 84,
+    "resistencias": {
+      "fortitude": 10,
+      "reflexos": 4,
+      "vontade": 8
+    },
+    "deslocamento": "9m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "pancada",
+        "acerto": 14,
+        "dano": "2d6+12",
+        "efeito_especial": [
+          {
+            "nome": "Dano Dobrado Contra Objetos",
+            "descricao": "o ataque de pancada de um ente causa dano dobrado contra objetos."
+          }
+        ]
+      },
+      {
+        "nome": "2 pancadas",
+        "acerto": 10,
+        "dano": "2d6+12",
+        "efeito_especial": [
+          {
+            "nome": "Dano Dobrado Contra Objetos",
+            "descricao": "o ataque de pancada de um ente causa dano dobrado contra objetos."
+          }
+        ]
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 29,
+      "des": 8,
+      "con": 21,
+      "int": 12,
+      "sab": 16,
+      "car": 12
+    },
+    "pericias": [
+      "Conhecimento (natureza) +11",
+      "Furtividade –6 (+10 para se esconder em florestas)",
+      "Intuição +13"
+    ],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Imunidades, RD e Vulnerabilidade",
+        "descricao": "imunidade a atordoamento e metamorfose, redução de dano 10/cortante, vulnerabilidade a fogo."
+      },
+      {
+        "nome": "Animar Árvores (M)",
+        "descricao": "uma vez por dia, como uma ação completa, um ente pode animar até duas árvores. As árvores se desenraizam e lutam com as mesmas estatísticas de um ente, mas com deslocamento 3m e Inteligência 2. Depois de um dia as árvores voltam ao normal, enraizando-se onde estiverem."
+      },
+      {
+        "nome": "Atropelar",
+        "descricao": "usando uma ação completa, um ente pode percorrer até o dobro do seu deslocamento, passando por qualquer criatura Grande ou menor. Uma criatura atropelada sofre 2d6+12 pontos de dano, com direito a um teste de Reflexos (CD 22) para reduzir o dano à metade."
+      }
+    ],
+    "tesouro": "padrão",
+    "descricao": "Entre as árvores mais antigas de Arton, algumas conseguiram acumular tanta sabedoria que transcenderam os limites entre o vegetal e o animal. Esses seres especiais podem se transformar em humanos ou elfos, capazes de andar e falar — mas ainda tão fortes e resistentes quanto uma árvore.\nEm sua forma humana, entes parecem pessoas maduras e sábias, muitas vezes confundidas com druidas. A forma humana não pode ser usada durante o dia — nesse período a árvore precisa realizar fotossíntese. É também difícil para ele ficar distante de sua floresta por muito tempo. Na verdade, é comum para um ente permanecer na forma de árvore durante anos, usando as pernas apenas quando realmente necessário. Mesmo como árvore eles podem se comunicar, por telepatia, com qualquer criatura presente em sua floresta.\nEntes atuam como protetores das florestas que habitam. Eles nunca podem mentir. Normalmente são bondosos e pacíficos, complacentes até. Entretanto, quando enfurecidos, arrancam suas raízes do solo e golpeiam com toda a força de seus galhos. Todos os druidas reconhecem os entes como representantes diretos de Allihanna, e jamais questionam suas ordens.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "homem_vegetal",
+    "nome": "Homem Vegetal",
+    "nd": 6,
+    "tipo": "Monstro",
+    "dadosVida": "Monstro 8",
+    "tamanho": "Grande (alto)",
+    "tendencia": "Neutro",
+    "iniciativa": 4,
+    "sentidos": "Percepção +4, visão no escuro.",
+    "ca": 24,
+    "pv": 72,
+    "resistencias": {
+      "fortitude": 9,
+      "reflexos": 6,
+      "vontade": 6
+    },
+    "deslocamento": "6m, natação 6m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "pancada",
+        "acerto": 13,
+        "dano": "2d6+9",
+        "efeito_especial": [
+          {
+            "nome": "Agarrar Aprimorado",
+            "descricao": "se o homem vegetal acertar um ataque de pancada, poderá fazer a manobra agarrar como uma ação livre (bônus +17)."
+          }
+        ]
+      },
+      {
+        "nome": "2 pancadas",
+        "acerto": 11,
+        "dano": "2d6+9",
+        "efeito_especial": [
+          {
+            "nome": "Agarrar Aprimorado",
+            "descricao": "se o homem vegetal acertar um ataque de pancada, poderá fazer a manobra agarrar como uma ação livre (bônus +17)."
+          }
+        ]
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 21,
+      "des": 10,
+      "con": 17,
+      "int": 7,
+      "sab": 10,
+      "car": 9
+    },
+    "pericias": [
+      "Furtividade +7"
+    ],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Imunidades e Resistência",
+        "descricao": "imunidade a atordoamento, eletricidade e metamorfose, resistência a fogo 10."
+      },
+      {
+        "nome": "Constrição",
+        "descricao": "no início de cada turno, o homem vegetal causa o mesmo dano de um ataque de pancada (2d6+9) em qualquer criatura que esteja agarrando."
+      }
+    ],
+    "tesouro": "metade do padrão",
+    "descricao": "Também chamados de arbustos errantes, homens vegetais são plantas inteligentes e carnívoras. Têm cerca de 2m de altura e largura, lembrando um amontoado de folhas e vinhas com forma levemente humanoide — eles não têm cabeça, mas têm braços formados por gavinhas e cipós, e pernas feitas de raízes.\nOs homens vegetais não são malignos, mas podem ser agressivos com invasores. Muito difíceis de perceber em meio à vegetação (ou sob a água, pois também habitam rios, lagos e pântanos), eles usam os braços-cipós como tentáculos para emaranhar e esmagar suas vítimas. Também costumam ser invocados com a magia de mesmo nome para atacar os inimigos do conjurador — uma tática empregada por druidas poderosos.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "uktril",
+    "nome": "Uktril",
+    "nd": 4,
+    "tipo": "Monstro",
+    "dadosVida": "Monstro 6",
+    "tamanho": "Médio",
+    "tendencia": "Caótico e Maligno",
+    "iniciativa": 6,
+    "sentidos": "Percepção +14, visão no escuro.",
+    "ca": 22,
+    "pv": 60,
+    "resistencias": {
+      "fortitude": 8,
+      "reflexos": 9,
+      "vontade": 4
+    },
+    "deslocamento": "9m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "pinça",
+        "acerto": 13,
+        "dano": "1d8+8"
+      },
+      {
+        "nome": "garra",
+        "acerto": 12,
+        "dano": "1d4+8"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 20,
+      "des": 16,
+      "con": 16,
+      "int": 8,
+      "sab": 12,
+      "car": 2
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Redução de Dano",
+        "descricao": "5/mágica."
+      }
+    ],
+    "tesouro": "nenhum",
+    "descricao": "Os uktril são a espécie lefeu mais comum e numerosa. Pequenos grupos percorrem as fronteiras das áreas de Tormenta, atacando intrusos ou pilhando aldeias próximas, para capturar escravos.\nUktril lembram humanoides de estatura elevada (em média 2m), corpo delgado e carapaça vermelha articulada. A cabeçorra lembra uma formiga. Seus braços são desiguais: um deles termina numa mão funcional, enquanto o outro pode ser uma ferramenta ou uma arma, conforme a função da criatura.\nOs uktril exploram sua superioridade numérica e destemor pela morte, sacrificando todos os membros de uma unidade para abater pelo menos um inimigo. Eles concentram seus ataques em um único adversário (normalmente aquele que parece mais fraco em combate), tentando receber bônus por flanquear.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "geraktril",
+    "nome": "Geraktril",
+    "nd": 6,
+    "tipo": "Monstro",
+    "dadosVida": "Monstro 9",
+    "tamanho": "Médio",
+    "tendencia": "Caótico e Maligno",
+    "iniciativa": 8,
+    "sentidos": "Percepção +17, visão no escuro.",
+    "ca": 25,
+    "pv": 99,
+    "resistencias": {
+      "fortitude": 10,
+      "reflexos": 11,
+      "vontade": 5
+    },
+    "deslocamento": "9m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "pinça",
+        "acerto": 17,
+        "dano": "1d8+10"
+      },
+      {
+        "nome": "garra",
+        "acerto": 16,
+        "dano": "1d4+10"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 22,
+      "des": 18,
+      "con": 18,
+      "int": 12,
+      "sab": 12,
+      "car": 8
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Redução de Dano",
+        "descricao": "10/mágica."
+      }
+    ],
+    "tesouro": "nenhum",
+    "descricao": "Atuam como comandantes para os uktril e oficiais das legiões lefeu — mas também podem ser vistos formando pequenos grupos. Exceto pelos próprios uktril, são os demônios da Tormenta mais frequentemente vistos por aventureiros.\nSua forma lembra um uktril mais avançado, com a mesma aparência aproximada, exceto pelo fato de que possuem três braços — dois deles em um mesmo lado do corpo, terminando em pinças terríveis. São também maiores, atingindo três metros ou mais.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "reishid",
+    "nome": "Reishid",
+    "nd": 12,
+    "tipo": "Monstro",
+    "dadosVida": "Monstro 13",
+    "tamanho": "Médio",
+    "tendencia": "Caótico e Maligno",
+    "iniciativa": 22,
+    "sentidos": "Percepção +19, visão no escuro.",
+    "ca": 30,
+    "pv": 143,
+    "resistencias": {
+      "fortitude": 13,
+      "reflexos": 17,
+      "vontade": 9
+    },
+    "deslocamento": "9m, voo 15m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "adaga da Tormenta",
+        "acerto": 26,
+        "dano": "1d4+14",
+        "critico": "19-20",
+        "observacao": "mais 2d6 contra criaturas Bondosas"
+      },
+      {
+        "nome": "garra",
+        "acerto": 22,
+        "dano": "1d4+10"
+      },
+      {
+        "nome": "mordida",
+        "acerto": 22,
+        "dano": "1d4+14",
+        "observacao": "mais veneno",
+        "efeito_especial": [
+          {
+            "nome": "Veneno",
+            "descricao": "ferimento; Fort CD 21, paralisia por 1d6 horas."
+          }
+        ]
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 18,
+      "des": 23,
+      "con": 20,
+      "int": 18,
+      "sab": 16,
+      "car": 12
+    },
+    "pericias": [
+      "Acrobacia +22",
+      "Enganação +17",
+      "Furtividade +22",
+      "Ladinagem +22"
+    ],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Redução de Dano",
+        "descricao": "10/mágica."
+      },
+      {
+        "nome": "Aderência",
+        "descricao": "um reishid pode andar em paredes como se estivesse constantemente sob efeito da magia patas de aranha."
+      },
+      {
+        "nome": "Ataque em Movimento",
+        "descricao": "o reishid pode se mover antes e depois do ataque, desde que a distância total percorrida não seja maior que seu deslocamento."
+      },
+      {
+        "nome": "Iniciativa Aprimorada, Sorrateiro",
+        "descricao": "o reishid pode rolar outra vez um teste de Iniciativa ou Furtividade que tenha recém realizado. Ele deve aceitar a segunda rolagem, mesmo sendo pior que a primeira."
+      },
+      {
+        "nome": "Reflexos de Combate",
+        "descricao": "se estiver adjacente a um oponente desprevenido, o reishid pode fazer um ataque corpo-a-corpo contra ele como uma ação livre."
+      },
+      {
+        "nome": "Equipamento",
+        "descricao": "adaga da Tormenta (adaga profana +4; veja a descrição completa no suplemento Área de Tormenta)."
+      }
+    ],
+    "tesouro": "padrão",
+    "descricao": "Os reishid têm longas asas membranosas e escuras, lembrando baratas ou moscas. Mantidas junto ao corpo, essas asas disfarçam a criatura como um humanoide usando manto. Também podem manter-se imóveis por longos períodos, dificultando ainda mais sua detecção.\nPor sua furtividade, os reishid servem a três funções principais: espionar Arton em busca de informações úteis para seus Lordes; realizar missões de roubo, captura ou assassinato; ou servir de emissários para cultistas da Tormenta, orientando ou liderando seus rituais. Não é raro descobrir que o líder encapuzado do culto é, na verdade, muito mais perigoso do que parecia...",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "limo_sangrento",
+    "nome": "Limo Sangrento",
+    "nd": 5,
+    "tipo": "Monstro",
+    "dadosVida": "Monstro 4",
+    "tamanho": "Médio",
+    "tendencia": "Neutro",
+    "iniciativa": -3,
+    "sentidos": "Percepção –3, percepção às cegas 18m, visão no escuro.",
+    "ca": 7,
+    "pv": 48,
+    "resistencias": {
+      "fortitude": 10,
+      "reflexos": -1,
+      "vontade": -3
+    },
+    "deslocamento": "3m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "pancada",
+        "acerto": 6,
+        "dano": "1d6+4+2d6",
+        "observacao": "inclui 2d6 de ácido",
+        "efeito_especial": [
+          {
+            "nome": "Agarrar Aprimorado",
+            "descricao": "se o limo sangrento acertar um ataque de tentáculo, pode fazer a manobra agarrar como uma ação livre (bônus +6)."
+          }
+        ]
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 15,
+      "des": 1,
+      "con": 22,
+      "int": null,
+      "sab": 1,
+      "car": 1
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Imunidades",
+        "descricao": "imunidade a acertos críticos e fogo."
+      },
+      {
+        "nome": "Constrição",
+        "descricao": "no início de cada turno o limo sangrento causa o dano de um ataque de pancada (1d6+4 mais 2d6 de ácido) em qualquer criatura que esteja agarrando."
+      },
+      {
+        "nome": "Invocar Lefeu",
+        "descricao": "uma vez por dia, com uma ação completa, um limo sangrento pode invocar 1d4 uktril."
+      }
+    ],
+    "tesouro": "nenhum",
+    "descricao": "Formado principalmente nos pântanos da Tormenta — mas também encontrado muito além de suas fronteiras —, este monstro horrendo lembra uma grande poça de sangue, com ossos humanoides flutuando em seu interior. Um olhar mais atento revela nódulos, partes fibrosas e outras irregularidades em meio ao “corpo” gelatinoso.\nQuando uma vítima em potencial se aproxima o bastante, a criatura ataca. Lança o próprio corpo sobre a vítima para tentar engolfá-la e matá-la com seu toque ácido.\nA relação entre estes limos e outras criaturas da Tormenta é misteriosa. Alguns sábios afirmam que um grande pântano sangrento pode gerar novos demônios da Tormenta (ou, talvez, atuar como um tipo de “portal” que permite sua passagem). Outros dizem que ocorre justamente o contrário — são os demônios que excretam o limo.\nGrandes colônias de limo sangrento podem formar pântanos inteiros, vivendo em cavernas e subterrâneos, ou migrando em busca de vítimas. Em combate, eles sempre atacam como criaturas individuais.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "otyugh",
+    "nome": "Otyugh",
+    "nd": 4,
+    "tipo": "Monstro",
+    "dadosVida": "Monstro 6",
+    "tamanho": "Grande (comprido)",
+    "tendencia": "Caótico e Maligno",
+    "iniciativa": 3,
+    "sentidos": "Percepção +10, visão no escuro.",
+    "ca": 21,
+    "pv": 60,
+    "resistencias": {
+      "fortitude": 8,
+      "reflexos": 5,
+      "vontade": 4
+    },
+    "deslocamento": "6m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "tentáculo",
+        "acerto": 8,
+        "dano": "1d6+5",
+        "efeito_especial": [
+          {
+            "nome": "Agarrar Aprimorado",
+            "descricao": "se o otyugh acerta um ataque de tentáculo, pode fazer a manobra agarrar como uma ação livre (bônus +12)."
+          }
+        ]
+      },
+      {
+        "nome": "2 tentáculos",
+        "acerto": 4,
+        "dano": "1d6+5",
+        "efeito_especial": [
+          {
+            "nome": "Agarrar Aprimorado",
+            "descricao": "se o otyugh acerta um ataque de tentáculo, pode fazer a manobra agarrar como uma ação livre (bônus +12)."
+          }
+        ]
+      },
+      {
+        "nome": "mordida",
+        "acerto": 3,
+        "dano": "1d4+5",
+        "observacao": "mais doença",
+        "efeito_especial": [
+          {
+            "nome": "Doença",
+            "descricao": "uma criatura atingida pela mordida do otyugh deve ser bem-sucedida num teste de Fortitude (CD 14) ou irá contrair a doença febre do esgoto (veja a página 236)."
+          }
+        ]
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 21,
+      "des": 8,
+      "con": 15,
+      "int": 6,
+      "sab": 10,
+      "car": 7
+    },
+    "pericias": [
+      "Furtividade –1 (+7 em seu refúgio)"
+    ],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Constrição",
+        "descricao": "no início de cada turno o otyugh causa o dano de um ataque de tentáculo (1d6+5) em qualquer criatura que esteja agarrando."
+      },
+      {
+        "nome": "Tentáculos",
+        "descricao": "o alcance natural dos tentáculos é de 4,5m."
+      }
+    ],
+    "tesouro": "padrão",
+    "descricao": "Outra aberração formada pela contaminação da Tormenta, otyughs são habitantes grotescos de cavernas, túneis, esgotos e ruínas. Existem em grande número nas áreas de Tormenta, mas — de alguma forma — alguns podem ser encontrados no Reinado, espreitando em masmorras, pântanos e esgotos.\nÉ difícil descrever um otyugh. Seu bulboso e pustulento corpo central, com quase 2m de diâmetro, é sustentado por três patas dispostas de forma estranha. Dois longos tentáculos com 3m cada terminam em formações espinhosas, usadas para golpear vítimas, enquanto um terceiro tentáculo contém órgãos sensoriais. Uma bocarra infecta, que parece grande demais para o próprio corpo, completa a ameaça.\nOtyughs chafurdam na sujeira, alimentando-se de detritos, mas também emboscando criaturas menores. Aguardam imersos em escombros, com o tentáculo sensorial emerso, esperando pela chegada de vítimas. Apesar da baixa inteligência, otyughs sabem falar e formular estratégias de combate — por exemplo, preferem lutar imersos em lama ou sujeira, enquanto alcançam as vítimas com os tentáculos.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "troll",
+    "nome": "Troll",
+    "nd": 5,
+    "tipo": "Monstro",
+    "dadosVida": "Monstro 6",
+    "tamanho": "Grande (alto)",
+    "tendencia": "Caótico e Maligno",
+    "iniciativa": 5,
+    "sentidos": "Percepção +8, visão no escuro.",
+    "ca": 19,
+    "pv": 72,
+    "resistencias": {
+      "fortitude": 11,
+      "reflexos": 7,
+      "vontade": 2
+    },
+    "deslocamento": "9m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "garra",
+        "acerto": 12,
+        "dano": "1d6+9"
+      },
+      {
+        "nome": "2 garras",
+        "acerto": 10,
+        "dano": "1d6+9",
+        "efeito_especial": [
+          {
+            "nome": "Dilacerar",
+            "descricao": "se o troll acerta uma criatura com as duas garras na mesma rodada, além do dano normal, vai rasgar sua carne e causar mais 2d6+9 pontos de dano."
+          }
+        ]
+      },
+      {
+        "nome": "mordida",
+        "acerto": 10,
+        "dano": "1d6+9"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 23,
+      "des": 14,
+      "con": 23,
+      "int": 6,
+      "sab": 9,
+      "car": 6
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Cura Acelerada",
+        "descricao": "5/ácido ou fogo."
+      }
+    ],
+    "tesouro": "padrão",
+    "descricao": "Trolls são gigantes esverdeados, selvagens e sempre famintos. Braços anormalmente longos, garras terríveis e força inumana tornam estes monstros muito perigosos. Inimigos tradicionais dos anões, trolls vivem nos subterrâneos — mas também podem ser encontrados em florestas escuras, pântanos, montanhas geladas ou mesmo no fundo dos oceanos.\nFeitos de matéria vegetal, trolls têm altíssimo poder de regeneração. Podem curar quase qualquer ferimento, até mesmo restaurar partes amputadas. Essa capacidade de cura, no entanto, demanda quantidades fantásticas de nutrição — mesmo quando saciados, trolls estão sempre à procura de comida. São comuns as histórias de trolls que capturam presas com vida para devorá-las mais tarde, em seus covis. Apesar de inteligentes e capazes de falar, é quase impossível dialogar com um troll; para ele, tudo que se move é uma refeição.\nApenas fogo e ácido podem ferir gravemente um troll — ele não regenera esse tipo de dano. De fato, a única maneira de impedir que um troll abatido retorne à vida é queimando seus restos. Chamas fazem o monstro hesitar, mas não conseguem mantê-lo afastado por muito tempo; sua fome e brutalidade superam o temor da morte.\nO típico troll selvagem prefere viver sozinho, ou em pequenos grupos. No entanto, em tempos passados, uma horda destes monstros atacou Doherimm, o reino dos anões — evento que causou o Chamado às Armas, quando todos os anões do mundo foram convocados para defender sua nação. Mais tarde descobriu-se que os trolls estavam a serviço de mestres secretos; era a raça finntroll — um povo subterrâneo, inteligente e cruel, que usa trolls como soldados e força de trabalho.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "carnical",
+    "nome": "Carniçal",
+    "nd": 1,
+    "tipo": "Morto-vivo",
+    "dadosVida": "Morto-Vivo 2",
+    "tamanho": "Médio",
+    "tendencia": "Caótico e Maligno",
+    "iniciativa": 7,
+    "sentidos": "Percepção +3, visão no escuro.",
+    "ca": 14,
+    "pv": 12,
+    "resistencias": {
+      "fortitude": 1,
+      "reflexos": 3,
+      "vontade": 5
+    },
+    "deslocamento": "9m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "mordida",
+        "acerto": 2,
+        "dano": "1d6+2",
+        "observacao": "mais paralisia",
+        "efeito_especial": [
+          {
+            "nome": "Febre do Carniçal",
+            "descricao": "transmissão através da mordida; incubação 1 dia; 1d3 pontos de dano de Constituição e Destreza; Fort CD 18. Um humanoide morto por esta doença se erguerá como um carniçal na próxima meia-noite."
+          },
+          {
+            "nome": "Paralisia",
+            "descricao": "uma criatura atingida pela mordida do carniçal deve ser bem-sucedida em um teste de Fortitude (CD 12) ou ficará paralisada por 1d4+1 rodadas. Elfos são imunes a esta habilidade."
+          }
+        ]
+      },
+      {
+        "nome": "mordida (completo)",
+        "acerto": 0,
+        "dano": "1d6+2",
+        "observacao": "mais paralisia",
+        "efeito_especial": [
+          {
+            "nome": "Febre do Carniçal",
+            "descricao": "transmissão através da mordida; incubação 1 dia; 1d3 pontos de dano de Constituição e Destreza; Fort CD 18. Um humanoide morto por esta doença se erguerá como um carniçal na próxima meia-noite."
+          },
+          {
+            "nome": "Paralisia",
+            "descricao": "uma criatura atingida pela mordida do carniçal deve ser bem-sucedida em um teste de Fortitude (CD 12) ou ficará paralisada por 1d4+1 rodadas. Elfos são imunes a esta habilidade."
+          }
+        ]
+      },
+      {
+        "nome": "2 garras",
+        "acerto": 0,
+        "dano": "1d4+2"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 13,
+      "des": 15,
+      "con": null,
+      "int": 10,
+      "sab": 14,
+      "car": 12
+    },
+    "pericias": [
+      "Furtividade +7"
+    ],
+    "habilidadesEspeciais": [],
+    "tesouro": "padrão",
+    "descricao": "Um carniçal é um morto-vivo assustador, com pele deteriorada esticada sobre ossos visíveis. Estes monstros têm dentes afiados e, em estado selvagem, se alimentam da carne dos vivos. Sua arma mais perigosa é o ataque paralisante, que imobiliza a vítima pelos segundos necessários para que ela seja devorada.\nCarniçais são ágeis e rápidos. Tentam atacar de surpresa, surgindo por trás de lápides ou saltando de covas abertas.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "esqueleto",
+    "nome": "Esqueleto",
+    "nd": "1/2",
+    "tipo": "Morto-vivo",
+    "dadosVida": "Morto-Vivo 1",
+    "tamanho": "Médio",
+    "tendencia": "Neutro",
+    "iniciativa": 5,
+    "sentidos": "Percepção +1, visão no escuro.",
+    "ca": 14,
+    "pv": 6,
+    "resistencias": {
+      "fortitude": 0,
+      "reflexos": 1,
+      "vontade": 2
+    },
+    "deslocamento": "9m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "cimitarra",
+        "acerto": 1,
+        "dano": "1d6+1",
+        "critico": "18-20"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 13,
+      "des": 13,
+      "con": null,
+      "int": null,
+      "sab": 10,
+      "car": 1
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Imunidade e RD",
+        "descricao": "imunidade a frio, redução de dano 5/esmagamento."
+      },
+      {
+        "nome": "Equipamento",
+        "descricao": "cimitarra, escudo leve."
+      }
+    ],
+    "tesouro": "nenhum",
+    "descricao": "É o tipo mais fraco de morto-vivo, e também o mais simples de criar. Por isso, embora não sejam muito fortes, nem capazes de seguir ordens complicadas, esqueletos são populares como soldados e criados. Alguns magos tentam melhorar sua aparência macabra com polimento, runas brilhantes ou adereços metálicos.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "sombra",
+    "nome": "Sombra",
+    "nd": 3,
+    "tipo": "Morto-vivo",
+    "dadosVida": "Morto-Vivo 3",
+    "tamanho": "Médio",
+    "tendencia": "Caótico e Maligno",
+    "iniciativa": 8,
+    "sentidos": "Percepção +2, visão no escuro.",
+    "ca": 15,
+    "pv": 18,
+    "resistencias": {
+      "fortitude": 1,
+      "reflexos": 3,
+      "vontade": 3
+    },
+    "deslocamento": "voo 12m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "toque",
+        "acerto": 4,
+        "dano": "1d6",
+        "observacao": "de Força",
+        "efeito_especial": [
+          {
+            "nome": "Toque Sombrio (M)",
+            "descricao": "o toque de uma sombra causa 1d6 pontos de dano temporário de Força. Uma criatura reduzida a Força 0 por esta habilidade morrerá, tornando-se uma sombra 1d4 rodadas depois. A sombra recém-criada estará sob comando da sombra que a gerou."
+          }
+        ]
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 13,
+      "des": 13,
+      "con": null,
+      "int": null,
+      "sab": 10,
+      "car": 1
+    },
+    "pericias": [
+      "Furtividade +8 (Sombras recebem +4 em áreas escuras e –4 em áreas iluminadas)"
+    ],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Incorpóreo",
+        "descricao": "incorpóreo."
+      }
+    ],
+    "tesouro": "nenhum",
+    "descricao": "Criaturas feitas de trevas, sombras odeiam a luz e a vida com todas as suas forças. Lembram vultos humanoides, e podem ser criadas por conjuradores ou surgir espontaneamente em lugares escuros, frios e relacionados à morte. Por abominarem todas as coisas vivas, sombras são agressivas e predatórias. O toque gélido de uma sombra, capaz de drenar força vital, é muito perigoso.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "zumbi",
+    "nome": "Zumbi",
+    "nd": "1/2",
+    "tipo": "Morto-vivo",
+    "dadosVida": "Morto-Vivo 2",
+    "tamanho": "Médio",
+    "tendencia": "Neutro",
+    "iniciativa": 0,
+    "sentidos": "Percepção +1, visão no escuro.",
+    "ca": 12,
+    "pv": 14,
+    "resistencias": {
+      "fortitude": 1,
+      "reflexos": 0,
+      "vontade": 3
+    },
+    "deslocamento": "6m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "pancada",
+        "acerto": 2,
+        "dano": "1d6+2"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 12,
+      "des": 8,
+      "con": null,
+      "int": null,
+      "sab": 10,
+      "car": 1
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Redução de Dano",
+        "descricao": "5/corte."
+      }
+    ],
+    "tesouro": "nenhum",
+    "descricao": "Ainda com alguma carne presa aos ossos, zumbis podem se fazer passar por seres humanos à distância. Em estado selvagem, vagam famintos em busca de humanoides para devorar.\nDevido à facilidade em criá-los, muitos conjuradores usam zumbis como guardas e servos — mas raramente dentro de suas habitações, por seu cheiro forte.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "abelha_de_fogo",
+    "nome": "Abelha de Fogo",
+    "nd": 2,
+    "tipo": "Animal",
+    "dadosVida": "Animal 4",
+    "tamanho": "Mínimo",
+    "tendencia": "Neutro",
+    "iniciativa": 11,
+    "sentidos": "Percepção +7, visão na penumbra.",
+    "ca": 18,
+    "pv": 16,
+    "resistencias": {
+      "fortitude": 4,
+      "reflexos": 8,
+      "vontade": 2
+    },
+    "deslocamento": "voo 12m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "ferroada",
+        "acerto": 9,
+        "dano": "1d4",
+        "critico": "18-20",
+        "observacao": "mais especial",
+        "efeito_especial": [
+          {
+            "nome": "Ferroada",
+            "descricao": "quando a abelha de fogo acerta um ataque com seu ferrão, ele se desprende e penetra na carne da vítima. Este ferrão possui um veneno muito forte, que causa 2d10 pontos de dano de fogo e deixa a criatura enjoada por um minuto. Um teste de Fortitude contra CD 16 reduz o dano para 1d10 e a duração do enjoo para uma rodada. Enquanto estiver sob efeito do enjoo, uma vítima sente muito calor, e deve ser bem-sucedida em um teste de Vontade contra CD 14 por rodada para evitar começar a tirar qualquer roupa ou armadura que esteja usando. Uma vez que comece a remover sua armadura, a vítima continua tendo de fazer um teste de Vontade por rodada. Caso seja bem-sucedida, pode parar de remover a armadura (e começar a recolocá-la, se quiser). A vítima perde seu bônus de armadura 5 rodadas após começar a removê-la, ou ao tirá-la completamente (o que acontecer primeiro). Uma rodada após acertar a ferroada e desprender seu ferrão, uma abelha de fogo morre."
+          }
+        ]
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 4,
+      "des": 18,
+      "con": 10,
+      "int": 2,
+      "sab": 10,
+      "car": 6
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Imunidade",
+        "descricao": "imunidade a fogo."
+      }
+    ],
+    "tesouro": "nenhum",
+    "descricao": "Explorar vulcões já é uma empreitada difícil o bastante. Quando aventureiros precisam adentrar a cratera de um vulcão em busca do covil de algum vilão ou de algum tesouro escondido, preparam-se para alguns dos maiores riscos de suas carreiras. E então podem descobrir um risco adicional: uma gigantesca colmeia, com abelhas avermelhadas, que produzem \"mel\" semelhante a lava, quente o bastante para derreter a carne de humanoides. Estas são as abelhas de fogo.\nAbelhas de fogo constroem suas colônias dentro de vulcões — extintos ou ainda em atividade. Suas habitações têm vários metros de altura, e são construídas a partir de rocha extremamente aquecida e lava. Abelhas de fogo não se interessam [...] líquidos adocicados, como suas contrapartes normais.\nEm geral, não são agressivas, mas protegem sua rainha ferozmente. Qualquer criatura que se aproxime a menos de 30m de uma colmeia é analisada por um grupo de 1d6+2 abelhas. Caso demonstre qualquer agressividade (como tentar espantar as exploradoras com um safanão), as abelhas atacam, ao mesmo tempo em que chamam suas irmãs para lidar com a \"ameaça\".\nQuaisquer criaturas com habilidades raciais ou efeitos mágicos (por itens ou magias) com o descritor fogo são atacadas imediatamente pelas abelhas, que buscam recolher o que percebem ser material para a colmeia. Uma vítima pode se livrar das abelhas entregando o item que despertou seu interesse. Caso o efeito de fogo esteja em seu corpo, só lhe resta lutar ou morrer.\nA rainha de uma colmeia está no centro da construção. É incapaz de lutar, mas é protegida por todas as abelhas ao redor. A rainha possui CA 6 e 30 PV. Caso seja morta, as abelhas se dispersam (às vezes atacando o responsável, às vezes ignorando-o). Uma criatura que consiga capturar uma rainha com vida passa a ser seguida por todas as abelhas de uma colmeia. Elas não irão atacar o \"sequestrador\" enquanto ele tiver a rainha em seu poder, mas também não irão obedecer a ele ou protegê-lo. Caso a rainha saia das mãos da criatura por qualquer período de tempo (por exemplo, sendo guardada em uma mochila), as súditas atacarão, tentando resgatá-la.\nAbelhas de fogo têm o tamanho de pequenos pássaros, com corpos arredondados, de cor marrom-avermelhada. Seus olhos multifacetados, suas asas e seu ferrão são inteiramente vermelhos.",
+    "livroFonte": "Manual do Arcano"
+  },
+  {
+    "id": "esqueleto_arcano_do_ar",
+    "nome": "Esqueleto Arcano do Ar",
+    "nd": 4,
+    "tipo": "Morto-vivo",
+    "dadosVida": "Morto-Vivo 4",
+    "tamanho": "Médio",
+    "tendencia": "Neutro",
+    "iniciativa": 9,
+    "sentidos": "Percepção +3, visão no escuro.",
+    "ca": 16,
+    "pv": 24,
+    "resistencias": {
+      "fortitude": 2,
+      "reflexos": 4,
+      "vontade": 5
+    },
+    "deslocamento": "12m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "2 ataques com arma",
+        "acerto": 4,
+        "dano": "",
+        "observacao": "dano da arma +4"
+      },
+      {
+        "nome": "4 garras",
+        "acerto": 2,
+        "dano": "1d4+4"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 14,
+      "des": 15,
+      "con": null,
+      "int": null,
+      "sab": 12,
+      "car": 1
+    },
+    "pericias": [
+      "Atletismo +9 (ou +13 para testes de saltar)"
+    ],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Imunidades e RD",
+        "descricao": "imunidade a ataques à distância e frio, redução de dano 5/esmagamento."
+      },
+      {
+        "nome": "Queda Suave",
+        "descricao": "esqueletos do ar estão permanentemente sob o efeito da magia queda suave."
+      },
+      {
+        "nome": "Velocidade do Vento",
+        "descricao": "movido pela energia do vento em seu interior, o esqueleto do ar desloca-se mais rapidamente que os outros esqueletos, ataca duas vezes por rodada com sua arma ou com suas garras e é imune a ataques à distância feitos por armas de disparo ou arremesso (mas não por armas de cerco ou magias)."
+      }
+    ],
+    "tesouro": "nenhum",
+    "livroFonte": "Manual do Arcano"
+  },
+  {
+    "id": "esqueleto_arcano_maior_do_ar",
+    "nome": "Esqueleto Arcano Maior do Ar",
+    "nd": 7,
+    "tipo": "Morto-vivo",
+    "dadosVida": "Morto-Vivo 12",
+    "tamanho": "Grande (Alto)",
+    "tendencia": "Neutro",
+    "iniciativa": 18,
+    "sentidos": "Percepção +7, visão no escuro.",
+    "ca": 24,
+    "pv": 72,
+    "resistencias": {
+      "fortitude": 6,
+      "reflexos": 9,
+      "vontade": 9
+    },
+    "deslocamento": "15m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "2 ataques com arma",
+        "acerto": 11,
+        "dano": "",
+        "observacao": "dano da arma +12"
+      },
+      {
+        "nome": "4 garras",
+        "acerto": 9,
+        "dano": "1d6+12"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 22,
+      "des": 16,
+      "con": null,
+      "int": null,
+      "sab": 12,
+      "car": 1
+    },
+    "pericias": [
+      "Atletismo +21 (ou +25 para testes de saltar)"
+    ],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Imunidades e RD",
+        "descricao": "imunidade a ataques à distância e frio, redução de dano 10/esmagamento."
+      },
+      {
+        "nome": "Queda Suave",
+        "descricao": "esqueletos maiores do ar estão permanentemente sob o efeito da magia queda suave."
+      },
+      {
+        "nome": "Velocidade do Vento",
+        "descricao": "movido pela energia do vento em seu interior, o esqueleto maior do ar desloca-se mais rapidamente que os outros esqueletos, ataca duas vezes por rodada com sua arma e é imune a ataques à distância."
+      }
+    ],
+    "tesouro": "nenhum",
+    "livroFonte": "Manual do Arcano"
+  },
+  {
+    "id": "cromo_hidra",
+    "nome": "Cromo Hidra",
+    "nd": 15,
+    "tipo": "Monstro",
+    "dadosVida": "Monstro 14",
+    "tamanho": "Descomunal (alto)",
+    "tendencia": "Neutro",
+    "iniciativa": 6,
+    "sentidos": "Percepção +17, faro, visão no escuro.",
+    "ca": 24,
+    "pv": 266,
+    "resistencias": {
+      "fortitude": 16,
+      "reflexos": 8,
+      "vontade": 7
+    },
+    "deslocamento": "9m, natação 9m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "5 mordidas",
+        "acerto": 24,
+        "dano": "2d8+20"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 37,
+      "des": 8,
+      "con": 28,
+      "int": 2,
+      "sab": 10,
+      "car": 9
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Defesas",
+        "descricao": "cura acelerada 20, resistência a magia +4."
+      },
+      {
+        "nome": "Borrão",
+        "descricao": "a cromo hidra emana sombras e luzes coloridas para confundir seus oponentes. A menos que o oponente possua percepção às cegas, todos os ataques contra o corpo da hidra têm 50% chance de erro."
+      },
+      {
+        "nome": "Cortar Cabeças Ilusórias",
+        "descricao": "com uma arma cortante, é possível atacar um pescoço da cromo hidra. Um pescoço tem CA 22 e PV 20. Se for reduzido a PV 0, é decepado. Quando isso acontece, a cromo hidra perde um ataque de mordida. Entretanto, 1d4 rodadas depois, duas cabeças novas surgem no lugar da antiga. É possível impedir que cabeças surjam cauterizando o pescoço, o que exige 10 pontos de dano de ácido ou fogo na hidra. A hidra tem cinco cabeças reais, e pode chegar a até dez. É possível matar a hidra cortando todas as suas cabeças reais e cauterizando todos os seus pescoços.\nAlém das cinco cabeças reais, a hidra possui várias cabeças ilusórias. Elas se comportam exatamente como cabeças comuns e, como a imagem da hidra está sempre mudando e se deslocando, é muito difícil saber quais cabeças são reais e quais são falsas. Não há necessidade de manter um controle das cabeças ilusórias. Em vez disso, sempre que uma cabeça é cortada, há 50% de chance de que ela seja uma ilusão. Assim que uma cabeça ilusória é cortada, há um grande clarão de luzes e cores, deixando clara sua natureza falsa. Então uma nova cabeça ilusória surge em seu lugar. Um personagem pode garantir um ataque em uma cabeça real se, na mesma rodada do ataque, for bem-sucedido em um teste de Percepção contra CD 30. Este teste exige uma ação de movimento. Criaturas imunes a magias de ilusão detectam automaticamente quais cabeças são reais e quais são ilusórias."
+      },
+      {
+        "nome": "Rajada Cromática",
+        "descricao": "com uma ação padrão, a cromo hidra pode soprar um cone de luzes brilhantes igual à magia rajada cromática. A CD para resistir a este sopro é 26. Cada cabeça real pode usar o sopro uma vez por dia."
+      }
+    ],
+    "tesouro": "nenhum",
+    "descricao": "Como aventureiros experientes sabem, hidras são monstros reptilianos com várias cabeças, às vezes confundidos com dragões. Contudo, hidras e dragões são muito diferentes entre si — e uma das provas disso é a cromo hidra.\nEnquanto os boatos afirmam existir inúmeras variações das hidras (com poderes de gelo, fogo e outros), a cromo hidra parece ser uma versão mais perigosa e poderosa da cobra cromática. Alguns estudiosos acham isso absurdo, pois as capacidades das duas espécies são bastante diversas. Mas todos concordam que têm uma origem (ou ao menos parte de uma origem) em comum: contaminação por energias arcanas e magias de ilusão.\nHidras comuns têm a capacidade de regenerar cabeças cortadas, e usam isso para se defender — quando uma cabeça é cortada, duas surgem em seu lugar. Mesmo assim, seus inimigos conseguem evitar ataques de mordida enquanto as cabeças se regeneram. A cromo hidra aprimorou este truque: algumas de suas cabeças são ilusórias, e é quase impossível determinar quais! Além disso, o corpo da cromo hidra está sempre ligeiramente deslocado do local de sua imagem. Esses efeitos confundem suas vítimas, permitindo que a criatura ataque com suas mordidas e sopro sem que os inimigos sejam capazes de causar-lhe dano real.\nCromo hidras são solitárias, normalmente habitando pântanos, assim como suas contrapartes mais comuns — no entanto, preferem pântanos próximos a domínios arcanos e outras grandes concentrações mágicas. Embora elas não possuam o veneno cromático das cobras cromáticas, são atraídas pelo sangue inoculado, e podem perseguir vítimas envenenadas. Contudo, não são amistosas às cobras cromáticas, atacando-as como quaisquer outras presas. Cromo hidras têm escamas multicoloridas, sempre mudando de tonalidade e padrão geométrico.",
+    "livroFonte": "Manual do Arcano"
+  },
+  {
+    "id": "esqueleto_arcano_da_eletricidade",
+    "nome": "Esqueleto Arcano da Eletricidade",
+    "nd": 4,
+    "tipo": "Morto-vivo",
+    "dadosVida": "Morto-Vivo 4",
+    "tamanho": "Médio",
+    "tendencia": "Neutro",
+    "iniciativa": 9,
+    "sentidos": "Percepção +3, visão no escuro.",
+    "ca": 16,
+    "pv": 24,
+    "resistencias": {
+      "fortitude": 2,
+      "reflexos": 4,
+      "vontade": 5
+    },
+    "deslocamento": "9m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "ataque com arma",
+        "acerto": 4,
+        "dano": "1d6",
+        "observacao": "dano da arma +4 mais 1d6 de eletricidade"
+      },
+      {
+        "nome": "2 garras",
+        "acerto": 2,
+        "dano": "1d4+4+1d6",
+        "observacao": "inclui 1d6 de eletricidade"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 14,
+      "des": 15,
+      "con": null,
+      "int": null,
+      "sab": 12,
+      "car": 1
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Imunidades e RD",
+        "descricao": "imunidade a eletricidade e frio, redução de dano 5/esmagamento."
+      },
+      {
+        "nome": "Corpo Eletrificado",
+        "descricao": "qualquer oponente que acerte um ataque corpo-a-corpo em um esqueleto da eletricidade com as mãos nuas ou com uma arma metálica sofre 1d6 pontos de dano de eletricidade."
+      },
+      {
+        "nome": "Mãos Eletrificadas",
+        "descricao": "o esqueleto da eletricidade acrescenta 1d6 pontos de dano de eletricidade a todos os seus ataques corpo-a-corpo."
+      }
+    ],
+    "tesouro": "nenhum",
+    "livroFonte": "Manual do Arcano"
+  },
+  {
+    "id": "esqueleto_arcano_do_fogo",
+    "nome": "Esqueleto Arcano do Fogo",
+    "nd": 4,
+    "tipo": "Morto-vivo",
+    "dadosVida": "Morto-Vivo 4",
+    "tamanho": "Médio",
+    "tendencia": "Neutro",
+    "iniciativa": 9,
+    "sentidos": "Percepção +3, visão no escuro.",
+    "ca": 16,
+    "pv": 24,
+    "resistencias": {
+      "fortitude": 2,
+      "reflexos": 4,
+      "vontade": 5
+    },
+    "deslocamento": "9m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "ataque com arma",
+        "acerto": 4,
+        "dano": "1d6",
+        "observacao": "dano da arma +4 mais 1d6 de fogo"
+      },
+      {
+        "nome": "2 garras",
+        "acerto": 2,
+        "dano": "1d4+4+1d6",
+        "observacao": "inclui 1d6 de fogo"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 14,
+      "des": 15,
+      "con": null,
+      "int": null,
+      "sab": 12,
+      "car": 1
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Imunidades e RD",
+        "descricao": "imunidade a fogo e frio, redução de dano 5/esmagamento."
+      },
+      {
+        "nome": "Aura de Calor",
+        "descricao": "a área ao redor de um esqueleto do fogo é extremamente quente. Qualquer oponente adjacente ao esqueleto do fogo deve fazer um teste de Fortitude contra CD 14 por rodada. Em caso de falha, fica fatigado. Uma criatura já fatigada fica exausta e uma já exausta fica inconsciente. A fadiga é anulada quando a criatura passa uma rodada inteira a mais de 1,5m do esqueleto do fogo."
+      },
+      {
+        "nome": "Mãos Flamejantes",
+        "descricao": "o esqueleto de fogo acrescenta 1d6 pontos de dano de fogo em todos os seus ataques corpo-a-corpo."
+      }
+    ],
+    "tesouro": "nenhum",
+    "livroFonte": "Manual do Arcano"
+  },
+  {
+    "id": "esqueleto_arcano_maior_da_eletricidade",
+    "nome": "Esqueleto Arcano Maior da Eletricidade",
+    "nd": 7,
+    "tipo": "Morto-vivo",
+    "dadosVida": "Morto-Vivo 12",
+    "tamanho": "Grande (Alto)",
+    "tendencia": "Neutro",
+    "iniciativa": 18,
+    "sentidos": "Percepção +7, visão no escuro.",
+    "ca": 24,
+    "pv": 72,
+    "resistencias": {
+      "fortitude": 6,
+      "reflexos": 9,
+      "vontade": 9
+    },
+    "deslocamento": "12m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "ataque com arma",
+        "acerto": 11,
+        "dano": "1d10",
+        "observacao": "dano da arma +12 mais 1d10 de eletricidade"
+      },
+      {
+        "nome": "2 garras",
+        "acerto": 9,
+        "dano": "1d6+12+1d10",
+        "observacao": "inclui 1d10 de eletricidade"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 22,
+      "des": 16,
+      "con": null,
+      "int": null,
+      "sab": 12,
+      "car": 1
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Imunidades e RD",
+        "descricao": "imunidade a eletricidade e frio, redução de dano 10/esmagamento."
+      },
+      {
+        "nome": "Corpo Eletrificado",
+        "descricao": "qualquer oponente que acerte um ataque corpo-a-corpo em um esqueleto maior da eletricidade com as mãos nuas ou com uma arma metálica sofre 1d10 pontos de dano de eletricidade."
+      },
+      {
+        "nome": "Mãos Eletrificadas",
+        "descricao": "o esqueleto maior da eletricidade acrescenta 1d10 pontos de dano de eletricidade a todos os seus ataques em corpo-a-corpo ou à distância."
+      },
+      {
+        "nome": "Relâmpago",
+        "descricao": "com uma ação padrão, o esqueleto maior da eletricidade pode lançar um relâmpago, causando 6d6+6 pontos de dano de eletricidade em uma linha de 30m de comprimento. Um teste de reflexos contra CD 16 reduz o dano à metade."
+      }
+    ],
+    "tesouro": "nenhum",
+    "livroFonte": "Manual do Arcano"
+  },
+  {
+    "id": "esqueleto_arcano_maior_do_fogo",
+    "nome": "Esqueleto Arcano Maior do Fogo",
+    "nd": 7,
+    "tipo": "Morto-vivo",
+    "dadosVida": "Morto-Vivo 12",
+    "tamanho": "Grande (Alto)",
+    "tendencia": "Neutro",
+    "iniciativa": 18,
+    "sentidos": "Percepção +7, visão no escuro.",
+    "ca": 24,
+    "pv": 72,
+    "resistencias": {
+      "fortitude": 6,
+      "reflexos": 9,
+      "vontade": 9
+    },
+    "deslocamento": "12m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "ataque com arma",
+        "acerto": 11,
+        "dano": "1d10",
+        "observacao": "dano da arma +12 mais 1d10 de fogo"
+      },
+      {
+        "nome": "2 garras",
+        "acerto": 9,
+        "dano": "1d6+12+1d10",
+        "observacao": "inclui 1d10 de fogo"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 22,
+      "des": 16,
+      "con": null,
+      "int": null,
+      "sab": 12,
+      "car": 1
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Imunidades e RD",
+        "descricao": "imunidade a fogo e frio, redução de dano 10/esmagamento."
+      },
+      {
+        "nome": "Aura de Calor",
+        "descricao": "a área ao redor de um esqueleto maior do fogo é extremamente quente. Qualquer oponente adjacente ao esqueleto do fogo deve fazer um teste de Fortitude contra CD 17 por rodada. Em caso de falha fica fatigado. Uma criatura já fatigada fica exausta, uma criatura exausta fica inconsciente. A fadiga é anulada quando a criatura passa uma rodada inteira a mais de 1,5m do esqueleto do fogo."
+      },
+      {
+        "nome": "Bola de Fogo",
+        "descricao": "com uma ação padrão, o esqueleto maior do fogo pode lançar uma bola de fogo a partir de seu peito, causando 6d6+6 pontos de dano em uma explosão de 6m de raio. Um teste de reflexos contra CD 16 reduz o dano à metade."
+      },
+      {
+        "nome": "Mãos Flamejantes",
+        "descricao": "o esqueleto de fogo acrescenta 1d10 pontos de dano de fogo em todos os seus ataques em corpo-a-corpo ou à distância."
+      }
+    ],
+    "tesouro": "nenhum",
+    "livroFonte": "Manual do Arcano"
+  },
+  {
+    "id": "esqueleto_arcano_maior_do_gelo",
+    "nome": "Esqueleto Arcano Maior do Gelo",
+    "nd": 7,
+    "tipo": "Morto-vivo",
+    "dadosVida": "Morto-Vivo 12",
+    "tamanho": "Grande (Alto)",
+    "tendencia": "Neutro",
+    "iniciativa": 18,
+    "sentidos": "Percepção +7, visão no escuro.",
+    "ca": 24,
+    "pv": 72,
+    "resistencias": {
+      "fortitude": 6,
+      "reflexos": 9,
+      "vontade": 9
+    },
+    "deslocamento": "12m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "ataque com arma",
+        "acerto": 11,
+        "dano": "1d10",
+        "observacao": "dano da arma +12 mais 1d10 de frio"
+      },
+      {
+        "nome": "2 garras",
+        "acerto": 9,
+        "dano": "1d6+12+1d10",
+        "observacao": "inclui 1d10 de frio"
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 22,
+      "des": 16,
+      "con": null,
+      "int": null,
+      "sab": 12,
+      "car": 1
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Imunidades, Resistência e RD",
+        "descricao": "imunidade a frio, resistência a fogo 20, redução de dano 10/esmagamento."
+      },
+      {
+        "nome": "Mãos Gélidas",
+        "descricao": "o esqueleto maior do gelo acrescenta 1d10 pontos de dano de frio em todos os seus ataques em corpo-a-corpo ou à distância. Além disso, qualquer criatura atingida por um ataque em corpo-a-corpo ou à distância do esqueleto deve ser bem-sucedida em um teste de Fortitude (CD 16) ou terá parte de seu corpo congelada, ficando lenta (só pode realizar uma ação padrão ou de movimento por rodada, –1 em jogadas de ataque, em CA e em testes de Reflexos, move-se à metade do seu deslocamento) por 1d4 rodadas. Caso falhe em um segundo teste de Fortitude contra este efeito enquanto ainda estiver lenta fica paralisada por 1 rodada. Após essa rodada, todos os efeitos acabam."
+      },
+      {
+        "nome": "Superfície Congelada",
+        "descricao": "o chão ao redor de um esqueleto maior de gelo recobre-se de uma camada fina e muito escorregadia de gelo e neve. Qualquer criatura adjacente ao esqueleto maior do gelo deve ser bem-sucedida em um teste de Acrobacia contra CD 10 por rodada. Em caso de falha, cai ao chão."
+      }
+    ],
+    "tesouro": "nenhum",
+    "livroFonte": "Manual do Arcano"
+  },
+  {
+    "id": "lobo_das_neves",
+    "nome": "Lobo-das-Neves",
+    "nd": 4,
+    "tipo": "Animal",
+    "dadosVida": "Animal 6",
+    "tamanho": "Grande (comprido)",
+    "tendencia": "Neutro",
+    "iniciativa": 5,
+    "sentidos": "Percepção +11, faro, visão na penumbra.",
+    "ca": 20,
+    "pv": 54,
+    "resistencias": {
+      "fortitude": 9,
+      "reflexos": 7,
+      "vontade": 5
+    },
+    "deslocamento": "15m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "mordida",
+        "acerto": 10,
+        "dano": "1d8+9",
+        "efeito_especial": [
+          {
+            "nome": "Derrubar",
+            "descricao": "se o lobo-das-neves acerta um ataque de mordida, pode fazer a manobra derrubar como uma ação livre (bônus +14)."
+          }
+        ]
+      }
+    ],
+    "ataquesDistancia": [],
+    "atributos": {
+      "for": 23,
+      "des": 15,
+      "con": 19,
+      "int": 4,
+      "sab": 14,
+      "car": 6
+    },
+    "pericias": [],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Resistência a Energia",
+        "descricao": "resistência a frio 20."
+      },
+      {
+        "nome": "Sopro de Gelo",
+        "descricao": "uma vez por dia, como uma ação padrão, o lobo pode soprar gelo em seus oponentes. O sopro é um cone de 9m de comprimento. Causa 6d6+3 pontos de dano de gelo, ou metade se a vítima for bem-sucedida em um teste de reflexos contra CD 17."
+      },
+      {
+        "nome": "Uivo Aterrador",
+        "descricao": "uma vez por dia, como uma ação de movimento, o lobo pode emitir um uivo aterrador. Todos (exceto lobos-das-neves e lobos comuns liderados pelo lobo-das-neves) a até 30m devem fazer um teste de Vontade contra CD 17. Em caso de falha ficam abalados por um minuto."
+      }
+    ],
+    "tesouro": "nenhum",
+    "descricao": "Arton apresenta muitas criaturas mágicas que são, na verdade, variações de feras mundanas. Talvez pela grande quantidade de magia no ambiente. Regiões específicas deste mundo geram animais diferentes, adaptados para viver em seus territórios — e, invariavelmente, mais perigosos que suas contrapartes comuns.\nO lobo-das-neves é uma variação do lobo-das-cavernas, adaptada para viver em clima de frio extremo, como nas Montanhas Uivantes. As alcateias de lobos-das-neves caçam qualquer coisa que consigam detectar, pois o alimento sempre é escasso nas regiões geladas. De fato, estes animais inteligentes e ferozes já foram vistos derrubando e devorando mamutes, hobgoblins do gelo e (é claro) grupos de aventureiros incautos.\nPor vezes, um lobo-das-neves renegado assume o comando de uma alcateia de lobos comuns. Contudo, em geral eles caçam junto com os seus. As tribos esquimós das Uivantes temem e respeitam o lobo-das-neves; seus caçadores veem-no como um exemplo a ser seguido. Alguém que use uma pele de lobo-das-neves recebe admiração instantânea — a não ser que a tenha comprado, e não caçado o animal. Nesse caso, é visto como um covarde e aproveitador.\nO lobo-das-neves tem pelo branco-prateado e olhos azuis. Suas presas são longas, e ele é conhecido por seu uivo assustador, audível a grandes distâncias.",
+    "livroFonte": "Manual do Arcano"
+  },
+  {
+    "id": "necro_aranha",
+    "nome": "Necro-Aranha",
+    "nd": 9,
+    "tipo": "Monstro",
+    "dadosVida": "Monstro 16",
+    "tamanho": "Enorme (comprido)",
+    "tendencia": "Caótico e Maligno",
+    "iniciativa": 11,
+    "sentidos": "Percepção +10, visão no escuro.",
+    "ca": 24,
+    "pv": 144,
+    "resistencias": {
+      "fortitude": 13,
+      "reflexos": 13,
+      "vontade": 10
+    },
+    "deslocamento": "12m, escalar 12m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "mordida",
+        "acerto": 23,
+        "dano": "2d6+17"
+      }
+    ],
+    "ataquesDistancia": [
+      {
+        "nome": "teia",
+        "acerto": 17,
+        "dano": "",
+        "observacao": "toque (enredado e 1d4 níveis negativos)",
+        "efeito_especial": [
+          {
+            "nome": "Teia de Trevas",
+            "descricao": "a necro-aranha pode disparar uma teia a até 18m. Em caso de acerto o alvo fica enredado (–2 nas jogadas de ataque, –4 em Destreza, metade do deslocamento, não pode correr ou realizar investidas) e sofre 1d4 níveis negativos, mais um nível negativo por rodada em que permanecer enredado. A vítima pode se soltar com uma ação completa e um teste de Força ou Acrobacia (CD 22), ou cortando a teia (PV 20, redução de dano 10). Uma vítima que acumule uma quantidade de níveis negativos igual ao seu nível de personagem morre. Níveis negativos são recuperados uma hora após sair da teia.\nA necro-aranha também pode cobrir de teia uma área quadrada com 12m de lado. Por sua semitransparência, a teia pode ser difícil de ver (Percepção contra CD 20, ou CD 30 em áreas escuras) até ser tarde demais. Qualquer criatura que entre na área fica enredada e sofre 1d4 níveis negativos, mais um nível negativo por rodada em que permanecer enredada. Cada espaço de 1,5m de teia tem PV 20 e redução de dano 10. A aranha pode andar na própria teia sem se enredar. Ela percebe automaticamente (como se tivesse percepção às cegas) qualquer criatura na teia.\nSempre que uma criatura sofre um nível negativo dentro de 12m da necro-aranha, ela ganha 5 PV temporários."
+          }
+        ]
+      }
+    ],
+    "atributos": {
+      "for": 28,
+      "des": 16,
+      "con": 16,
+      "int": 2,
+      "sab": 14,
+      "car": 10
+    },
+    "pericias": [
+      "Furtividade +14"
+    ],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Defesas",
+        "descricao": "redução de dano 10/mágica e Bondosa, resistência a magia +4."
+      }
+    ],
+    "tesouro": "normal",
+    "descricao": "A necro-aranha surge em torres de liches, cemitérios onde cadáveres foram erguidos ou mesmo campos de batalha onde houve muitas mortes e atrocidades. De início, a presença da necro-aranha é sutil, apenas uma teia ou algum pequeno animal capturado. Logo, a criatura cria para si um verdadeiro covil, onde cada sombra esconde uma teia de trevas e vítimas humanoides podem ser devoradas lentamente.\nO grande objetivo da necro-aranha é manter seu ambiente tão macabro e cheio de morte quanto possível. Por esse motivo, elas muitas vezes são atraídas para covis de mortos-vivos perigosos. Não se sabe a razão exata disso, mas muitos especulam que a necro-aranha alimenta-se de energia negativa em um ambiente carregado de necromancia. Outros sugerem que ela se alimenta da dor de suas presas...\nFisicamente, a necro-aranha é perturbadora. Tem o tamanho de uma cabana, e seu corpanzil apresenta padrões brancos e pretos que lembram um crânio. Sua cabeçorra tem um ar estranhamente humanoide, como se suas mandíbulas fossem capazes de rir em zombaria de suas vítimas.",
+    "livroFonte": "Manual do Arcano"
+  },
+  {
+    "id": "sprout",
+    "nome": "Sprout",
+    "nd": 1,
+    "tipo": "Espírito",
+    "dadosVida": "Espírito 1",
+    "tamanho": "Mínimo",
+    "tendencia": "Caótico e Neutro",
+    "iniciativa": 6,
+    "sentidos": "Percepção +4.",
+    "ca": 14,
+    "pv": 3,
+    "resistencias": {
+      "fortitude": 1,
+      "reflexos": 4,
+      "vontade": 2
+    },
+    "deslocamento": "3m, voo 12m",
+    "ataquesCorpoACorpo": [
+      {
+        "nome": "lança",
+        "acerto": 5,
+        "dano": "1d3-2"
+      }
+    ],
+    "ataquesDistancia": [
+      {
+        "nome": "arco curto",
+        "acerto": 5,
+        "dano": "1d3-2"
+      }
+    ],
+    "atributos": {
+      "for": 6,
+      "des": 15,
+      "con": 8,
+      "int": 11,
+      "sab": 10,
+      "car": 13
+    },
+    "pericias": [
+      "Enganação +5",
+      "Furtividade +14"
+    ],
+    "habilidadesEspeciais": [
+      {
+        "nome": "Mimetismo",
+        "descricao": "sprouts são exatamente iguais a sprites. Falam do mesmo modo, agem da mesma forma, até mesmo demonstram os mesmos poderes. Caso alguém peça a um sprout para fazer algum truque típico de sprites, ele poderá reproduzir a façanha, geralmente com efeitos inofensivos ou ilusórios.\nSprouts parecem ser incapazes de diferenciar as duas raças. Caso seja questionado, em geral um sprout dirá que é um sprite, um \"pequenino\" ou apenas uma fada. Não é necessário um teste de Enganação para essa mentira — pois o sprout não sabe que é mentira. É necessário um teste de Conhecimento (natureza) contra CD 35 ou Conhecimento (arcano) contra CD 40 para diferenciar um sprout de um sprite."
+      },
+      {
+        "nome": "Desencantar",
+        "descricao": "sprouts não são malignos ou maliciosos... Mas podem significar a morte de um arcano. Todos a até 9m de um sprout sofrem penalidade em suas magias — a CD dos testes de resistência contra elas diminui em –1. Caso um arcano passe mais de um dia na companhia de um sprout, esta penalidade aumenta em –1 por dia (–2 no segundo dia, –3 no terceiro e assim por diante).\nSprouts gostam de dormir perto de arcanos, de preferência encostados em seus \"amigos\". Caso sejam enxotados, tentam se esgueirar para perto do arcano de novo, enquanto ele estiver dormindo. À noite, um sprout suga 1 PM de um arcano com quem esteja em contato (ou seja, o arcano recupera 1 PM a menos durante a noite). Na segunda noite consecutiva em que dormir encostado em um arcano, um sprout suga 2 PM. Na terceira, suga 3 PM, e assim por diante.\nQuando um sprout suga todos os PM de um arcano por dormir encostado nele, começa um efeito ainda mais macabro. Na noite seguinte, ele continua sugando todos os PM do arcano — e também suga 1 ponto de Constituição. Na noite depois dessa, suga 2 pontos de Constituição, e assim sucessivamente. Isso continua até que o arcano perca todos os seus pontos de Constituição e morra. Mesmo que o arcano não morra, é perigosíssimo perder pontos de Constituição desta forma. A cada dia em que ele perder pontos de Constituição por contato com um sprout, deve fazer um teste de Fortitude contra CD 15. Em caso de falha, seus PM nunca mais retornam. O conjurador não nota que a perda é causada pelo sprout (embora possa deduzir isso).\nTodos estes efeitos se multiplicam no caso de vários sprouts. Por exemplo, se houver três sprouts acompanhando o grupo, um arcano tem uma penalidade de –3 (então –6, então –9, etc.) na CD de suas magias. À noite, o arcano perde 3 PM, então 6, então 9, etc. Quando o arcano se livra dos sprouts, as penalidades desaparecem à taxa de 1 ponto por dia."
+      },
+      {
+        "nome": "Equipamento",
+        "descricao": "arco curto, flechas x20, lança."
+      }
+    ],
+    "tesouro": "padrão",
+    "descricao": "Fadas são criaturas mágicas, filhas de Wynna e talvez suas preferidas. Todas elas são capazes de algum tipo de magia arcana. Sprites, embora irritantes para alguns, são verdadeiros símbolos das artes mágicas. Muitos arcanos consideram-nos sinais de boa sorte, apesar de suas personalidades.\nPor isso os sprouts são tão perigosos.\nFisicamente, sprouts são idênticos a sprites. Pequeninos com asas de inseto, falantes e entusiasmados, nada em seu comportamento ou aparência sugere que sejam qualquer coisa além de sprites. Contudo, enquanto sprites são inerentemente mágicos, sprouts diminuem qualquer tipo de magia arcana. Torna-se mais difícil lançar magias perto deles. Com contato prolongado, um arcano vai se tornando mais cansado, mais moroso... Até que pode perder para sempre seus poderes. Ou morrer.\nSprouts são muito amigáveis e sempre tentam se aproximar de humanoides ou quaisquer criaturas inteligentes. Têm especial apreço por arcanos — em parte porque acham-nos interessantes, em parte porque se alimentam de sua energia. Ao encontrar um grupo que tolera sua presença, um sprout invariavelmente chamará outros de sua espécie, para que também possam aproveitar a companhia de pessoas tão gentis e educadas. O grupo de sprouts então pode acompanhar seus novos amigos para sempre (ou até que sejam enxotados ou mortos).\nSprouts não são malignos, apenas muito curiosos e insistentes. Não entendem o que fazem com os arcanos, mesmo se isso for explicado pacientemente. No máximo, prometem \"nunca mais fazer de novo\" — aparentemente, não notam que não podem controlar suas capacidades. Quando são atacados, sprouts tentam se defender da melhor forma possível, mas não possuem muitos ataques. Assim, apenas gritam com agonia de dar pena, e choram muito. Caso sejam atacados por seus antigos \"amigos\", não revidam, apenas imploram perdão e misericórdia. Quando são deixados vivos após um ataque, decidem ficar ainda mais perto do atacante, para mostrar como são gratos por sua vida ter sido poupada...\nNinguém sabe quem ou o que criou os sprouts. Claramente não são obra de Wynna, e não parece haver nenhum deus que se encaixe. Alguns sábios afirmam que os sprouts nasceram espontaneamente à medida que Arton foi se tornando mais civilizado e \"racional\", e que eles se multiplicam conforme as cidades crescem. Contudo, sprouts vivem nas florestas e áreas selvagens (embora, assim como os sprites, gostem de cidades movimentadas e cheias de gente).\nOutros sustentam que os sprouts são efeitos da Tormenta.",
+    "livroFonte": "Manual do Arcano"
+  }
+]

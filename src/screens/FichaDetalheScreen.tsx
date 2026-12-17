@@ -67,6 +67,12 @@ import {
   VisibilidadeFichaSessao,
   ehMembroOnlineEfetivo,
 } from '../models/sessao';
+import {
+  ESTADO_COMBATE_INICIAL,
+  ESTADO_COMBATE_PRIVADO_INICIAL,
+  EstadoCombatePrivadoMestre,
+  EstadoCombateSessao,
+} from '../models/combate';
 import { EstadoConexaoSessao, PapelNaMesa } from '../services/sessaoAtivaManager';
 import { NovaRolagemSessaoInput } from '../services/sessionService';
 import {
@@ -116,6 +122,10 @@ interface Props {
   modoTempoRealInspecao?: boolean;
   onAlternarModoTempoRealInspecao?: (ativo: boolean) => void;
   ultimaAtualizacaoInspecaoEm?: number | null;
+  combateAoVivo?: EstadoCombateSessao;
+  combatePrivadoMestre?: EstadoCombatePrivadoMestre;
+  onSalvarCombate?: (estado: EstadoCombateSessao) => Promise<void> | void;
+  onSalvarCombatePrivado?: (privado: EstadoCombatePrivadoMestre) => Promise<void> | void;
   onChange: (nova: FichaPersonagem) => void;
   onSalvarManual: () => Promise<boolean> | boolean;
   onExportar: () => void;
@@ -164,6 +174,10 @@ export const FichaDetalheScreen: React.FC<Props> = ({
   modoTempoRealInspecao,
   onAlternarModoTempoRealInspecao,
   ultimaAtualizacaoInspecaoEm = null,
+  combateAoVivo = ESTADO_COMBATE_INICIAL,
+  combatePrivadoMestre = ESTADO_COMBATE_PRIVADO_INICIAL,
+  onSalvarCombate,
+  onSalvarCombatePrivado,
   onChange,
   onSalvarManual,
   onExportar,
@@ -1267,6 +1281,10 @@ export const FichaDetalheScreen: React.FC<Props> = ({
                   onInspecionarFichaMembro={onInspecionarFichaMembro}
                   fichasDisponiveis={!isReadOnly ? fichasDisponiveis : []}
                   onTrocarFichaNaSessao={!isReadOnly ? onTrocarFichaNaSessao : undefined}
+                  combateAoVivo={combateAoVivo}
+                  combatePrivadoMestre={combatePrivadoMestre}
+                  onSalvarCombate={onSalvarCombate}
+                  onSalvarCombatePrivado={onSalvarCombatePrivado}
                 />
               </View>
             )
@@ -1313,6 +1331,10 @@ export const FichaDetalheScreen: React.FC<Props> = ({
                 onEncerrarSessao={onEncerrarSessao}
                 onLimparLog={onLimparLogSessao}
                 onReconectar={onReconectarSessao}
+                combateAoVivo={combateAoVivo}
+                combatePrivadoMestre={combatePrivadoMestre}
+                onSalvarCombate={onSalvarCombate}
+                onSalvarCombatePrivado={onSalvarCombatePrivado}
                 onSairDaSessao={() => {
                   setBottomSheetMesaAberto(false);
                   onSairDaSessao?.();

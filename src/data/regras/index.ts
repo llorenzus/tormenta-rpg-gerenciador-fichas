@@ -12,6 +12,8 @@ import regrasMagiasRaw from './regras_magias.json';
 import regrasItensMagicosRaw from './regras_itens_magicos.json';
 import materiaisEspeciaisRaw from './materiais_especiais.json';
 import regrasTalentosRaw from './regras_talentos.json';
+import habilidadesCriaturasRaw from './habilidades_criaturas.json';
+import tesourosRaw from './tesouros.json';
 
 export interface CondicaoData {
   id: string;
@@ -47,6 +49,8 @@ export const regrasMagias: RegraData[] = regrasMagiasRaw as RegraData[];
 export const regrasItensMagicos: RegraData[] = regrasItensMagicosRaw as RegraData[];
 export const materiaisEspeciais: RegraData[] = materiaisEspeciaisRaw as RegraData[];
 export const regrasTalentos: RegraData[] = regrasTalentosRaw as RegraData[];
+export const habilidadesCriaturas: RegraData[] = habilidadesCriaturasRaw as RegraData[];
+export const tesouros: RegraData[] = tesourosRaw as RegraData[];
 
 export const todasRegras: RegraData[] = [
   ...condicoes.map((c) => ({
@@ -70,6 +74,8 @@ export const todasRegras: RegraData[] = [
   ...regrasItensMagicos,
   ...materiaisEspeciais,
   ...regrasTalentos,
+  ...habilidadesCriaturas,
+  ...tesouros,
 ];
 
 export const getCondicaoPorId = (id: string): CondicaoData | undefined => {

@@ -66,12 +66,22 @@ import {
   RegraData,
   PosturaData,
   GolpeMarcialData,
+  bestiarioOficial,
+  formatarAtaqueMonstro,
+  formatarAtributoMonstro,
+  MANUAIS_BESTIARIO,
+  MonstroData,
+  TIPOS_CRIATURA_BESTIARIO,
 } from '../data';
 import { FichaPersonagem, gerarId, HabilidadeOuTalento, obterClassesFicha, aplicarClasseNaFicha, atualizarClassesFicha, sincronizarHabilidadesClassePorNivel } from '../models/ficha';
 import { sincronizarTalentosIniciaisDeClasse } from '../utils/talentosIniciaisClasse';
 import { ThemeColors } from '../theme/colors';
 import { useTheme, useThemedStyles } from '../theme/ThemeContext';
 import { abrirCompendioEmJanelaSeparada } from '../utils/janelaCompendio';
+import {
+  ItemDetalheCompendio,
+  ModalDetalheCompendio,
+} from './ModalDetalheCompendio';
 
 export type AbaCompendio =
   | 'talentos'
@@ -80,7 +90,8 @@ export type AbaCompendio =
   | 'classes'
   | 'equipamentos'
   | 'manobras'
-  | 'regras';
+  | 'regras'
+  | 'bestiario';
 
 export type ItemCompendio =
   | { tipo: 'talento'; dado: TalentoData }
@@ -115,6 +126,8 @@ interface Props {
     tipo: 'talento' | 'magia' | 'raca' | 'classe' | 'equipamento' | 'manobra',
     item: TalentoData | MagiaData | RacaData | ClasseData | EquipamentoData | PosturaData | GolpeMarcialData
   ) => void;
+  onAdicionarMonstroASessao?: (monstro: MonstroData) => Promise<void> | void;
+  onClonarMonstroParaMeusMonstros?: (monstro: MonstroData) => Promise<void> | void;
   standalone?: boolean;
 }
 
@@ -143,6 +156,8 @@ export const CompendioModal: React.FC<Props> = ({
   onAdicionarManobraAFicha,
   todasFichas = [],
   onAdicionarItemParaFichaEspecifica,
+  onAdicionarMonstroASessao,
+  onClonarMonstroParaMeusMonstros,
   standalone = false,
 }) => {
   const { colors: COLORS, temaMeta, abrirSeletorTema } = useTheme();
@@ -190,6 +205,11 @@ export const CompendioModal: React.FC<Props> = ({
   // Filtros de Manobras (Posturas e Golpes)
   const [tipoManobraSel, setTipoManobraSel] = useState<'Todas' | 'Postura' | 'Golpe Marcial'>('Todas');
 
+  // Filtros de Bestiário
+  const [tipoCriaturaSel, setTipoCriaturaSel] = useState<string>('Todos');
+  const [manualBestiarioSel, setManualBestiarioSel] = useState<string>('Todos');
+  const [feedbackBestiario, setFeedbackBestiario] = useState<Record<string, string>>({});
+
   // Filtros de Regras (2 níveis: grupo macro -> subcategoria)
   const [grupoRegraSel, setGrupoRegraSel] = useState<GrupoRegraId>(GRUPOS_REGRA[0].id);
   const [tipoRegraSel, setTipoRegraSel] = useState<TipoRegraCompendio>(
@@ -215,6 +235,8 @@ export const CompendioModal: React.FC<Props> = ({
 
   // Modal para escolher personagem caso estejamos na tela geral
   const [itemParaAdicionar, setItemParaAdicionar] = useState<ItemCompendio | null>(null);
+  // Modal dedicado de ficha/detalhes completos organizados
+  const [itemDetalheModal, setItemDetalheModal] = useState<ItemDetalheCompendio | null>(null);
 
   // Atualiza estado ao abrir com valores iniciais se mudarem
   React.useEffect(() => {
@@ -300,6 +322,25 @@ export const CompendioModal: React.FC<Props> = ({
     if ((!visivel && !standalone) || abaAtiva !== 'regras') return [];
     return filtrarRegras(buscaDebounced, tipoRegraSel, bonusArmaMagicaSel);
   }, [visivel, standalone, abaAtiva, buscaDebounced, tipoRegraSel, bonusArmaMagicaSel]);
+
+  const bestiarioFiltrado = useMemo(() => {
+    if ((!visivel && !standalone) || abaAtiva !== 'bestiario') return [];
+    const termo = buscaDebounced.trim().toLowerCase();
+    const tipoAlvo = tipoCriaturaSel.trim().toLowerCase();
+    const manualAlvo = manualBestiarioSel.trim().toLowerCase();
+    return bestiarioOficial.filter((m) => {
+      if (tipoCriaturaSel !== 'Todos') {
+        const tipoMonstro = (m.tipo || '').trim().toLowerCase();
+        if (!tipoMonstro.includes(tipoAlvo)) return false;
+      }
+      if (manualBestiarioSel !== 'Todos') {
+        const livro = (m.livroFonte || '').trim().toLowerCase();
+        if (livro !== manualAlvo) return false;
+      }
+      if (!termo) return true;
+      return `${m.nome} ${m.tipo} ${m.tamanho} nd ${m.nd}`.toLowerCase().includes(termo);
+    });
+  }, [visivel, standalone, abaAtiva, buscaDebounced, tipoCriaturaSel, manualBestiarioSel]);
 
   const fichaEfetiva = fichaAtual || (todasFichas.length === 1 ? todasFichas[0] : null);
 
@@ -564,6 +605,8 @@ export const CompendioModal: React.FC<Props> = ({
         return 'Buscar manobra por nome...';
       case 'regras':
         return 'Buscar regra por nome...';
+      case 'bestiario':
+        return 'Buscar monstro por nome, tipo ou ND...';
     }
   };
 
@@ -583,6 +626,8 @@ export const CompendioModal: React.FC<Props> = ({
         return `${manobrasFiltradas.length} manobras encontradas`;
       case 'regras':
         return `${regrasFiltradas.length} regras encontradas`;
+      case 'bestiario':
+        return `${bestiarioFiltrado.length} monstros encontrados`;
     }
   };
 
@@ -737,6 +782,23 @@ export const CompendioModal: React.FC<Props> = ({
                   ]}
                 >
                   Regras ({todasRegras.length})
+                </Text>
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                style={[
+                  styles.tabBtn,
+                  abaAtiva === 'bestiario' && styles.tabBtnAtivo,
+                ]}
+                onPress={() => setAbaAtiva('bestiario')}
+              >
+                <Text
+                  style={[
+                    styles.tabBtnText,
+                    abaAtiva === 'bestiario' && styles.tabBtnTextAtivo,
+                  ]}
+                >
+                  Bestiário ({bestiarioOficial.length})
                 </Text>
               </TouchableOpacity>
             </View>
@@ -1138,6 +1200,50 @@ export const CompendioModal: React.FC<Props> = ({
             </View>
           )}
 
+          {abaAtiva === 'bestiario' && (
+            <View style={styles.filtrosContainer}>
+              <View style={styles.chipsWrap}>
+                {(['Todos', ...TIPOS_CRIATURA_BESTIARIO] as const).map((tipo) => (
+                  <TouchableOpacity
+                    key={`comp_tipo_${tipo}`}
+                    style={[styles.chip, tipoCriaturaSel === tipo && styles.chipAtivo]}
+                    onPress={() => setTipoCriaturaSel(tipo)}
+                  >
+                    <Text
+                      style={[
+                        styles.chipText,
+                        tipoCriaturaSel === tipo && styles.chipTextAtivo,
+                      ]}
+                    >
+                      {tipo}
+                    </Text>
+                  </TouchableOpacity>
+                ))}
+              </View>
+              <View style={[styles.chipsWrap, { marginTop: 6 }]}>
+                {MANUAIS_BESTIARIO.map((manual) => (
+                  <TouchableOpacity
+                    key={`comp_manual_${manual}`}
+                    style={[
+                      styles.chip,
+                      manualBestiarioSel === manual && styles.chipAtivo,
+                    ]}
+                    onPress={() => setManualBestiarioSel(manual)}
+                  >
+                    <Text
+                      style={[
+                        styles.chipText,
+                        manualBestiarioSel === manual && styles.chipTextAtivo,
+                      ]}
+                    >
+                      📚 {manual}
+                    </Text>
+                  </TouchableOpacity>
+                ))}
+              </View>
+            </View>
+          )}
+
           {/* Contador de resultados */}
           <View style={styles.contadorRow}>
             <Text style={styles.contadorText}>{obterContadorTexto()}</Text>
@@ -1302,12 +1408,20 @@ export const CompendioModal: React.FC<Props> = ({
                           <Text style={styles.beneficioTexto}>{item.beneficio || item.descricao}</Text>
                         </View>
 
-                        <TouchableOpacity
-                          style={styles.btnRecolher}
-                          onPress={() => alternarExpandido(item.id)}
-                        >
-                          <Text style={styles.btnRecolherText}>Recolher ▲</Text>
-                        </TouchableOpacity>
+                        <View style={styles.cardActionsRow}>
+                          <TouchableOpacity
+                            style={styles.btnVerDetalhes}
+                            onPress={() => setItemDetalheModal({ tipo: 'talento', dado: item })}
+                          >
+                            <Text style={styles.btnVerDetalhesText}>🔍 Ver detalhes</Text>
+                          </TouchableOpacity>
+                          <TouchableOpacity
+                            style={styles.btnRecolher}
+                            onPress={() => alternarExpandido(item.id)}
+                          >
+                            <Text style={styles.btnRecolherText}>Recolher ▲</Text>
+                          </TouchableOpacity>
+                        </View>
                       </View>
                     )}
                   </View>
@@ -1472,12 +1586,20 @@ export const CompendioModal: React.FC<Props> = ({
                           <Text style={styles.beneficioTexto}>{item.descricao}</Text>
                         </View>
 
-                        <TouchableOpacity
-                          style={styles.btnRecolher}
-                          onPress={() => alternarExpandido(item.id)}
-                        >
-                          <Text style={styles.btnRecolherText}>Recolher ▲</Text>
-                        </TouchableOpacity>
+                        <View style={styles.cardActionsRow}>
+                          <TouchableOpacity
+                            style={styles.btnVerDetalhes}
+                            onPress={() => setItemDetalheModal({ tipo: 'magia', dado: item })}
+                          >
+                            <Text style={styles.btnVerDetalhesText}>🔍 Ver detalhes</Text>
+                          </TouchableOpacity>
+                          <TouchableOpacity
+                            style={styles.btnRecolher}
+                            onPress={() => alternarExpandido(item.id)}
+                          >
+                            <Text style={styles.btnRecolherText}>Recolher ▲</Text>
+                          </TouchableOpacity>
+                        </View>
                       </View>
                     )}
                   </View>
@@ -1601,12 +1723,20 @@ export const CompendioModal: React.FC<Props> = ({
                           </View>
                         ))}
 
-                        <TouchableOpacity
-                          style={styles.btnRecolher}
-                          onPress={() => alternarExpandido(item.id)}
-                        >
-                          <Text style={styles.btnRecolherText}>Recolher ▲</Text>
-                        </TouchableOpacity>
+                        <View style={styles.cardActionsRow}>
+                          <TouchableOpacity
+                            style={styles.btnVerDetalhes}
+                            onPress={() => setItemDetalheModal({ tipo: 'raca', dado: item })}
+                          >
+                            <Text style={styles.btnVerDetalhesText}>🔍 Ver detalhes</Text>
+                          </TouchableOpacity>
+                          <TouchableOpacity
+                            style={styles.btnRecolher}
+                            onPress={() => alternarExpandido(item.id)}
+                          >
+                            <Text style={styles.btnRecolherText}>Recolher ▲</Text>
+                          </TouchableOpacity>
+                        </View>
                       </View>
                     )}
                   </View>
@@ -1788,12 +1918,20 @@ export const CompendioModal: React.FC<Props> = ({
                           </View>
                         ))}
 
-                        <TouchableOpacity
-                          style={styles.btnRecolher}
-                          onPress={() => alternarExpandido(item.id)}
-                        >
-                          <Text style={styles.btnRecolherText}>Recolher ▲</Text>
-                        </TouchableOpacity>
+                        <View style={styles.cardActionsRow}>
+                          <TouchableOpacity
+                            style={styles.btnVerDetalhes}
+                            onPress={() => setItemDetalheModal({ tipo: 'classe', dado: item })}
+                          >
+                            <Text style={styles.btnVerDetalhesText}>🔍 Ver detalhes</Text>
+                          </TouchableOpacity>
+                          <TouchableOpacity
+                            style={styles.btnRecolher}
+                            onPress={() => alternarExpandido(item.id)}
+                          >
+                            <Text style={styles.btnRecolherText}>Recolher ▲</Text>
+                          </TouchableOpacity>
+                        </View>
                       </View>
                     )}
                   </View>
@@ -2059,12 +2197,20 @@ export const CompendioModal: React.FC<Props> = ({
                           </View>
                         ) : null}
 
-                        <TouchableOpacity
-                          style={styles.btnRecolher}
-                          onPress={() => alternarExpandido(item.id)}
-                        >
-                          <Text style={styles.btnRecolherText}>Recolher ▲</Text>
-                        </TouchableOpacity>
+                        <View style={styles.cardActionsRow}>
+                          <TouchableOpacity
+                            style={styles.btnVerDetalhes}
+                            onPress={() => setItemDetalheModal({ tipo: 'equipamento', dado: item })}
+                          >
+                            <Text style={styles.btnVerDetalhesText}>🔍 Ver detalhes</Text>
+                          </TouchableOpacity>
+                          <TouchableOpacity
+                            style={styles.btnRecolher}
+                            onPress={() => alternarExpandido(item.id)}
+                          >
+                            <Text style={styles.btnRecolherText}>Recolher ▲</Text>
+                          </TouchableOpacity>
+                        </View>
                       </View>
                     )}
                   </View>
@@ -2207,12 +2353,20 @@ export const CompendioModal: React.FC<Props> = ({
                           </View>
                         ) : null}
 
-                        <TouchableOpacity
-                          style={styles.btnRecolher}
-                          onPress={() => alternarExpandido(item.id)}
-                        >
-                          <Text style={styles.btnRecolherText}>Recolher ▲</Text>
-                        </TouchableOpacity>
+                        <View style={styles.cardActionsRow}>
+                          <TouchableOpacity
+                            style={styles.btnVerDetalhes}
+                            onPress={() => setItemDetalheModal({ tipo: 'manobra', dado: item })}
+                          >
+                            <Text style={styles.btnVerDetalhesText}>🔍 Ver detalhes</Text>
+                          </TouchableOpacity>
+                          <TouchableOpacity
+                            style={styles.btnRecolher}
+                            onPress={() => alternarExpandido(item.id)}
+                          >
+                            <Text style={styles.btnRecolherText}>Recolher ▲</Text>
+                          </TouchableOpacity>
+                        </View>
                       </View>
                     )}
                   </View>
@@ -2338,12 +2492,20 @@ export const CompendioModal: React.FC<Props> = ({
                           </View>
                         ) : null}
 
-                        <TouchableOpacity
-                          style={styles.btnRecolher}
-                          onPress={() => alternarExpandido(item.id)}
-                        >
-                          <Text style={styles.btnRecolherText}>Recolher ▲</Text>
-                        </TouchableOpacity>
+                        <View style={styles.cardActionsRow}>
+                          <TouchableOpacity
+                            style={styles.btnVerDetalhes}
+                            onPress={() => setItemDetalheModal({ tipo: 'regra', dado: item })}
+                          >
+                            <Text style={styles.btnVerDetalhesText}>🔍 Ver detalhes</Text>
+                          </TouchableOpacity>
+                          <TouchableOpacity
+                            style={styles.btnRecolher}
+                            onPress={() => alternarExpandido(item.id)}
+                          >
+                            <Text style={styles.btnRecolherText}>Recolher ▲</Text>
+                          </TouchableOpacity>
+                        </View>
                       </View>
                     )}
                   </View>
@@ -2351,6 +2513,205 @@ export const CompendioModal: React.FC<Props> = ({
               }}
             />
           )}
+
+          {/* 8. ABA DE BESTIÁRIO (consulta dos monstros dos manuais) */}
+          {abaAtiva === 'bestiario' && (
+            <FlatList
+              data={bestiarioFiltrado}
+              keyExtractor={(item) => item.id}
+              style={styles.flatList}
+              contentContainerStyle={styles.listContent}
+              initialNumToRender={10}
+              maxToRenderPerBatch={10}
+              windowSize={5}
+              nestedScrollEnabled={true}
+              ListEmptyComponent={
+                <View style={styles.emptyWrap}>
+                  <Text style={styles.emptyText}>Nenhum monstro encontrado.</Text>
+                </View>
+              }
+              renderItem={({ item }) => {
+                const expandido = !!expandidos[item.id];
+                const sinal = (n: number) => (n >= 0 ? `+${n}` : `${n}`);
+                return (
+                  <View style={styles.cardItem}>
+                    <TouchableOpacity
+                      style={styles.cardItemHeader}
+                      onPress={() => alternarExpandido(item.id)}
+                      activeOpacity={0.7}
+                    >
+                      <View style={styles.cardItemTitleCol}>
+                        <View style={styles.badgeRow}>
+                          <View style={styles.badgeCategoria}>
+                            <Text style={styles.badgeCategoriaText}>ND {item.nd}</Text>
+                          </View>
+                          <View style={styles.badgeTipo}>
+                            <Text style={styles.badgeTipoText}>{item.dadosVida || item.tipo}</Text>
+                          </View>
+                          <View style={styles.badgeTipo}>
+                            <Text style={styles.badgeTipoText}>{item.tamanho}</Text>
+                          </View>
+                          {item.livroFonte ? (
+                            <View style={styles.badgeTipo}>
+                              <Text style={styles.badgeTipoText}>{item.livroFonte}</Text>
+                            </View>
+                          ) : null}
+                        </View>
+                        <Text style={styles.cardItemNome}>{item.nome}</Text>
+                      </View>
+                    </TouchableOpacity>
+
+                    {!expandido && (
+                      <TouchableOpacity
+                        style={styles.previaContainer}
+                        onPress={() => alternarExpandido(item.id)}
+                        activeOpacity={0.7}
+                      >
+                        <Text style={styles.cardItemBeneficioPrevia} numberOfLines={2}>
+                          PV {item.pv} • CA {item.ca} • Iniciativa {sinal(item.iniciativa)}
+                        </Text>
+                        <Text style={styles.toqueMaisText}>Toque para ver mais ▼</Text>
+                      </TouchableOpacity>
+                    )}
+
+                    {expandido && (
+                      <View style={styles.cardItemExpandido}>
+                        <View style={styles.bestiarioStatGrid}>
+                          <View style={styles.bestiarioStatBox}>
+                            <Text style={styles.bestiarioStatLabel}>PV</Text>
+                            <Text style={styles.bestiarioStatValue}>{item.pv}</Text>
+                          </View>
+                          <View style={styles.bestiarioStatBox}>
+                            <Text style={styles.bestiarioStatLabel}>CA</Text>
+                            <Text style={styles.bestiarioStatValue}>{item.ca}</Text>
+                          </View>
+                          <View style={styles.bestiarioStatBox}>
+                            <Text style={styles.bestiarioStatLabel}>Iniciativa</Text>
+                            <Text style={styles.bestiarioStatValue}>{sinal(item.iniciativa)}</Text>
+                          </View>
+                        </View>
+
+                        <View style={styles.beneficioBox}>
+                          <Text style={styles.beneficioLabel}>Ficha:</Text>
+                          <Text style={styles.beneficioTexto}>
+                            {`${item.dadosVida || item.tipo}, ${item.tamanho}${item.tendencia ? `, ${item.tendencia}` : ''}${item.sentidos ? `\nSentidos: ${item.sentidos}` : ''}\nResistências: Fort ${sinal(item.resistencias.fortitude)}, Ref ${sinal(item.resistencias.reflexos)}, Von ${sinal(item.resistencias.vontade)}${item.deslocamento ? `\nDeslocamento: ${item.deslocamento}` : ''}${item.ataquesCorpoACorpo.length ? `\nAtaques Corpo-a-Corpo: ${item.ataquesCorpoACorpo.map(formatarAtaqueMonstro).join('; ')}` : ''}${item.ataquesDistancia.length ? `\nAtaques à Distância: ${item.ataquesDistancia.map(formatarAtaqueMonstro).join('; ')}` : ''}\nHabilidades: For ${formatarAtributoMonstro(item.atributos.for)}, Des ${formatarAtributoMonstro(item.atributos.des)}, Con ${formatarAtributoMonstro(item.atributos.con)}, Int ${formatarAtributoMonstro(item.atributos.int)}, Sab ${formatarAtributoMonstro(item.atributos.sab)}, Car ${formatarAtributoMonstro(item.atributos.car)}${item.pericias.length ? `\nPerícias: ${item.pericias.join(', ')}` : ''}`}
+                          </Text>
+                        </View>
+
+                        {[...item.ataquesCorpoACorpo, ...item.ataquesDistancia].flatMap((atk, aIdx) =>
+                          typeof atk !== 'string' && atk.efeito_especial?.length
+                            ? atk.efeito_especial.map((ef, eIdx) => (
+                                <View
+                                  key={`${item.id}_atk_${aIdx}_ef_${eIdx}`}
+                                  style={styles.beneficioBox}
+                                >
+                                  <Text style={styles.beneficioLabel}>
+                                    {ef.nome} ({atk.nome}):
+                                  </Text>
+                                  <Text style={styles.beneficioTexto}>{ef.descricao}</Text>
+                                </View>
+                              ))
+                            : []
+                        )}
+
+                        {item.habilidadesEspeciais.map((hab, idx) => (
+                          <View key={`${item.id}_hab_${idx}`} style={styles.beneficioBox}>
+                            <Text style={styles.beneficioLabel}>{hab.nome}:</Text>
+                            <Text style={styles.beneficioTexto}>{hab.descricao}</Text>
+                          </View>
+                        ))}
+
+                        {item.tesouro ? (
+                          <View style={styles.beneficioBox}>
+                            <Text style={styles.beneficioLabel}>Tesouro:</Text>
+                            <Text style={styles.beneficioTexto}>{item.tesouro}</Text>
+                          </View>
+                        ) : null}
+
+                        {item.descricao ? (
+                          <View style={styles.beneficioBox}>
+                            <Text style={styles.beneficioLabel}>Descrição:</Text>
+                            <Text style={styles.beneficioTexto}>{item.descricao}</Text>
+                          </View>
+                        ) : null}
+
+                        <View style={[styles.cardActionsRow, { flexWrap: 'wrap' }]}>
+                          {onAdicionarMonstroASessao && (
+                            <TouchableOpacity
+                              style={styles.btnAddSessao}
+                              onPress={async () => {
+                                await onAdicionarMonstroASessao(item);
+                                setFeedbackBestiario((prev) => ({
+                                  ...prev,
+                                  [item.id]: '✓ Na Sessão!',
+                                }));
+                                setTimeout(() => {
+                                  setFeedbackBestiario((prev) => {
+                                    const next = { ...prev };
+                                    delete next[item.id];
+                                    return next;
+                                  });
+                                }, 1500);
+                              }}
+                            >
+                              <Text style={styles.btnAddSessaoText}>
+                                {feedbackBestiario[item.id] === '✓ Na Sessão!'
+                                  ? '✓ Na Sessão!'
+                                  : '+ Sessão'}
+                              </Text>
+                            </TouchableOpacity>
+                          )}
+                          {onClonarMonstroParaMeusMonstros && (
+                            <TouchableOpacity
+                              style={styles.btnVerDetalhes}
+                              onPress={async () => {
+                                await onClonarMonstroParaMeusMonstros(item);
+                                setFeedbackBestiario((prev) => ({
+                                  ...prev,
+                                  [item.id]: '✓ Clonado!',
+                                }));
+                                setTimeout(() => {
+                                  setFeedbackBestiario((prev) => {
+                                    const next = { ...prev };
+                                    delete next[item.id];
+                                    return next;
+                                  });
+                                }, 1500);
+                              }}
+                            >
+                              <Text style={styles.btnVerDetalhesText}>
+                                {feedbackBestiario[item.id] === '✓ Clonado!'
+                                  ? '✓ Clonado!'
+                                  : '📋 Clonar'}
+                              </Text>
+                            </TouchableOpacity>
+                          )}
+                          <TouchableOpacity
+                            style={styles.btnVerDetalhes}
+                            onPress={() => setItemDetalheModal({ tipo: 'monstro', dado: item })}
+                          >
+                            <Text style={styles.btnVerDetalhesText}>🔍 Ver detalhes</Text>
+                          </TouchableOpacity>
+                          <TouchableOpacity
+                            style={styles.btnRecolher}
+                            onPress={() => alternarExpandido(item.id)}
+                          >
+                            <Text style={styles.btnRecolherText}>Recolher ▲</Text>
+                          </TouchableOpacity>
+                        </View>
+                      </View>
+                    )}
+                  </View>
+                );
+              }}
+            />
+          )}
+
+          {/* Modal de Detalhes Organizados do Compêndio */}
+          <ModalDetalheCompendio
+            item={itemDetalheModal}
+            onFechar={() => setItemDetalheModal(null)}
+          />
 
           {/* Modal de Escolha de Personagem (quando acionado fora da ficha) */}
           {itemParaAdicionar && (
@@ -3278,5 +3639,59 @@ const criarStyles = (COLORS: ThemeColors) => StyleSheet.create({
     borderTopWidth: 1,
     borderTopColor: COLORS.border,
     paddingTop: 10,
+  },
+  cardActionsRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    gap: 10,
+    marginTop: 6,
+  },
+  btnVerDetalhes: {
+    backgroundColor: COLORS.surfaceVariant,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 8,
+  },
+  btnVerDetalhesText: {
+    fontSize: 12,
+    fontWeight: '700',
+    color: COLORS.accentText,
+  },
+  btnAddSessao: {
+    backgroundColor: COLORS.primary,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 8,
+  },
+  btnAddSessaoText: {
+    fontSize: 12,
+    fontWeight: '700',
+    color: COLORS.white,
+  },
+  bestiarioStatGrid: {
+    flexDirection: 'row',
+    gap: 8,
+    marginBottom: 4,
+  },
+  bestiarioStatBox: {
+    flex: 1,
+    backgroundColor: COLORS.surfaceVariant,
+    borderRadius: 8,
+    paddingVertical: 6,
+    paddingHorizontal: 8,
+    alignItems: 'center',
+  },
+  bestiarioStatLabel: {
+    fontSize: 11,
+    fontWeight: '700',
+    color: COLORS.textSecondary,
+  },
+  bestiarioStatValue: {
+    fontSize: 15,
+    fontWeight: '800',
+    color: COLORS.text,
   },
 });

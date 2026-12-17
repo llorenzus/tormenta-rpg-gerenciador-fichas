@@ -23,7 +23,7 @@
     "tipo": "Regras de Itens Mágicos",
     "subtipo": "Tabelas de Tesouro",
     "descricao": "Tabela de rolagem d% para sortear o tipo de item mágico (Menor, Médio ou Maior) em tesouros.",
-    "detalhes": "• Armas: Menor 01–05 | Médio 01–10 | Maior 01–25\n• Armaduras e Escudos: Menor 06–10 | Médio 11–20 | Maior 26–45\n• Poções: Menor 11–50 | Médio 21–40 | Maior 46–50\n• Pergaminhos: Menor 51–80 | Médio 41–55 | Maior —\n• Varinhas: Menor 81–90 | Médio 56–70 | Maior 51–60\n• Cajados: Menor — | Médio 71–80 | Maior 61–75\n• Acessórios: Menor 91–100 | Médio 81–100 | Maior 76–100",
+    "detalhes": "[Armas]\n  Menor: 01–05  |  Médio: 01–10  |  Maior: 01–25\n\n[Armaduras e Escudos]\n  Menor: 06–10  |  Médio: 11–20  |  Maior: 26–45\n\n[Poções]\n  Menor: 11–50  |  Médio: 21–40  |  Maior: 46–50\n\n[Pergaminhos]\n  Menor: 51–80  |  Médio: 41–55  |  Maior: —\n\n[Varinhas]\n  Menor: 81–90  |  Médio: 56–70  |  Maior: 51–60\n\n[Cajados]\n  Menor: —  |  Médio: 71–80  |  Maior: 61–75\n\n[Acessórios]\n  Menor: 91–100  |  Médio: 81–100  |  Maior: 76–100",
     "livroFonte": "Manual Básico"
   },
   {
