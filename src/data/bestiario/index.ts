@@ -89,7 +89,9 @@ export interface MonstroData {
   atualizadoEm?: number;
 }
 
-export const bestiarioOficial: MonstroData[] = bestiarioRaw as unknown as MonstroData[];
+export const bestiarioOficial: MonstroData[] = [
+  ...(bestiarioRaw as unknown as MonstroData[]),
+].sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR', { ignorePunctuation: true }));
 
 export function getLivrosFonteMonstro(monstro: Pick<MonstroData, 'livroFonte' | 'livrosFonte'>): string[] {
   if (Array.isArray(monstro.livrosFonte) && monstro.livrosFonte.length > 0) {

@@ -274,23 +274,23 @@ export interface FiltrosTalentos {
   categoria?: CategoriaTalento | 'Todas';
 }
 
+const talentosIndexados = [...talentos]
+  .sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'))
+  .map((item) => ({ item, nomeNorm: normalizarTexto(item.nome) }));
+
 export const filtrarTalentos = ({
   termo = '',
   categoria = 'Todas',
 }: FiltrosTalentos): TalentoData[] => {
   const normTermo = normalizarTexto(termo);
-
-  return talentos
-    .filter((t) => {
-      if (categoria !== 'Todas' && t.categoria !== categoria) {
-        return false;
-      }
-      if (!normTermo) return true;
-
-      const nomeNorm = normalizarTexto(t.nome);
-      return nomeNorm.includes(normTermo);
-    })
-    .sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+  const res: TalentoData[] = [];
+  for (let i = 0; i < talentosIndexados.length; i++) {
+    const { item, nomeNorm } = talentosIndexados[i];
+    if (categoria !== 'Todas' && item.categoria !== categoria) continue;
+    if (normTermo && !nomeNorm.includes(normTermo)) continue;
+    res.push(item);
+  }
+  return res;
 };
 
 export interface FiltrosMagias {
@@ -299,6 +299,15 @@ export interface FiltrosMagias {
   tipo?: 'Todas' | 'Arcana' | 'Divina';
   escola?: string | 'Todas';
 }
+
+const magiasIndexadas = [...magias]
+  .sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'))
+  .map((item) => ({
+    item,
+    nomeNorm: normalizarTexto(item.nome),
+    tipoNorm: normalizarTexto(item.tipo),
+    escolaNorm: normalizarTexto(item.escola),
+  }));
 
 export const filtrarMagias = ({
   termo = '',
@@ -309,55 +318,48 @@ export const filtrarMagias = ({
   const normTermo = normalizarTexto(termo);
   const normTipo = normalizarTexto(tipo);
   const normEscola = normalizarTexto(escola);
+  const res: MagiaData[] = [];
 
-  return magias
-    .filter((m) => {
-      if (nivel !== null && m.nivel !== nivel) {
-        return false;
-      }
-
-      if (tipo !== 'Todas') {
-        const tipoMagiaNorm = normalizarTexto(m.tipo);
-        if (!tipoMagiaNorm.includes(normTipo)) {
-          return false;
-        }
-      }
-
-      if (escola !== 'Todas') {
-        const escolaMagiaNorm = normalizarTexto(m.escola);
-        if (!escolaMagiaNorm.includes(normEscola)) {
-          return false;
-        }
-      }
-
-      if (!normTermo) return true;
-
-      const nomeNorm = normalizarTexto(m.nome);
-      return nomeNorm.includes(normTermo);
-    })
-    .sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+  for (let i = 0; i < magiasIndexadas.length; i++) {
+    const { item, nomeNorm, tipoNorm, escolaNorm } = magiasIndexadas[i];
+    if (nivel !== null && item.nivel !== nivel) continue;
+    if (tipo !== 'Todas' && !tipoNorm.includes(normTipo)) continue;
+    if (escola !== 'Todas' && !escolaNorm.includes(normEscola)) continue;
+    if (normTermo && !nomeNorm.includes(normTermo)) continue;
+    res.push(item);
+  }
+  return res;
 };
+
+const racasIndexadas = [...racas]
+  .sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'))
+  .map((item) => ({
+    item,
+    nomeNorm: normalizarTexto(item.nome),
+    livroNorm: normalizarTexto(item.livroFonte || ''),
+  }));
 
 export const filtrarRacas = (termo = '', manual = 'Todos'): RacaData[] => {
   const normTermo = normalizarTexto(termo);
   const normManual = normalizarTexto(manual);
+  const res: RacaData[] = [];
 
-  return racas
-    .filter((r) => {
-      if (manual !== 'Todos') {
-        const livroNorm = normalizarTexto(r.livroFonte || '');
-        if (!livroNorm.includes(normManual)) {
-          return false;
-        }
-      }
-
-      if (!normTermo) return true;
-
-      const nomeNorm = normalizarTexto(r.nome);
-      return nomeNorm.includes(normTermo);
-    })
-    .sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+  for (let i = 0; i < racasIndexadas.length; i++) {
+    const { item, nomeNorm, livroNorm } = racasIndexadas[i];
+    if (manual !== 'Todos' && !livroNorm.includes(normManual)) continue;
+    if (normTermo && !nomeNorm.includes(normTermo)) continue;
+    res.push(item);
+  }
+  return res;
 };
+
+const classesIndexadas = [...classes]
+  .sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'))
+  .map((item) => ({
+    item,
+    nomeNorm: normalizarTexto(item.nome),
+    livroNorm: normalizarTexto(item.livroFonte || ''),
+  }));
 
 export const filtrarClasses = (
   termo = '',
@@ -366,22 +368,16 @@ export const filtrarClasses = (
 ): ClasseData[] => {
   const normTermo = normalizarTexto(termo);
   const normManual = normalizarTexto(manual);
+  const res: ClasseData[] = [];
 
-  return classes
-    .filter((c) => {
-      if (tipo !== 'Todas' && c.tipo !== tipo) return false;
-      if (manual !== 'Todos') {
-        const livroNorm = normalizarTexto(c.livroFonte || '');
-        if (!livroNorm.includes(normManual)) {
-          return false;
-        }
-      }
-      if (!normTermo) return true;
-
-      const nomeNorm = normalizarTexto(c.nome);
-      return nomeNorm.includes(normTermo);
-    })
-    .sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+  for (let i = 0; i < classesIndexadas.length; i++) {
+    const { item, nomeNorm, livroNorm } = classesIndexadas[i];
+    if (tipo !== 'Todas' && item.tipo !== tipo) continue;
+    if (manual !== 'Todos' && !livroNorm.includes(normManual)) continue;
+    if (normTermo && !nomeNorm.includes(normTermo)) continue;
+    res.push(item);
+  }
+  return res;
 };
 
 export const CATEGORIAS_ARMA = [
@@ -422,6 +418,15 @@ export interface FiltrosEquipamentoOpcoes {
   categoriaArmadura?: CategoriaArmaduraEscudoFiltro;
 }
 
+const equipamentosIndexados = [...equipamentos]
+  .sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'))
+  .map((item) => ({
+    item,
+    nomeNorm: normalizarTexto(item.nome),
+    catNorm: normalizarTexto(item.categoria),
+    empNorm: normalizarTexto(item.empunhadura || ''),
+  }));
+
 export const filtrarEquipamentos = (
   termo = '',
   tipo: 'Todos' | TipoEquipamento = 'Todos',
@@ -433,48 +438,38 @@ export const filtrarEquipamentos = (
     empunhaduraArma = 'Todas',
     categoriaArmadura = 'Todas',
   } = opcoes;
+  const filtroCatArmaNorm = normalizarTexto(categoriaArma);
+  const filtroEmpNorm = normalizarTexto(empunhaduraArma);
+  const filtroCatArmaduraNorm = normalizarTexto(categoriaArmadura);
+  const res: EquipamentoData[] = [];
 
-  return equipamentos
-    .filter((e) => {
-      if (tipo !== 'Todos' && e.tipo !== tipo) return false;
+  for (let i = 0; i < equipamentosIndexados.length; i++) {
+    const { item, nomeNorm, catNorm, empNorm } = equipamentosIndexados[i];
+    if (tipo !== 'Todos' && item.tipo !== tipo) continue;
 
-      if (tipo === 'Arma') {
-        if (
-          categoriaArma !== 'Todas' &&
-          normalizarTexto(e.categoria) !== normalizarTexto(categoriaArma)
-        ) {
-          return false;
-        }
-        if (empunhaduraArma !== 'Todas') {
-          const empNorm = normalizarTexto(e.empunhadura || '');
-          const filtroEmpNorm = normalizarTexto(empunhaduraArma);
-          if (filtroEmpNorm === 'a distancia') {
-            if (!empNorm.includes('distancia')) return false;
-          } else if (empNorm !== filtroEmpNorm) {
-            return false;
-          }
+    if (tipo === 'Arma') {
+      if (categoriaArma !== 'Todas' && catNorm !== filtroCatArmaNorm) continue;
+      if (empunhaduraArma !== 'Todas') {
+        if (filtroEmpNorm === 'a distancia') {
+          if (!empNorm.includes('distancia')) continue;
+        } else if (empNorm !== filtroEmpNorm) {
+          continue;
         }
       }
+    }
 
-      if (
-        (tipo === 'Armadura' || tipo === 'Escudo') &&
-        categoriaArmadura !== 'Todas'
-      ) {
-        const catNorm = normalizarTexto(e.categoria);
-        const filtroCatNorm = normalizarTexto(categoriaArmadura);
-        if (filtroCatNorm === 'pesada') {
-          if (catNorm !== 'pesada' && catNorm !== 'pesado') return false;
-        } else if (catNorm !== filtroCatNorm) {
-          return false;
-        }
+    if ((tipo === 'Armadura' || tipo === 'Escudo') && categoriaArmadura !== 'Todas') {
+      if (filtroCatArmaduraNorm === 'pesada') {
+        if (catNorm !== 'pesada' && catNorm !== 'pesado') continue;
+      } else if (catNorm !== filtroCatArmaduraNorm) {
+        continue;
       }
+    }
 
-      if (!normTermo) return true;
-
-      const nomeNorm = normalizarTexto(e.nome);
-      return nomeNorm.includes(normTermo);
-    })
-    .sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+    if (normTermo && !nomeNorm.includes(normTermo)) continue;
+    res.push(item);
+  }
+  return res;
 };
 
 export const ESCOLAS_MAGIA = [
@@ -846,5 +841,73 @@ export const calcularSugestoesClasses = (
     bba: bbaTotal,
     explicacaoBba: partesBba.join(' + '),
   };
+};
+
+export interface SubdivisaoManual {
+  valor: string;
+  rotulo: string;
+}
+
+export interface GrupoManual {
+  pai: string;
+  rotulo: string;
+  subdivisoes: SubdivisaoManual[];
+}
+
+/**
+ * Agrupa manuais que possuem volumes ou divisões (ex.: "Só Aventuras vol. 2/3/4",
+ * "Bestiário de Arton Vol. 1/2", "Conteúdo Adicional: Dragão Brasil 138")
+ * sob um único item pai, preservando a lista de subdivisões para sub-busca.
+ */
+export const agruparManuaisPorVolume = (manuais: readonly string[]): GrupoManual[] => {
+  const gruposMap = new Map<string, SubdivisaoManual[]>();
+  const ordemPais: string[] = [];
+  const manuaisLimpos = manuais.filter((m) => m && m !== 'Todos');
+
+  const extrairPaiESub = (manual: string): { pai: string; rotuloSub: string } => {
+    const matchVol = manual.match(/^(.+?)\s+(vol\.?\s*\d+|v\.?\s*\d+)$/i);
+    if (matchVol) {
+      const pai = matchVol[1].trim();
+      const volRaw = matchVol[2].trim().replace(/^(?:vol\.?|v\.?)\s*/i, 'Vol. ');
+      return { pai, rotuloSub: volRaw };
+    }
+    const matchColon = manual.match(/^([^:]+):\s*(.+)$/);
+    if (matchColon) {
+      const prefixo = matchColon[1].trim();
+      const resto = matchColon[2].trim();
+      if (manuaisLimpos.some((outro) => outro !== manual && (outro === prefixo || outro.startsWith(`${prefixo}:`)))) {
+        return { pai: prefixo, rotuloSub: resto };
+      }
+    }
+    return { pai: manual, rotuloSub: manual };
+  };
+
+  for (const manual of manuaisLimpos) {
+    const { pai, rotuloSub } = extrairPaiESub(manual);
+    if (!gruposMap.has(pai)) {
+      gruposMap.set(pai, []);
+      ordemPais.push(pai);
+    }
+    const lista = gruposMap.get(pai)!;
+    if (!lista.some((s) => s.valor === manual)) {
+      lista.push({
+        valor: manual,
+        rotulo: manual === pai ? 'Geral' : rotuloSub,
+      });
+    }
+  }
+
+  return ordemPais.map((pai) => {
+    const subdivisoes = [...gruposMap.get(pai)!].sort((a, b) => {
+      if (a.rotulo === 'Geral') return -1;
+      if (b.rotulo === 'Geral') return 1;
+      return a.rotulo.localeCompare(b.rotulo, 'pt-BR', { numeric: true });
+    });
+    return {
+      pai,
+      rotulo: pai,
+      subdivisoes,
+    };
+  });
 };
 

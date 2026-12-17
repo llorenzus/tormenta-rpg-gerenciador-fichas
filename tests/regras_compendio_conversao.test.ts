@@ -18,6 +18,8 @@ import {
   normalizarTexto,
   calcularSugestoesClasses,
   MANUAIS_CLASSES,
+  MANUAIS_BESTIARIO,
+  agruparManuaisPorVolume,
   TIPOS_EQUIPAMENTO,
   getTalentoPorId,
   getEquipamentoPorId,
@@ -732,5 +734,33 @@ describe('Conversões e Consultas do Compêndio (TRPG)', () => {
     assert.ok(buscaGlobal.some((e) => e.id === 'armadilha_arapuca'));
     const buscaArmadura = filtrarEquipamentos('Cota de Malha', 'Todos');
     assert.ok(buscaArmadura.some((e) => e.tipo === 'Armadura'));
+  });
+
+  it('deve agrupar manuais com volumes sob um pai e expor subdivisões para sub-busca', () => {
+    const gruposBestiario = agruparManuaisPorVolume(MANUAIS_BESTIARIO);
+    const bestiarioArton = gruposBestiario.find((g) => g.pai === 'Bestiário de Arton');
+    assert.ok(bestiarioArton);
+    assert.deepStrictEqual(
+      bestiarioArton.subdivisoes.map((s) => s.rotulo),
+      ['Vol. 1', 'Vol. 2']
+    );
+
+    const soAventuras = gruposBestiario.find((g) => g.pai === 'Só Aventuras');
+    assert.ok(soAventuras);
+    assert.deepStrictEqual(
+      soAventuras.subdivisoes.map((s) => s.rotulo),
+      ['Vol. 2', 'Vol. 3', 'Vol. 4']
+    );
+
+    const gruposColon = agruparManuaisPorVolume([
+      'Conteúdo Adicional',
+      'Conteúdo Adicional: Dragão Brasil 138',
+    ]);
+    const conteudoAdicional = gruposColon.find((g) => g.pai === 'Conteúdo Adicional');
+    assert.ok(conteudoAdicional);
+    assert.strictEqual(conteudoAdicional.subdivisoes.length, 2);
+    assert.strictEqual(conteudoAdicional.subdivisoes[0].rotulo, 'Geral');
+    assert.strictEqual(conteudoAdicional.subdivisoes[1].rotulo, 'Dragão Brasil 138');
+    assert.ok(agruparManuaisPorVolume(MANUAIS_CLASSES).length > 0);
   });
 });

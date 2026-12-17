@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
@@ -119,7 +119,7 @@ export const ListaFichasScreen: React.FC<Props> = ({
   const numColumns = width >= 1200 ? 3 : width >= 800 ? 2 : 1;
 
   const [abaAtiva, setAbaAtiva] = useState<AbaHomeKey>(abaInicial);
-  const [subAbaMestre, setSubAbaMestre] = useState<'mesas' | 'monstros'>('mesas');
+  const [subAbaMestre, setSubAbaMestre] = useState<'jogador' | 'mestre'>('jogador');
   const [fichaParaExcluir, setFichaParaExcluir] = useState<FichaPersonagem | null>(null);
   const { colors: COLORS, temaMeta, abrirSeletorTema } = useTheme();
   const styles = useThemedStyles(criarStyles);
@@ -128,6 +128,15 @@ export const ListaFichasScreen: React.FC<Props> = ({
 
   // Estado exclusivo da aba Mesas Online (carregado sob demanda para economizar cota)
   const [minhasMesas, setMinhasMesas] = useState<MesaCampanha[]>([]);
+  const mesasComoMestre = useMemo(
+    () => (usuarioAtual?.uid ? minhasMesas.filter((m) => m.mestreUid === usuarioAtual.uid) : []),
+    [minhasMesas, usuarioAtual?.uid],
+  );
+  const mesasComoJogador = useMemo(
+    () => (usuarioAtual?.uid ? minhasMesas.filter((m) => m.mestreUid !== usuarioAtual.uid) : []),
+    [minhasMesas, usuarioAtual?.uid],
+  );
+  const mesasDaAbaAtual = subAbaMestre === 'mestre' ? mesasComoMestre : mesasComoJogador;
   const [carregandoMesas, setCarregandoMesas] = useState(false);
   const [erroMesas, setErroMesas] = useState<string | null>(null);
   const [acaoMesaEmAndamento, setAcaoMesaEmAndamento] = useState(false);
@@ -199,6 +208,7 @@ export const ListaFichasScreen: React.FC<Props> = ({
       setMinhasMesas((prev) => [novaMesa, ...prev.filter((m) => m.id !== novaMesa.id)]);
       setNomeNovaMesa('');
       setModalCriarMesaVisivel(false);
+      setSubAbaMestre('mestre');
       if (onIniciarMesaMestre) {
         await onIniciarMesaMestre(novaMesa);
       }
@@ -227,6 +237,7 @@ export const ListaFichasScreen: React.FC<Props> = ({
       setCodigoConviteInput('');
       setFichaSelecionadaCodigoId(null);
       setModalEntrarCodigoVisivel(false);
+      setSubAbaMestre('jogador');
     } catch (err: any) {
       setErroEntrarCodigo(err?.message || 'Código inválido ou não encontrado.');
     } finally {
@@ -487,7 +498,7 @@ export const ListaFichasScreen: React.FC<Props> = ({
             activeOpacity={0.8}
           >
             <Text style={[styles.mainTabText, abaAtiva === 'mesas' && styles.mainTabTextActive]}>
-              🎲 Área do Mestre
+              🎲 Mesas
             </Text>
           </TouchableOpacity>
         </ScrollView>
@@ -497,37 +508,26 @@ export const ListaFichasScreen: React.FC<Props> = ({
         <View style={{ flex: 1 }}>
           <View style={[styles.subTabsBar, isDesktop && styles.desktopMaxWidth]}>
             <TouchableOpacity
-              style={[styles.subTabBtn, subAbaMestre === 'mesas' && styles.subTabBtnActive]}
-              onPress={() => setSubAbaMestre('mesas')}
+              style={[styles.subTabBtn, subAbaMestre === 'jogador' && styles.subTabBtnActive]}
+              onPress={() => setSubAbaMestre('jogador')}
               activeOpacity={0.8}
             >
-              <Text style={[styles.subTabText, subAbaMestre === 'mesas' && styles.subTabTextActive]}>
-                🎲 Mesas Online{usuarioAtual ? ` (${minhasMesas.length})` : ''}
+              <Text style={[styles.subTabText, subAbaMestre === 'jogador' && styles.subTabTextActive]}>
+                🛡️ Como Jogador{usuarioAtual ? ` (${mesasComoJogador.length})` : ''}
               </Text>
             </TouchableOpacity>
             <TouchableOpacity
-              style={[styles.subTabBtn, subAbaMestre === 'monstros' && styles.subTabBtnActive]}
-              onPress={() => setSubAbaMestre('monstros')}
+              style={[styles.subTabBtn, subAbaMestre === 'mestre' && styles.subTabBtnActive]}
+              onPress={() => setSubAbaMestre('mestre')}
               activeOpacity={0.8}
             >
-              <Text
-                style={[styles.subTabText, subAbaMestre === 'monstros' && styles.subTabTextActive]}
-              >
-                🐉 Meus Monstros ({monstrosCustomizados.length})
+              <Text style={[styles.subTabText, subAbaMestre === 'mestre' && styles.subTabTextActive]}>
+                👑 Como Mestre{usuarioAtual ? ` (${mesasComoMestre.length})` : ''}
               </Text>
             </TouchableOpacity>
           </View>
 
-          {subAbaMestre === 'monstros' ? (
-            <AbaBestiario
-              monstrosCustomizados={monstrosCustomizados}
-              isDesktop={isDesktop}
-              onSalvarMonstroCustomizado={onSalvarMonstroCustomizado || (() => {})}
-              onExcluirMonstroCustomizado={onExcluirMonstroCustomizado || (() => {})}
-              podeAdicionarNaSessao={podeAdicionarMonstroNaSessao}
-              onAdicionarMonstroNaSessao={onAdicionarMonstroNaSessao}
-            />
-          ) : !usuarioAtual ? (
+          {!usuarioAtual ? (
           <View style={styles.emptyWrap}>
             <View style={[styles.emptyCard, isDesktop && styles.emptyCardDesktop]}>
               <Text style={styles.emptyTitle}>🎲 Mesas Online de Tormenta RPG</Text>
@@ -557,30 +557,32 @@ export const ListaFichasScreen: React.FC<Props> = ({
           >
             {/* Ações Principais de Mesas Online */}
             <View style={styles.mesasActionsBar}>
-              <TouchableOpacity
-                style={styles.btnCriarMesa}
-                onPress={() => {
-                  setErroCriarMesa(null);
-                  setNomeNovaMesa('');
-                  setModalCriarMesaVisivel(true);
-                }}
-                activeOpacity={0.85}
-              >
-                <Text style={styles.btnCriarMesaText}>+ Criar Mesa (Mestre)</Text>
-              </TouchableOpacity>
-
-              <TouchableOpacity
-                style={styles.btnEntrarCodigo}
-                onPress={() => {
-                  setErroEntrarCodigo(null);
-                  setCodigoConviteInput('');
-                  setFichaSelecionadaCodigoId(fichas.length === 1 ? fichas[0].id : null);
-                  setModalEntrarCodigoVisivel(true);
-                }}
-                activeOpacity={0.85}
-              >
-                <Text style={styles.btnEntrarCodigoText}>🔑 Entrar com Código</Text>
-              </TouchableOpacity>
+              {subAbaMestre === 'mestre' ? (
+                <TouchableOpacity
+                  style={styles.btnCriarMesa}
+                  onPress={() => {
+                    setErroCriarMesa(null);
+                    setNomeNovaMesa('');
+                    setModalCriarMesaVisivel(true);
+                  }}
+                  activeOpacity={0.85}
+                >
+                  <Text style={styles.btnCriarMesaText}>+ Criar Mesa (Mestre)</Text>
+                </TouchableOpacity>
+              ) : (
+                <TouchableOpacity
+                  style={styles.btnEntrarCodigo}
+                  onPress={() => {
+                    setErroEntrarCodigo(null);
+                    setCodigoConviteInput('');
+                    setFichaSelecionadaCodigoId(fichas.length === 1 ? fichas[0].id : null);
+                    setModalEntrarCodigoVisivel(true);
+                  }}
+                  activeOpacity={0.85}
+                >
+                  <Text style={styles.btnEntrarCodigoText}>🔑 Entrar com Código</Text>
+                </TouchableOpacity>
+              )}
 
               <TouchableOpacity
                 style={styles.btnAtualizarMesas}
@@ -605,19 +607,24 @@ export const ListaFichasScreen: React.FC<Props> = ({
                 <ActivityIndicator size="small" color={COLORS.primary} />
                 <Text style={styles.mesasLoadingText}>Carregando suas mesas...</Text>
               </View>
-            ) : minhasMesas.length === 0 ? (
+            ) : mesasDaAbaAtual.length === 0 ? (
               <View style={styles.emptyWrapMesas}>
                 <View style={[styles.emptyCard, isDesktop && styles.emptyCardDesktop]}>
-                  <Text style={styles.emptyTitle}>Nenhuma mesa cadastrada ainda</Text>
+                  <Text style={styles.emptyTitle}>
+                    {subAbaMestre === 'mestre'
+                      ? 'Nenhuma mesa como Mestre ainda'
+                      : 'Nenhuma mesa como Jogador ainda'}
+                  </Text>
                   <Text style={styles.emptyDesc}>
-                    Crie uma nova mesa como Mestre para gerar um código de convite (ex: TRPG-4F9K)
-                    ou entre em uma campanha existente usando o código enviado pelo seu Mestre.
+                    {subAbaMestre === 'mestre'
+                      ? 'Crie uma nova mesa como Mestre para gerar um código de convite (ex: TRPG-4F9K) e convidar seus jogadores.'
+                      : 'Entre em uma campanha existente usando o código de convite enviado pelo seu Mestre.'}
                   </Text>
                 </View>
               </View>
             ) : (
               <View style={[styles.mesasGrid, isDesktop && styles.mesasGridDesktop]}>
-                {minhasMesas.map((mesa) => {
+                {mesasDaAbaAtual.map((mesa) => {
                   const ehMestre = mesa.mestreUid === usuarioAtual.uid;
                   const aoVivo = mesa.status === 'ao_vivo';
                   const ehMesaConectada =
@@ -2484,6 +2491,7 @@ const criarStyles = (COLORS: ThemeColors) => StyleSheet.create({
   },
   subTabsBar: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     gap: 8,
     paddingHorizontal: 14,
     paddingTop: 10,

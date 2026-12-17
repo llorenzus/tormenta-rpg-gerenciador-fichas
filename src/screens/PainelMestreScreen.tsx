@@ -41,18 +41,16 @@ import {
   sincronizarNpcNoPublico,
 } from '../models/combate';
 import {
-  bestiarioOficial,
   converterMonstroParaCombatenteNpc,
   formatarAtaqueMonstro,
   MonstroData,
 } from '../data/bestiario';
 import {
-  carregarMonstrosCustomizados,
   carregarMonstrosSessao,
-  salvarMonstroCustomizado,
   salvarMonstrosSessao,
 } from '../storage/bestiarioStorage';
 import { ModalEditorMonstro } from '../components/ModalEditorMonstro';
+import { CompendioModal } from '../components/CompendioModal';
 import { EstadoConexaoSessao } from '../services/sessaoAtivaManager';
 import {
   NovaRolagemSessaoInput,
@@ -181,19 +179,13 @@ export const PainelMestreScreen: React.FC<PainelMestreScreenProps> = ({
 
   // Monstros preparados na sessão (salvos localmente por sessionId, zero Firebase)
   const [monstrosSessao, setMonstrosSessao] = useState<MonstroData[]>([]);
-  const [monstrosCustomizados, setMonstrosCustomizados] = useState<MonstroData[]>([]);
   const [modalBestiarioSessaoVisivel, setModalBestiarioSessaoVisivel] = useState(false);
-  const [buscaBestiarioSessao, setBuscaBestiarioSessao] = useState('');
   const [modalEditorMonstroSessaoVisivel, setModalEditorMonstroSessaoVisivel] = useState(false);
   const [feedbackEnvioId, setFeedbackEnvioId] = useState<string | null>(null);
 
   useEffect(() => {
     void carregarMonstrosSessao(mesaAtiva.id).then(setMonstrosSessao);
   }, [mesaAtiva.id, versaoMonstrosSessao]);
-
-  useEffect(() => {
-    void carregarMonstrosCustomizados(usuarioAtual?.uid).then(setMonstrosCustomizados);
-  }, [usuarioAtual?.uid]);
 
   const handleAdicionarMonstroNaListaSessao = async (monstro: MonstroData) => {
     const jaExiste = monstrosSessao.some((m) => m.id === monstro.id);
@@ -209,8 +201,6 @@ export const PainelMestreScreen: React.FC<PainelMestreScreenProps> = ({
   };
 
   const handleSalvarNovoMonstroSessao = async (monstro: MonstroData) => {
-    const customAtualizados = await salvarMonstroCustomizado(monstro, usuarioAtual?.uid);
-    setMonstrosCustomizados(customAtualizados);
     await handleAdicionarMonstroNaListaSessao(monstro);
   };
 
@@ -750,13 +740,9 @@ export const PainelMestreScreen: React.FC<PainelMestreScreenProps> = ({
         <View style={styles.sessaoMonstroHeaderBtns}>
           <TouchableOpacity
             style={styles.sessaoMonstroAddBtn}
-            onPress={() => {
-              setBuscaBestiarioSessao('');
-              void carregarMonstrosCustomizados(usuarioAtual?.uid).then(setMonstrosCustomizados);
-              setModalBestiarioSessaoVisivel(true);
-            }}
+            onPress={() => setModalBestiarioSessaoVisivel(true)}
           >
-            <Text style={styles.sessaoMonstroAddBtnText}>+ Do Bestiário</Text>
+            <Text style={styles.sessaoMonstroAddBtnText}>+ Do Compêndio</Text>
           </TouchableOpacity>
           <TouchableOpacity
             style={[styles.sessaoMonstroAddBtn, styles.sessaoMonstroAddBtnPrimary]}
@@ -1218,68 +1204,13 @@ export const PainelMestreScreen: React.FC<PainelMestreScreenProps> = ({
         />
       )}
 
-      {/* Modal Selecionar Monstro do Bestiário para a Sessão */}
-      <Modal
-        visible={modalBestiarioSessaoVisivel}
-        transparent
-        animationType="fade"
-        onRequestClose={() => setModalBestiarioSessaoVisivel(false)}
-      >
-        <View style={styles.sessaoModalBackdrop}>
-          <View style={[styles.modalCard, { maxHeight: '85%' }]}>
-            <View style={styles.modalHeader}>
-              <Text style={styles.modalTitle}>🐉 Adicionar Monstro à Sessão</Text>
-            </View>
-            <View style={styles.modalBody}>
-              <TextInput
-                style={styles.sessaoBuscaInput}
-                value={buscaBestiarioSessao}
-                onChangeText={setBuscaBestiarioSessao}
-                placeholder="Buscar por nome, tipo ou ND..."
-                placeholderTextColor={COLORS.placeholder}
-              />
-              <ScrollView style={{ maxHeight: 340 }}>
-                {[
-                  ...monstrosCustomizados.map((m) => ({ ...m, customizado: true })),
-                  ...bestiarioOficial.map((m) => ({ ...m, customizado: false })),
-                ]
-                  .filter((m) => {
-                    const t = buscaBestiarioSessao.trim().toLowerCase();
-                    if (!t) return true;
-                    return `${m.nome} ${m.tipo} nd ${m.nd}`.toLowerCase().includes(t);
-                  })
-                  .map((m) => (
-                    <TouchableOpacity
-                      key={`sess_pick_${m.customizado ? 'c' : 'o'}_${m.id}`}
-                      style={styles.sessaoPickItem}
-                      onPress={async () => {
-                        await handleAdicionarMonstroNaListaSessao(m);
-                        setModalBestiarioSessaoVisivel(false);
-                      }}
-                    >
-                      <View style={{ flex: 1 }}>
-                        <Text style={styles.sessaoMonstroNome}>{m.nome}</Text>
-                        <Text style={styles.sessaoMonstroMeta}>
-                          ND {m.nd} • PV {m.pv} • CA {m.ca} •{' '}
-                          {m.customizado ? 'Meu Monstro' : m.livroFonte || 'Manual'}
-                        </Text>
-                      </View>
-                      <Text style={styles.sessaoPickAdd}>+ Add</Text>
-                    </TouchableOpacity>
-                  ))}
-              </ScrollView>
-              <TouchableOpacity
-                style={styles.sessaoMonstroAddBtn}
-                onPress={() => setModalBestiarioSessaoVisivel(false)}
-              >
-                <Text style={[styles.sessaoMonstroAddBtnText, { textAlign: 'center' }]}>
-                  Fechar
-                </Text>
-              </TouchableOpacity>
-            </View>
-          </View>
-        </View>
-      </Modal>
+      {/* Compêndio (aba Bestiário) para o Mestre buscar com filtros completos e adicionar à Sessão */}
+      <CompendioModal
+        visivel={modalBestiarioSessaoVisivel}
+        onFechar={() => setModalBestiarioSessaoVisivel(false)}
+        abaInicial="bestiario"
+        onAdicionarMonstroASessao={handleAdicionarMonstroNaListaSessao}
+      />
 
       <ModalEditorMonstro
         visivel={modalEditorMonstroSessaoVisivel}

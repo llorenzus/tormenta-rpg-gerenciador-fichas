@@ -2,6 +2,8 @@ import React, { useMemo, useState } from 'react';
 import {
   FlatList,
   Modal,
+  NativeScrollEvent,
+  NativeSyntheticEvent,
   Platform,
   SafeAreaView,
   ScrollView,
@@ -9,6 +11,7 @@ import {
   Text,
   TextInput,
   TouchableOpacity,
+  useWindowDimensions,
   View,
 } from 'react-native';
 import {
@@ -73,6 +76,8 @@ import {
   MANUAIS_BESTIARIO,
   MonstroData,
   TIPOS_CRIATURA_BESTIARIO,
+  agruparManuaisPorVolume,
+  normalizarTexto,
 } from '../data';
 import { FichaPersonagem, gerarId, HabilidadeOuTalento, obterClassesFicha, aplicarClasseNaFicha, atualizarClassesFicha, sincronizarHabilidadesClassePorNivel } from '../models/ficha';
 import { sincronizarTalentosIniciaisDeClasse } from '../utils/talentosIniciaisClasse';
@@ -140,6 +145,43 @@ const TIPOS_EQUIPAMENTO_COMPENDIO: TipoEquipamento[] = TIPOS_EQUIPAMENTO.filter(
   (t): t is TipoEquipamento => t !== 'Todos'
 );
 
+const parsearNdBestiario = (nd: number | string): number => {
+  if (typeof nd === 'number') return Number.isFinite(nd) ? nd : -1;
+  const limpo = String(nd || '').trim();
+  if (!limpo || limpo === '—' || limpo === '-') return -1;
+  if (limpo.includes('/')) {
+    const [num, den] = limpo.split('/').map(Number);
+    if (Number.isFinite(num) && Number.isFinite(den) && den > 0) {
+      return num / den;
+    }
+  }
+  const n = Number(limpo);
+  return Number.isFinite(n) ? n : -1;
+};
+
+type FaixaNdBestiario = 'Todos' | 'menor_1' | '1_4' | '5_10' | '11_15' | '16_20' | '21_mais';
+type OrdemBestiario = 'nome' | 'nd_asc' | 'nd_desc';
+
+const FAIXAS_ND_BESTIARIO: readonly { valor: FaixaNdBestiario; rotulo: string }[] = [
+  { valor: 'Todos', rotulo: 'Todos NDs' },
+  { valor: 'menor_1', rotulo: 'ND < 1' },
+  { valor: '1_4', rotulo: 'ND 1–4' },
+  { valor: '5_10', rotulo: 'ND 5–10' },
+  { valor: '11_15', rotulo: 'ND 11–15' },
+  { valor: '16_20', rotulo: 'ND 16–20' },
+  { valor: '21_mais', rotulo: 'ND 21+' },
+];
+
+const bestiarioIndexado = [...bestiarioOficial]
+  .sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR', { ignorePunctuation: true }))
+  .map((m) => ({
+    monstro: m,
+    ndValor: parsearNdBestiario(m.nd),
+    tipoNorm: (m.tipo || '').trim().toLowerCase(),
+    livrosNorm: getLivrosFonteMonstro(m).map((l) => l.toLowerCase()),
+    buscaNorm: normalizarTexto(`${m.nome} ${m.tipo} ${m.tamanho} nd ${m.nd}`),
+  }));
+
 export const CompendioModal: React.FC<Props> = ({
   visivel,
   onFechar,
@@ -163,9 +205,13 @@ export const CompendioModal: React.FC<Props> = ({
 }) => {
   const { colors: COLORS, temaMeta, abrirSeletorTema } = useTheme();
   const styles = useThemedStyles(criarStyles);
+  const { width: larguraTela } = useWindowDimensions();
+  const ehMobileCompacto = Platform.OS !== 'web' || larguraTela < 768;
   const [abaAtiva, setAbaAtiva] = useState<AbaCompendio>(abaInicial);
   const [busca, setBusca] = useState('');
   const [buscaDebounced, setBuscaDebounced] = useState('');
+  const [filtrosVisiveis, setFiltrosVisiveis] = useState(!ehMobileCompacto);
+  const ultimoScrollYRef = React.useRef(0);
 
   // Debounce na busca para digitação suave no teclado do celular
   React.useEffect(() => {
@@ -193,6 +239,7 @@ export const CompendioModal: React.FC<Props> = ({
 
   // Filtros de Classes
   const [tipoClasseSel, setTipoClasseSel] = useState<'Todas' | 'Basica' | 'Prestigio'>('Todas');
+  const [manualClassePaiSel, setManualClassePaiSel] = useState<string>('Todos');
   const [manualClasseSel, setManualClasseSel] = useState<string>('Todos');
 
   // Filtros de Equipamentos (filtro obrigatório)
@@ -208,8 +255,46 @@ export const CompendioModal: React.FC<Props> = ({
 
   // Filtros de Bestiário
   const [tipoCriaturaSel, setTipoCriaturaSel] = useState<string>('Todos');
+  const [manualBestiarioPaiSel, setManualBestiarioPaiSel] = useState<string>('Todos');
   const [manualBestiarioSel, setManualBestiarioSel] = useState<string>('Todos');
+  const [ndFaixaSel, setNdFaixaSel] = useState<FaixaNdBestiario>('Todos');
+  const [ordemBestiario, setOrdemBestiario] = useState<OrdemBestiario>('nome');
   const [feedbackBestiario, setFeedbackBestiario] = useState<Record<string, string>>({});
+
+  const gruposManuaisClasses = useMemo(() => agruparManuaisPorVolume(MANUAIS_CLASSES), []);
+  const gruposManuaisBestiario = useMemo(() => agruparManuaisPorVolume(MANUAIS_BESTIARIO), []);
+
+  const grupoManualClasseAtual = useMemo(
+    () => gruposManuaisClasses.find((g) => g.pai === manualClassePaiSel) ?? null,
+    [gruposManuaisClasses, manualClassePaiSel]
+  );
+  const grupoManualBestiarioAtual = useMemo(
+    () => gruposManuaisBestiario.find((g) => g.pai === manualBestiarioPaiSel) ?? null,
+    [gruposManuaisBestiario, manualBestiarioPaiSel]
+  );
+
+  const trocarAba = (novaAba: AbaCompendio) => {
+    ultimoScrollYRef.current = 0;
+    setFiltrosVisiveis(!ehMobileCompacto);
+    React.startTransition(() => {
+      setAbaAtiva(novaAba);
+    });
+  };
+
+  const handleScrollLista = React.useCallback(
+    (e: NativeSyntheticEvent<NativeScrollEvent>) => {
+      if (!ehMobileCompacto) return;
+      const y = e.nativeEvent.contentOffset.y;
+      const dy = y - ultimoScrollYRef.current;
+      ultimoScrollYRef.current = y;
+      if (y > 40 && dy > 8) {
+        setFiltrosVisiveis((prev) => (prev ? false : prev));
+      } else if (y <= 10) {
+        setFiltrosVisiveis((prev) => (!prev ? true : prev));
+      }
+    },
+    [ehMobileCompacto]
+  );
 
   // Filtros de Regras (2 níveis: grupo macro -> subcategoria)
   const [grupoRegraSel, setGrupoRegraSel] = useState<GrupoRegraId>(GRUPOS_REGRA[0].id);
@@ -293,8 +378,28 @@ export const CompendioModal: React.FC<Props> = ({
 
   const classesFiltradas = useMemo(() => {
     if ((!visivel && !standalone) || abaAtiva !== 'classes') return [];
-    return filtrarClasses(buscaDebounced, tipoClasseSel, manualClasseSel);
-  }, [visivel, standalone, abaAtiva, buscaDebounced, tipoClasseSel, manualClasseSel]);
+    if (manualClasseSel !== 'Todos') {
+      return filtrarClasses(buscaDebounced, tipoClasseSel, manualClasseSel);
+    }
+    const base = filtrarClasses(buscaDebounced, tipoClasseSel, 'Todos');
+    if (manualClassePaiSel === 'Todos' || !grupoManualClasseAtual) {
+      return base;
+    }
+    const alvosNorm = grupoManualClasseAtual.subdivisoes.map((s) => normalizarTexto(s.valor));
+    return base.filter((c) => {
+      const livroNorm = normalizarTexto(c.livroFonte || '');
+      return alvosNorm.some((alvo) => livroNorm.includes(alvo));
+    });
+  }, [
+    visivel,
+    standalone,
+    abaAtiva,
+    buscaDebounced,
+    tipoClasseSel,
+    manualClassePaiSel,
+    manualClasseSel,
+    grupoManualClasseAtual,
+  ]);
 
   const equipamentosFiltrados = useMemo(() => {
     if ((!visivel && !standalone) || abaAtiva !== 'equipamentos') return [];
@@ -326,24 +431,55 @@ export const CompendioModal: React.FC<Props> = ({
 
   const bestiarioFiltrado = useMemo(() => {
     if ((!visivel && !standalone) || abaAtiva !== 'bestiario') return [];
-    const termo = buscaDebounced.trim().toLowerCase();
+    const termoNorm = normalizarTexto(buscaDebounced);
     const tipoAlvo = tipoCriaturaSel.trim().toLowerCase();
     const manualAlvo = manualBestiarioSel.trim().toLowerCase();
-    return bestiarioOficial.filter((m) => {
-      if (tipoCriaturaSel !== 'Todos') {
-        const tipoMonstro = (m.tipo || '').trim().toLowerCase();
-        if (!tipoMonstro.includes(tipoAlvo)) return false;
-      }
+    const alvosPai =
+      manualBestiarioSel === 'Todos' && manualBestiarioPaiSel !== 'Todos' && grupoManualBestiarioAtual
+        ? grupoManualBestiarioAtual.subdivisoes.map((s) => s.valor.toLowerCase())
+        : null;
+
+    const res: { monstro: MonstroData; ndValor: number }[] = [];
+    for (let i = 0; i < bestiarioIndexado.length; i++) {
+      const { monstro, ndValor, tipoNorm, livrosNorm, buscaNorm } = bestiarioIndexado[i];
+      if (tipoCriaturaSel !== 'Todos' && !tipoNorm.includes(tipoAlvo)) continue;
       if (manualBestiarioSel !== 'Todos') {
-        const livros = getLivrosFonteMonstro(m).map((l) => l.toLowerCase());
-        if (!livros.includes(manualAlvo)) return false;
+        if (!livrosNorm.includes(manualAlvo)) continue;
+      } else if (alvosPai) {
+        if (!livrosNorm.some((l) => alvosPai.includes(l))) continue;
       }
-      if (!termo) return true;
-      return `${m.nome} ${m.tipo} ${m.tamanho} nd ${m.nd}`.toLowerCase().includes(termo);
-    });
-  }, [visivel, standalone, abaAtiva, buscaDebounced, tipoCriaturaSel, manualBestiarioSel]);
+      if (ndFaixaSel === 'menor_1' && ndValor >= 1) continue;
+      if (ndFaixaSel === '1_4' && (ndValor < 1 || ndValor > 4)) continue;
+      if (ndFaixaSel === '5_10' && (ndValor < 5 || ndValor > 10)) continue;
+      if (ndFaixaSel === '11_15' && (ndValor < 11 || ndValor > 15)) continue;
+      if (ndFaixaSel === '16_20' && (ndValor < 16 || ndValor > 20)) continue;
+      if (ndFaixaSel === '21_mais' && ndValor < 21) continue;
+      if (termoNorm && !buscaNorm.includes(termoNorm)) continue;
+      res.push({ monstro, ndValor });
+    }
+    if (ordemBestiario === 'nd_asc') {
+      res.sort((a, b) => a.ndValor - b.ndValor);
+    } else if (ordemBestiario === 'nd_desc') {
+      res.sort((a, b) => b.ndValor - a.ndValor);
+    }
+    return res.map((r) => r.monstro);
+  }, [
+    visivel,
+    standalone,
+    abaAtiva,
+    buscaDebounced,
+    tipoCriaturaSel,
+    manualBestiarioPaiSel,
+    manualBestiarioSel,
+    grupoManualBestiarioAtual,
+    ndFaixaSel,
+    ordemBestiario,
+  ]);
 
   const fichaEfetiva = fichaAtual || (todasFichas.length === 1 ? todasFichas[0] : null);
+  const podeAdicionarAFicha = Boolean(
+    fichaAtual || (onAdicionarItemParaFichaEspecifica && todasFichas.length > 0)
+  );
 
   const handleCliqueAdicionar = (
     tipo: 'talento' | 'magia' | 'raca' | 'classe' | 'equipamento' | 'manobra',
@@ -632,10 +768,52 @@ export const CompendioModal: React.FC<Props> = ({
     }
   };
 
+  const renderChipsRow = (children: React.ReactNode, extraStyle?: any) =>
+    ehMobileCompacto ? (
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        keyboardShouldPersistTaps="handled"
+        contentContainerStyle={[styles.chipsScroll, extraStyle]}
+      >
+        {children}
+      </ScrollView>
+    ) : (
+      <View style={[styles.chipsWrap, extraStyle]}>{children}</View>
+    );
+
   // Se o modal estiver fechado e não for janela separada, desmonta a árvore interna para liberar memória RAM e CPU do celular
   if (!visivel && !standalone) {
     return null;
   }
+
+  const abasConfig: { id: AbaCompendio; rotulo: string }[] = [
+    { id: 'talentos', rotulo: `Talentos (${talentos.length})` },
+    { id: 'magias', rotulo: `Magias (${magias.length})` },
+    { id: 'racas', rotulo: `Raças (${racas.length})` },
+    { id: 'classes', rotulo: `Classes (${classes.length})` },
+    { id: 'equipamentos', rotulo: `Equipamentos (${equipamentos.length})` },
+    { id: 'manobras', rotulo: `Manobras (${posturas.length + golpesMarciais.length})` },
+    { id: 'regras', rotulo: `Regras (${todasRegras.length})` },
+    { id: 'bestiario', rotulo: `Bestiário (${bestiarioOficial.length})` },
+  ];
+
+  const tabsBotoes = abasConfig.map((aba) => (
+    <TouchableOpacity
+      key={aba.id}
+      style={[styles.tabBtn, abaAtiva === aba.id && styles.tabBtnAtivo]}
+      onPress={() => trocarAba(aba.id)}
+    >
+      <Text
+        style={[
+          styles.tabBtnText,
+          abaAtiva === aba.id && styles.tabBtnTextAtivo,
+        ]}
+      >
+        {aba.rotulo}
+      </Text>
+    </TouchableOpacity>
+  ));
 
   const conteudoCompendio = (
     <SafeAreaView style={styles.container}>
@@ -644,11 +822,13 @@ export const CompendioModal: React.FC<Props> = ({
           <View style={styles.header}>
             <View style={styles.headerTitleCol}>
               <Text style={styles.headerTitle}>Compêndio de Regras</Text>
-              <Text style={styles.headerSubtitle}>
-                {fichaAtual
-                  ? `Adicionando à ficha: ${fichaAtual.nomePersonagem || 'Personagem'}`
-                  : 'Consulta de Talentos, Magias, Raças, Classes e Equipamentos'}
-              </Text>
+              {(!ehMobileCompacto || Boolean(fichaAtual)) && (
+                <Text style={styles.headerSubtitle} numberOfLines={1}>
+                  {fichaAtual
+                    ? `Adicionando à ficha: ${fichaAtual.nomePersonagem || 'Personagem'}`
+                    : 'Consulta de Talentos, Magias, Raças, Classes e Equipamentos'}
+                </Text>
+              )}
             </View>
             <View style={styles.headerActionsRow}>
               <TouchableOpacity
@@ -676,133 +856,20 @@ export const CompendioModal: React.FC<Props> = ({
             </View>
           </View>
 
-          {/* Abas Superiores com quebra automática para nunca cortar em mobile ou desktop */}
+          {/* Abas Superiores: rolagem horizontal compacta no mobile, wrap no desktop */}
           <View style={styles.tabsWrapper}>
-            <View style={styles.tabsRow}>
-              <TouchableOpacity
-                style={[styles.tabBtn, abaAtiva === 'talentos' && styles.tabBtnAtivo]}
-                onPress={() => setAbaAtiva('talentos')}
+            {ehMobileCompacto ? (
+              <ScrollView
+                horizontal
+                showsHorizontalScrollIndicator={false}
+                keyboardShouldPersistTaps="handled"
+                contentContainerStyle={styles.tabsRowScroll}
               >
-                <Text
-                  style={[
-                    styles.tabBtnText,
-                    abaAtiva === 'talentos' && styles.tabBtnTextAtivo,
-                  ]}
-                >
-                  Talentos ({talentos.length})
-                </Text>
-              </TouchableOpacity>
-
-              <TouchableOpacity
-                style={[styles.tabBtn, abaAtiva === 'magias' && styles.tabBtnAtivo]}
-                onPress={() => setAbaAtiva('magias')}
-              >
-                <Text
-                  style={[
-                    styles.tabBtnText,
-                    abaAtiva === 'magias' && styles.tabBtnTextAtivo,
-                  ]}
-                >
-                  Magias ({magias.length})
-                </Text>
-              </TouchableOpacity>
-
-              <TouchableOpacity
-                style={[styles.tabBtn, abaAtiva === 'racas' && styles.tabBtnAtivo]}
-                onPress={() => setAbaAtiva('racas')}
-              >
-                <Text
-                  style={[
-                    styles.tabBtnText,
-                    abaAtiva === 'racas' && styles.tabBtnTextAtivo,
-                  ]}
-                >
-                  Raças ({racas.length})
-                </Text>
-              </TouchableOpacity>
-
-              <TouchableOpacity
-                style={[styles.tabBtn, abaAtiva === 'classes' && styles.tabBtnAtivo]}
-                onPress={() => setAbaAtiva('classes')}
-              >
-                <Text
-                  style={[
-                    styles.tabBtnText,
-                    abaAtiva === 'classes' && styles.tabBtnTextAtivo,
-                  ]}
-                >
-                  Classes ({classes.length})
-                </Text>
-              </TouchableOpacity>
-
-              <TouchableOpacity
-                style={[
-                  styles.tabBtn,
-                  abaAtiva === 'equipamentos' && styles.tabBtnAtivo,
-                ]}
-                onPress={() => setAbaAtiva('equipamentos')}
-              >
-                <Text
-                  style={[
-                    styles.tabBtnText,
-                    abaAtiva === 'equipamentos' && styles.tabBtnTextAtivo,
-                  ]}
-                >
-                  Equipamentos ({equipamentos.length})
-                </Text>
-              </TouchableOpacity>
-
-              <TouchableOpacity
-                style={[
-                  styles.tabBtn,
-                  abaAtiva === 'manobras' && styles.tabBtnAtivo,
-                ]}
-                onPress={() => setAbaAtiva('manobras')}
-              >
-                <Text
-                  style={[
-                    styles.tabBtnText,
-                    abaAtiva === 'manobras' && styles.tabBtnTextAtivo,
-                  ]}
-                >
-                  Manobras ({posturas.length + golpesMarciais.length})
-                </Text>
-              </TouchableOpacity>
-
-              <TouchableOpacity
-                style={[
-                  styles.tabBtn,
-                  abaAtiva === 'regras' && styles.tabBtnAtivo,
-                ]}
-                onPress={() => setAbaAtiva('regras')}
-              >
-                <Text
-                  style={[
-                    styles.tabBtnText,
-                    abaAtiva === 'regras' && styles.tabBtnTextAtivo,
-                  ]}
-                >
-                  Regras ({todasRegras.length})
-                </Text>
-              </TouchableOpacity>
-
-              <TouchableOpacity
-                style={[
-                  styles.tabBtn,
-                  abaAtiva === 'bestiario' && styles.tabBtnAtivo,
-                ]}
-                onPress={() => setAbaAtiva('bestiario')}
-              >
-                <Text
-                  style={[
-                    styles.tabBtnText,
-                    abaAtiva === 'bestiario' && styles.tabBtnTextAtivo,
-                  ]}
-                >
-                  Bestiário ({bestiarioOficial.length})
-                </Text>
-              </TouchableOpacity>
-            </View>
+                {tabsBotoes}
+              </ScrollView>
+            ) : (
+              <View style={styles.tabsRow}>{tabsBotoes}</View>
+            )}
           </View>
 
           {/* Barra de Busca */}
@@ -828,11 +895,11 @@ export const CompendioModal: React.FC<Props> = ({
             )}
           </View>
 
-          {/* Barra de Filtros Contextuais (flexWrap impede que chips sejam cortados) */}
-          {abaAtiva === 'talentos' && (
+          {/* Barra de Filtros Contextuais (no mobile usa rolagem horizontal e oculta ao rolar a lista) */}
+          {filtrosVisiveis && abaAtiva === 'talentos' && (
             <View style={styles.filtrosContainer}>
-              <View style={styles.chipsWrap}>
-                {CATEGORIAS_TALENTO_COMPENDIO.map((cat) => (
+              {renderChipsRow(
+                CATEGORIAS_TALENTO_COMPENDIO.map((cat) => (
                   <TouchableOpacity
                     key={cat}
                     style={[styles.chip, categoriaSel === cat && styles.chipAtivo]}
@@ -847,8 +914,8 @@ export const CompendioModal: React.FC<Props> = ({
                       {cat}
                     </Text>
                   </TouchableOpacity>
-                ))}
-              </View>
+                ))
+              )}
 
               {/* Filtro inteligente de Pré-requisitos cumpridos pelo personagem atual */}
               {fichaAtual && (
@@ -877,11 +944,11 @@ export const CompendioModal: React.FC<Props> = ({
             </View>
           )}
 
-          {abaAtiva === 'magias' && (
+          {filtrosVisiveis && abaAtiva === 'magias' && (
             <View style={styles.filtrosContainer}>
               <View style={styles.magiaFiltrosCol}>
-                <View style={styles.chipsWrap}>
-                  {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((lvl) => (
+                {renderChipsRow(
+                  [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((lvl) => (
                     <TouchableOpacity
                       key={lvl}
                       style={[styles.chip, nivelSel === lvl && styles.chipAtivo]}
@@ -896,57 +963,60 @@ export const CompendioModal: React.FC<Props> = ({
                         {lvl === 0 ? 'Nível 0' : `${lvl}º Nível`}
                       </Text>
                     </TouchableOpacity>
-                  ))}
-                </View>
+                  ))
+                )}
 
-                <View style={[styles.chipsWrap, { marginTop: 6 }]}>
-                  {(['Todas', 'Arcana', 'Divina'] as const).map((tipo) => (
-                    <TouchableOpacity
-                      key={tipo}
-                      style={[
-                        styles.chip,
-                        tipoMagiaSel === tipo && styles.chipAtivo,
-                      ]}
-                      onPress={() => setTipoMagiaSel(tipo)}
-                    >
-                      <Text
+                {renderChipsRow(
+                  <>
+                    {(['Todas', 'Arcana', 'Divina'] as const).map((tipo) => (
+                      <TouchableOpacity
+                        key={tipo}
                         style={[
-                          styles.chipText,
-                          tipoMagiaSel === tipo && styles.chipTextAtivo,
+                          styles.chip,
+                          tipoMagiaSel === tipo && styles.chipAtivo,
                         ]}
+                        onPress={() => setTipoMagiaSel(tipo)}
                       >
-                        {tipo === 'Todas' ? 'Arcana / Divina' : tipo}
-                      </Text>
-                    </TouchableOpacity>
-                  ))}
+                        <Text
+                          style={[
+                            styles.chipText,
+                            tipoMagiaSel === tipo && styles.chipTextAtivo,
+                          ]}
+                        >
+                          {tipo === 'Todas' ? 'Arcana / Divina' : tipo}
+                        </Text>
+                      </TouchableOpacity>
+                    ))}
 
-                  <View style={styles.divisorVertical} />
+                    <View style={styles.divisorVertical} />
 
-                  {ESCOLAS_MAGIA.map((esc) => (
-                    <TouchableOpacity
-                      key={esc}
-                      style={[styles.chip, escolaSel === esc && styles.chipAtivo]}
-                      onPress={() => setEscolaSel(esc)}
-                    >
-                      <Text
-                        style={[
-                          styles.chipText,
-                          escolaSel === esc && styles.chipTextAtivo,
-                        ]}
+                    {ESCOLAS_MAGIA.map((esc) => (
+                      <TouchableOpacity
+                        key={esc}
+                        style={[styles.chip, escolaSel === esc && styles.chipAtivo]}
+                        onPress={() => setEscolaSel(esc)}
                       >
-                        {esc}
-                      </Text>
-                    </TouchableOpacity>
-                  ))}
-                </View>
+                        <Text
+                          style={[
+                            styles.chipText,
+                            escolaSel === esc && styles.chipTextAtivo,
+                          ]}
+                        >
+                          {esc}
+                        </Text>
+                      </TouchableOpacity>
+                    ))}
+                  </>,
+                  { marginTop: 6 }
+                )}
               </View>
             </View>
           )}
 
-          {abaAtiva === 'classes' && (
+          {filtrosVisiveis && abaAtiva === 'classes' && (
             <View style={styles.filtrosContainer}>
-              <View style={styles.chipsWrap}>
-                {(
+              {renderChipsRow(
+                (
                   [
                     { valor: 'Todas', rotulo: 'Todas as Classes' },
                     { valor: 'Basica', rotulo: 'Classes Básicas' },
@@ -970,36 +1040,159 @@ export const CompendioModal: React.FC<Props> = ({
                       {t.rotulo}
                     </Text>
                   </TouchableOpacity>
-                ))}
-              </View>
-              <View style={[styles.chipsWrap, { marginTop: 6 }]}>
-                {MANUAIS_CLASSES.map((manual) => (
+                ))
+              )}
+              {renderChipsRow(
+                <>
                   <TouchableOpacity
-                    key={manual}
+                    key="classe_pai_Todos"
                     style={[
                       styles.chip,
-                      manualClasseSel === manual && styles.chipAtivo,
+                      manualClassePaiSel === 'Todos' && styles.chipAtivo,
                     ]}
-                    onPress={() => setManualClasseSel(manual)}
+                    onPress={() => {
+                      setManualClassePaiSel('Todos');
+                      setManualClasseSel('Todos');
+                    }}
                   >
                     <Text
                       style={[
                         styles.chipText,
-                        manualClasseSel === manual && styles.chipTextAtivo,
+                        manualClassePaiSel === 'Todos' && styles.chipTextAtivo,
                       ]}
                     >
-                      {manual === 'Todos' ? 'Todos os Manuais' : manual}
+                      Todos os Manuais
                     </Text>
                   </TouchableOpacity>
-                ))}
-              </View>
+                  {gruposManuaisClasses.map((grupo) => (
+                    <TouchableOpacity
+                      key={`classe_pai_${grupo.pai}`}
+                      style={[
+                        styles.chip,
+                        manualClassePaiSel === grupo.pai && styles.chipAtivo,
+                      ]}
+                      onPress={() => {
+                        setManualClassePaiSel(grupo.pai);
+                        setManualClasseSel(
+                          grupo.subdivisoes.length === 1 ? grupo.subdivisoes[0].valor : 'Todos'
+                        );
+                      }}
+                    >
+                      <Text
+                        style={[
+                          styles.chipText,
+                          manualClassePaiSel === grupo.pai && styles.chipTextAtivo,
+                        ]}
+                      >
+                        {grupo.rotulo}
+                        {grupo.subdivisoes.length > 1 ? ` (${grupo.subdivisoes.length})` : ''}
+                      </Text>
+                    </TouchableOpacity>
+                  ))}
+                </>,
+                { marginTop: 6 }
+              )}
+              {grupoManualClasseAtual && grupoManualClasseAtual.subdivisoes.length > 1 &&
+                renderChipsRow(
+                  <>
+                    <TouchableOpacity
+                      key="classe_sub_Todos"
+                      style={[
+                        styles.chip,
+                        manualClasseSel === 'Todos' && styles.chipAtivo,
+                      ]}
+                      onPress={() => setManualClasseSel('Todos')}
+                    >
+                      <Text
+                        style={[
+                          styles.chipText,
+                          manualClasseSel === 'Todos' && styles.chipTextAtivo,
+                        ]}
+                      >
+                        Todos ({grupoManualClasseAtual.rotulo})
+                      </Text>
+                    </TouchableOpacity>
+                    {grupoManualClasseAtual.subdivisoes.map((sub) => (
+                      <TouchableOpacity
+                        key={`classe_sub_${sub.valor}`}
+                        style={[
+                          styles.chip,
+                          manualClasseSel === sub.valor && styles.chipAtivo,
+                        ]}
+                        onPress={() => setManualClasseSel(sub.valor)}
+                      >
+                        <Text
+                          style={[
+                            styles.chipText,
+                            manualClasseSel === sub.valor && styles.chipTextAtivo,
+                          ]}
+                        >
+                          {sub.rotulo}
+                        </Text>
+                      </TouchableOpacity>
+                    ))}
+                  </>,
+                  styles.subfiltrosRow
+                )}
+              {renderChipsRow(
+                <>
+                  {(
+                    [
+                      { valor: 'nome', rotulo: 'Nome (A–Z)' },
+                      { valor: 'nd_asc', rotulo: 'ND ↑' },
+                      { valor: 'nd_desc', rotulo: 'ND ↓' },
+                    ] as const
+                  ).map((ord) => (
+                    <TouchableOpacity
+                      key={`comp_ordem_${ord.valor}`}
+                      style={[
+                        styles.chip,
+                        ordemBestiario === ord.valor && styles.chipAtivo,
+                      ]}
+                      onPress={() => setOrdemBestiario(ord.valor)}
+                    >
+                      <Text
+                        style={[
+                          styles.chipText,
+                          ordemBestiario === ord.valor && styles.chipTextAtivo,
+                        ]}
+                      >
+                        {ord.rotulo}
+                      </Text>
+                    </TouchableOpacity>
+                  ))}
+
+                  <View style={styles.divisorVertical} />
+
+                  {FAIXAS_ND_BESTIARIO.map((faixa) => (
+                    <TouchableOpacity
+                      key={`comp_nd_${faixa.valor}`}
+                      style={[
+                        styles.chip,
+                        ndFaixaSel === faixa.valor && styles.chipAtivo,
+                      ]}
+                      onPress={() => setNdFaixaSel(faixa.valor)}
+                    >
+                      <Text
+                        style={[
+                          styles.chipText,
+                          ndFaixaSel === faixa.valor && styles.chipTextAtivo,
+                        ]}
+                      >
+                        {faixa.rotulo}
+                      </Text>
+                    </TouchableOpacity>
+                  ))}
+                </>,
+                { marginTop: 6 }
+              )}
             </View>
           )}
 
-          {abaAtiva === 'equipamentos' && (
+          {filtrosVisiveis && abaAtiva === 'equipamentos' && (
             <View style={styles.filtrosContainer}>
-              <View style={styles.chipsWrap}>
-                {TIPOS_EQUIPAMENTO_COMPENDIO.map((tipo) => (
+              {renderChipsRow(
+                TIPOS_EQUIPAMENTO_COMPENDIO.map((tipo) => (
                   <TouchableOpacity
                     key={tipo}
                     style={[
@@ -1022,13 +1215,13 @@ export const CompendioModal: React.FC<Props> = ({
                       {tipo}
                     </Text>
                   </TouchableOpacity>
-                ))}
-              </View>
+                ))
+              )}
 
               {tipoEquipSel === 'Arma' && (
                 <>
-                  <View style={[styles.chipsWrap, { marginTop: 6 }]}>
-                    {CATEGORIAS_ARMA.map((cat) => (
+                  {renderChipsRow(
+                    CATEGORIAS_ARMA.map((cat) => (
                       <TouchableOpacity
                         key={cat}
                         style={[
@@ -1046,11 +1239,12 @@ export const CompendioModal: React.FC<Props> = ({
                           {cat === 'Todas' ? 'Todos os Tipos' : cat}
                         </Text>
                       </TouchableOpacity>
-                    ))}
-                  </View>
+                    )),
+                    { marginTop: 6 }
+                  )}
 
-                  <View style={[styles.chipsWrap, { marginTop: 6 }]}>
-                    {EMPUNHADURAS_ARMA.map((emp) => (
+                  {renderChipsRow(
+                    EMPUNHADURAS_ARMA.map((emp) => (
                       <TouchableOpacity
                         key={emp}
                         style={[
@@ -1068,14 +1262,15 @@ export const CompendioModal: React.FC<Props> = ({
                           {emp === 'Todas' ? 'Qualquer Empunhadura' : emp}
                         </Text>
                       </TouchableOpacity>
-                    ))}
-                  </View>
+                    )),
+                    { marginTop: 6 }
+                  )}
                 </>
               )}
 
-              {(tipoEquipSel === 'Armadura' || tipoEquipSel === 'Escudo') && (
-                <View style={[styles.chipsWrap, { marginTop: 6 }]}>
-                  {CATEGORIAS_ARMADURA_ESCUDO.map((cat) => (
+              {(tipoEquipSel === 'Armadura' || tipoEquipSel === 'Escudo') &&
+                renderChipsRow(
+                  CATEGORIAS_ARMADURA_ESCUDO.map((cat) => (
                     <TouchableOpacity
                       key={cat}
                       style={[
@@ -1093,16 +1288,16 @@ export const CompendioModal: React.FC<Props> = ({
                         {cat === 'Todas' ? 'Todas as Categorias' : cat}
                       </Text>
                     </TouchableOpacity>
-                  ))}
-                </View>
-              )}
+                  )),
+                  { marginTop: 6 }
+                )}
             </View>
           )}
 
-          {abaAtiva === 'manobras' && (
+          {filtrosVisiveis && abaAtiva === 'manobras' && (
             <View style={styles.filtrosContainer}>
-              <View style={styles.chipsWrap}>
-                {(
+              {renderChipsRow(
+                (
                   [
                     { valor: 'Todas', rotulo: 'Todas as Manobras' },
                     { valor: 'Postura', rotulo: 'Posturas' },
@@ -1126,15 +1321,15 @@ export const CompendioModal: React.FC<Props> = ({
                       {t.rotulo}
                     </Text>
                   </TouchableOpacity>
-                ))}
-              </View>
+                ))
+              )}
             </View>
           )}
 
-          {abaAtiva === 'regras' && (
+          {filtrosVisiveis && abaAtiva === 'regras' && (
             <View style={styles.filtrosContainer}>
-              <View style={styles.chipsWrap}>
-                {GRUPOS_REGRA.map((grupo) => (
+              {renderChipsRow(
+                GRUPOS_REGRA.map((grupo) => (
                   <TouchableOpacity
                     key={grupo.id}
                     style={[
@@ -1152,10 +1347,10 @@ export const CompendioModal: React.FC<Props> = ({
                       {grupo.nome}
                     </Text>
                   </TouchableOpacity>
-                ))}
-              </View>
-              <View style={[styles.chipsWrap, styles.subfiltrosRow]}>
-                {grupoRegraAtual.tipos.map((tipo) => (
+                ))
+              )}
+              {renderChipsRow(
+                grupoRegraAtual.tipos.map((tipo) => (
                   <TouchableOpacity
                     key={tipo}
                     style={[
@@ -1173,11 +1368,12 @@ export const CompendioModal: React.FC<Props> = ({
                       {tipo}
                     </Text>
                   </TouchableOpacity>
-                ))}
-              </View>
-              {tipoRegraSel === 'Armas Mágicas' && (
-                <View style={[styles.chipsWrap, { marginTop: 6 }]}>
-                  {NIVEIS_BONUS_ARMAS_MAGICAS.map((bonus) => (
+                )),
+                styles.subfiltrosRow
+              )}
+              {tipoRegraSel === 'Armas Mágicas' &&
+                renderChipsRow(
+                  NIVEIS_BONUS_ARMAS_MAGICAS.map((bonus) => (
                     <TouchableOpacity
                       key={bonus}
                       style={[
@@ -1195,16 +1391,16 @@ export const CompendioModal: React.FC<Props> = ({
                         {bonus === 'Todos' ? 'Todos os Bônus' : `Bônus ${bonus}`}
                       </Text>
                     </TouchableOpacity>
-                  ))}
-                </View>
-              )}
+                  )),
+                  { marginTop: 6 }
+                )}
             </View>
           )}
 
-          {abaAtiva === 'bestiario' && (
+          {filtrosVisiveis && abaAtiva === 'bestiario' && (
             <View style={styles.filtrosContainer}>
-              <View style={styles.chipsWrap}>
-                {(['Todos', ...TIPOS_CRIATURA_BESTIARIO] as const).map((tipo) => (
+              {renderChipsRow(
+                (['Todos', ...TIPOS_CRIATURA_BESTIARIO] as const).map((tipo) => (
                   <TouchableOpacity
                     key={`comp_tipo_${tipo}`}
                     style={[styles.chip, tipoCriaturaSel === tipo && styles.chipAtivo]}
@@ -1219,35 +1415,169 @@ export const CompendioModal: React.FC<Props> = ({
                       {tipo}
                     </Text>
                   </TouchableOpacity>
-                ))}
-              </View>
-              <View style={[styles.chipsWrap, { marginTop: 6 }]}>
-                {MANUAIS_BESTIARIO.map((manual) => (
+                ))
+              )}
+              {renderChipsRow(
+                <>
                   <TouchableOpacity
-                    key={`comp_manual_${manual}`}
+                    key="comp_manual_pai_Todos"
                     style={[
                       styles.chip,
-                      manualBestiarioSel === manual && styles.chipAtivo,
+                      manualBestiarioPaiSel === 'Todos' && styles.chipAtivo,
                     ]}
-                    onPress={() => setManualBestiarioSel(manual)}
+                    onPress={() => {
+                      setManualBestiarioPaiSel('Todos');
+                      setManualBestiarioSel('Todos');
+                    }}
                   >
                     <Text
                       style={[
                         styles.chipText,
-                        manualBestiarioSel === manual && styles.chipTextAtivo,
+                        manualBestiarioPaiSel === 'Todos' && styles.chipTextAtivo,
                       ]}
                     >
-                      📚 {manual}
+                      📚 Todos
                     </Text>
                   </TouchableOpacity>
-                ))}
-              </View>
+                  {gruposManuaisBestiario.map((grupo) => (
+                    <TouchableOpacity
+                      key={`comp_manual_pai_${grupo.pai}`}
+                      style={[
+                        styles.chip,
+                        manualBestiarioPaiSel === grupo.pai && styles.chipAtivo,
+                      ]}
+                      onPress={() => {
+                        setManualBestiarioPaiSel(grupo.pai);
+                        setManualBestiarioSel(
+                          grupo.subdivisoes.length === 1 ? grupo.subdivisoes[0].valor : 'Todos'
+                        );
+                      }}
+                    >
+                      <Text
+                        style={[
+                          styles.chipText,
+                          manualBestiarioPaiSel === grupo.pai && styles.chipTextAtivo,
+                        ]}
+                      >
+                        📚 {grupo.rotulo}
+                        {grupo.subdivisoes.length > 1 ? ` (${grupo.subdivisoes.length})` : ''}
+                      </Text>
+                    </TouchableOpacity>
+                  ))}
+                </>,
+                { marginTop: 6 }
+              )}
+              {grupoManualBestiarioAtual && grupoManualBestiarioAtual.subdivisoes.length > 1 &&
+                renderChipsRow(
+                  <>
+                    <TouchableOpacity
+                      key="comp_manual_sub_Todos"
+                      style={[
+                        styles.chip,
+                        manualBestiarioSel === 'Todos' && styles.chipAtivo,
+                      ]}
+                      onPress={() => setManualBestiarioSel('Todos')}
+                    >
+                      <Text
+                        style={[
+                          styles.chipText,
+                          manualBestiarioSel === 'Todos' && styles.chipTextAtivo,
+                        ]}
+                      >
+                        Todos os volumes
+                      </Text>
+                    </TouchableOpacity>
+                    {grupoManualBestiarioAtual.subdivisoes.map((sub) => (
+                      <TouchableOpacity
+                        key={`comp_manual_sub_${sub.valor}`}
+                        style={[
+                          styles.chip,
+                          manualBestiarioSel === sub.valor && styles.chipAtivo,
+                        ]}
+                        onPress={() => setManualBestiarioSel(sub.valor)}
+                      >
+                        <Text
+                          style={[
+                            styles.chipText,
+                            manualBestiarioSel === sub.valor && styles.chipTextAtivo,
+                          ]}
+                        >
+                          {sub.rotulo}
+                        </Text>
+                      </TouchableOpacity>
+                    ))}
+                  </>,
+                  styles.subfiltrosRow
+                )}
+              {renderChipsRow(
+                <>
+                  {(
+                    [
+                      { valor: 'nome', rotulo: 'Nome (A–Z)' },
+                      { valor: 'nd_asc', rotulo: 'ND ↑' },
+                      { valor: 'nd_desc', rotulo: 'ND ↓' },
+                    ] as const
+                  ).map((ord) => (
+                    <TouchableOpacity
+                      key={`comp_ordem_${ord.valor}`}
+                      style={[
+                        styles.chip,
+                        ordemBestiario === ord.valor && styles.chipAtivo,
+                      ]}
+                      onPress={() => setOrdemBestiario(ord.valor)}
+                    >
+                      <Text
+                        style={[
+                          styles.chipText,
+                          ordemBestiario === ord.valor && styles.chipTextAtivo,
+                        ]}
+                      >
+                        {ord.rotulo}
+                      </Text>
+                    </TouchableOpacity>
+                  ))}
+
+                  <View style={styles.divisorVertical} />
+
+                  {FAIXAS_ND_BESTIARIO.map((faixa) => (
+                    <TouchableOpacity
+                      key={`comp_nd_${faixa.valor}`}
+                      style={[
+                        styles.chip,
+                        ndFaixaSel === faixa.valor && styles.chipAtivo,
+                      ]}
+                      onPress={() => setNdFaixaSel(faixa.valor)}
+                    >
+                      <Text
+                        style={[
+                          styles.chipText,
+                          ndFaixaSel === faixa.valor && styles.chipTextAtivo,
+                        ]}
+                      >
+                        {faixa.rotulo}
+                      </Text>
+                    </TouchableOpacity>
+                  ))}
+                </>,
+                { marginTop: 6 }
+              )}
             </View>
           )}
 
-          {/* Contador de resultados */}
+          {/* Contador de resultados + botão compacto de Filtros */}
           <View style={styles.contadorRow}>
             <Text style={styles.contadorText}>{obterContadorTexto()}</Text>
+            {abaAtiva !== 'racas' && (
+              <TouchableOpacity
+                style={styles.btnToggleFiltros}
+                onPress={() => setFiltrosVisiveis((v) => !v)}
+                activeOpacity={0.8}
+              >
+                <Text style={styles.btnToggleFiltrosText}>
+                  {filtrosVisiveis ? 'Filtros ▲' : 'Filtros ▼'}
+                </Text>
+              </TouchableOpacity>
+            )}
           </View>
 
           {/* LISTA DE RESULTADOS POR ABA */}
@@ -1258,6 +1588,9 @@ export const CompendioModal: React.FC<Props> = ({
               data={talentosFiltrados}
               keyExtractor={(item) => item.id}
               style={styles.flatList}
+              onScroll={handleScrollLista}
+              scrollEventThrottle={16}
+              keyboardShouldPersistTaps="handled"
               contentContainerStyle={styles.listContent}
               initialNumToRender={10}
               maxToRenderPerBatch={10}
@@ -1358,22 +1691,24 @@ export const CompendioModal: React.FC<Props> = ({
                         )}
                       </View>
 
-                      <TouchableOpacity
-                        style={[
-                          styles.btnAdicionar,
-                          jaPossui && styles.btnAdicionarSecundario,
-                        ]}
-                        onPress={() => handleCliqueAdicionar('talento', item)}
-                      >
-                        <Text
+                      {podeAdicionarAFicha && (
+                        <TouchableOpacity
                           style={[
-                            styles.btnAdicionarText,
-                            jaPossui && styles.btnAdicionarSecundarioText,
+                            styles.btnAdicionar,
+                            jaPossui && styles.btnAdicionarSecundario,
                           ]}
+                          onPress={() => handleCliqueAdicionar('talento', item)}
                         >
-                          {jaPossui ? '✓ Adicionado' : (fichaAtual ? '+ Adicionar' : '+ Personagem')}
-                        </Text>
-                      </TouchableOpacity>
+                          <Text
+                            style={[
+                              styles.btnAdicionarText,
+                              jaPossui && styles.btnAdicionarSecundarioText,
+                            ]}
+                          >
+                            {jaPossui ? '✓ Adicionado' : (fichaAtual ? '+ Adicionar' : '+ Personagem')}
+                          </Text>
+                        </TouchableOpacity>
+                      )}
                     </TouchableOpacity>
 
                     {!expandido && (
@@ -1437,6 +1772,9 @@ export const CompendioModal: React.FC<Props> = ({
               data={magiasFiltradas}
               keyExtractor={(item) => item.id}
               style={styles.flatList}
+              onScroll={handleScrollLista}
+              scrollEventThrottle={16}
+              keyboardShouldPersistTaps="handled"
               contentContainerStyle={styles.listContent}
               initialNumToRender={10}
               maxToRenderPerBatch={10}
@@ -1502,22 +1840,24 @@ export const CompendioModal: React.FC<Props> = ({
                         </Text>
                       </View>
 
-                      <TouchableOpacity
-                        style={[
-                          styles.btnAdicionar,
-                          jaPossui && styles.btnAdicionarSecundario,
-                        ]}
-                        onPress={() => handleCliqueAdicionar('magia', item)}
-                      >
-                        <Text
+                      {podeAdicionarAFicha && (
+                        <TouchableOpacity
                           style={[
-                            styles.btnAdicionarText,
-                            jaPossui && styles.btnAdicionarSecundarioText,
+                            styles.btnAdicionar,
+                            jaPossui && styles.btnAdicionarSecundario,
                           ]}
+                          onPress={() => handleCliqueAdicionar('magia', item)}
                         >
-                          {jaPossui ? '✓ Adicionado' : (fichaAtual ? '+ Adicionar' : '+ Personagem')}
-                        </Text>
-                      </TouchableOpacity>
+                          <Text
+                            style={[
+                              styles.btnAdicionarText,
+                              jaPossui && styles.btnAdicionarSecundarioText,
+                            ]}
+                          >
+                            {jaPossui ? '✓ Adicionado' : (fichaAtual ? '+ Adicionar' : '+ Personagem')}
+                          </Text>
+                        </TouchableOpacity>
+                      )}
                     </TouchableOpacity>
 
                     {!expandido && (
@@ -1615,6 +1955,9 @@ export const CompendioModal: React.FC<Props> = ({
               data={racasFiltradas}
               keyExtractor={(item) => item.id}
               style={styles.flatList}
+              onScroll={handleScrollLista}
+              scrollEventThrottle={16}
+              keyboardShouldPersistTaps="handled"
               contentContainerStyle={styles.listContent}
               initialNumToRender={10}
               maxToRenderPerBatch={10}
@@ -1669,22 +2012,24 @@ export const CompendioModal: React.FC<Props> = ({
                         </Text>
                       </View>
 
-                      <TouchableOpacity
-                        style={[
-                          styles.btnAdicionar,
-                          jaPossui && styles.btnAdicionarSecundario,
-                        ]}
-                        onPress={() => handleCliqueAdicionar('raca', item)}
-                      >
-                        <Text
+                      {podeAdicionarAFicha && (
+                        <TouchableOpacity
                           style={[
-                            styles.btnAdicionarText,
-                            jaPossui && styles.btnAdicionarSecundarioText,
+                            styles.btnAdicionar,
+                            jaPossui && styles.btnAdicionarSecundario,
                           ]}
+                          onPress={() => handleCliqueAdicionar('raca', item)}
                         >
-                          {jaPossui ? '✓ Adicionado' : (fichaAtual ? '+ Aplicar' : '+ Personagem')}
-                        </Text>
-                      </TouchableOpacity>
+                          <Text
+                            style={[
+                              styles.btnAdicionarText,
+                              jaPossui && styles.btnAdicionarSecundarioText,
+                            ]}
+                          >
+                            {jaPossui ? '✓ Adicionado' : (fichaAtual ? '+ Aplicar' : '+ Personagem')}
+                          </Text>
+                        </TouchableOpacity>
+                      )}
                     </TouchableOpacity>
 
                     {!expandido && (
@@ -1752,6 +2097,9 @@ export const CompendioModal: React.FC<Props> = ({
               data={classesFiltradas}
               keyExtractor={(item) => item.id}
               style={styles.flatList}
+              onScroll={handleScrollLista}
+              scrollEventThrottle={16}
+              keyboardShouldPersistTaps="handled"
               contentContainerStyle={styles.listContent}
               initialNumToRender={10}
               maxToRenderPerBatch={10}
@@ -1828,22 +2176,24 @@ export const CompendioModal: React.FC<Props> = ({
                         )}
                       </View>
 
-                      <TouchableOpacity
-                        style={[
-                          styles.btnAdicionar,
-                          jaPossui && styles.btnAdicionarSecundario,
-                        ]}
-                        onPress={() => handleCliqueAdicionar('classe', item)}
-                      >
-                        <Text
+                      {podeAdicionarAFicha && (
+                        <TouchableOpacity
                           style={[
-                            styles.btnAdicionarText,
-                            jaPossui && styles.btnAdicionarSecundarioText,
+                            styles.btnAdicionar,
+                            jaPossui && styles.btnAdicionarSecundario,
                           ]}
+                          onPress={() => handleCliqueAdicionar('classe', item)}
                         >
-                          {jaPossui ? '✓ Adicionado' : (fichaAtual ? '+ Escolher' : '+ Personagem')}
-                        </Text>
-                      </TouchableOpacity>
+                          <Text
+                            style={[
+                              styles.btnAdicionarText,
+                              jaPossui && styles.btnAdicionarSecundarioText,
+                            ]}
+                          >
+                            {jaPossui ? '✓ Adicionado' : (fichaAtual ? '+ Escolher' : '+ Personagem')}
+                          </Text>
+                        </TouchableOpacity>
+                      )}
                     </TouchableOpacity>
 
                     {!expandido && (
@@ -1947,6 +2297,9 @@ export const CompendioModal: React.FC<Props> = ({
               data={equipamentosFiltrados}
               keyExtractor={(item) => item.id}
               style={styles.flatList}
+              onScroll={handleScrollLista}
+              scrollEventThrottle={16}
+              keyboardShouldPersistTaps="handled"
               contentContainerStyle={styles.listContent}
               initialNumToRender={10}
               maxToRenderPerBatch={10}
@@ -2065,22 +2418,24 @@ export const CompendioModal: React.FC<Props> = ({
                         )}
                       </View>
 
-                      <TouchableOpacity
-                        style={[
-                          styles.btnAdicionar,
-                          jaPossui && styles.btnAdicionarSecundario,
-                        ]}
-                        onPress={() => handleCliqueAdicionar('equipamento', item)}
-                      >
-                        <Text
+                      {podeAdicionarAFicha && (
+                        <TouchableOpacity
                           style={[
-                            styles.btnAdicionarText,
-                            jaPossui && styles.btnAdicionarSecundarioText,
+                            styles.btnAdicionar,
+                            jaPossui && styles.btnAdicionarSecundario,
                           ]}
+                          onPress={() => handleCliqueAdicionar('equipamento', item)}
                         >
-                          {jaPossui ? '✓ Adicionado' : (fichaAtual ? '+ Adicionar' : '+ Personagem')}
-                        </Text>
-                      </TouchableOpacity>
+                          <Text
+                            style={[
+                              styles.btnAdicionarText,
+                              jaPossui && styles.btnAdicionarSecundarioText,
+                            ]}
+                          >
+                            {jaPossui ? '✓ Adicionado' : (fichaAtual ? '+ Adicionar' : '+ Personagem')}
+                          </Text>
+                        </TouchableOpacity>
+                      )}
                     </TouchableOpacity>
 
                     {!expandido && (
@@ -2226,6 +2581,9 @@ export const CompendioModal: React.FC<Props> = ({
               data={manobrasFiltradas}
               keyExtractor={(item) => item.id}
               style={styles.flatList}
+              onScroll={handleScrollLista}
+              scrollEventThrottle={16}
+              keyboardShouldPersistTaps="handled"
               contentContainerStyle={styles.listContent}
               initialNumToRender={10}
               maxToRenderPerBatch={10}
@@ -2293,22 +2651,24 @@ export const CompendioModal: React.FC<Props> = ({
                         <Text style={styles.cardItemNome}>{item.nome}</Text>
                       </View>
 
-                      <TouchableOpacity
-                        style={[
-                          styles.btnAdicionar,
-                          jaPossui && styles.btnAdicionarSecundario,
-                        ]}
-                        onPress={() => handleCliqueAdicionar('manobra', item)}
-                      >
-                        <Text
+                      {podeAdicionarAFicha && (
+                        <TouchableOpacity
                           style={[
-                            styles.btnAdicionarText,
-                            jaPossui && styles.btnAdicionarSecundarioText,
+                            styles.btnAdicionar,
+                            jaPossui && styles.btnAdicionarSecundario,
                           ]}
+                          onPress={() => handleCliqueAdicionar('manobra', item)}
                         >
-                          {jaPossui ? '✓ Adicionado' : (fichaAtual ? '+ Adicionar' : '+ Personagem')}
-                        </Text>
-                      </TouchableOpacity>
+                          <Text
+                            style={[
+                              styles.btnAdicionarText,
+                              jaPossui && styles.btnAdicionarSecundarioText,
+                            ]}
+                          >
+                            {jaPossui ? '✓ Adicionado' : (fichaAtual ? '+ Adicionar' : '+ Personagem')}
+                          </Text>
+                        </TouchableOpacity>
+                      )}
                     </TouchableOpacity>
 
                     {/* Prévia quando recolhido */}
@@ -2382,6 +2742,9 @@ export const CompendioModal: React.FC<Props> = ({
               data={regrasFiltradas}
               keyExtractor={(item) => item.id}
               style={styles.flatList}
+              onScroll={handleScrollLista}
+              scrollEventThrottle={16}
+              keyboardShouldPersistTaps="handled"
               contentContainerStyle={styles.listContent}
               initialNumToRender={10}
               maxToRenderPerBatch={10}
@@ -2521,6 +2884,9 @@ export const CompendioModal: React.FC<Props> = ({
               data={bestiarioFiltrado}
               keyExtractor={(item) => item.id}
               style={styles.flatList}
+              onScroll={handleScrollLista}
+              scrollEventThrottle={16}
+              keyboardShouldPersistTaps="handled"
               contentContainerStyle={styles.listContent}
               initialNumToRender={10}
               maxToRenderPerBatch={10}
@@ -2534,14 +2900,29 @@ export const CompendioModal: React.FC<Props> = ({
               renderItem={({ item }) => {
                 const expandido = !!expandidos[item.id];
                 const sinal = (n: number) => (n >= 0 ? `+${n}` : `${n}`);
+                const adicionarNaSessaoComFeedback = async () => {
+                  if (!onAdicionarMonstroASessao) return;
+                  await onAdicionarMonstroASessao(item);
+                  setFeedbackBestiario((prev) => ({
+                    ...prev,
+                    [item.id]: '✓ Na Sessão!',
+                  }));
+                  setTimeout(() => {
+                    setFeedbackBestiario((prev) => {
+                      const next = { ...prev };
+                      delete next[item.id];
+                      return next;
+                    });
+                  }, 1500);
+                };
                 return (
                   <View style={styles.cardItem}>
-                    <TouchableOpacity
-                      style={styles.cardItemHeader}
-                      onPress={() => alternarExpandido(item.id)}
-                      activeOpacity={0.7}
-                    >
-                      <View style={styles.cardItemTitleCol}>
+                    <View style={[styles.cardItemHeader, { gap: 8 }]}>
+                      <TouchableOpacity
+                        style={styles.cardItemTitleCol}
+                        onPress={() => alternarExpandido(item.id)}
+                        activeOpacity={0.7}
+                      >
                         <View style={styles.badgeRow}>
                           <View style={styles.badgeCategoria}>
                             <Text style={styles.badgeCategoriaText}>ND {item.nd}</Text>
@@ -2559,8 +2940,21 @@ export const CompendioModal: React.FC<Props> = ({
                           ) : null}
                         </View>
                         <Text style={styles.cardItemNome}>{item.nome}</Text>
-                      </View>
-                    </TouchableOpacity>
+                      </TouchableOpacity>
+                      {onAdicionarMonstroASessao && (
+                        <TouchableOpacity
+                          style={[styles.btnAddSessao, { alignSelf: 'center' }]}
+                          onPress={adicionarNaSessaoComFeedback}
+                          activeOpacity={0.8}
+                        >
+                          <Text style={styles.btnAddSessaoText}>
+                            {feedbackBestiario[item.id] === '✓ Na Sessão!'
+                              ? '✓ Na Sessão!'
+                              : '+ Sessão'}
+                          </Text>
+                        </TouchableOpacity>
+                      )}
+                    </View>
 
                     {!expandido && (
                       <TouchableOpacity
@@ -2640,20 +3034,7 @@ export const CompendioModal: React.FC<Props> = ({
                           {onAdicionarMonstroASessao && (
                             <TouchableOpacity
                               style={styles.btnAddSessao}
-                              onPress={async () => {
-                                await onAdicionarMonstroASessao(item);
-                                setFeedbackBestiario((prev) => ({
-                                  ...prev,
-                                  [item.id]: '✓ Na Sessão!',
-                                }));
-                                setTimeout(() => {
-                                  setFeedbackBestiario((prev) => {
-                                    const next = { ...prev };
-                                    delete next[item.id];
-                                    return next;
-                                  });
-                                }, 1500);
-                              }}
+                              onPress={adicionarNaSessaoComFeedback}
                             >
                               <Text style={styles.btnAddSessaoText}>
                                 {feedbackBestiario[item.id] === '✓ Na Sessão!'
@@ -2843,30 +3224,32 @@ export const CompendioModal: React.FC<Props> = ({
                       <Text style={styles.dialogBtnCancelarText}>Fechar</Text>
                     </TouchableOpacity>
 
-                    <TouchableOpacity
-                      style={[
-                        styles.btnAdicionar,
-                        estaNaListaFicha('talento', talentoDetalheModal.nome) && styles.btnAdicionarSecundario,
-                      ]}
-                      onPress={() => {
-                        handleCliqueAdicionar('talento', talentoDetalheModal);
-                        setTalentoDetalheModal(null);
-                      }}
-                    >
-                      <Text
+                    {podeAdicionarAFicha && (
+                      <TouchableOpacity
                         style={[
-                          styles.btnAdicionarText,
-                          estaNaListaFicha('talento', talentoDetalheModal.nome) &&
-                            styles.btnAdicionarSecundarioText,
+                          styles.btnAdicionar,
+                          estaNaListaFicha('talento', talentoDetalheModal.nome) && styles.btnAdicionarSecundario,
                         ]}
+                        onPress={() => {
+                          handleCliqueAdicionar('talento', talentoDetalheModal);
+                          setTalentoDetalheModal(null);
+                        }}
                       >
-                        {estaNaListaFicha('talento', talentoDetalheModal.nome)
-                          ? '✓ Adicionado (Toque para Remover)'
-                          : fichaAtual
-                          ? '+ Adicionar à Ficha'
-                          : '+ Personagem'}
-                      </Text>
-                    </TouchableOpacity>
+                        <Text
+                          style={[
+                            styles.btnAdicionarText,
+                            estaNaListaFicha('talento', talentoDetalheModal.nome) &&
+                              styles.btnAdicionarSecundarioText,
+                          ]}
+                        >
+                          {estaNaListaFicha('talento', talentoDetalheModal.nome)
+                            ? '✓ Adicionado (Toque para Remover)'
+                            : fichaAtual
+                            ? '+ Adicionar à Ficha'
+                            : '+ Personagem'}
+                        </Text>
+                      </TouchableOpacity>
+                    )}
                   </View>
                 </View>
               </View>
@@ -2967,6 +3350,12 @@ const criarStyles = (COLORS: ThemeColors) => StyleSheet.create({
   tabsRow: {
     flexDirection: 'row',
     flexWrap: 'wrap',
+    padding: 6,
+    gap: 6,
+    alignItems: 'center',
+  },
+  tabsRowScroll: {
+    flexDirection: 'row',
     padding: 6,
     gap: 6,
     alignItems: 'center',
@@ -3072,6 +3461,9 @@ const criarStyles = (COLORS: ThemeColors) => StyleSheet.create({
     marginHorizontal: 4,
   },
   contadorRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
     paddingHorizontal: 16,
     paddingVertical: 6,
     backgroundColor: COLORS.background,
@@ -3080,6 +3472,19 @@ const criarStyles = (COLORS: ThemeColors) => StyleSheet.create({
     fontSize: 12,
     color: COLORS.textSecondary,
     fontStyle: 'italic',
+  },
+  btnToggleFiltros: {
+    paddingHorizontal: 10,
+    paddingVertical: 3,
+    borderRadius: 12,
+    backgroundColor: COLORS.surfaceVariant,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+  },
+  btnToggleFiltrosText: {
+    fontSize: 11,
+    fontWeight: '600',
+    color: COLORS.accentText,
   },
   listContent: {
     padding: 12,

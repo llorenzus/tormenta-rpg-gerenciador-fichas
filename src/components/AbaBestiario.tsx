@@ -72,7 +72,7 @@ export const AbaBestiario: React.FC<Props> = ({
       if (!termo) return true;
       const alvo = `${m.nome} ${m.tipo} ${m.tamanho} nd ${m.nd}`.toLowerCase();
       return alvo.includes(termo);
-    });
+    }).sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR', { ignorePunctuation: true }));
   }, [monstrosCustomizados, busca, tipoCriaturaSel]);
 
   const handleAbrirNovo = () => {

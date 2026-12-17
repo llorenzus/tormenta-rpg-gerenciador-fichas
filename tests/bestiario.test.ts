@@ -489,7 +489,8 @@ describe('Bestiário Oficial e Customizado', () => {
   });
 
   it('deve converter um monstro para CombatenteNpcPrivado preservando PV, CA, resistências e notas', () => {
-    const aranha = bestiarioOficial[0];
+    const aranha = getMonstroOficialPorId('aranha_gigante')!;
+    assert.ok(aranha);
     const npc = converterMonstroParaCombatenteNpc(aranha, {
       nomeSufixo: '#1',
       ocultoNaOrdem: true,
@@ -518,7 +519,8 @@ describe('Bestiário Oficial e Customizado', () => {
   });
 
   it('deve clonar um monstro oficial para edição customizada sem alterar o original', () => {
-    const aranha = bestiarioOficial[0];
+    const aranha = getMonstroOficialPorId('aranha_gigante')!;
+    assert.ok(aranha);
     const clone = clonarMonstroParaCustomizado(aranha);
     assert.notEqual(clone.id, aranha.id);
     assert.equal(clone.nome, 'Aranha Gigante (Variante)');
