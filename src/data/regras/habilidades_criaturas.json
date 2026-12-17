@@ -374,5 +374,14 @@
     "subtipo": "Habilidades de Criaturas",
     "descricao": "Uma das armas naturais da criatura inocula veneno. Um personagem que sofra dano dessa arma natural deve ser bem-sucedido num teste de Fortitude (CD 10 + metade do nível da criatura + modificador de Constituição) ou sofrerá o efeito do veneno, que varia entre dano, dano de habilidade, paralisia, inconsciência e outros. Alguns venenos poderosos afetam a vítima mesmo em caso de sucesso no teste de resistência; a versão reduzida do efeito estará entre parênteses.\nAlguns venenos não tem efeito instantâneo. Nesses casos, o personagem faz o teste de resistência quando o efeito acontece, não no momento da exposição. Outros venenos provocam o mesmo efeito mais de uma vez; a vítima faz o teste de Fortitude cada vez que o efeito aparece, e mesmo em caso de sucesso ainda precisará fazer todos os novos testes.",
     "livroFonte": "Bestiário de Arton Vol. 1"
+  },
+  {
+    "id": "um_problema_maligno_diabos_demonios",
+    "nome": "Diabos (Rhayrachay), Demônios (Lacharel) & O Expurgo",
+    "tipo": "Criaturas",
+    "subtipo": "Tipos de Criaturas",
+    "descricao": "“Diabos” e “demônios” são os nomes dados pelos mortais de Arton a duas espécies extraplanares malignas que chamam a si mesmas de rhayrachay e lacharel, respectivamente. Ambas estão presas em uma guerra planar infinita chamada o Expurgo.",
+    "detalhes": "Rhayrachay (Diabos):\n• Encarnam a tendência Leal e Maligna: mal pérfido, sedutor, ordeiro e corruptor, guiado por intriga, estratégia, manipulação e pactos.\n• Surgiram originalmente no Reino sem Nome de Kallyadranoch. Com o apagamento do Reino, fugiram para Reinos de divindades Leais e Neutras: Sora (Lin-Wu), Terápolis (Tanna-Toh) e Kundali (Tauron).\n• Sem seu Reino natal, não nascem novos rhayrachay — mas quando um é destruído fora de lá, ressurge em outro Reino, tornando-os imortais. Mantêm em segredo que não surgem novos diabos.\n• Comandados pelo General Abahddon (Senhor das Tropas do Fosso Profundo, ND 30).\n\nLacharel (Demônios):\n• Encarnam a tendência Caótica e Maligna: caos, violência, selvageria e destruição física pelo simples prazer.\n• Originam-se nos Reinos de deuses Caóticos e Malignos: Werra (Keenn), Chacina (Megalokk) e Deathok (Ragnar).\n• Lutam principalmente pela superioridade numérica.\n• Comandados por Lamashtu (Senhora do Genocídio, Rainha dos Massacres, ND 27).\n\nO Expurgo & Sszzaas:\n• Guerra eterna entre rhayrachay e lacharel que consome recursos imensos e impede que invadam Arton em massa.\n• Disputam almas mortais (usadas como poder e “bucha de canhão”) e artefatos planares, manipulando até celestiais e mortais indiretamente.\n• E Sszzaas?: Não surgem nem lacharel nem rhayrachay em Venomia (Reino de Sszzaas, Neutro e Maligno — o mal egoísta), levantando a suspeita de que possa existir uma terceira raça maligna voltada exclusivamente para Arton.",
+    "livroFonte": "Bestiário de Arton Vol. 1"
   }
 ]
