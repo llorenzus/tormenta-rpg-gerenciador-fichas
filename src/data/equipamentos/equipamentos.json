@@ -6946,5 +6946,61 @@
     "preRequisitos": "Talento Preparar Armadilhas.",
     "descricao": "Um mecanismo complexo, envolvendo engrenagens, pistões e diversas lâminas. O pobre coitado que cai em um relógio da morte é furado, cortado e destroçado, sofrendo 8d12 pontos de dano, sem direito a teste de resistência. O dano é de todos os tipos (corte, esmagamento e perfuração). Uma vez ativado, o relógio continua funcionando até o fim da cena (ou por alguns minutos, a critério do mestre). Qualquer criatura que entrar na área do relógio sofre o mesmo dano, mas com direito a teste de Reflexos para reduzi-lo à metade.\nRegras gerais: ocupa uma área de 3m de lado e afeta a primeira criatura que entrar na área. CD para resistir = 15 + metade do seu nível + mod. Int ou Sab (à sua escolha). Some metade do seu nível ao dano de todas as armadilhas, como se elas fossem armas.",
     "livroFonte": "Manual do Malandro"
+  },
+  {
+    "id": "slash_calliber",
+    "nome": "Slash Calliber",
+    "tipo": "Artefato",
+    "categoria": "Marcial",
+    "dano": "1d8",
+    "critico": "19-20",
+    "alcance": "—",
+    "peso": "2kg",
+    "tipoDano": "Corte",
+    "empunhadura": "Uma mão",
+    "descricao": "Slash Calliber é uma espada longa inteligente +3 (CB; Int 12, Sab 9, Car 16; ego 20; possui visão no escuro, Percepção +9 e comunica-se por fala). Ela pode lançar detectar o mal e ver o invisível livremente, e relâmpago (CD 17), velocidade e cura completa uma vez por dia cada. Para as regras completas de itens inteligentes, consulte o Guia da Trilogia, páginas 320 a 322.\nSlash Calliber adora uma boa briga, e tem a capacidade irritante de colocar o dono e seus amigos em encrenca. Sempre que surgir uma oportunidade, tentará iniciar uma batalha — seja xingando o adversário, seja convencendo seu dono através de mentirinhas (“Estou lendo a mente daquele goblin! Ele vai atacar! Pau nele!”). Mas não fará coisas estúpidas, como provocar um ataque suicida contra um dragão ou degolar um pobre camponês.\nAventura: A Vingança de Slash Calliber.",
+    "livroFonte": "Só Aventuras vol. 3"
+  },
+  {
+    "id": "capa_da_aranha",
+    "nome": "Capa da Aranha",
+    "tipo": "Item Mágico",
+    "categoria": "Vestuário Mágico",
+    "preco": "10.000 TO",
+    "descricao": "Esta capa de seda permite ao usuário escalar paredes como uma aranha, ganhando deslocamento de escalada igual à metade do seu deslocamento terrestre. Além disso, permite ao seu usuário lançar a magia teia uma vez por dia. Por fim, fornece um bônus de +4 em testes de resistência contra venenos.\nAura tênue.\nAventura: A Rebelião dos Insetos.",
+    "livroFonte": "Só Aventuras vol. 3"
+  },
+  {
+    "id": "espada_de_lorde_enxame",
+    "nome": "Espada de Lorde Enxame (Espada Enxame)",
+    "tipo": "Artefato",
+    "categoria": "Marcial",
+    "dano": "1d8",
+    "critico": "19-20",
+    "alcance": "—",
+    "peso": "2kg",
+    "tipoDano": "Corte",
+    "empunhadura": "Uma mão",
+    "descricao": "Lorde Enxame não é uma criatura, e sim uma arma mágica inteligente: uma espada longa +5 inteligente (CM; Int 18, Sab 18, Car 16; ego 21; possui percepção às cegas 18m e comunica-se por fala), capaz de controlar qualquer quantidade de insetos dentro de dez quilômetros e projetar sua voz no corpo falso coletivo que forma para si.\nComo um artefato, a espada é indestrutível por qualquer meio conhecido — mas seus poderes podem ser temporariamente cancelados. Dissipar magia maior cancela os poderes da espada por 1d6 rodadas, enquanto que disjunção cancela-os por um mês.\nAventura: A Rebelião dos Insetos.",
+    "livroFonte": "Só Aventuras vol. 3"
+  },
+  {
+    "id": "cinturao_de_controle_de_gravidade",
+    "nome": "Cinturão de Controle de Gravidade",
+    "tipo": "Item Mágico",
+    "categoria": "Vestuário Mágico",
+    "preco": "5.000 TO",
+    "preRequisitos": "Aura tênue; Criar Itens Maravilhosos, patas de aranha, queda suave.",
+    "descricao": "Este item especial é usado por tripulantes e engenheiros de naves-vivas, para realizar reparos externos quando necessário. Trata-se de um cinto com dois pequenos cristais na fivela, encantado para permitir que o usuário controle os efeitos da gravidade sobre si.\nQuando o item é ativado (uma ação padrão), ele permite ao usuário andar em qualquer superfície, como se estivesse andando em terra firme. Ele ganha deslocamento de escalar igual a seu deslocamento em terra. Enquanto usa o cinto, o usuário nunca sofre dano por quedas.\nAventura: Entre o Céu e a Terra.",
+    "livroFonte": "Só Aventuras vol. 4"
+  },
+  {
+    "id": "espelho_de_karahmir",
+    "nome": "Espelho de Karahmir",
+    "tipo": "Artefato",
+    "categoria": "Artefato",
+    "peso": "215kg",
+    "descricao": "Artefato criado por Nimb com o poder de alterar a realidade e espalhar variedade entre criaturas sencientes. Feito de um metal desconhecido que reflete como prata polida, com moldura de madeira petrificada entalhada com formas revertidas de um lado ao outro (2m de altura por 75cm de largura). É inquebrável, exala aura avassaladora e é imune a quase todas as magias.\nQualquer humanoide inteligente (Int 3+) que tenha sua imagem refletida é afetado imediatamente (sem direito a resistência). Se permanecer a até 30m, os efeitos se intensificam após 1 hora conforme a tendência:\n• Tendências extremas (CB, CM, LB, LM): Efeito inicial — Vontade CD 20 ou sofre pesadelo. Exposição prolongada — Vontade CD 20 (+1 por teste anterior) a cada 12h a até 30m ou muda um passo de tendência e sofre –4 em ataques, habilidades, perícias e resistências (dissipa 12h após se afastar). Efeito final — ao atingir tendência diametralmente oposta, a mudança é permanente e a criatura sofre insanidade até ser curada.\n• Tendências parcialmente neutras (NB, NM, LN, CN): Efeito inicial — Vontade CD 14 ou confusão por 1 hora. Exposição prolongada — Vontade CD 15 (+1 por teste anterior) por dia a até 30m ou ouve vozes e recebe modificador diário de (1d6 – 1d6) em ataques e testes (dissipa 1 dia após se afastar). Efeito final — após 1d4 falhas consecutivas, muda 1 passo na parcela Neutra permanentemente e sofre confusão por 1 hora.\n• Neutra nos dois eixos: apenas efeito inicial (a até 30m: Vontade CD 14 ou confusão; mesmo com sucesso sofre –2 em perícias de Int, Sab e Car enquanto a até 30m).\n• Opcional (Guia da Trilogia): falhas na exposição prolongada causam pontos de insanidade iguais à margem de falha.\n• Clérigos/devotos de Nimb: rolam duas vezes e escolhem o melhor resultado, com +2 adicional.\n• Magias que afetam o artefato: detectar magia, detectar o caos, visão arcana, identificação e lendas e histórias exigem Vontade CD 20 do conjurador (ou confusão por 1d4+1 minutos). Reflexos permite nova rolagem de Vontade para afetados nas últimas 24h. Simulacro reverte o efeito final. Vazio o deixa inerte por 2d6 dias; Disjunção tem 10% de chance de deixá-lo inoperante por 1d6 dias.\n• Formas de destruição: desconhecidas; especula-se um avatar de Nimb ou Khalmyr, Hydora, ou colocá-lo com uma criatura de puro caos diante de um espelho da oposição.\nAventura: O Espelho de Karahmir.",
+    "livroFonte": "Só Aventuras vol. 4"
   }
 ]

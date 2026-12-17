@@ -121,11 +121,177 @@ describe('Bestiário Oficial e Customizado', () => {
       'lobo_das_neves',
       'necro_aranha',
       'sprout',
+      'aparicao',
+      'campeao_de_turvaxx',
+      'estatua_guerreira',
+      'goblin_de_tyranix',
+      'guardas_hobgoblins',
+      'turvaxx',
+      'xorn_gigante',
+      'orc_infectado',
+      'tyranix_thordrin',
+      'criatura_fungo',
+      'colosso_fungo',
+      'ghudrin_infectado',
+      'jacyn',
+      'goblin_o_teste',
+      'hobgoblin_o_teste',
+      'ogro_o_teste',
+      'guarda_de_elite_o_teste',
+      'xama_o_teste',
+      'comandante_o_teste',
+      'legionario_o_teste',
+      'arqueiro_escravo_o_teste',
+      'centuriao_o_teste',
+      'elfo_do_mar_saqueador',
+      'selako',
+      'duplo',
+      'elasmossauro',
+      'legionario_da_villa',
+      'legio_auxilia_sagitarii',
+      'legio_auxilia_magica',
+      'campeao_da_familia_martius',
+      'elfo_negro_assassino',
+      'malladar',
+      'frendierial',
+      'aurora',
+      'brigandine',
+      'pterodactilo',
+      'goblin_de_lamnor',
+      'hobgoblin_de_lamnor',
+      'dragao_marinho_adulto',
+      'dragao_verde_adulto',
+      'inumano',
+      'inumano_sargento',
+      'halfling_canibal',
+      'lobo_das_cavernas_alpha',
+      'ranger_de_villithien',
+      'nagah_guardiao',
+      'capitao_kersley',
+      'golfinho',
+      'elfos_do_mar_o_disco_dos_tres',
+      'polvo_gigante',
+      'navio_pirata',
+      'pirata_do_mar_negro',
+      'pirata_zumbi',
+      'abelha_gigante',
+      'anaconda',
+      'canibal',
+      'canibal_chefe',
+      'capitao_aristan',
+      'caranguejeira_gigante',
+      'cocatriz',
+      'crocodilo',
+      'gigante_das_colinas',
+      'hidra_de_duas_cabecas',
+      'homem_das_cavernas',
+      'homem_das_cavernas_chefe',
+      'javali',
+      'sereia',
+      'tigre_dentes_de_sabre',
+      'tiranossauro',
+      'primeiro_guardiao',
+      'estatua_de_pedra',
+      'cascavel',
+      'mumia',
+      'segundo_guardiao',
+      'ameba_gigante',
+      'morcego_gigante',
+      'terceiro_guardiao',
+      'urso_polar',
+      'esqueleto_gigante',
+      'cultista_de_sartan',
+      'lider_dos_cultistas',
+      'guerreiro_brigao',
+      'homens_javali',
+      'fantasmas_do_salao',
+      'vermes_fantasma',
+      'ratos_zumbis',
+      'soldados_mortos',
+      'lorde_kragan',
+      'cobra_rei',
+      'dezzaroh',
+      'escorpiao_gigante',
+      'esqueleto_guerreiro',
+      'estatuas_guardias',
+      'kobold_chefe',
+      'raven_blackmoon',
+      'mestre_arsenal',
+      'andrus_o_aranha',
+      'lorde_enxame',
+      'formiga_gigante_operaria',
+      'formiga_gigante_soldado',
+      'formiga_gigante_rainha',
+      'abelha_gigante_zangao',
+      'abelha_gigante_rainha',
+      'besouro_gigante',
+      'gafanhoto_gigante',
+      'formiga_megalonte',
+      'homem_peixe_fanatico',
+      'homem_peixe_sacerdote',
+      'homem_peixe_sargento',
+      'lobo',
+      'polvo',
+      'selako_prateado',
+      'mudo',
+      'ribombo_o_mascate',
+      'zita',
+      'bryann',
+      'caius_ticius',
+      'galanodel',
+      'keyra_ceu_negro',
+      'lislah_ceu_negro',
+      'mevio',
+      'yrenne',
+      'dan_macsaer',
+      'ankheg_tocado_pelas_estrelas',
+      'ganchador_tocado_pelas_estrelas',
+      'harpia_tocada_pelas_estrelas',
+      'mantor_tocado_pelas_estrelas',
+      'massa_cinzenta_tocada_pelas_estrelas',
+      'turu_do_vacuo',
+      'sasvathien',
+      'jauron',
+      'crorrorien',
+      'disparo',
+      'drutar',
+      'luortk',
+      'bugui',
+      'sombra_do_espelho',
+      'guardiao_do_espelho',
     ]) {
       assert.ok(getMonstroOficialPorId(id), `Deve conter ${id}`);
     }
     assert.ok(MANUAIS_BESTIARIO.includes('Manual Básico'));
     assert.ok(MANUAIS_BESTIARIO.includes('Manual do Arcano'));
+    assert.ok(MANUAIS_BESTIARIO.includes('Só Aventuras vol. 2'));
+    assert.ok(MANUAIS_BESTIARIO.includes('Só Aventuras vol. 3'));
+    assert.ok(MANUAIS_BESTIARIO.includes('Só Aventuras vol. 4'));
+    assert.deepEqual(getMonstroOficialPorId('aparicao')?.aventuras, ['Mergulho no Passado', 'O Disco dos Três']);
+    assert.deepEqual(getMonstroOficialPorId('aparicao')?.livrosFonte, ['Só Aventuras vol. 2', 'Só Aventuras vol. 3']);
+    assert.deepEqual(getMonstroOficialPorId('gargula')?.aventuras, ['O Disco dos Três']);
+    assert.deepEqual(getMonstroOficialPorId('gargula')?.livrosFonte, ['Manual Básico', 'Só Aventuras vol. 3']);
+    assert.deepEqual(getMonstroOficialPorId('lobo_das_neves')?.aventuras, ['O Disco dos Três']);
+    assert.deepEqual(getMonstroOficialPorId('lobo_das_neves')?.livrosFonte, ['Manual do Arcano', 'Só Aventuras vol. 3']);
+    assert.deepEqual(getMonstroOficialPorId('jacyn')?.aventuras, ['Mergulho no Passado']);
+    assert.deepEqual(getMonstroOficialPorId('goblin_o_teste')?.aventuras, ['O Teste']);
+    assert.deepEqual(getMonstroOficialPorId('campeao_da_familia_martius')?.aventuras, ['O Teste']);
+    assert.deepEqual(getMonstroOficialPorId('elasmossauro')?.aventuras, ['O Teste', 'A Invasão de Lamnor', 'O Disco dos Três']);
+    assert.deepEqual(getMonstroOficialPorId('elasmossauro')?.livrosFonte, ['Só Aventuras vol. 2', 'Só Aventuras vol. 3']);
+    assert.deepEqual(getMonstroOficialPorId('selako')?.aventuras, ['O Teste', 'A Invasão de Lamnor']);
+    assert.deepEqual(getMonstroOficialPorId('elfo_do_mar_saqueador')?.aventuras, ['O Teste', 'A Invasão de Lamnor']);
+    assert.deepEqual(getMonstroOficialPorId('aranha_gigante')?.aventuras, ['A Invasão de Lamnor']);
+    assert.deepEqual(getMonstroOficialPorId('carnical')?.aventuras, ['A Invasão de Lamnor']);
+    assert.deepEqual(getMonstroOficialPorId('lobo_das_cavernas')?.aventuras, ['A Invasão de Lamnor']);
+    assert.deepEqual(getMonstroOficialPorId('elfos_do_mar_o_disco_dos_tres')?.aventuras, ['O Disco dos Três']);
+    assert.deepEqual(getMonstroOficialPorId('navio_pirata')?.aventuras, ['O Disco dos Três']);
+    assert.deepEqual(getMonstroOficialPorId('kobold')?.aventuras, ['A Espada de Morkh Amhor']);
+    assert.deepEqual(getMonstroOficialPorId('kobold')?.livrosFonte, ['Manual Básico', 'Só Aventuras vol. 3']);
+    assert.deepEqual(getMonstroOficialPorId('dezzaroh')?.aventuras, ['A Espada de Morkh Amhor']);
+    assert.deepEqual(getMonstroOficialPorId('abelha_gigante')?.aventuras, ['O Disco dos Três', 'A Rebelião dos Insetos']);
+    assert.deepEqual(getMonstroOficialPorId('mestre_arsenal')?.aventuras, ['A Rebelião dos Insetos']);
+    assert.deepEqual(getMonstroOficialPorId('malladar')?.aventuras, ['A Invasão de Lamnor']);
+    assert.deepEqual(getMonstroOficialPorId('nagah_guardiao')?.aventuras, ['A Invasão de Lamnor']);
     const golem = getMonstroOficialPorId('golem_de_ferro');
     assert.ok(golem);
     assert.equal(golem.atributos.con, null);

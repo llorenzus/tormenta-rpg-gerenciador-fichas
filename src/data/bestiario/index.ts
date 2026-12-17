@@ -82,6 +82,8 @@ export interface MonstroData {
   tesouro?: string;
   descricao?: string;
   livroFonte?: string;
+  livrosFonte?: string[];
+  aventuras?: string[];
   customizado?: boolean;
   criadoEm?: number;
   atualizadoEm?: number;
@@ -89,12 +91,20 @@ export interface MonstroData {
 
 export const bestiarioOficial: MonstroData[] = bestiarioRaw as unknown as MonstroData[];
 
+export function getLivrosFonteMonstro(monstro: Pick<MonstroData, 'livroFonte' | 'livrosFonte'>): string[] {
+  if (Array.isArray(monstro.livrosFonte) && monstro.livrosFonte.length > 0) {
+    return monstro.livrosFonte.map((l) => l.trim()).filter((l) => l.length > 0);
+  }
+  const unico = (monstro.livroFonte || '').trim();
+  return unico ? [unico] : [];
+}
+
 export const MANUAIS_BESTIARIO: string[] = [
   'Todos',
   ...Array.from(
     new Set(
       bestiarioOficial
-        .map((m) => (m.livroFonte || '').trim())
+        .flatMap((m) => getLivrosFonteMonstro(m))
         .filter((livro) => livro.length > 0)
     )
   ),

@@ -172,5 +172,23 @@
     "descricao": "As fichas dos esqueletos arcanos não incluem nenhum equipamento. Contudo, estes mortos-vivos podem usar qualquer armadura, escudo ou arma não exótica que lhes for entregue. Eles não tomam a iniciativa de saquear equipamentos de inimigos caídos.\nO conjunto de equipamentos mais comum para um esqueleto arcano é um escudo pesado (15 TO, CA +2), uma armadura brunea (50 TO, CA +4) e um machado de batalha (10 TO, dano 1d8, crítico x3). Um esqueleto arcano com estes equipamentos fica com os valores de combate a seguir.",
     "detalhes": "• Classe de Armadura: 22.\n• Ataques Corpo-a-Corpo: machado de batalha +4 (1d8+4 mais 1d6 de energia, x3).\nLembre-se de que uma brunea é suficiente para camuflar a natureza de um esqueleto arcano. Personagens jogadores podem equipar seus esqueletos arcanos desta forma à vontade, desde que tenham o dinheiro necessário. Quando esqueletos equipados desta forma forem usados contra os jogadores, considere que seu ND aumenta em 1.",
     "livroFonte": "Manual do Arcano"
+  },
+  {
+    "id": "modelo_criatura_megalon",
+    "nome": "Modelo: Criatura de Megalon",
+    "tipo": "Criaturas",
+    "subtipo": "Modelos de Criaturas",
+    "descricao": "Este modelo simplesmente aplica os efeitos de uma magia megalon maior (caixa O Mundo de Arton, livro O Panteão, página 33). Para aplicar o modelo, escolha um animal ou monstro de tamanho menor que Colossal e faça as alterações abaixo em suas estatísticas.\nAventura: A Rebelião dos Insetos.",
+    "detalhes": "• Nível: recebe 8 níveis.\n• Tamanho: aumenta duas categorias de tamanho (máximo Colossal).\n• Resistências: adquire redução de dano 20.\n• Habilidades: For +16, Con +8.\n• ND: +4.",
+    "livroFonte": "Só Aventuras vol. 3"
+  },
+  {
+    "id": "modelo_tocado_pelas_estrelas",
+    "nome": "Modelo: Tocado pelas Estrelas",
+    "tipo": "Criaturas",
+    "subtipo": "Modelos de Criaturas",
+    "descricao": "Quando o gog’magogue foi invadido, M’bemb utilizou todo o seu poder mágico para criar uma redoma de vida e proteger a tripulação, além de selar os vermes na ponte de comando. A queda em Arton, no entanto, fragilizou a magia, eventualmente levando à morte de todos. Mas a energia residual deixada por ela se manteve, e passou a afetar a vida ao redor dos escombros da nave.\nPara criar um tocado pelas estrelas, escolha uma criatura viva corpórea e aplique as mudanças abaixo.\nAventura: Entre o Céu e a Terra.",
+    "detalhes": "• Tipo, Nível, Tendência, Perícias e Talentos: não mudam.\n• Tesouro: não muda.\n• ND: +1.\n• Habilidades Especiais (role 1d8):\n1. Aparência exótica: mudança leve na aparência (cor exótica ou brilho tênue), sem mudança nas estatísticas.\n2. Radiativo: ataques infectam com radiação; ao sofrer 1+ de dano, Fortitude (CD 20) ou sofre 1d3 de dano de Constituição (não recupera com repouso; apenas remover doença, remover maldição ou remover veneno).\n3. Físico superior: +2 em Força, Destreza e Constituição (e características relacionadas).\n4. Poderes místicos: lança uma magia de nível 1 a 4 (1d4) como habilidade natural, vezes/dia igual ao bônus de Carisma (ou Constituição, se Car ≤ 0).\n5. Brilho intenso: todas as jogadas de ataque contra a criatura recebem –2.\n6. Intelecto superior: +2 em Inteligência, Sabedoria e Carisma (e características relacionadas).\n7. Resistência a dano: adquire RD 8/magia.\n8. Múltiplas habilidades: role mais duas vezes.",
+    "livroFonte": "Só Aventuras vol. 4"
   }
 ]

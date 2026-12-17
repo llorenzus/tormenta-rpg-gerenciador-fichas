@@ -69,6 +69,7 @@ import {
   bestiarioOficial,
   formatarAtaqueMonstro,
   formatarAtributoMonstro,
+  getLivrosFonteMonstro,
   MANUAIS_BESTIARIO,
   MonstroData,
   TIPOS_CRIATURA_BESTIARIO,
@@ -334,8 +335,8 @@ export const CompendioModal: React.FC<Props> = ({
         if (!tipoMonstro.includes(tipoAlvo)) return false;
       }
       if (manualBestiarioSel !== 'Todos') {
-        const livro = (m.livroFonte || '').trim().toLowerCase();
-        if (livro !== manualAlvo) return false;
+        const livros = getLivrosFonteMonstro(m).map((l) => l.toLowerCase());
+        if (!livros.includes(manualAlvo)) return false;
       }
       if (!termo) return true;
       return `${m.nome} ${m.tipo} ${m.tamanho} nd ${m.nd}`.toLowerCase().includes(termo);

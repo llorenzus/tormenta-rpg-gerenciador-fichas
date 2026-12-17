@@ -15,6 +15,7 @@ import {
   bestiarioOficial,
   formatarAtaqueMonstro,
   formatarAtributoMonstro,
+  getLivrosFonteMonstro,
   MonstroData,
   TIPOS_CRIATURA_BESTIARIO,
 } from '../data/bestiario';
@@ -399,8 +400,19 @@ export const AbaBestiario: React.FC<Props> = ({
                   </View>
                 )}
 
-                {Boolean(monstroDetalhe.livroFonte) && (
-                  <Text style={styles.fonteText}>Fonte: {monstroDetalhe.livroFonte}</Text>
+                {(getLivrosFonteMonstro(monstroDetalhe).length > 0 || Boolean(monstroDetalhe.aventuras?.length)) && (
+                  <Text style={styles.fonteText}>
+                    {[
+                      getLivrosFonteMonstro(monstroDetalhe).length > 0
+                        ? `Fonte: ${getLivrosFonteMonstro(monstroDetalhe).join(', ')}`
+                        : null,
+                      monstroDetalhe.aventuras?.length
+                        ? `${monstroDetalhe.aventuras.length > 1 ? 'Aventuras' : 'Aventura'}: ${monstroDetalhe.aventuras.join(', ')}`
+                        : null,
+                    ]
+                      .filter(Boolean)
+                      .join(' • ')}
+                  </Text>
                 )}
               </View>
 
