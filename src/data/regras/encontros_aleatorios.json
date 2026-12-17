@@ -1,0 +1,83 @@
+[
+  {
+    "id": "encontros_regras_gerais",
+    "nome": "Encontros Aleatórios & Nível de Encontro (NE)",
+    "tipo": "Encontros Aleatórios",
+    "subtipo": "Regras Gerais",
+    "descricao": "Um encontro aleatório acontece quando os personagens estão viajando ou explorando uma região e são atacados por monstros sem razão aparente. Um teste de encontro é 1d20 (+1 para cada teste cumulativo sem sucesso), CD 20. Se for bem-sucedido, role 1d% na tabela correspondente ao ambiente.",
+    "detalhes": "Condições para Teste de Encontro:\n• Tempo: faça um teste a cada hora (explorando uma ruína) ou por dia (viagem longa), ou sempre que os heróis fizerem algo demorado (escolher 20, acampar um dia para recuperar PV/PM).\n• Barulho: faça um teste sempre que os personagens fizerem algo barulhento ou chamarem atenção (como arrombar uma porta a machadadas).\n• Área Específica: faça um teste sempre que passarem por uma área importante ou movimentada definida com antecedência.\n\nMini-Jogo & Cuidados:\n• Pode ser usado como “mini-jogo” (ex.: 3 sucessos em Sobrevivência para atravessar uma floresta, Atletismo para escalar ou Furtividade para infiltrar; cada falha gera risco de encontro).\n• Evite exagerar para que a aventura não vire apenas uma sequência de combates sem relação com a história, ou atrase momentos climáticos.\n\nCriando Suas Tabelas:\n• Misture tabelas de ambientes ou adicione armadilhas e perigos naturais (avalanche, tempestade de areia, etc.) e ajuste pelo Nível de Encontro (NE).\n\nNível de Encontro (NE):\n• Mede a dificuldade do encontro (para uma criatura, NE = ND).\n• A cada vez que se duplica a quantidade de criaturas, o NE aumenta em +2 (ex.: 1 wyvern ND 6 = NE 6; 2 wyverns = NE 8; 4 wyverns = NE 10). Quantidades muito grandes de criaturas fracas não aumentam o NE necessariamente.\n• Para criaturas diferentes, use a média (ex.: chefe orc ND 5 + súcubo ND 7 → média 6 → 2 criaturas de ND 6 = NE 8).\n• Para calcular XP, use sempre o ND individual de cada criatura.",
+    "livroFonte": "Bestiário de Arton Vol. 1"
+  },
+  {
+    "id": "encontros_subterraneos",
+    "nome": "Tabela: Encontros Subterrâneos (d%)",
+    "tipo": "Encontros Aleatórios",
+    "subtipo": "Tabelas de Ambiente",
+    "descricao": "Role 1d% para determinar o encontro aleatório em ambientes subterrâneos (cavernas, ruínas, masmorras).",
+    "detalhes": "01-04 — 2d6 ratos gigantes (NE 1)\n05-06 — 1d4 esqueletos, humanos (NE 1)\n07-11 — 1d6+3 kobolds (NE 1)\n12-16 — 1d4+1 trogloditas (NE 2)\n17-21 — 1d3+1 carniçais (NE 2)\n22-23 — 1 aranha gigante (NE 2)\n24-27 — 1 monstro da ferrugem (NE 3)\n28-32 — 1 sombra (NE 3)\n33-36 — 1 cão do inferno (NE 3)\n37-41 — 1 elemental das trevas médio (NE 4)\n42-46 — 1d6+3 kobolds mais 1 kobold chefe (NE 4)\n47-51 — 1 otyugh (NE 4)\n52-55 — 1 aparição (NE 5)\n56-59 — 1 troll (NE 5)\n60-63 — 1d4 carvarel (demônio) (NE 6)\n64-66 — 1d8+1 orcs mais 1 orc chefe (NE 6)\n67-70 — 1 pudim negro (NE 7)\n71-73 — 1 sombra maior (NE 8)\n74-76 — 2 elementais da terra Enormes (NE 9)\n77-80 — 1d4+1 sombras mais 1 sombra maior (NE 10)\n81-82 — 1 mortalha (aparição) (NE 11)\n83-85 — 1 verme púrpura (NE 12)\n86-88 — 1d6+1 cães de guerra do inferno (NE 13)\n89-90 — 1 dragão negro adulto (NE 14)\n91-93 — 1d3 golens de ferro (NE 15)\n94-95 — 1 marilith (demônio) (NE 17)\n96-98 — 1 rastejante noturno (NE 18)\n99-100 — 1 balor (demônio) (NE 20)",
+    "livroFonte": "Bestiário de Arton Vol. 1"
+  },
+  {
+    "id": "encontros_floresta",
+    "nome": "Tabela: Encontros na Floresta (d%)",
+    "tipo": "Encontros Aleatórios",
+    "subtipo": "Tabelas de Ambiente",
+    "descricao": "Role 1d% para determinar o encontro aleatório em florestas e bosques.",
+    "detalhes": "01-05 — 1 cascavel (cobra) (NE 1/2)\n06-07 — 1 bugbear (NE 1)\n08-10 — 1d4+1 goblins (NE 1)\n11-15 — 1 sátiro (NE 2)\n16-20 — 1d4+1 centauros (NE 2)\n21-23 — 1 jiboia (NE 2)\n24-26 — 1d6+1 lobos (NE 3)\n27-28 — 1 elemental da terra Médio (NE 3)\n29-30 — 1 dragão verde filhote (NE 3)\n31-33 — 1 dríade (NE 4)\n34-38 — 1d4+1 aranhas gigantes (NE 4)\n39-43 — 1 urso (NE 4)\n44-45 — 1d6+1 lobos mais 1 lobo-das-cavernas (NE 5)\n46-50 — 1 sucuri (NE 5)\n51-54 — 1 basilisco (NE 5)\n55-58 — 1 tendrículo (NE 6)\n59-63 — 1d3 unicórnios (NE 6)\n64-67 — 2 ursos-coruja (NE 7)\n68-71 — 2 cobras-rei (NE 7)\n72-74 — 1 urso-das-cavernas (NE 8)\n75-78 — 1d6+1 centauros mais 1 centauro chefe (NE 9)\n79-82 — 1d6+1 homens-vegetais (NE 10)\n83-85 — 1 elemental da terra ancião (NE 11)\n86-89 — 1d6+1 entes (NE 12)\n90-92 — 1 dragão verde adulto (NE 13)\n93-95 — 1 gigante bicéfalo (NE 13)\n96-98 — 1 andarilho noturno (vulto noturno) (NE 16)\n99-100 — 1 dragão verde venerável (NE 18)",
+    "livroFonte": "Bestiário de Arton Vol. 1"
+  },
+  {
+    "id": "encontros_montanha",
+    "nome": "Tabela: Encontros na Montanha (d%)",
+    "tipo": "Encontros Aleatórios",
+    "subtipo": "Tabelas de Ambiente",
+    "descricao": "Role 1d% para determinar o encontro aleatório em montanhas e colinas.",
+    "detalhes": "01-05 — 1d6+3 kobolds (NE 1)\n06-08 — 1 elemental do ar Pequeno (NE 1)\n09-13 — 1d4+1 orcs (NE 1)\n14-18 — 1 ogro (NE 2)\n19-23 — 1 troglodita saqueador (NE 2)\n24-26 — 1 esqueleto, wyvern (NE 3)\n27-31 — 1 orc xamã (NE 3)\n32-36 — 1 grifo (NE 4)\n37-38 — 1 dragão vermelho filhote (NE 4)\n39-43 — 1d6+1 orcs mais 1d3 orcs negros (NE 5)\n44-48 — 1 urso-coruja (NE 5)\n49-52 — 1 mantícora (NE 6)\n53-55 — elemental do ar Enorme (NE 7)\n56-57 — 2 wyverns (NE 8)\n58-60 — 1 centopeia-dragão (NE 9)\n61-64 — 2 ursos-das-cavernas (NE 10)\n65-68 — elemental do ar ancião (NE 11)\n69-73 — 1d6+1 gigantes da pedra (NE 12)\n74-76 — 1 gigante bicéfalo (NE 13)\n77-81 — 2 elementais do fogo ancião (NE 13)\n82-85 — 1d6+1 gigantes do fogo (NE 14)\n86-87 — 1 dragão vermelho adulto (NE 16)\n88-92 — 2 voadores noturnos (vulto noturno) (NE 16)\n93-97 — 1 rastejante noturno (vulto noturno) (NE 18)\n98-99 — 1 balor (NE 20)\n100 — 1 dragão vermelho venerável (NE 22)",
+    "livroFonte": "Bestiário de Arton Vol. 1"
+  },
+  {
+    "id": "encontros_pantano",
+    "nome": "Tabela: Encontros no Pântano (d%)",
+    "tipo": "Encontros Aleatórios",
+    "subtipo": "Tabelas de Ambiente",
+    "descricao": "Role 1d% para determinar o encontro aleatório em pântanos e brejos.",
+    "detalhes": "01-06 — 1d4 zumbis, humanos (NE 1)\n07-11 — 1 crocodilo (NE 2)\n12-17 — 1 jiboia (NE 2)\n18-21 — 1 lívido (carniçal) (NE 3)\n22-27 — 1 elemental das trevas Médio (NE 4)\n28-30 — 1 otyugh (NE 4)\n31-36 — 1 basilisco (NE 5)\n37-41 — 1 sucuri (NE 5)\n42-46 — 1 tendrículo (NE 6)\n47-49 — 1 pudim negro (NE 7)\n50-54 — 2 incubadores (NE 8)\n55-57 — 1 dragão negro jovem (NE 8)\n58-63 — 1d6+1 sombras mais 1 sombra maior (NE 9)\n64-67 — 1 div (gênio) (NE 10)\n68-73 — 1 hidra de cinco cabeças (NE 10)\n74-77 — 4 nagah guardiães mais 1 nagah cultista (NE 10)\n78-83 — 1 hidra de dez cabeças (NE 13)\n84-89 — 2 mortalhas (NE 13)\n90-96 — 1 andarilho noturno (NE 16)\n97-98 — 1 lich, humano mago (NE 17)\n99-100 — 1 dragão negro venerável (NE 20)",
+    "livroFonte": "Bestiário de Arton Vol. 1"
+  },
+  {
+    "id": "encontros_planicie",
+    "nome": "Tabela: Encontros na Planície (d%)",
+    "tipo": "Encontros Aleatórios",
+    "subtipo": "Tabelas de Ambiente",
+    "descricao": "Role 1d% para determinar o encontro aleatório em planícies, savanas e estradas.",
+    "detalhes": "01-08 — 1d4+1 gnolls (NE 1)\n09-14 — 1 centauro (NE 1)\n15-21 — 2 elementais do ar Pequenos (NE 2)\n22-26 — 1d4+1 lobos (NE 3)\n27-34 — 1 grifo (NE 4)\n35-38 — 1 cobra-rei (NE 5)\n39-45 — 1d4+1 wargs (NE 5)\n46-48 — 1 inumano (NE 6)\n49-56 — 1d6+3 gnolls mais 1 gnoll líder (NE 6)\n57-61 — 1d4+1 grifos (NE 6)\n62-68 — 1 gnoll caçador de cabeças (NE 8)\n69-74 — 1d4+1 wyverns (NE 8)\n75-76 — 1d6+1 centauros mais 1 centauro chefe (NE 9)\n77-84 — 1d6+1 vampiros, lobos-das-cavernas (NE 9)\n85-88 — 1 verme púrpura (NE 12)\n89-95 — 1 gigante bicéfalo (NE 13)\n96-98 — 1d8+1 inumanos mais 1 inumano general (NE 14)\n99-100 — 1 andarilho noturno (vulto noturno) (NE 16)",
+    "livroFonte": "Bestiário de Arton Vol. 1"
+  },
+  {
+    "id": "encontros_deserto",
+    "nome": "Tabela: Encontros no Deserto (d%)",
+    "tipo": "Encontros Aleatórios",
+    "subtipo": "Tabelas de Ambiente",
+    "descricao": "Role 1d% para determinar o encontro aleatório em desertos e terras áridas.",
+    "detalhes": "01-07 — 1 elemental do fogo Pequeno (NE 1)\n08-15 — 1 carniçal (NE 1)\n16-21 — 1d4+1 nagahs (NE 2)\n22-26 — 1 cão do inferno (NE 3)\n27-30 — 1 dragão azul filhote (NE 3)\n31-33 — 1 djinni (NE 5)\n34-35 — 1 cobra-rei (NE 5)\n36-43 — 1d4+1 leões (NE 5)\n44-50 — elemental do fogo Enorme (NE 7)\n51-58 — 1 efreeti (gênio) (NE 8)\n59-65 — 1d6+3 múmias (NE 9)\n66-71 — 4 nagah guardiães mais 1 nagah cultista (NE 10)\n72-76 — 1 couatl da luz (NE 10)\n77-84 — 1 couatl das trevas (NE 10)\n85-91 — djinni nobre (gênio) (NE 12)\n92-97 — 1d6+1 gigantes do fogo (NE 14)\n98-99 — 1 senhor das múmias (NE 15)\n100 — 1 dragão azul venerável (NE 19)",
+    "livroFonte": "Bestiário de Arton Vol. 1"
+  },
+  {
+    "id": "encontros_tundra",
+    "nome": "Tabela: Encontros na Tundra (d%)",
+    "tipo": "Encontros Aleatórios",
+    "subtipo": "Tabelas de Ambiente",
+    "descricao": "Role 1d% para determinar o encontro aleatório em tundras e regiões geladas.",
+    "detalhes": "01-07 — 1 elemental do ar Pequeno (NE 1)\n08-12 — 1 dragão branco filhote (NE 2)\n13-21 — 1 lívido (NE 3)\n22-26 — 1 lobo-das-cavernas (NE 3)\n27-34 — 1 sombra (NE 3)\n35-40 — 1 aparição (NE 5)\n41-47 — 1 vampiro, lobo-das-cavernas (NE 5)\n48-52 — 1 dragão branco jovem (NE 7)\n53-56 — 1 caçador invisível (NE 7)\n57-59 — 1 sombra maior (NE 8)\n60-67 — 1 gigante do gelo (NE 9)\n68-71 — 1 elemental do ar ancião (NE 11)\n72-78 — 2 centopeias-dragão (NE 11)\n79-81 — 1 dragão branco adulto (NE 12)\n82-83 — 1d6+1 gigantes do gelo (NE 13)\n84-91 — 1d3+1 mortalhas (aparição) (NE 13)\n92-98 — 1 voador noturno (NE 14)\n99-100 — 1 dragão branco venerável (NE 17)",
+    "livroFonte": "Bestiário de Arton Vol. 1"
+  },
+  {
+    "id": "encontros_aquaticos",
+    "nome": "Tabela: Encontros Aquáticos (d%)",
+    "tipo": "Encontros Aleatórios",
+    "subtipo": "Tabelas de Ambiente",
+    "descricao": "Role 1d% para determinar o encontro aleatório em mares, oceanos e grandes corpos d’água.",
+    "detalhes": "01-09 — 1d4+1 elfos-do-mar (NE 1)\n10-14 — 1 lacedon (carniçal) (NE 1)\n15-22 — 1d4+1 golfinhos (NE 2)\n23-25 — 1 dragão marinho filhote (NE 3)\n26-32 — 1 elemental da água Médio (NE 3)\n33-40 — 1 selako (NE 3)\n41-45 — 1d4+1 lacedon (carniçal) (NE 3)\n46-52 — 1 canceronte (NE 4)\n53-57 — 1d4+1 selakos (NE 5)\n58-60 — 1 ameba gigante (NE 6)\n61-68 — 1 elemental da água Enorme (NE 7)\n69-72 — 1 bruxa-do-mar (elfo-do-mar) (NE 7)\n73-79 — 1d6+3 elfos-do-mar mais 1 bruxa-do-mar (NE 7)\n80-86 — 1 elemental da água ancião (NE 11)\n87-88 — 1 dragão marinho adulto (NE 13)\n89-96 — 1d4+1 mortalhas (aparição) (NE 13)\n97-98 — 1 dragão marinho venerável (NE 18)\n99-100 — 1 kraken (NE 19)",
+    "livroFonte": "Bestiário de Arton Vol. 1"
+  }
+]

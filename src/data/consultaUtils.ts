@@ -568,6 +568,7 @@ export const TIPOS_REGRA = [
   'Criaturas',
   'Objetos Animados',
   'Tesouros',
+  'Encontros Aleatórios',
 ] as const;
 
 export type TipoRegraFiltro = (typeof TIPOS_REGRA)[number];
@@ -589,7 +590,7 @@ export const GRUPOS_REGRA: readonly GrupoRegraConfig[] = [
   {
     id: 'combate_mesa',
     nome: 'Combate & Mesa',
-    tipos: ['Condições', 'Pontos de Ação', 'Criaturas', 'Objetos Animados', 'Tesouros'],
+    tipos: ['Condições', 'Pontos de Ação', 'Criaturas', 'Objetos Animados', 'Tesouros', 'Encontros Aleatórios'],
   },
   {
     id: 'forja_itens',
@@ -649,6 +650,7 @@ export const filtrarRegras = (
       if (categoria === 'Criaturas' && r.tipo !== 'Criaturas') return false;
       if (categoria === 'Objetos Animados' && r.tipo !== 'Objetos Animados') return false;
       if (categoria === 'Tesouros' && r.tipo !== 'Tesouros') return false;
+      if (categoria === 'Encontros Aleatórios' && r.tipo !== 'Encontros Aleatórios') return false;
 
       if (categoria === 'Armas Mágicas' && bonusArma !== 'Todos') {
         const bonus = r.bonusEquivalente || '';
