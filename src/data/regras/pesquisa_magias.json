@@ -23,7 +23,7 @@
     "tipo": "Pesquisa de Magias",
     "subtipo": "Estrutura de Pesquisa",
     "descricao": "Tabela de categorias de Biblioteca Arcana, definindo o nível máximo de magia que pode ser pesquisada, bônus concedido, valor de compra e custo de manutenção.",
-    "detalhes": "• 5ª Categoria: Pesquisa magias de até 2º nível | Bônus: — | Valor de Compra: 1.000 TO | Manutenção: —\n• 4ª Categoria: Pesquisa magias de até 4º nível | Bônus: +1 em testes de Ofício (alquimia) | Valor de Compra: 4.000 TO | Manutenção: 30 TO\n• 3ª Categoria: Pesquisa magias de até 6º nível | Bônus: +2 em testes de Ofício (alquimia) | Valor de Compra: 9.000 TO | Manutenção: 60 TO\n• 2ª Categoria: Pesquisa magias de até 8º nível | Bônus: +3 em testes de Ofício (alquimia) | Valor de Compra: 16.000 TO | Manutenção: 150 TO\n• 1ª Categoria: Pesquisa magias de até 9º nível | Bônus: +4 em testes de Ofício (alquimia) | Valor de Compra: 25.000 TO | Manutenção: 300 TO",
+    "detalhes": "[5ª Categoria]\n  Magias: até 2º nível\n  Bônus: —\n  Compra: 1.000 TO  |  Manutenção: —\n\n[4ª Categoria]\n  Magias: até 4º nível\n  Bônus: +1 em Ofício (alquimia)\n  Compra: 4.000 TO  |  Manutenção: 30 TO\n\n[3ª Categoria]\n  Magias: até 6º nível\n  Bônus: +2 em Ofício (alquimia)\n  Compra: 9.000 TO  |  Manutenção: 60 TO\n\n[2ª Categoria]\n  Magias: até 8º nível\n  Bônus: +3 em Ofício (alquimia)\n  Compra: 16.000 TO  |  Manutenção: 150 TO\n\n[1ª Categoria]\n  Magias: até 9º nível\n  Bônus: +4 em Ofício (alquimia)\n  Compra: 25.000 TO  |  Manutenção: 300 TO",
     "livroFonte": "Manual do Arcano"
   }
 ]

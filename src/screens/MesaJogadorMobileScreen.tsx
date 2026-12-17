@@ -13,6 +13,7 @@ import {
   RolagemSessao,
   VisibilidadeFichaSessao,
 } from '../models/sessao';
+import { ESTADO_COMBATE_INICIAL, EstadoCombateSessao } from '../models/combate';
 import { EstadoConexaoSessao } from '../services/sessaoAtivaManager';
 import { NovaRolagemSessaoInput } from '../services/sessionService';
 import { ThemeColors } from '../theme/colors';
@@ -59,6 +60,7 @@ export interface MesaJogadorMobileScreenProps {
   rolagensNaoLidas?: number;
   onVisualizarLog?: () => void;
   idsRolagensAnimadasRef?: React.MutableRefObject<Set<string>>;
+  combateAoVivo?: EstadoCombateSessao;
 }
 
 type AbaMesaJogadorMobile = 'mesa' | 'minha_ficha' | 'colega';
@@ -100,6 +102,7 @@ export const MesaJogadorMobileScreen: React.FC<MesaJogadorMobileScreenProps> = (
   rolagensNaoLidas = 0,
   onVisualizarLog,
   idsRolagensAnimadasRef,
+  combateAoVivo = ESTADO_COMBATE_INICIAL,
 }) => {
   const { colors: COLORS } = useTheme();
   const styles = useThemedStyles(criarStyles);
@@ -306,6 +309,7 @@ export const MesaJogadorMobileScreen: React.FC<MesaJogadorMobileScreenProps> = (
             onInspecionarFichaMembro={handleInspecionarColega}
             fichasDisponiveis={fichasDisponiveis}
             onTrocarFichaNaSessao={onTrocarFichaNaSessao}
+            combateAoVivo={combateAoVivo}
           />
         ) : abaAtiva === 'minha_ficha' && fichaVinculada ? (
           <FichaDetalheScreen

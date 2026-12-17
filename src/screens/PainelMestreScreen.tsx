@@ -1,10 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import {
   Alert,
+  Modal,
   Platform,
   ScrollView,
   StyleSheet,
   Text,
+  TextInput,
   TouchableOpacity,
   useWindowDimensions,
   View,
@@ -29,6 +31,26 @@ import {
   RolagemSessao,
   ehMembroOnlineEfetivo,
 } from '../models/sessao';
+import {
+  ESTADO_COMBATE_INICIAL,
+  ESTADO_COMBATE_PRIVADO_INICIAL,
+  EstadoCombatePrivadoMestre,
+  EstadoCombateSessao,
+  ordenarCombatentesPorIniciativa,
+  recalcularIndiceTurnoAposEdicao,
+  sincronizarNpcNoPublico,
+} from '../models/combate';
+import {
+  converterMonstroParaCombatenteNpc,
+  formatarAtaqueMonstro,
+  MonstroData,
+} from '../data/bestiario';
+import {
+  carregarMonstrosSessao,
+  salvarMonstrosSessao,
+} from '../storage/bestiarioStorage';
+import { ModalEditorMonstro } from '../components/ModalEditorMonstro';
+import { CompendioModal } from '../components/CompendioModal';
 import { EstadoConexaoSessao } from '../services/sessaoAtivaManager';
 import {
   NovaRolagemSessaoInput,
@@ -71,6 +93,11 @@ export interface PainelMestreScreenProps {
   idsRolagensAnimadasRef?: React.MutableRefObject<Set<string>>;
   onBottomSheetMesaVisivelChange?: (visivel: boolean) => void;
   onModalInspecaoVisivelChange?: (visivel: boolean) => void;
+  combateAoVivo?: EstadoCombateSessao;
+  combatePrivadoMestre?: EstadoCombatePrivadoMestre;
+  onSalvarCombate?: (estado: EstadoCombateSessao) => Promise<void> | void;
+  onSalvarCombatePrivado?: (privado: EstadoCombatePrivadoMestre) => Promise<void> | void;
+  versaoMonstrosSessao?: number;
 }
 
 function calcularPorcentagem(atual: number, maximo: number): number {
@@ -114,6 +141,11 @@ export const PainelMestreScreen: React.FC<PainelMestreScreenProps> = ({
   idsRolagensAnimadasRef,
   onBottomSheetMesaVisivelChange,
   onModalInspecaoVisivelChange,
+  combateAoVivo = ESTADO_COMBATE_INICIAL,
+  combatePrivadoMestre = ESTADO_COMBATE_PRIVADO_INICIAL,
+  onSalvarCombate,
+  onSalvarCombatePrivado,
+  versaoMonstrosSessao = 0,
 }) => {
   const { colors: COLORS, temaMeta, abrirSeletorTema } = useTheme();
   const styles = useThemedStyles(criarStyles);
@@ -144,6 +176,75 @@ export const PainelMestreScreen: React.FC<PainelMestreScreenProps> = ({
     nome: string;
   } | null>(null);
   const [modalGerenciarAberto, setModalGerenciarAberto] = useState(false);
+
+  // Monstros preparados na sessão (salvos localmente por sessionId, zero Firebase)
+  const [monstrosSessao, setMonstrosSessao] = useState<MonstroData[]>([]);
+  const [modalBestiarioSessaoVisivel, setModalBestiarioSessaoVisivel] = useState(false);
+  const [modalEditorMonstroSessaoVisivel, setModalEditorMonstroSessaoVisivel] = useState(false);
+  const [feedbackEnvioId, setFeedbackEnvioId] = useState<string | null>(null);
+
+  useEffect(() => {
+    void carregarMonstrosSessao(mesaAtiva.id).then(setMonstrosSessao);
+  }, [mesaAtiva.id, versaoMonstrosSessao]);
+
+  const handleAdicionarMonstroNaListaSessao = async (monstro: MonstroData) => {
+    const jaExiste = monstrosSessao.some((m) => m.id === monstro.id);
+    const proxima = jaExiste ? monstrosSessao : [monstro, ...monstrosSessao];
+    setMonstrosSessao(proxima);
+    await salvarMonstrosSessao(mesaAtiva.id, proxima);
+  };
+
+  const handleRemoverMonstroDaListaSessao = async (monstroId: string) => {
+    const proxima = monstrosSessao.filter((m) => m.id !== monstroId);
+    setMonstrosSessao(proxima);
+    await salvarMonstrosSessao(mesaAtiva.id, proxima);
+  };
+
+  const handleSalvarNovoMonstroSessao = async (monstro: MonstroData) => {
+    await handleAdicionarMonstroNaListaSessao(monstro);
+  };
+
+  const handleEnviarMonstroAoCombate = async (
+    monstro: MonstroData,
+    ocultoNaOrdem: boolean = false
+  ) => {
+    if (!onSalvarCombate || !onSalvarCombatePrivado) return;
+    onRegistrarAtividade();
+    const agora = Date.now();
+    const npc = converterMonstroParaCombatenteNpc(monstro, {
+      id: `npc_${agora}_${Math.random().toString(36).slice(2, 6)}`,
+      ocultoNaOrdem,
+    });
+    const npcPublico = sincronizarNpcNoPublico(npc, 0);
+    const novaOrdem = ordenarCombatentesPorIniciativa([
+      ...combateAoVivo.ordemCombatentes,
+      npcPublico,
+    ]);
+    const indices = recalcularIndiceTurnoAposEdicao(
+      novaOrdem,
+      combateAoVivo.combatenteAtivoId,
+      combateAoVivo.turnoIndex
+    );
+
+    await Promise.all([
+      onSalvarCombate({
+        ...combateAoVivo,
+        ordemCombatentes: novaOrdem,
+        turnoIndex: indices.turnoIndex,
+        combatenteAtivoId: indices.combatenteAtivoId,
+        atualizadoEm: agora,
+      }),
+      onSalvarCombatePrivado({
+        npcs: [...combatePrivadoMestre.npcs, npc],
+        atualizadoEm: agora,
+      }),
+    ]);
+
+    setFeedbackEnvioId(monstro.id);
+    setTimeout(() => {
+      setFeedbackEnvioId((prev) => (prev === monstro.id ? null : prev));
+    }, 1500);
+  };
 
   useEffect(() => {
     onModalInspecaoVisivelChange?.(Boolean(membroInspecionado) && isDesktop);
@@ -625,6 +726,102 @@ export const PainelMestreScreen: React.FC<PainelMestreScreenProps> = ({
           {membrosJogadores.map(renderCardJogador)}
         </View>
       )}
+
+      {/* Seção: Monstros & NPCs Preparados na Sessão */}
+      <View style={[styles.sectionTopBar, { marginTop: 20 }]}>
+        <View style={{ flex: 1 }}>
+          <Text style={styles.sectionTitle}>
+            🐉 Monstros da Sessão ({monstrosSessao.length})
+          </Text>
+          <Text style={styles.sectionSubtitle}>
+            Prepare os monstros da aventura aqui e envie ao combate quando precisar
+          </Text>
+        </View>
+        <View style={styles.sessaoMonstroHeaderBtns}>
+          <TouchableOpacity
+            style={styles.sessaoMonstroAddBtn}
+            onPress={() => setModalBestiarioSessaoVisivel(true)}
+          >
+            <Text style={styles.sessaoMonstroAddBtnText}>+ Do Compêndio</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={[styles.sessaoMonstroAddBtn, styles.sessaoMonstroAddBtnPrimary]}
+            onPress={() => setModalEditorMonstroSessaoVisivel(true)}
+          >
+            <Text style={styles.sessaoMonstroAddBtnPrimaryText}>+ Criar</Text>
+          </TouchableOpacity>
+        </View>
+      </View>
+
+      {monstrosSessao.length === 0 ? (
+        <View style={styles.emptyPartyCard}>
+          <Text style={styles.emptyPartyTitle}>Nenhum monstro preparado nesta sessão</Text>
+          <Text style={styles.emptyPartyDesc}>
+            Adicione criaturas do Bestiário ou crie monstros personalizados para tê-los à mão e
+            enviá-los ao combate com 1 clique.
+          </Text>
+        </View>
+      ) : (
+        <View style={[styles.playersGrid, isDesktop && styles.playersGridDesktop]}>
+          {monstrosSessao.map((monstro) => {
+            const enviado = feedbackEnvioId === monstro.id;
+            return (
+              <View
+                key={`sessao_monstro_${monstro.id}`}
+                style={[styles.sessaoMonstroCard, isDesktop && styles.sessaoMonstroCardDesktop]}
+              >
+                <View style={styles.sessaoMonstroHeader}>
+                  <View style={{ flex: 1 }}>
+                    <Text style={styles.sessaoMonstroNome} numberOfLines={1}>
+                      {monstro.nome}
+                    </Text>
+                    <Text style={styles.sessaoMonstroMeta} numberOfLines={1}>
+                      ND {monstro.nd} • {monstro.dadosVida || monstro.tipo} • {monstro.tamanho}
+                    </Text>
+                  </View>
+                  <TouchableOpacity
+                    style={styles.sessaoMonstroRemoveBtn}
+                    onPress={() => void handleRemoverMonstroDaListaSessao(monstro.id)}
+                  >
+                    <Text style={styles.sessaoMonstroRemoveText}>✕</Text>
+                  </TouchableOpacity>
+                </View>
+
+                <View style={styles.sessaoMonstroStats}>
+                  <Text style={styles.sessaoMonstroStatText}>PV {monstro.pv}</Text>
+                  <Text style={styles.sessaoMonstroStatText}>• CA {monstro.ca}</Text>
+                  <Text style={styles.sessaoMonstroStatText}>
+                    • Ini {monstro.iniciativa >= 0 ? `+${monstro.iniciativa}` : monstro.iniciativa}
+                  </Text>
+                </View>
+
+                {monstro.ataquesCorpoACorpo.length > 0 && (
+                  <Text style={styles.sessaoMonstroMeta} numberOfLines={1}>
+                    ⚔️ {formatarAtaqueMonstro(monstro.ataquesCorpoACorpo[0])}
+                  </Text>
+                )}
+
+                <View style={styles.sessaoMonstroActions}>
+                  <TouchableOpacity
+                    style={[styles.sessaoMonstroSendBtn, enviado && styles.sessaoMonstroSendBtnDone]}
+                    onPress={() => void handleEnviarMonstroAoCombate(monstro, false)}
+                  >
+                    <Text style={styles.sessaoMonstroSendText}>
+                      {enviado ? '✓ Enviado!' : '⚔️ Enviar ao Combate'}
+                    </Text>
+                  </TouchableOpacity>
+                  <TouchableOpacity
+                    style={styles.sessaoMonstroGhostBtn}
+                    onPress={() => void handleEnviarMonstroAoCombate(monstro, true)}
+                  >
+                    <Text style={styles.sessaoMonstroGhostText}>👻 Oculto</Text>
+                  </TouchableOpacity>
+                </View>
+              </View>
+            );
+          })}
+        </View>
+      )}
     </ScrollView>
   );
 
@@ -653,6 +850,16 @@ export const PainelMestreScreen: React.FC<PainelMestreScreenProps> = ({
       onInspecionarFichaMembro={handleVerFichaMembro}
       rolagensNaoLidas={rolagensNaoLidas}
       onVisualizarLog={onVisualizarLog}
+      combateAoVivo={combateAoVivo}
+      combatePrivadoMestre={combatePrivadoMestre}
+      onSalvarCombate={onSalvarCombate}
+      onSalvarCombatePrivado={onSalvarCombatePrivado}
+      onAjustarPvJogador={async (uid, delta) => {
+        const membro = membrosJogadores.find((m) => m.uid === uid);
+        if (membro) {
+          await handleAplicarDeltaRecurso(membro, 'pv', delta);
+        }
+      }}
     />
   );
 
@@ -996,6 +1203,20 @@ export const PainelMestreScreen: React.FC<PainelMestreScreenProps> = ({
           }}
         />
       )}
+
+      {/* Compêndio (aba Bestiário) para o Mestre buscar com filtros completos e adicionar à Sessão */}
+      <CompendioModal
+        visivel={modalBestiarioSessaoVisivel}
+        onFechar={() => setModalBestiarioSessaoVisivel(false)}
+        abaInicial="bestiario"
+        onAdicionarMonstroASessao={handleAdicionarMonstroNaListaSessao}
+      />
+
+      <ModalEditorMonstro
+        visivel={modalEditorMonstroSessaoVisivel}
+        onFechar={() => setModalEditorMonstroSessaoVisivel(false)}
+        onSalvar={handleSalvarNovoMonstroSessao}
+      />
 
       {/* Modal sob demanda de Inspeção de Ficha Completa no Desktop (no mobile, abre embutido na 3ª aba da Mesa) */}
       <ModalInspecionarFicha
@@ -1828,6 +2049,146 @@ const criarStyles = (COLORS: ThemeColors) => StyleSheet.create({
   unreadBadgeText: {
     color: COLORS.white,
     fontSize: 10,
+    fontWeight: 'bold',
+  },
+  sessaoMonstroHeaderBtns: {
+    flexDirection: 'row',
+    gap: 8,
+  },
+  sessaoMonstroCard: {
+    backgroundColor: COLORS.surface,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    padding: 12,
+    gap: 6,
+  },
+  sessaoMonstroCardDesktop: {
+    width: '48.5%',
+  },
+  sessaoMonstroHeader: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    justifyContent: 'space-between',
+    gap: 8,
+  },
+  sessaoMonstroNome: {
+    fontSize: 15,
+    fontWeight: 'bold',
+    color: COLORS.text,
+  },
+  sessaoMonstroMeta: {
+    fontSize: 12,
+    color: COLORS.textSecondary,
+  },
+  sessaoModalBackdrop: {
+    flex: 1,
+    backgroundColor: COLORS.overlay,
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 16,
+  },
+  sessaoMonstroAddBtn: {
+    backgroundColor: COLORS.surfaceVariant,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    borderRadius: 8,
+    paddingHorizontal: 10,
+    paddingVertical: 7,
+  },
+  sessaoMonstroAddBtnText: {
+    color: COLORS.text,
+    fontSize: 12,
+    fontWeight: 'bold',
+  },
+  sessaoMonstroAddBtnPrimary: {
+    backgroundColor: COLORS.primary,
+    borderColor: COLORS.primary,
+  },
+  sessaoMonstroAddBtnPrimaryText: {
+    color: COLORS.white,
+    fontSize: 12,
+    fontWeight: 'bold',
+  },
+  sessaoMonstroRemoveBtn: {
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: 6,
+    backgroundColor: COLORS.dangerBg,
+  },
+  sessaoMonstroRemoveText: {
+    color: COLORS.dangerText,
+    fontSize: 12,
+    fontWeight: 'bold',
+  },
+  sessaoMonstroStats: {
+    flexDirection: 'row',
+    gap: 6,
+    flexWrap: 'wrap',
+  },
+  sessaoMonstroStatText: {
+    fontSize: 12,
+    fontWeight: '700',
+    color: COLORS.text,
+  },
+  sessaoMonstroActions: {
+    flexDirection: 'row',
+    gap: 8,
+    marginTop: 4,
+  },
+  sessaoMonstroSendBtn: {
+    flex: 1,
+    backgroundColor: COLORS.primary,
+    borderRadius: 8,
+    paddingVertical: 8,
+    alignItems: 'center',
+  },
+  sessaoMonstroSendBtnDone: {
+    backgroundColor: COLORS.success,
+  },
+  sessaoMonstroSendText: {
+    color: COLORS.white,
+    fontSize: 12,
+    fontWeight: 'bold',
+  },
+  sessaoMonstroGhostBtn: {
+    backgroundColor: COLORS.surfaceVariant,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    borderRadius: 8,
+    paddingHorizontal: 10,
+    paddingVertical: 8,
+    alignItems: 'center',
+  },
+  sessaoMonstroGhostText: {
+    color: COLORS.text,
+    fontSize: 12,
+    fontWeight: 'bold',
+  },
+  sessaoBuscaInput: {
+    backgroundColor: COLORS.inputBg,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    borderRadius: 8,
+    paddingHorizontal: 10,
+    paddingVertical: 8,
+    color: COLORS.text,
+    fontSize: 14,
+  },
+  sessaoPickItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    padding: 10,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    backgroundColor: COLORS.surfaceSubtle,
+    marginBottom: 8,
+  },
+  sessaoPickAdd: {
+    color: COLORS.accentText,
+    fontSize: 12,
     fontWeight: 'bold',
   },
 });

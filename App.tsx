@@ -53,7 +53,22 @@ import {
   TalentoData,
   PosturaData,
   GolpeMarcialData,
+  MonstroData,
+  converterMonstroParaCombatenteNpc,
 } from './src/data';
+import {
+  ordenarCombatentesPorIniciativa,
+  recalcularIndiceTurnoAposEdicao,
+  sincronizarNpcNoPublico,
+} from './src/models/combate';
+import {
+  carregarMonstrosCustomizados,
+  carregarMonstrosSessao,
+  clonarMonstroParaCustomizado,
+  excluirMonstroCustomizado,
+  salvarMonstroCustomizado,
+  salvarMonstrosSessao,
+} from './src/storage/bestiarioStorage';
 import {
   aplicarClasseNaFicha,
   criarNovaFichaPadrao,
@@ -399,6 +414,8 @@ function AppConteudo() {
   const [usuarioAtual, setUsuarioAtual] = useState<User | null>(null);
   const [modalContaVisivel, setModalContaVisivel] = useState(false);
   const [abaHomeInicial, setAbaHomeInicial] = useState<AbaHomeKey>('meus');
+  const [monstrosCustomizados, setMonstrosCustomizados] = useState<MonstroData[]>([]);
+  const [versaoMonstrosSessao, setVersaoMonstrosSessao] = useState(0);
   const [painelMesaStandaloneAberto, setPainelMesaStandaloneAberto] = useState(false);
   const [preferenciaAnimacao, setPreferenciaAnimacao] =
     useState<PreferenciaAnimacaoDados>('todas');
@@ -412,6 +429,88 @@ function AppConteudo() {
 
   // Gerenciador global de Sessão Online ativa com as 3 travas de economia de cota
   const sessaoAtiva = useSessaoAtiva(usuarioAtual);
+
+  useEffect(() => {
+    void carregarMonstrosCustomizados(usuarioAtual?.uid).then(setMonstrosCustomizados);
+  }, [usuarioAtual?.uid]);
+
+  const handleSalvarMonstroCustomizado = useCallback(
+    async (monstro: MonstroData) => {
+      const atualizada = await salvarMonstroCustomizado(monstro, usuarioAtual?.uid);
+      setMonstrosCustomizados(atualizada);
+    },
+    [usuarioAtual?.uid]
+  );
+
+  const handleExcluirMonstroCustomizado = useCallback(
+    async (id: string) => {
+      const atualizada = await excluirMonstroCustomizado(id, usuarioAtual?.uid);
+      setMonstrosCustomizados(atualizada);
+    },
+    [usuarioAtual?.uid]
+  );
+
+  const handleClonarMonstroDoCompendio = useCallback(
+    async (monstro: MonstroData) => {
+      const clone = clonarMonstroParaCustomizado(monstro);
+      await handleSalvarMonstroCustomizado(clone);
+    },
+    [handleSalvarMonstroCustomizado]
+  );
+
+  const ehMestreSessaoAtiva = Boolean(
+    sessaoAtiva.mesaAtiva &&
+      usuarioAtual?.uid &&
+      sessaoAtiva.mesaAtiva.mestreUid === usuarioAtual.uid
+  );
+
+  const handleAdicionarMonstroNaListaSessaoDoCompendio = useCallback(
+    async (monstro: MonstroData) => {
+      if (!ehMestreSessaoAtiva || !sessaoAtiva.mesaAtiva?.id) return;
+      const mesaId = sessaoAtiva.mesaAtiva.id;
+      const atuais = await carregarMonstrosSessao(mesaId);
+      const jaExiste = atuais.some((m) => m.id === monstro.id);
+      if (!jaExiste) {
+        await salvarMonstrosSessao(mesaId, [monstro, ...atuais]);
+        setVersaoMonstrosSessao((v) => v + 1);
+      }
+    },
+    [ehMestreSessaoAtiva, sessaoAtiva.mesaAtiva?.id]
+  );
+
+  const handleAdicionarMonstroNaSessao = useCallback(
+    async (monstro: MonstroData) => {
+      if (!ehMestreSessaoAtiva) return;
+      const agora = Date.now();
+      const npc = converterMonstroParaCombatenteNpc(monstro);
+      const iniciativa = (rolarFormula('1d20')?.total ?? 10) + npc.iniciativaBonus;
+      const npcPublico = sincronizarNpcNoPublico(npc, iniciativa);
+      const novaOrdem = ordenarCombatentesPorIniciativa([
+        ...sessaoAtiva.combateAoVivo.ordemCombatentes,
+        npcPublico,
+      ]);
+      const indices = recalcularIndiceTurnoAposEdicao(
+        novaOrdem,
+        sessaoAtiva.combateAoVivo.combatenteAtivoId,
+        sessaoAtiva.combateAoVivo.turnoIndex
+      );
+
+      await Promise.all([
+        sessaoAtiva.salvarCombateSessao({
+          ...sessaoAtiva.combateAoVivo,
+          ordemCombatentes: novaOrdem,
+          turnoIndex: indices.turnoIndex,
+          combatenteAtivoId: indices.combatenteAtivoId,
+          atualizadoEm: agora,
+        }),
+        sessaoAtiva.salvarCombatePrivadoSessao({
+          npcs: [...sessaoAtiva.combatePrivadoMestre.npcs, npc],
+          atualizadoEm: agora,
+        }),
+      ]);
+    },
+    [ehMestreSessaoAtiva, sessaoAtiva]
+  );
   const rolagensAoVivoRef = useRef<RolagemSessao[]>([]);
   rolagensAoVivoRef.current = sessaoAtiva.rolagensAoVivo;
   const ultimoToqueAtividadeRef = useRef<number>(0);
@@ -1775,6 +1874,11 @@ function AppConteudo() {
             idsRolagensAnimadasRef={idsRolagensAnimadasRef}
             onBottomSheetMesaVisivelChange={setBottomSheetMesaAbertoMobile}
             onModalInspecaoVisivelChange={setModalInspecaoMestreAberto}
+            combateAoVivo={sessaoAtiva.combateAoVivo}
+            combatePrivadoMestre={sessaoAtiva.combatePrivadoMestre}
+            onSalvarCombate={sessaoAtiva.salvarCombateSessao}
+            onSalvarCombatePrivado={sessaoAtiva.salvarCombatePrivadoSessao}
+            versaoMonstrosSessao={versaoMonstrosSessao}
           />
         ) : painelMesaStandaloneAberto &&
           sessaoAtiva.mesaAtiva &&
@@ -1814,6 +1918,7 @@ function AppConteudo() {
               void handleVoltarDaFicha();
             }}
             onRegistrarAtividade={sessaoAtiva.registrarAtividade}
+            combateAoVivo={sessaoAtiva.combateAoVivo}
             onAtualizarFicha={handleAtualizarFicha}
             onSalvarManual={handleSalvarManual}
             onExportarFicha={handleExportarFicha}
@@ -1887,6 +1992,10 @@ function AppConteudo() {
             onVisualizarLog={handleMarcarLogVisualizado}
             idsRolagensAnimadasRef={idsRolagensAnimadasRef}
             onBottomSheetMesaVisivelChange={setBottomSheetMesaAbertoMobile}
+            combateAoVivo={sessaoAtiva.combateAoVivo}
+            combatePrivadoMestre={sessaoAtiva.combatePrivadoMestre}
+            onSalvarCombate={sessaoAtiva.salvarCombateSessao}
+            onSalvarCombatePrivado={sessaoAtiva.salvarCombatePrivadoSessao}
             onChange={handleAtualizarFicha}
             onSalvarManual={handleSalvarManual}
             onExportar={() => handleExportarFicha(fichaAberta)}
@@ -1916,6 +2025,11 @@ function AppConteudo() {
             }}
             onExcluirFicha={handleExcluirFicha}
             onAbrirCompendio={() => setCompendioGeralAberto(true)}
+            monstrosCustomizados={monstrosCustomizados}
+            onSalvarMonstroCustomizado={handleSalvarMonstroCustomizado}
+            onExcluirMonstroCustomizado={handleExcluirMonstroCustomizado}
+            podeAdicionarMonstroNaSessao={ehMestreSessaoAtiva}
+            onAdicionarMonstroNaSessao={handleAdicionarMonstroNaSessao}
           />
         )}
 
@@ -1961,6 +2075,10 @@ function AppConteudo() {
                 onSairDaSessao={handleSairDaSessao}
                 onRecolher={() => setPainelMesaStandaloneAberto(false)}
                 onRegistrarAtividade={sessaoAtiva.registrarAtividade}
+                combateAoVivo={sessaoAtiva.combateAoVivo}
+                combatePrivadoMestre={sessaoAtiva.combatePrivadoMestre}
+                onSalvarCombate={sessaoAtiva.salvarCombateSessao}
+                onSalvarCombatePrivado={sessaoAtiva.salvarCombatePrivadoSessao}
                 onAtualizarCondicoes={
                   sessaoAtiva.fichaVinculadaId
                     ? (novas) => {
@@ -2082,6 +2200,10 @@ function AppConteudo() {
           todasFichas={fichas}
           fichaAtual={fichaAberta}
           onAdicionarItemParaFichaEspecifica={handleAdicionarItemParaFichaEspecifica}
+          onAdicionarMonstroASessao={
+            ehMestreSessaoAtiva ? handleAdicionarMonstroNaListaSessaoDoCompendio : undefined
+          }
+          onClonarMonstroParaMeusMonstros={handleClonarMonstroDoCompendio}
         />
 
         <ModalExportarFicha

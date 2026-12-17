@@ -1,0 +1,432 @@
+[
+  {
+    "id": "hab_criatura_cura_acelerada",
+    "nome": "Cura Acelerada",
+    "tipo": "Criaturas",
+    "subtipo": "Habilidades de Criaturas",
+    "descricao": "No início de cada turno, a criatura recupera certa quantidade de PV (por exemplo, 5 PV se tem cura acelerada 5). Cura acelerada não recupera PV perdidos por inanição, desidratação ou asfixia.",
+    "detalhes": "Em alguns casos, a cura acelerada não pode recuperar certo tipo de dano — que vai aparecer após uma barra. Por exemplo, uma criatura com cura acelerada 5/ácido ou fogo recupera 5 PV no início de cada turno, a menos que o dano tenha sido causado por ácido ou fogo.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "hab_criatura_faro",
+    "nome": "Faro",
+    "tipo": "Criaturas",
+    "subtipo": "Habilidades de Criaturas",
+    "descricao": "A criatura recebe +4 em testes de Sobrevivência para rastrear usando o faro, e também detecta automaticamente a presença de outras criaturas a até 9m.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "hab_criatura_incorporeo",
+    "nome": "Incorpóreo",
+    "tipo": "Criaturas",
+    "subtipo": "Habilidades de Criaturas",
+    "descricao": "A criatura não tem corpo físico. Assim, só pode ser afetada por armas mágicas, magias ou outras criaturas incorpóreas. Mesmo quando atingida por uma arma mágica ou magia, tem 50% de chance de ignorar o ataque (exceto se for um ataque de essência, como mísseis mágicos).",
+    "detalhes": "Criaturas incorpóreas podem atravessar objetos sólidos, mas não manipulá-los — elas não têm valor de Força. Seus ataques são sempre ataques de toque (contra um teste de Reflexos do alvo, não sua CA). São imunes a manobras de combate, como agarrar e empurrar.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "hab_criatura_percepcao_as_cegas",
+    "nome": "Percepção às Cegas",
+    "tipo": "Criaturas",
+    "subtipo": "Habilidades de Criaturas",
+    "descricao": "A criatura usa sentidos especiais, diferentes da visão. Escuridão e invisibilidade não a afetam. Esta habilidade tem certo alcance (descrito nas estatísticas da criatura).",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "hab_criatura_reducao_de_dano",
+    "nome": "Redução de Dano",
+    "tipo": "Criaturas",
+    "subtipo": "Habilidades de Criaturas",
+    "descricao": "A criatura ignora parte do dano de ataques físicos (corte, esmagamento ou perfuração). Então, se uma criatura com redução de dano 5 recebe um ataque que causa 8 pontos de dano de corte, vai perder apenas 3 pv.",
+    "detalhes": "Em alguns casos, certo tipo de dano é capaz de ultrapassar a RD — nesse caso, ele estará descrito após uma barra. Por exemplo, uma criatura com redução de dano 10/mágica ignora 10 pontos de dano de qualquer ataque físico, exceto aqueles realizados por armas mágicas. Redução de dano não afeta ataques de energia (ácido, eletricidade, fogo, frio, sônico ou energia negativa).",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "hab_criatura_resistencia_a_energia",
+    "nome": "Resistência a Energia",
+    "tipo": "Criaturas",
+    "subtipo": "Habilidades de Criaturas",
+    "descricao": "A criatura ignora parte do dano causado por um tipo de energia. Por exemplo, uma criatura com resistência a fogo 10 que sofra um ataque que cause 15 pontos de dano de fogo perde apenas 5 PV.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "hab_criatura_visao_no_escuro",
+    "nome": "Visão no Escuro",
+    "tipo": "Criaturas",
+    "subtipo": "Habilidades de Criaturas",
+    "descricao": "A criatura pode enxergar no escuro a até 18 metros, apenas em preto e branco. Ignora camuflagem (incluindo camuflagem total) por escuridão.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "hab_criatura_visao_na_penumbra",
+    "nome": "Visão na Penumbra",
+    "tipo": "Criaturas",
+    "subtipo": "Habilidades de Criaturas",
+    "descricao": "A criatura ignora camuflagem (mas não camuflagem total) por escuridão. Pode ver duas vezes mais longe que os humanos em condições de pouca iluminação, como luz das estrelas e tochas.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "hab_criatura_vulnerabilidade_a_energia",
+    "nome": "Vulnerabilidade a Energia",
+    "tipo": "Criaturas",
+    "subtipo": "Habilidades de Criaturas",
+    "descricao": "A criatura sofre 1,5 vezes (+50%) o dano causado por um tipo de energia. Por exemplo, uma criatura com vulnerabilidade a frio sofrendo um ataque que cause 20 pontos de dano de frio perde 30 PV.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "tipo_criatura_animais",
+    "nome": "Animais",
+    "tipo": "Criaturas",
+    "subtipo": "Tipos de Criaturas",
+    "descricao": "A maior parte dos animais reais conhecidos (cães, gatos, cavalos...) também existe aqui. No entanto, a influência de forças mágicas e deuses caprichosos também provocou o surgimento de bestas espantosas. De lagartos-trovão a insetos gigantes, Arton é habitado por um sem-número de feras fantásticas — que, no entanto, são ainda consideradas animais normais. Mesmo que tenham sido criados por forças mágicas no passado, hoje eles se reproduzem e fazem parte do mundo natural.\nDe modo geral, animais são todos os seres vivos sem inteligência suficiente para desenvolver uma linguagem, e sem habilidades sobrenaturais. Um animal inteligente, ou com poderes mágicos, é considerado um monstro.",
+    "detalhes": "• Valor de Inteligência 1 ou 2.\n• Tendência sempre Neutra.\n• Visão na penumbra.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "tipo_criatura_construtos",
+    "nome": "Construtos",
+    "tipo": "Criaturas",
+    "subtipo": "Tipos de Criaturas",
+    "descricao": "São objetos animados, ou criaturas fabricadas artificialmente. Normalmente, construtos não possuem inteligência real; em vez disso, são programados para realizar apenas certas tarefas (como proteger um lugar).",
+    "detalhes": "• Valor nulo de Constituição. Construtos nunca fazem testes de Fortitude, exceto contra efeitos que também afetem objetos.\n• Imunidade a atordoamento, dano de habilidade, dano não letal, doença, encantamento, fadiga, paralisia, necromancia, sono e veneno.\n• Não precisam respirar, se alimentar e dormir.\n• Não recuperam pontos de vida com descanso ou curas mágicas (embora alguns possam ser consertados, ou recuperar-se de outras formas).\n• Construtos são destruídos quando seus PV chegam a 0. Um construto destruído não pode ser revivido (pois nem estava vivo em primeiro lugar).\n• Visão no escuro.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "objetos_animados_regras",
+    "nome": "Objetos Animados (Regras Gerais e Habilidades)",
+    "tipo": "Objetos Animados",
+    "subtipo": "Regras de Objetos Animados",
+    "descricao": "A magia animar objetos — e algumas outras habilidades — podem dar vida a objetos mundanos, como castiçais, armários, estátuas e até casas inteiras. Objetos animados seguem fielmente as ordens de seu criador, sendo asseclas eficazes.",
+    "detalhes": "• Cegar: um objeto achatado e flexível (como um tapete ou cortina) que use a manobra agarrar deixa a vítima cega, até ela se soltar.\n• Constrição: um objeto flexível (como uma corda ou corrente) que use a manobra agarrar causa dano automático igual a seu ataque de pancada, a cada rodada que consiga manter-se agarrado.\n• Deslocamento aprimorado: os deslocamentos nas estatísticas presumem objetos que precisam se arrastar. Objetos com duas pernas (ou similares, como estátuas ou escadas de mão) recebem deslocamento +3m. Objetos com várias pernas (mesas e cadeiras) recebem deslocamento +6m. Por fim, objetos com rodas recebem deslocamento +12m.\n• Redução de dano: depende do material de que o objeto é feito. RD 0 para papel, tecido ou corda; RD 1 para vidro; RD 5 para madeira; RD 8 para pedra; e RD 10 para metal.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "tipo_criatura_espiritos",
+    "nome": "Espíritos",
+    "tipo": "Criaturas",
+    "subtipo": "Tipos de Criaturas",
+    "descricao": "Espíritos são seres nativos de outros planos — lugares muito além do plano material. Têm uma profunda conexão com as energias primais do multiverso, desde os próprios elementos até as forças primordiais do bem, mal, ordem e caos.\nDiferente de outras criaturas, espíritos não possuem uma natureza dualista — seu corpo e alma são um só. Assim, quando um espírito morre, sua alma não abandona o corpo; em vez disso, é destruída. Por isso, espíritos não podem ser revividos por meios convencionais.",
+    "detalhes": "• Magias como reviver os mortos não afetam espíritos. Apenas desejo ou milagre podem trazer um espírito de volta à vida.\n• Visão no escuro.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "subtipo_criatura_elementais",
+    "nome": "Elementais",
+    "tipo": "Criaturas",
+    "subtipo": "Tipos de Criaturas",
+    "descricao": "Estas criaturas de energia pura são nativas de planos onde tudo é formado pelos quatro elementos clássicos: terra, água, ar, ou fogo. Elementais quase nunca visitam nosso mundo material, exceto quando invocados — o que geralmente só ocorre contra a sua vontade. Caso não sejam contidos, irrompem em fúria destrutiva contra aqueles que os raptaram (ou contra tudo ao redor). Invocar um elemental, sem os meios adequados para prendê-lo ou controlá-lo, é uma das coisas mais imprudentes que um conjurador pode tentar.\nElementais são apenas semi-inteligentes — ou melhor, sua inteligência é muito diferente da nossa. Seus mundos nativos são os ambientes mais hostis no multiverso, matariam em segundos qualquer humano desprotegido. Se essas criaturas são boas ou malignas, se têm cultura ou sociedade, não se sabe. A única certeza sobre eles é que são tremendamente violentos quando arrastados até aqui.",
+    "detalhes": "• Imunidades de elemental: elementais são imunes a acertos críticos, atordoamento, doença, paralisia, sono e veneno.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "tipo_criatura_humanoides",
+    "nome": "Humanoides",
+    "tipo": "Criaturas",
+    "subtipo": "Tipos de Criaturas",
+    "descricao": "Este grupo inclui membros de raças que lembram os humanos, com a mesma anatomia básica. Têm cabeça, tronco, dois braços e duas pernas. Ou quase tudo isso.\nTodos os humanoides são inteligentes, com sua própria linguagem, cultura e sociedade — mesmo seres monstruosos como os ogros e trogs. Alguns são aliados dos humanos, mas é bem mais comum que sejam inimigos.",
+    "detalhes": "• Todas as raças para personagens jogadores deste livro são do tipo humanoide — exceto os lefou, que pertencem ao tipo monstro.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "tipo_criatura_monstros",
+    "nome": "Monstros",
+    "tipo": "Criaturas",
+    "subtipo": "Tipos de Criaturas",
+    "descricao": "Dos majestosos dragões aos invasores lefeu, monstros são criaturas de anatomia estranha, ou com habilidades mágicas.\nMuitos monstros em Arton têm origem ligada à Tormenta, mesmo que não tenham características lefeu — a própria existência da tempestade alienígena causa o surgimento de seres aberrantes. Outros, como dragões e entes, são criação dos próprios deuses.",
+    "detalhes": "• Visão no escuro.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "criatura_dragao_lore",
+    "nome": "Dragões",
+    "tipo": "Criaturas",
+    "subtipo": "Tipos de Criaturas",
+    "descricao": "As crias de Kallyadranoch, o Terceiro, sempre estiveram entre os seres mais poderosos e perigosos de Arton — mas sua majestade tem sido ofuscada por outras ameaças mais atuantes. Agora, o retorno de sua divindade padroeira promete mudar essa condição.\nOculto em seu covil como uma lenda, ou venerado abertamente por populações inteiras, um dragão é sempre influente em qualquer lugar. Sua presença afasta outros monstros, que não ousam disputar território. Portanto, ao caçar e exterminar um dragão, é possível que heróis aventureiros estejam colocando a região em perigo, em vez de salvá-la — de fato, mesmo quando o dragão demanda ocasionais sacrifícios em ouro ou vidas, muitas comunidades aceitam de bom grado sua “proteção”. O exemplo mais conhecido é Sckhar, Rei dos Dragões Vermelhos e regente de Sckhar shantallas; sua presença é aterrorizante, mas também afasta inimigos e torna a nação extremamente segura.\nDragões vivem e existem em um mundo à parte. Por seu poder, orgulho e longevidade, quase não se relacionam com outros seres — exceto como predador e presa. Conflitos como a Grande Batalha, a ascensão da Aliança Negra e as Guerras Táuricas mal despertam sua atenção: para os dragões, a ascensão e queda de impérios humanoides são passageiras como dia e noite.\nA chegada da Tormenta é ainda recente demais em sua percepção de tempo; os dragões mais antigos ainda estão ponderando a respeito. A própria ausência de sua divindade patrona durante oitocentos anos talvez tenha lhes parecido “breve”.",
+    "detalhes": "Dragões existem em vários tipos, com características variando conforme sua cor. As estatísticas do Manual Básico são para dragões vermelhos, os mais conhecidos e perigosos.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "subtipo_criatura_lefeu",
+    "nome": "Lefeu (Os Demônios da Tormenta)",
+    "tipo": "Criaturas",
+    "subtipo": "Tipos de Criaturas",
+    "descricao": "A maior ameaça aos povos de Arton são os demônios da Tormenta, conhecidos coletivamente como lefeu. Uma raça aberrante, composta por seres tão diferentes e estranhos que nem podemos vê-los como realmente são; aos nossos olhos, parecem monstros insetoides horrendos — apenas uma sombra do terror e loucura ocultos em sua forma verdadeira.\nOs lefeu atacam manifestando partes de sua Criação nativa — sua Anticriação — em nosso mundo. Nesses lugares, as áreas de Tormenta, nossa realidade foi conspurcada e devorada. São terras de pesadelo, onde os demônios rondam e a vida humana é quase impossível.\nVárias áreas de Tormenta existem em Arton, algumas em pleno Reinado; a infame Cidade na Tormenta, próxima à capital Valkaria, é uma lembrança terrível e constante do poder destes monstros. Estes lugares servem de covil a aberrações de poder incrível, os Lordes da Tormenta, capazes de intimidar os próprios deuses. Até o momento, apenas uma tentativa de eliminá-las teve sucesso. Mas a chave para vencer o invasor está em conhecer suas fraquezas; grupos de aventureiros são enviados regularmente ao território inimigo, para colher dados e capturar espécimes para estudos. Poucos retornam.\nOs lefeu existem em variedade infinita — e embora sejam mais numerosos nas áreas de Tormenta, muitos deles cruzam suas fronteiras para trazer horror a nosso mundo. Seus planos são indecifráveis. Uns escondem-se em templos secretos, recebendo adoração e sacrifícios de cultistas. Outros corrompem ou contaminam uma região, provocando o surgimento de monstros aberrantes (incluindo os lefou). E outros apenas chacinam e devoram povoados inteiros.",
+    "detalhes": "• Não precisam respirar, se alimentar e dormir. Também não envelhecem, e só morrem por causas violentas.\n• Imunidade a acertos críticos, ácido, dano de habilidade, doença, eletricidade, fogo, frio, metamorfose, paralisia, petrificação, sônico, sono e veneno.\n• Por seus múltiplos olhos, não podem ser flanqueados.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "tipo_criatura_mortos_vivos",
+    "nome": "Mortos-Vivos",
+    "tipo": "Criaturas",
+    "subtipo": "Tipos de Criaturas",
+    "descricao": "Duvidosa “dádiva” oferecida por Tenebra a este mundo, mortos-vivos são cadáveres animados através de energia negativa.\nEstas criaturas existem em variedade fantástica — parece haver tantos tipos de mortos-vivos quanto seres vivos. Alguns não apenas conservam a inteligência que tinham em vida, mas também a superam. Outros ficam insanos, presos a recordações passadas. Mas quase todos perdem toda e qualquer capacidade de pensar.\nDebates sobre a “moralidade” dos mortos-vivos são constantes entre os acadêmicos. A maior parte destas criaturas não é capaz de processos racionais — portanto, não poderiam fazer escolhas boas ou más, certas ou erradas. Só fazem aquilo que foram ordenados a fazer por seus criadores. No entanto, quando não estão sob controle de alguém, sua tendência é atacar e devorar os vivos. Este é o caso de mortos-vivos encontrados em masmorras e lugares assombrados.\nDevotos de Tenebra, e também muitos magos ilustres, argumentam que mortos-vivos deveriam ser empregados como soldados e força de trabalho, deixando os vivos livres para praticar suas artes e ciências. Como resultado, é comum que conjuradores — mesmo aqueles vivendo em grandes cidades — tenham esqueletos e zumbis como servos e guardas pessoais. Devido ao respeito geral inspirado por magos e clérigos, essa “excentricidade” é aceita até certo ponto.\nMas servos de deuses bondosos, sobretudo paladinos e muitos clérigos, são adversários ferrenhos dos mortos-vivos. Vários de seus poderes são baseados em energia positiva, a própria força da vida — enquanto as criaturas são movidas por seu oposto, a energia negativa.",
+    "detalhes": "• Valor nulo de Constituição.\n• Imunidade a atordoamento, dano de habilidade (apenas Força, Destreza ou Constituição), dano não letal, doença, encantamento, fadiga, paralisia, necromancia, sono e veneno.\n• Não precisa respirar, se alimentar e dormir.\n• Não recupera pontos de vida normalmente.\n• Sofre dano com magias de cura e recupera pontos de vida com magias de necromancia.\n• Destruído quando seus PV chegam a 0.\n• Um morto-vivo não é afetado pelas magias reviver os mortos e ressurreição. A magia ressurreição verdadeira o transforma na criatura que era quando vivo.\n• Independente de sua tendência verdadeira, mortos-vivos reagem a habilidades (como destruir o mal dos paladinos) e magias (como proteção contra o mal) como se fossem Malignos.\n• Visão no escuro.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "criatura_moda_esqueletica",
+    "nome": "Moda Esquelética",
+    "tipo": "Criaturas",
+    "subtipo": "Tipos de Criaturas",
+    "descricao": "As fichas dos esqueletos arcanos não incluem nenhum equipamento. Contudo, estes mortos-vivos podem usar qualquer armadura, escudo ou arma não exótica que lhes for entregue. Eles não tomam a iniciativa de saquear equipamentos de inimigos caídos.\nO conjunto de equipamentos mais comum para um esqueleto arcano é um escudo pesado (15 TO, CA +2), uma armadura brunea (50 TO, CA +4) e um machado de batalha (10 TO, dano 1d8, crítico x3). Um esqueleto arcano com estes equipamentos fica com os valores de combate a seguir.",
+    "detalhes": "• Classe de Armadura: 22.\n• Ataques Corpo-a-Corpo: machado de batalha +4 (1d8+4 mais 1d6 de energia, x3).\nLembre-se de que uma brunea é suficiente para camuflar a natureza de um esqueleto arcano. Personagens jogadores podem equipar seus esqueletos arcanos desta forma à vontade, desde que tenham o dinheiro necessário. Quando esqueletos equipados desta forma forem usados contra os jogadores, considere que seu ND aumenta em 1.",
+    "livroFonte": "Manual do Arcano"
+  },
+  {
+    "id": "modelo_criatura_megalon",
+    "nome": "Modelo: Criatura de Megalon",
+    "tipo": "Criaturas",
+    "subtipo": "Modelos de Criaturas",
+    "descricao": "Este modelo simplesmente aplica os efeitos de uma magia megalon maior (caixa O Mundo de Arton, livro O Panteão, página 33). Para aplicar o modelo, escolha um animal ou monstro de tamanho menor que Colossal e faça as alterações abaixo em suas estatísticas.\nAventura: A Rebelião dos Insetos.",
+    "detalhes": "• Nível: recebe 8 níveis.\n• Tamanho: aumenta duas categorias de tamanho (máximo Colossal).\n• Resistências: adquire redução de dano 20.\n• Habilidades: For +16, Con +8.\n• ND: +4.",
+    "livroFonte": "Só Aventuras vol. 3"
+  },
+  {
+    "id": "modelo_tocado_pelas_estrelas",
+    "nome": "Modelo: Tocado pelas Estrelas",
+    "tipo": "Criaturas",
+    "subtipo": "Modelos de Criaturas",
+    "descricao": "Quando o gog’magogue foi invadido, M’bemb utilizou todo o seu poder mágico para criar uma redoma de vida e proteger a tripulação, além de selar os vermes na ponte de comando. A queda em Arton, no entanto, fragilizou a magia, eventualmente levando à morte de todos. Mas a energia residual deixada por ela se manteve, e passou a afetar a vida ao redor dos escombros da nave.\nPara criar um tocado pelas estrelas, escolha uma criatura viva corpórea e aplique as mudanças abaixo.\nAventura: Entre o Céu e a Terra.",
+    "detalhes": "• Tipo, Nível, Tendência, Perícias e Talentos: não mudam.\n• Tesouro: não muda.\n• ND: +1.\n• Habilidades Especiais (role 1d8):\n1. Aparência exótica: mudança leve na aparência (cor exótica ou brilho tênue), sem mudança nas estatísticas.\n2. Radiativo: ataques infectam com radiação; ao sofrer 1+ de dano, Fortitude (CD 20) ou sofre 1d3 de dano de Constituição (não recupera com repouso; apenas remover doença, remover maldição ou remover veneno).\n3. Físico superior: +2 em Força, Destreza e Constituição (e características relacionadas).\n4. Poderes místicos: lança uma magia de nível 1 a 4 (1d4) como habilidade natural, vezes/dia igual ao bônus de Carisma (ou Constituição, se Car ≤ 0).\n5. Brilho intenso: todas as jogadas de ataque contra a criatura recebem –2.\n6. Intelecto superior: +2 em Inteligência, Sabedoria e Carisma (e características relacionadas).\n7. Resistência a dano: adquire RD 8/magia.\n8. Múltiplas habilidades: role mais duas vezes.",
+    "livroFonte": "Só Aventuras vol. 4"
+  },
+  {
+    "id": "hab_criatura_agarrar_aprimorado",
+    "nome": "Agarrar Aprimorado",
+    "tipo": "Criaturas",
+    "subtipo": "Habilidades de Criaturas",
+    "descricao": "Se a criatura acertar um ataque com uma de suas armas naturais (especificada na descrição da habilidade), poderá fazer a manobra agarrar como uma ação livre.",
+    "livroFonte": "Bestiário de Arton Vol. 1"
+  },
+  {
+    "id": "hab_criatura_alterar_forma",
+    "nome": "Alterar Forma",
+    "tipo": "Criaturas",
+    "subtipo": "Habilidades de Criaturas",
+    "descricao": "Esta habilidade permite que a criatura mude para uma forma determinada (especificada na descrição da habilidade). Funciona como a magia metamorfose, exceto que não há limite de nível ou tamanho. A criatura adquire o tipo da nova forma.",
+    "livroFonte": "Bestiário de Arton Vol. 1"
+  },
+  {
+    "id": "hab_criatura_ataque_visual",
+    "nome": "Ataque Visual",
+    "tipo": "Criaturas",
+    "subtipo": "Habilidades de Criaturas",
+    "descricao": "Esta habilidade causa um efeito (especificado na descrição da habilidade) em qualquer personagem que veja os olhos da criatura. No início de cada um de seus turnos, cada personagem a até 9m da criatura deve fazer um teste de Reflexos (CD 10 + metade do nível da criatura + modificador de Carisma). Se for bem-sucedido, consegue desviar o olhar. Se falhar, sofre o efeito da habilidade. Um personagem pode fechar os olhos para ficar imune a esta habilidade, mas sofrerá todos os efeitos de estar cego (50% de chance de errar qualquer ataque, fica desprevenido e sofre –4 na CA, move-se à metade do seu deslocamento e sofre –4 em testes de perícias baseadas em Força ou Destreza).",
+    "livroFonte": "Bestiário de Arton Vol. 1"
+  },
+  {
+    "id": "hab_criatura_atropelar",
+    "nome": "Atropelar",
+    "tipo": "Criaturas",
+    "subtipo": "Habilidades de Criaturas",
+    "descricao": "Usando uma ação completa, a criatura pode percorrer até o dobro do seu deslocamento, passando por qualquer personagem pelo menos uma categoria de tamanho menor que ela. Um personagem atropelado sofre dano (especificado na descrição da habilidade), com direito a um teste de Reflexos (CD igual a 10 + metade do nível da criatura + modificador de Força) para reduzir o dano à metade.",
+    "livroFonte": "Bestiário de Arton Vol. 1"
+  },
+  {
+    "id": "hab_criatura_bote",
+    "nome": "Bote",
+    "tipo": "Criaturas",
+    "subtipo": "Habilidades de Criaturas",
+    "descricao": "Quando a criatura faz uma investida, pode atacar com todas as suas armas naturais (uma investida normalmente permite apenas um ataque). Todos os ataques recebem o bônus de +2, mas devem ser feitos contra o mesmo personagem.",
+    "livroFonte": "Bestiário de Arton Vol. 1"
+  },
+  {
+    "id": "hab_criatura_constricao",
+    "nome": "Constrição",
+    "tipo": "Criaturas",
+    "subtipo": "Habilidades de Criaturas",
+    "descricao": "No início de cada turno, a criatura automaticamente causa uma quantidade de dano (normalmente igual a uma de suas armas naturais) em qualquer criatura que esteja agarrando.",
+    "livroFonte": "Bestiário de Arton Vol. 1"
+  },
+  {
+    "id": "hab_criatura_dano_de_habilidade",
+    "nome": "Dano de Habilidade",
+    "tipo": "Criaturas",
+    "subtipo": "Habilidades de Criaturas",
+    "descricao": "Uma das armas naturais da criatura causa dano de habilidade. O tipo de habilidade e a quantidade de dano variam. Pontos de habilidades perdidos voltam à razão de 1 por dia. Um personagem com Força ou Destreza 0 cai paralisado. Um personagem com Inteligência, Sabedoria ou Carisma 0 cai inconsciente. Um personagem com Constituição 0 morre.",
+    "livroFonte": "Bestiário de Arton Vol. 1"
+  },
+  {
+    "id": "hab_criatura_derrubar",
+    "nome": "Derrubar",
+    "tipo": "Criaturas",
+    "subtipo": "Habilidades de Criaturas",
+    "descricao": "Se a criatura acertar um ataque com uma de suas armas naturais (especificada na descrição da habilidade), poderá fazer a manobra derrubar imediatamente, como uma ação livre.",
+    "livroFonte": "Bestiário de Arton Vol. 1"
+  },
+  {
+    "id": "hab_criatura_dilacerar",
+    "nome": "Dilacerar",
+    "tipo": "Criaturas",
+    "subtipo": "Habilidades de Criaturas",
+    "descricao": "Se a criatura acertar um mesmo personagem com dois ataques de garra na mesma rodada, além do dano normal, causa dano extra igual a mais um ataque de garra com um dado extra. Por exemplo, uma criatura cujo ataque de garra causa 1d6+5 causará 2d6+5 com esta habilidade (além do dano normal dos dois ataques de garra). Esta habilidade está disponível apenas para criaturas com dois ou mais ataques de garra.",
+    "livroFonte": "Bestiário de Arton Vol. 1"
+  },
+  {
+    "id": "hab_criatura_doenca",
+    "nome": "Doença",
+    "tipo": "Criaturas",
+    "subtipo": "Habilidades de Criaturas",
+    "descricao": "Uma das armas naturais da criatura transmite uma doença. Um personagem que sofra dano desta arma natural deve ser bem-sucedido num teste de Fortitude (CD varia de acordo com a doença) ou será contaminado. Regras completas para doenças são descritas em Tormenta RPG.",
+    "livroFonte": "Bestiário de Arton Vol. 1"
+  },
+  {
+    "id": "hab_criatura_drenar_energia",
+    "nome": "Drenar Energia",
+    "tipo": "Criaturas",
+    "subtipo": "Habilidades de Criaturas",
+    "descricao": "Uma das armas naturais da criatura absorve energia vital. Um personagem que sofra dano desta arma natural sofre um ou mais níveis negativos. Cada nível negativo impõe uma penalidade de –1 nas jogadas de ataque e testes de habilidade, perícia e resistência. Cada nível negativo também faz um conjurador perder sua magia memorizada de mais alto nível, ou pontos de magia equivalentes à magia de mais alto nível que pode lançar. Um dia depois, o personagem deve fazer um teste de Fortitude (CD 10 + metade do nível da criatura + modificador de Constituição) para cada nível negativo. Um sucesso elimina o nível negativo. Uma falha transforma o nível negativo na perda de um nível permanente (o personagem fica com XP igual à metade do caminho entre o nível para o qual foi e o nível no qual estava).",
+    "livroFonte": "Bestiário de Arton Vol. 1"
+  },
+  {
+    "id": "hab_criatura_engolir",
+    "nome": "Engolir",
+    "tipo": "Criaturas",
+    "subtipo": "Habilidades de Criaturas",
+    "descricao": "Se a criatura começar seu turno agarrando um personagem duas ou mais categorias de tamanho menor que ela, poderá realizar um teste de manobra contra este personagem como uma ação livre. Se for bem-sucedida, engolirá o personagem. Um personagem engolido sofre certa quantidade de dano por rodada (especificada na descrição da criatura), e pode escapar causando certa quantidade de dano na criatura (também especificada na descrição dela). Apenas armas de corte e perfuração podem ser usadas para escapar.",
+    "livroFonte": "Bestiário de Arton Vol. 1"
+  },
+  {
+    "id": "hab_criatura_habilidade_similar_a_magia",
+    "nome": "Habilidade Similar a Magia",
+    "tipo": "Criaturas",
+    "subtipo": "Habilidades de Criaturas",
+    "descricao": "Certas criaturas podem lançar uma magia como uma habilidade, um certo número de vezes por dia. Nesses casos, a CD para resistir é igual a 10 + o nível da magia + modificador de Carisma da criatura. Essas habilidades funcionam como magias em todos os aspectos, com a exceção de não exigirem palavras mágicas, gestos ou concentração (em outras palavras, desde que esteja consciente, a criatura sempre poderá usar uma habilidade similar a magia).",
+    "livroFonte": "Bestiário de Arton Vol. 1"
+  },
+  {
+    "id": "hab_criatura_imunidade",
+    "nome": "Imunidade",
+    "tipo": "Criaturas",
+    "subtipo": "Habilidades de Criaturas",
+    "descricao": "A criatura é imune a alguma coisa, como um tipo de ataque, um tipo de energia ou magia. Uma criatura imune a paralisia, por exemplo, não pode ser paralisada por nenhum efeito, seja normal ou mágico. Uma criatura imune a fogo ignora todo o dano causado por fogo, seja normal ou mágico. Uma criatura imune a magia ignora todos os efeitos mágicos que a afetem diretamente. Ela não sofre dano por magias que causem dano, não é enganada por ilusões, etc. Ela ainda pode ser afetada indiretamente — por exemplo, ainda pode cair num buraco causado por uma magia terremoto.",
+    "livroFonte": "Bestiário de Arton Vol. 1"
+  },
+  {
+    "id": "hab_criatura_investida_poderosa",
+    "nome": "Investida Poderosa",
+    "tipo": "Criaturas",
+    "subtipo": "Habilidades de Criaturas",
+    "descricao": "Quando a criatura usa a manobra investida com um ataque (especificado em sua descrição) causa o dobro do dano.",
+    "livroFonte": "Bestiário de Arton Vol. 1"
+  },
+  {
+    "id": "hab_criatura_invocacao",
+    "nome": "Invocação",
+    "tipo": "Criaturas",
+    "subtipo": "Habilidades de Criaturas",
+    "descricao": "A criatura pode gastar uma ação padrão para invocar outra criatura (especificada em sua descrição). Esta habilidade pode ser usada certo número de vezes por dia e tem chance de falha. Role 1d%. Se o valor for maior que a chance, a habilidade falha (mas o uso diário é gasto mesmo assim). Criaturas invocadas permanecem por uma hora, quando então voltam para onde estavam. Uma criatura invocada não pode usar esta habilidade.",
+    "livroFonte": "Bestiário de Arton Vol. 1"
+  },
+  {
+    "id": "hab_criatura_magias",
+    "nome": "Magias",
+    "tipo": "Criaturas",
+    "subtipo": "Habilidades de Criaturas",
+    "descricao": "Certas criaturas podem lançar magias como conjuradores. Nesse caso, a não ser que seja especificado o contrário, elas seguem as regras de feiticeiros — sua habilidade chave para lançar magias é Carisma e elas não precisam preparar magias com antecedência. Se a criatura precisa preparar suas magias, haverá uma lista de magias preparadas, para facilitar o trabalho do mestre. Naturalmente, o mestre pode personalizar essa lista com outras magias.",
+    "livroFonte": "Bestiário de Arton Vol. 1"
+  },
+  {
+    "id": "hab_criatura_paralisia",
+    "nome": "Paralisia",
+    "tipo": "Criaturas",
+    "subtipo": "Habilidades de Criaturas",
+    "descricao": "Uma das armas naturais da criatura causa paralisia. Um personagem que sofra dano dessa arma natural deve ser bem-sucedido num teste de Fortitude (CD 10 + metade do nível da criatura + modificador de Constituição) ou ficará paralisado por um tempo (normalmente 1d4+1 rodadas).",
+    "livroFonte": "Bestiário de Arton Vol. 1"
+  },
+  {
+    "id": "hab_criatura_presenca_aterradora",
+    "nome": "Presença Aterradora",
+    "tipo": "Criaturas",
+    "subtipo": "Habilidades de Criaturas",
+    "descricao": "A mera visão da criatura é capaz de causar medo. Qualquer personagem que chegue a certa distância da criatura (normalmente 9m) deve fazer um teste de Vontade (CD 10 + metade do nível da criatura + modificador de Carisma). Se falhar, ficará assustado. Um personagem bem-sucedido torna-se imune a esta habilidade por um dia.",
+    "livroFonte": "Bestiário de Arton Vol. 1"
+  },
+  {
+    "id": "hab_criatura_resistencia_a_magia",
+    "nome": "Resistência a Magia",
+    "tipo": "Criaturas",
+    "subtipo": "Habilidades de Criaturas",
+    "descricao": "A criatura recebe um bônus em todos os testes de resistência contra magia. Por exemplo, uma criatura com resistência a magia +2 recebe um bônus de +2 em testes de Fortitude, Reflexos ou Vontade realizados contra magias.",
+    "livroFonte": "Bestiário de Arton Vol. 1"
+  },
+  {
+    "id": "hab_criatura_sangramento",
+    "nome": "Sangramento",
+    "tipo": "Criaturas",
+    "subtipo": "Habilidades de Criaturas",
+    "descricao": "Uma das armas naturais da criatura causa sangramento. Um personagem que sofra dano dessa arma natural sofre 1d4 pontos de dano no início de cada turno até o sangramento ser estancado, o que exige um teste de Cura (CD 15) ou uma magia de cura qualquer.",
+    "livroFonte": "Bestiário de Arton Vol. 1"
+  },
+  {
+    "id": "hab_criatura_sopro",
+    "nome": "Sopro",
+    "tipo": "Criaturas",
+    "subtipo": "Habilidades de Criaturas",
+    "descricao": "Como uma ação padrão, a criatura pode cuspir um tipo de energia (normalmente fogo) em um cone (de normalmente 9m). O dano do sopro varia de acordo com a criatura. Um teste de Reflexos bem-sucedido (CD 10 + metade do nível da criatura + modificador de Constituição) reduz o dano à metade. Depois de usada, esta habilidade estará disponível novamente em 1d4 rodadas.",
+    "livroFonte": "Bestiário de Arton Vol. 1"
+  },
+  {
+    "id": "hab_criatura_veneno",
+    "nome": "Veneno",
+    "tipo": "Criaturas",
+    "subtipo": "Habilidades de Criaturas",
+    "descricao": "Uma das armas naturais da criatura inocula veneno. Um personagem que sofra dano dessa arma natural deve ser bem-sucedido num teste de Fortitude (CD 10 + metade do nível da criatura + modificador de Constituição) ou sofrerá o efeito do veneno, que varia entre dano, dano de habilidade, paralisia, inconsciência e outros. Alguns venenos poderosos afetam a vítima mesmo em caso de sucesso no teste de resistência; a versão reduzida do efeito estará entre parênteses.\nAlguns venenos não tem efeito instantâneo. Nesses casos, o personagem faz o teste de resistência quando o efeito acontece, não no momento da exposição. Outros venenos provocam o mesmo efeito mais de uma vez; a vítima faz o teste de Fortitude cada vez que o efeito aparece, e mesmo em caso de sucesso ainda precisará fazer todos os novos testes.",
+    "livroFonte": "Bestiário de Arton Vol. 1"
+  },
+  {
+    "id": "um_problema_maligno_diabos_demonios",
+    "nome": "Diabos (Rhayrachay), Demônios (Lacharel) & O Expurgo",
+    "tipo": "Criaturas",
+    "subtipo": "Tipos de Criaturas",
+    "descricao": "“Diabos” e “demônios” são os nomes dados pelos mortais de Arton a duas espécies extraplanares malignas que chamam a si mesmas de rhayrachay e lacharel, respectivamente. Ambas estão presas em uma guerra planar infinita chamada o Expurgo.",
+    "detalhes": "Rhayrachay (Diabos):\n• Encarnam a tendência Leal e Maligna: mal pérfido, sedutor, ordeiro e corruptor, guiado por intriga, estratégia, manipulação e pactos.\n• Surgiram originalmente no Reino sem Nome de Kallyadranoch. Com o apagamento do Reino, fugiram para Reinos de divindades Leais e Neutras: Sora (Lin-Wu), Terápolis (Tanna-Toh) e Kundali (Tauron).\n• Sem seu Reino natal, não nascem novos rhayrachay — mas quando um é destruído fora de lá, ressurge em outro Reino, tornando-os imortais. Mantêm em segredo que não surgem novos diabos.\n• Comandados pelo General Abahddon (Senhor das Tropas do Fosso Profundo, ND 30).\n\nLacharel (Demônios):\n• Encarnam a tendência Caótica e Maligna: caos, violência, selvageria e destruição física pelo simples prazer.\n• Originam-se nos Reinos de deuses Caóticos e Malignos: Werra (Keenn), Chacina (Megalokk) e Deathok (Ragnar).\n• Lutam principalmente pela superioridade numérica.\n• Comandados por Lamashtu (Senhora do Genocídio, Rainha dos Massacres, ND 27).\n\nO Expurgo & Sszzaas:\n• Guerra eterna entre rhayrachay e lacharel que consome recursos imensos e impede que invadam Arton em massa.\n• Disputam almas mortais (usadas como poder e “bucha de canhão”) e artefatos planares, manipulando até celestiais e mortais indiretamente.\n• E Sszzaas?: Não surgem nem lacharel nem rhayrachay em Venomia (Reino de Sszzaas, Neutro e Maligno — o mal egoísta), levantando a suspeita de que possa existir uma terceira raça maligna voltada exclusivamente para Arton.",
+    "livroFonte": "Bestiário de Arton Vol. 1"
+  },
+  {
+    "id": "celestiais_anjos_neladriel",
+    "nome": "Celestiais: Anjos e Neladriel",
+    "tipo": "Criaturas",
+    "subtipo": "Tipos de Criaturas",
+    "descricao": "Os celestiais são as forças do Bem que descem a Arton para revelar as maquinações de diabos e demônios e devolvê-los aos seus Reinos de origem (ou destruí-los), guiando os mortais pelo exemplo e pela liberdade. Dividem-se em duas espécies principais: anjos e neladriel.",
+    "detalhes": "Anjos (Leais e Bondosos):\n• Celestiais disciplinados que acreditam que fazer o bem exige leis, regras, códigos de conduta, sabedoria e estratégia.\n• Inimigos naturais dos demônios (lacharel).\n• Originam-se em Reinos Leais e Bondosos: Solaris (Azgher), Ordine (Khalmyr) e Pyra (Thyatis), refletindo o estilo de seu Reino de origem.\n\nNeladriel (Caóticos e Bondosos):\n• Celestiais instintivos que fazem o que é certo simplesmente por ser o correto, mesmo que precisem burlar leis (sem jamais prejudicar inocentes).\n• Inimigos naturais dos diabos (rhayrachay).\n• Originam-se em Reinos Caóticos e Bondosos: com a queda de Nivenciuén (Glórienn) para a Tormenta, apenas Odisseia (Valkaria) possui essa inclinação; muitos neladriel se estabeleceram em Arbória (Allihanna), Vitalia (Lena) e Serena (Marah).\n\nExtraplanares Neutros e Bondosos:\n• Pela lógica planar, deveria existir um terceiro tipo de celestial ligado à tendência Neutra e Bondosa, atuando de forma mais discreta do que anjos e neladriel.",
+    "livroFonte": "Bestiário de Arton Vol. 2"
+  },
+  {
+    "id": "bruxas_o_saba",
+    "nome": "Bruxas & O Sabá",
+    "tipo": "Criaturas",
+    "subtipo": "Habilidades de Criaturas",
+    "descricao": "Espíritos que parecem anciãs horrendas e adoram devorar crianças e heróis: a bruxa do crepúsculo prefere carne/corpos, a bruxa da noite prefere a mente e a bruxa das trevas deseja a alma. Quando pelo menos uma bruxa de cada tipo se alia, formam um Sabá.",
+    "detalhes": "Benefícios do Sabá:\n• Todas as bruxas do sabá recebem redução de dano 10 (cumulativa com qualquer RD que já possuam) e resistência a energia 20.\n• Todas passam a poder lançar, 1 vez por dia cada (CD 25): bola de fogo, controlar o clima, detectar pensamentos, miragem arcana, rogar maldição e véu.\n\nCriação de Servos:\n• O sabá pode unir corpo, mente e alma de vítimas para criar servos poderosos (inumanos, golens e até demônios) eternamente à sua disposição, desde que cada bruxa abra mão de consumir a “parte” da vítima que mais lhe apetece.",
+    "livroFonte": "Bestiário de Arton Vol. 2"
+  },
+  {
+    "id": "treinando_coruja_gigante",
+    "nome": "Treinando uma Coruja Gigante",
+    "tipo": "Criaturas",
+    "subtipo": "Montarias & Treinamento",
+    "descricao": "Regras para conquistar, treinar e cavalgar uma coruja gigante como montaria alada, além de preços de ovos, filhotes, sela e treinamento profissional.",
+    "detalhes": "Passo a Passo do Treinamento:\n• 1º Passo: conquistar atitude Amistosa da coruja gigante (ex.: testes de empatia selvagem).\n• 2º Passo: teste estendido de Adestrar Animais (CD 25, nove sucessos exigidos; cada teste representa uma semana de trabalho).\n\nEquipamento e Combate Montado:\n• Sela e arreios especiais: 50 TO.\n• A coruja gigante pode lutar carregando alguém, mas o cavaleiro só pode lutar se passar em um teste de Cavalgar por rodada (CD 20, ação de movimento).\n\nPreços:\n• Ovo de coruja gigante: 1.000 TO.\n• Filhote de coruja gigante: 2.000 TO.\n• Treinamento profissional: ~500 TO.",
+    "livroFonte": "Bestiário de Arton Vol. 2"
+  },
+  {
+    "id": "maldicao_da_licantropia",
+    "nome": "Maldição da Licantropia",
+    "tipo": "Criaturas",
+    "subtipo": "Habilidades de Criaturas",
+    "descricao": "Regras para personagens que contraem a maldição da licantropia, controle da transformação sob a lua cheia, mudança voluntária de forma e cura.",
+    "detalhes": "• Contágio e Lua Cheia: Um personagem que contraia licantropia não apresenta nenhum sintoma até a primeira lua cheia. Quando essa noite chega, o lobisomem assume sua forma híbrida e parte em uma caçada selvagem, matando tantas criaturas quanto puder (dando preferência a vítimas inteligentes). Se não for morto, o lobisomem volta à sua forma humanoide ao amanhecer, sem lembrar nada do que fez.\n\n• Controle e Transformação Voluntária: Um personagem com licantropia que esteja ciente de sua condição pode tentar controlá-la. Isso exige um teste de Vontade (CD 25). Em caso de sucesso, o personagem não evita a transformação, mas pode controlar suas ações até o amanhecer. O personagem também pode fazer o mesmo teste para mudar de forma em um momento que não seja uma noite de lua cheia. Se falhar no teste, não muda de forma. Se falhar por 5 ou mais, muda, mas perde o controle de suas ações. Em qualquer caso, ele volta à sua forma humanoide no início da manhã seguinte.\n\n• Limitações e Cura: Um personagem amaldiçoado segue as mesmas regras de um licantropo puro, mas não pode contaminar outras criaturas com a maldição da licantropia. Licantropia pode ser curada com remover doença ou remover maldição.",
+    "livroFonte": "Bestiário de Arton Vol. 2"
+  },
+  {
+    "id": "modelo_lobisomem",
+    "nome": "Criando um Lobisomem (Modelo)",
+    "tipo": "Criaturas",
+    "subtipo": "Modelos de Criaturas",
+    "descricao": "Para aplicar o modelo lobisomem, escolha um humano, elfo ou anão (ou outro humanoide, de acordo com o mestre) e faça as alterações abaixo em suas estatísticas.",
+    "detalhes": "• Sentidos: adquire faro, visão na penumbra e um bônus de +4 em Percepção.\n• Resistências: adquire redução de dano 10/prata (veja Armas de Prata).\n• Habilidades: Con +4.\n• Empatia com Lobos: adquire a habilidade empatia selvagem, mas pode usá-la apenas contra lobos. Se já possuía esta habilidade, recebe um bônus de +4 em testes contra lobos.\n• Maldição da Licantropia: um humanoide atingido pela mordida de um lobisomem deve ser bem-sucedido num teste de Fortitude (CD = 10 + 1/2 do nível do lobisomem + mod. Con) ou irá contrair licantropia.\n• Mudança de Forma: como uma ação completa, pode alternar entre suas três formas: humanoide, híbrida ou de lobo. Pode mudar de forma à vontade, mas se morrer reverte à forma humanoide.\n  - Forma Humanoide: usa as mesmas estatísticas da criatura-base, com exceção dos modificadores acima.\n  - Forma Híbrida: recebe +4 em Força, +2 na CA, dois ataques naturais de garra (1d4 para criatura Média) e um ataque natural de mordida (1d6 para criatura Média).\n  - Forma de Lobo: recebe +4 em Destreza, +2 na CA, um ataque natural de mordida (1d6 para criatura Média) e +6m no deslocamento.\n• ND: +2.",
+    "livroFonte": "Bestiário de Arton Vol. 2"
+  }
+]

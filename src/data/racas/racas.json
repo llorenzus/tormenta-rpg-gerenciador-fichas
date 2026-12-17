@@ -1036,5 +1036,71 @@
     ],
     "descricao": "Cruzamentos entre humanos e elfos-do-mar podem resultar nestes seres inquietos, que não pertencem a nenhum dos mundos, e por vezes acabam se tornando aventureiros. Meio-elfos-do-mar parecem humanos, mas com traços discretos que os distinguem: pele mais lustrosa, cabelos verdes ou azuis e orelhas com raios, como barbatanas.",
     "livroFonte": "Manual das Raças"
+  },
+  {
+    "id": "hynnes",
+    "nome": "Hynnes",
+    "modificadoresAtributos": "+4 Destreza, +2 Sabedoria, –2 Força",
+    "tamanho": "Pequeno",
+    "deslocamento": "6m",
+    "tracosRaciais": [
+      {
+        "nome": "Ajuste de Atributos",
+        "descricao": "+4 Destreza, +2 Sabedoria, –2 Força."
+      },
+      {
+        "nome": "Tamanho e Deslocamento",
+        "descricao": "Tamanho Pequeno, deslocamento 6m."
+      },
+      {
+        "nome": "Acuidade com Arma",
+        "descricao": "Hynnes recebem +1 em jogadas de ataque com armas afetadas pelo talento Acuidade com Arma."
+      },
+      {
+        "nome": "Atletismo com Destreza",
+        "descricao": "Hynnes podem usar Destreza em vez de Força como habilidade-chave em todos os testes de Atletismo."
+      },
+      {
+        "nome": "Imunidade a Medo",
+        "descricao": "Imunidade a efeitos de medo."
+      },
+      {
+        "nome": "Perícia em Embarcações",
+        "descricao": "+4 em testes de resistência e perícias feitos em embarcações."
+      }
+    ],
+    "descricao": "Esta sub-raça halfling começou a aparecer em Hongari nos últimos anos. As lendas dizem que eles partiram do Reino dos Halflings há muitos milênios, pois eram mais aventureiros e matreiros que seus parentes.\nChamam a si mesmos de hynnes (no singular e plural). O que quer que tenham encontrado em suas viagens pelo Grande Oceano eles não costumam revelar; o que se sabe é que são mais sérios e magros que halflings comuns, costumam ter cabelos lisos e compridos, preferem usar calçados cobertos ao invés de pés descalços, e são adversários temíveis em embarcações.\nAventura: Ar Molhado.",
+    "livroFonte": "Só Aventuras vol. 4"
+  },
+  {
+    "id": "sklirynei",
+    "nome": "Sklirynei",
+    "modificadoresAtributos": "Nenhum",
+    "tamanho": "Médio",
+    "deslocamento": "9m",
+    "tracosRaciais": [
+      {
+        "nome": "Tamanho e Deslocamento",
+        "descricao": "Tamanho Médio, deslocamento 9m."
+      },
+      {
+        "nome": "Visão na Penumbra",
+        "descricao": "Ignoram camuflagem (mas não camuflagem total) por escuridão."
+      },
+      {
+        "nome": "Arsenal",
+        "descricao": "Para um skliryne, pistolas e mosquetes são consideradas armas simples. Armas tecnológicas (mostradas no Manual do Combate) são consideradas armas marciais."
+      },
+      {
+        "nome": "Magias",
+        "descricao": "Sklirynei com Carisma 10 ou mais podem lançar livremente as magias globos de luz, mãos mágicas e prestidigitação."
+      },
+      {
+        "nome": "Ossos Frágeis",
+        "descricao": "Sklirynei recebem um ponto de dano adicional por dado de dano de esmagamento. Por exemplo, um golpe normal de clava (1d6 de dano) causa 1d6+1 pontos de dano em um skliryne. Já um tiro de tai-tai (2d4 de dano) causa 2d4+2 pontos de dano."
+      }
+    ],
+    "descricao": "Há muito tempo, existiu um mundo pacífico e idílico. Equilibrado entre a paisagem natural de florestas, colinas, rios e montanhas e construções complexas criadas por seus habitantes, cidades de alvenaria e engrenagens, moinhos de vento e rodas d’água. Um dia, no entanto, este mundo começou a morrer, até desaparecer quase por completo — tudo o que restou dele no espaço do vácuo entre os mundos foi uma coleção de rochas e asteroides, às quais seus últimos sobreviventes se agarraram com suas últimas forças.\nSéculos se passaram e, com a vida no espaço, estes últimos sobreviventes também mudaram. Tornaram-se os sklirynei: os endurecidos, uma raça muito diferente da que eram anteriormente. São altos, podendo se passar facilmente por um humano ou meio-elfo, mas também bastante magros e frágeis; olhando com atenção, é fácil ver que seus braços, pernas e dedos são um tanto mais pontiagudos, e alguns possuem também orelhas pontiagudas.\nNota: a raça sklirynei é melhor descrita no suplemento Mundo dos Deuses.\nAventura: Entre o Céu e a Terra.",
+    "livroFonte": "Só Aventuras vol. 4"
   }
 ]

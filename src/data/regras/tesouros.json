@@ -1,0 +1,74 @@
+[
+  {
+    "id": "tesouro_regras_gerais",
+    "nome": "Tesouro em Combate, Outras Situações e Controle de Riqueza",
+    "tipo": "Tesouros",
+    "subtipo": "Regras Gerais de Tesouro",
+    "descricao": "Quase todos os combates proporcionam tesouro para o grupo, na forma de riquezas (moedas, gemas e obras de arte) e equipamento. Role duas vezes na tabela de Tesouro por Nível (uma vez em Riquezas e outra em Equipamento) na linha equivalente ao ND da criatura derrotada.",
+    "detalhes": "Múltiplas criaturas:\n• Role uma vez para cada criatura (ou role uma vez e multiplique pelo número de criaturas).\n\nCategorias de Tesouro:\n• Nenhum: a criatura não traz tesouro (não use a tabela).\n• Padrão: use a tabela sem modificações.\n• Dobro ou Triplo do padrão: duplique ou triplique quaisquer resultados da tabela.\n\nOutras Situações & Controle de Riqueza:\n• Recompensas de NPCs ou missões podem compensar combates contra criaturas sem tesouro.\n• Um grupo de 4 aventureiros precisa vencer 13 ou 14 encontros com seu ND para subir de nível e deve ganhar de 13 a 14 vezes o valor médio da tabela por nível.\n\nHonrarias, Títulos e Fama:\n• Heróis também podem receber títulos de nobreza, terras, condecorações, medalhas ou notoriedade (hospedagem gratuita, banquetes, estátuas).",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "tesouro_por_nivel_1_10",
+    "nome": "Tabela de Tesouro por Nível (1º ao 10º)",
+    "tipo": "Tesouros",
+    "subtipo": "Tesouro por Nível",
+    "descricao": "Role 1d% para Riquezas e 1d% para Equipamento na linha correspondente ao ND da criatura (1º ao 10º nível).",
+    "detalhes": "[1º Nível]\n  Riquezas: 01-30 —  |  31-75 1d6x100 TP  |  76-95 2d4x10 TO  |  96-100 2d12 TL\n  Equip.:   01-50 —  |  51-75 Item diverso  |  76-95 Arma  |  96-100 Armadura/escudo\n\n[2º Nível]\n  Riquezas: 01-25 —  |  26-75 1d8x100 TP  |  76-95 3d6x10 TO  |  96-100 4d8 TL\n  Equip.:   01-45 —  |  46-70 Item diverso  |  71-90 Arma  |  91-100 Armadura/escudo\n\n[3º Nível]\n  Riquezas: 01-20 —  |  21-70 1d10x10 TP  |  71-95 3d8x10 TO  |  96-100 4d12 TL\n  Equip.:   01-40 —  |  41-65 Item diverso  |  66-90 Arma  |  91-100 Armadura/escudo\n\n[4º Nível]\n  Riquezas: 01-15 —  |  16-65 3d8x100 TP  |  66-95 1d6x100 TO  |  96-100 1d10x10 TL\n  Equip.:   01-30 —  |  31-70 Arma  |  71-95 Armadura/escudo  |  96-100 Arma obra-prima\n\n[5º Nível]\n  Riquezas: 01-10 —  |  11-60 3d10x10 TO  |  61-90 2d4x10 TL  |  91-100 1 gema\n  Equip.:   01-25 —  |  26-60 Armadura/escudo  |  61-90 Arma obra-prima  |  91-100 Armadura/escudo obra-prima\n\n[6º Nível]\n  Riquezas: 01-10 —  |  11-60 1d4x100 TO  |  61-90 1d8x10 TL  |  91-100 1 gema\n  Equip.:   01-25 —  |  26-65 Arma obra-prima  |  66-95 Armadura/escudo obra-prima  |  96-100 Arma de material especial\n\n[7º Nível]\n  Riquezas: 01-10 —  |  11-60 1d6x100 TO  |  61-90 2d6x10 TL  |  91-100 1d3 gemas\n  Equip.:   01-25 —  |  26-65 Armadura/escudo obra-prima  |  66-95 Arma de material especial  |  96-100 Armadura/escudo de material especial\n\n[8º Nível]\n  Riquezas: 01-10 —  |  11-60 1d6x100 TO  |  61-90 3d4x10 TL  |  91-100 1d3 gemas\n  Equip.:   01-25 —  |  26-70 Arma de material especial  |  71-90 Armadura/escudo de material especial  |  91-100 Item mágico menor\n\n[9º Nível]\n  Riquezas: 01-10 —  |  11-60 2d4x100 TO  |  61-90 2d8x10 TL  |  91-100 1d4 gemas\n  Equip.:   01-25 —  |  26-65 Arma de material especial  |  66-85 Armadura/escudo de material especial  |  86-100 Item mágico menor\n\n[10º Nível]\n  Riquezas: 01-10 —  |  11-60 2d6x100 TO  |  61-90 1d4 gemas  |  91-100 1 obra de arte\n  Equip.:   01-25 —  |  26-55 Arma de material especial  |  56-80 Armadura/escudo de material especial  |  81-100 Item mágico menor",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "tesouro_por_nivel_11_20",
+    "nome": "Tabela de Tesouro por Nível (11º ao 20º)",
+    "tipo": "Tesouros",
+    "subtipo": "Tesouro por Nível",
+    "descricao": "Role 1d% para Riquezas e 1d% para Equipamento na linha correspondente ao ND da criatura (11º ao 20º nível).",
+    "detalhes": "[11º Nível]\n  Riquezas: 01-15 —  |  16-85 2d10x10 TL  |  86-100 2d4 gemas\n  Equip.:   01-50 —  |  51-90 Item mágico menor  |  91-100 Item mágico médio\n\n[12º Nível]\n  Riquezas: 01-15 —  |  16-85 1d3x1.000 TO  |  86-100 1d3 obras de arte\n  Equip.:   01-50 —  |  51-85 Item mágico menor  |  86-100 Item mágico médio\n\n[13º Nível]\n  Riquezas: 01-15 —  |  16-85 3d10x100 TO  |  86-100 2d6 gemas\n  Equip.:   01-50 —  |  51-80 Item mágico menor  |  81-100 Item mágico médio\n\n[14º Nível]\n  Riquezas: 01-10 —  |  11-80 4d8x10 TL  |  81-100 1d4 obras de arte\n  Equip.:   01-50 —  |  51-95 Item mágico médio  |  96-100 Item mágico maior\n\n[15º Nível]\n  Riquezas: 01-10 —  |  11-80 4d10x100 TO  |  81-100 1d6 obras de arte\n  Equip.:   01-45 —  |  46-95 Item mágico médio  |  96-100 Item mágico maior\n\n[16º Nível]\n  Riquezas: 01-10 —  |  11-80 4d12x10 TL  |  81-100 2d4 obras de arte\n  Equip.:   01-45 —  |  46-90 Item mágico médio  |  91-100 Item mágico maior\n\n[17º Nível]\n  Riquezas: 01-10 —  |  11-80 1d6x1.000 TO  |  81-100 2d6 obras de arte\n  Equip.:   01-45 —  |  46-85 Item mágico médio  |  86-100 Item mágico maior\n\n[18º Nível]\n  Riquezas: 01-05 —  |  06-75 1d8x1.000 TO  |  76-100 2d6x100 TL\n  Equip.:   01-45 —  |  46-80 Item mágico médio  |  81-100 Item mágico maior\n\n[19º Nível]\n  Riquezas: 01-05 —  |  06-75 2d4x1.000 TO  |  76-100 2d10x100 TL\n  Equip.:   01-45 —  |  46-75 Item mágico médio  |  76-100 Item mágico maior\n\n[20º Nível]\n  Riquezas: 01-05 —  |  06-75 1d12x1.000 TO  |  76-100 3d6x100 TL\n  Equip.:   01-40 —  |  41-70 Item mágico médio  |  71-100 Item mágico maior",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "tesouro_gemas",
+    "nome": "Tabela de Gemas (d%)",
+    "tipo": "Tesouros",
+    "subtipo": "Riquezas",
+    "descricao": "Role 1d% para cada gema encontrada para determinar seu valor e exemplos comuns.",
+    "detalhes": "01-25 — 4d4 TO (Média 10 TO)\n  Ex.: Ágata listrada, ciclope ou do musgo; quartzo azul, hematita; lápis-lazúli; malaquita; obsidiana; rodocrosita; (turquesa) olho de tigre; pérola (irregular); água-marinha.\n\n26-50 — 2d4x10 TO (Média 50 TO)\n  Ex.: Heliotropo (ou pedra sangue); cornalina; calcedônia; crisoprase; (topázio) citrino; iolita; jaspe; adulária; ônix; perídoto; cristal de rocha (quartzo hialino); sárdio; sardônico; quartzo rosa, fumado ou estrela; zircão.\n\n51-70 — 4d4x10 TO (Média 100 TO)\n  Ex.: Âmbar; ametista; crisoberilo; coral; piropo ou grossularite (grossulária); jade; lignito; pérola branca, dourada, rosa ou prateada; espinela vermelha; espinela marrom ou verde escuro; turmalina.\n\n71-90 — 2d4x100 TO (Média 500 TO)\n  Ex.: Alexandrita; água-marinha; espinela violeta; pérola negra; espinela azul escuro; topázio amarelo.\n\n91-99 — 4d4x100 TO (Média 1.000 TO)\n  Ex.: Esmeralda; opala branca, negra ou vermelha; safira azul; coríndon amarelo ou púrpura; safira-estrela azul ou negra; rubi estrela.\n\n100 — 2d4x1.000 TO (Média 5.000 TO)\n  Ex.: Esmeralda verde-claro; diamante branco-azulado, canário, rosa, marrom ou azul; zircão vermelho ou transparente.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "tesouro_obras_arte",
+    "nome": "Tabela de Obras de Arte (d%)",
+    "tipo": "Tesouros",
+    "subtipo": "Riquezas",
+    "descricao": "Role 1d% para cada obra de arte encontrada para determinar seu valor e exemplos comuns.",
+    "detalhes": "01-10 — 1d10x10 TO (Média 55 TO)\n  Ex.: Vaso de prata; estatueta de osso ou marfim entalhado; pequeno bracelete de ouro finamente trabalhado.\n\n11-25 — 3d6x10 TO (Média 105 TO)\n  Ex.: Vestimentas de pano de ouro; máscara negra de seda com uma boa quantidade de citrinos; cálice de prata com gemas de lápis-lazúli.\n\n26-40 — 1d6x100 TO (Média 350 TO)\n  Ex.: Tapeçaria grande e bem-feita de lã; caneco de bronze com ornamentos de jade.\n\n41-50 — 1d10x100 TO (Média 550 TO)\n  Ex.: Pente de prata com adularias; espada longa ornada com prata e gema negra no cabo.\n\n51-60 — 2d6x100 TO (Média 700 TO)\n  Ex.: Harpa feita de madeira exótica com ornamentos de zircões e marfim; ídolo de ouro puro maciço (5kg).\n\n61-70 — 3d6x100 TO (Média 1.050 TO)\n  Ex.: Escova de cabelos em forma de dragão dourado e com um olho de gema vermelha; rolha de garrafa de ouro e topázio; adaga cerimonial de electrum com um rubi estrela na ponta do cabo.\n\n71-80 — 4d6x100 TO (Média 1.400 TO)\n  Ex.: Tapa-olho com um olho falso de safira e adularia; pingente de opala vermelha em uma correntinha de ouro; antiga pintura obra-prima.\n\n81-85 — 5d6x100 TO (Média 1.750 TO)\n  Ex.: Manto bordado em veludo e seda com inúmeras adularias; pingente de safira em uma correntinha de ouro.\n\n86-90 — 1d4x1.000 TO (Média 2.500 TO)\n  Ex.: Luva bordada e adornada com gemas; tornozeleira com gemas; caixinha de música de ouro.\n\n91-95 — 1d6x1.000 TO (Média 3.500 TO)\n  Ex.: Argola dourada com quatro água-marinhas; correntinha com pequenas pérolas rosas (colar).\n\n96-99 — 2d4x1.000 TO (Média 5.000 TO)\n  Ex.: Coroa de ouro adornada com gemas; anel de electrum adornado com gemas.\n\n100 — 2d6x1.000 TO (Média 7.000 TO)\n  Ex.: Anel de ouro e rubi; conjunto de taças douradas e adornadas com esmeraldas.",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "tesouro_itens_diversos",
+    "nome": "Tabela de Itens Diversos (d%)",
+    "tipo": "Tesouros",
+    "subtipo": "Equipamento",
+    "descricao": "Role 1d% quando o tesouro indicar um Item diverso.",
+    "detalhes": "01-05 — Ácido\n06-10 — Água benta\n11 — Algemas\n12-21 — Bálsamo restaurador\n22-26 — Corda\n27-28 — Espelho de metal\n29-33 — Fogo alquímico\n34 — Granada\n35-36 — Instrumento musical\n37-38 — Kit de artesão\n39-40 — Kit de disfarces\n41-42 — Kit de ladrão\n43-44 — Kit de medicamentos\n45-49 — Lampião\n50-54 — Mochila\n55-59 — Odre\n60-61 — Pé de cabra\n62-66 — Pederneira\n67-68 — Pena\n69-73 — Pergaminho\n74-78 — Ração de viagem\n79-83 — Saco de dormir\n84-85 — Tinta\n86-95 — Tocha\n96-100 — Vara de madeira",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "tesouro_armas",
+    "nome": "Tabela de Armas (d%)",
+    "tipo": "Tesouros",
+    "subtipo": "Equipamento",
+    "descricao": "Role 1d% quando o tesouro indicar uma Arma. Armas têm 30% de chance de serem Pequenas, 60% Médias e 10% de outro tamanho, à escolha do mestre.",
+    "detalhes": "01-03 — Adaga\n04-05 — Alabarda\n06-07 — Alfange\n08-09 — Arco composto\n10-12 — Arco curto\n13-15 — Arco longo\n16-17 — Azagaia\n18-20 — Besta leve\n21-23 — Besta pesada\n24-26 — Bordão\n27-28 — Chicote\n29-31 — Cimitarra\n32-33 — Clava\n34 — Corrente com cravos\n35-36 — Espada bastarda\n37-39 — Espada curta\n40 — Espada de duas lâminas\n41-43 — Espada grande\n44-46 — Espada longa\n47 — Espada táurica\n48-50 — Florete\n51-52 — Foice\n53-55 — Funda\n56 — Katana\n57-59 — Lança\n60 — Lança montada\n61-63 — Maça\n64-66 — Machadinha\n67 — Machado anão\n68-70 — Machado de batalha\n71-73 — Machado grande\n74-75 — Mangual\n76 — Manopla\n77 — Marreta estilhaçadora\n78-79 — Martelo\n80-81 — Martelo de guerra\n82 — Mosquete\n83-87 — Munição (jogue novamente):\n  • 01-20 — Balas (x50)\n  • 21-60 — Flechas (x50)\n  • 61-70 — Pólvora (x50)\n  • 71-100 — Virotes (x50)\n88 — Nunchaku\n89 — Picareta\n90 — Pique\n91 — Pistola\n92 — Rede\n93 — Sabre serrilhado\n94 — Sai\n95 — Shuriken\n96-97 — Tacape\n98 — Tai-tai\n99 — Tridente\n100 — Wakisashi",
+    "livroFonte": "Manual Básico"
+  },
+  {
+    "id": "tesouro_armaduras_escudos_materiais",
+    "nome": "Tabela de Armaduras, Escudos e Materiais Especiais (d%)",
+    "tipo": "Tesouros",
+    "subtipo": "Equipamento",
+    "descricao": "Role 1d% quando o tesouro indicar Armadura/escudo ou Material especial. Armaduras e escudos têm 30% de chance de serem Pequenos, 60% Médios e 10% de outro tamanho, à escolha do mestre.",
+    "detalhes": "Armaduras e Escudos (d%):\n01 — Armadura acolchoada\n02-16 — Armadura completa\n17-18 — Brunea\n19-28 — Camisa de cota de malha\n29-33 — Corselete de couro\n34-43 — Cota de malha\n44-45 — Cota de talas\n46-55 — Couraça\n56-65 — Couro batido\n66-75 — Escudo leve\n76-85 — Escudo pesado\n86-90 — Gibão de peles\n91-95 — Loriga segmentada\n96-100 — Meia armadura\n\nMateriais Especiais (d%):\n01-10 — Aço-rubi\n11-25 — Adamante\n26-45 — Gelo eterno\n46-70 — Madeira tollon\n71-80 — Matéria vermelha\n81-100 — Mitral",
+    "livroFonte": "Manual Básico"
+  }
+]

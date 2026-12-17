@@ -24,7 +24,7 @@
     "tipo": "Itens Monstruosos",
     "subtipo": "Armadura Monstruosa",
     "descricao": "Carcaças de monstros podem ser usadas para fabricar couro batido, gibão de peles, couraça e cota de talas, mantendo CA, Destreza máxima e penalidade normais, mas com efeitos adicionais.",
-    "detalhes": "• Tabela por Tamanho do Monstro (Couro batido | Gibão/Couraça | Cota de talas):\n  - Monstro Médio: Pequena | Mínima | —\n  - Monstro Grande: Média | Pequena | Mínima\n  - Monstro Enorme: Grande | Média | Pequena\n  - Monstro Descomunal: Enorme | Grande | Média\n  - Monstro Colossal: Descomunal | Enorme | Grande\n• Múltiplas Carcaças: Cada monstro adicional aumenta em 1 a categoria de tamanho máxima fornecida (ex.: dois monstros Grandes geram uma couraça para criatura Média). O inverso também vale (um monstro Grande gera duas couraças para criaturas Mínimas).",
+    "detalhes": "[Monstro Médio]\n  Couro batido: Pequena\n  Gibão/Couraça: Mínima\n  Cota de talas: —\n\n[Monstro Grande]\n  Couro batido: Média\n  Gibão/Couraça: Pequena\n  Cota de talas: Mínima\n\n[Monstro Enorme]\n  Couro batido: Grande\n  Gibão/Couraça: Média\n  Cota de talas: Pequena\n\n[Monstro Descomunal]\n  Couro batido: Enorme\n  Gibão/Couraça: Grande\n  Cota de talas: Média\n\n[Monstro Colossal]\n  Couro batido: Descomunal\n  Gibão/Couraça: Enorme\n  Cota de talas: Grande\n\nMúltiplas Carcaças:\n• Cada monstro adicional aumenta em 1 a categoria de tamanho máxima fornecida (ex.: dois monstros Grandes geram uma couraça para criatura Média). O inverso também vale (um monstro Grande gera duas couraças para criaturas Mínimas).",
     "livroFonte": "Manual do Combate"
   },
   {

@@ -402,7 +402,7 @@ describe('sessionService.ts - Validação de Parâmetros e Garantias Arquitetura
     await assert.rejects(() => sairDefinitivamenteDaMesa('', 'u1'), /ID da sessão/);
     await assert.rejects(() => sairDefinitivamenteDaMesa('sess-1', ''), /UID obrigatório/);
     await assert.rejects(() => excluirMesaCampanha(''), /ID da sessão/);
-    assert.deepStrictEqual([...SUBCOLECOES_SESSAO_LIMPEZA], ['rolls', 'members']);
+    assert.deepStrictEqual([...SUBCOLECOES_SESSAO_LIMPEZA], ['rolls', 'members', 'combat', 'combat_private']);
     await assert.rejects(
       () =>
         enviarRolagemSessao('sess-1', {

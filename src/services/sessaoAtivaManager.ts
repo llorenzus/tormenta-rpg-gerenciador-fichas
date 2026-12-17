@@ -1,5 +1,11 @@
 import { FichaPersonagem, obterCondicoesFicha } from '../models/ficha';
 import {
+  ESTADO_COMBATE_INICIAL,
+  ESTADO_COMBATE_PRIVADO_INICIAL,
+  EstadoCombatePrivadoMestre,
+  EstadoCombateSessao,
+} from '../models/combate';
+import {
   AjusteMestreMembro,
   MesaCampanha,
   MembroSessao,
@@ -16,10 +22,14 @@ import {
   definirPresencaMembroSessao,
   entrarMesaPorCodigo,
   enviarRolagemSessao,
+  observarCombatePrivadoMestre,
+  observarCombateSessao,
   obterSessaoPorId,
   observarMembrosSessao,
   observarRolagensSessao,
   observarSessao,
+  salvarEstadoCombatePrivado,
+  salvarEstadoCombateSessao,
 } from './sessionService';
 
 export type PapelNaMesa = 'mestre' | 'jogador';
@@ -37,6 +47,8 @@ export interface EstadoSessaoAtiva {
   fichaVinculadaId: string | null;
   membrosAoVivo: MembroSessao[];
   rolagensAoVivo: RolagemSessao[];
+  combateAoVivo: EstadoCombateSessao;
+  combatePrivadoMestre: EstadoCombatePrivadoMestre;
   estadoConexao: EstadoConexaoSessao;
   entrouEmTimestamp: number | null;
   avisoSessao: string | null;
@@ -86,6 +98,21 @@ export interface SessionServiceAdapter {
     sessionId: string,
     rolagem: NovaRolagemSessaoInput
   ) => Promise<RolagemSessao>;
+  observarCombateSessao?: (
+    sessionId: string,
+    callback: (estado: EstadoCombateSessao) => void,
+    onError?: (error: Error) => void
+  ) => () => void;
+  observarCombatePrivadoMestre?: (
+    sessionId: string,
+    callback: (privado: EstadoCombatePrivadoMestre) => void,
+    onError?: (error: Error) => void
+  ) => () => void;
+  salvarEstadoCombateSessao?: (sessionId: string, estado: EstadoCombateSessao) => Promise<void>;
+  salvarEstadoCombatePrivado?: (
+    sessionId: string,
+    privado: EstadoCombatePrivadoMestre
+  ) => Promise<void>;
 }
 
 export interface TimerHandle {
@@ -151,6 +178,8 @@ export const ESTADO_SESSAO_INICIAL: EstadoSessaoAtiva = {
   fichaVinculadaId: null,
   membrosAoVivo: [],
   rolagensAoVivo: [],
+  combateAoVivo: { ...ESTADO_COMBATE_INICIAL, ordemCombatentes: [] },
+  combatePrivadoMestre: { ...ESTADO_COMBATE_PRIVADO_INICIAL, npcs: [] },
   estadoConexao: 'desconectado',
   entrouEmTimestamp: null,
   avisoSessao: null,
@@ -166,6 +195,10 @@ const defaultSessionServiceAdapter: SessionServiceAdapter = {
   alterarStatusSessao,
   entrarMesaPorCodigo,
   enviarRolagemSessao,
+  observarCombateSessao,
+  observarCombatePrivadoMestre,
+  salvarEstadoCombateSessao,
+  salvarEstadoCombatePrivado,
 };
 
 const defaultTimerAdapter: TimerAdapter = {
@@ -535,6 +568,8 @@ export class SessaoAtivaManager {
   private unsubSessao: (() => void) | null = null;
   private unsubMembros: (() => void) | null = null;
   private unsubRolagens: (() => void) | null = null;
+  private unsubCombate: (() => void) | null = null;
+  private unsubCombatePrivado: (() => void) | null = null;
   private conexaoGeracao = 0;
 
   // Timers das travas de economia de cota
@@ -616,10 +651,14 @@ export class SessaoAtivaManager {
     const uSessao = this.unsubSessao;
     const uMembros = this.unsubMembros;
     const uRolagens = this.unsubRolagens;
+    const uCombate = this.unsubCombate;
+    const uCombatePrivado = this.unsubCombatePrivado;
 
     this.unsubSessao = null;
     this.unsubMembros = null;
     this.unsubRolagens = null;
+    this.unsubCombate = null;
+    this.unsubCombatePrivado = null;
 
     if (uSessao) {
       try {
@@ -638,6 +677,20 @@ export class SessaoAtivaManager {
     if (uRolagens) {
       try {
         uRolagens();
+      } catch {
+        // Ignora falhas de unsubscribe
+      }
+    }
+    if (uCombate) {
+      try {
+        uCombate();
+      } catch {
+        // Ignora falhas de unsubscribe
+      }
+    }
+    if (uCombatePrivado) {
+      try {
+        uCombatePrivado();
       } catch {
         // Ignora falhas de unsubscribe
       }
@@ -872,6 +925,82 @@ export class SessaoAtivaManager {
       return;
     }
     this.unsubRolagens = unsubRolagens;
+
+    // 4. Listener do Estado Público de Combate
+    if (this.service.observarCombateSessao) {
+      const unsubCombate = this.service.observarCombateSessao(
+        mesa.id,
+        (combate) => {
+          if (geracao !== this.conexaoGeracao) return;
+          this.emitirEstado({ combateAoVivo: combate });
+        },
+        (err) => {
+          if (geracao !== this.conexaoGeracao) return;
+          console.warn('Erro no listener de combate da sessão:', err);
+        }
+      );
+
+      if (geracao !== this.conexaoGeracao) {
+        try {
+          unsubCombate();
+        } catch {
+          // Ignora
+        }
+        return;
+      }
+      this.unsubCombate = unsubCombate;
+    }
+
+    // 5. Listener Privado de NPCs/Inimigos (apenas Mestre)
+    if (papel === 'mestre' && this.service.observarCombatePrivadoMestre) {
+      const unsubCombatePrivado = this.service.observarCombatePrivadoMestre(
+        mesa.id,
+        (privado) => {
+          if (geracao !== this.conexaoGeracao) return;
+          this.emitirEstado({ combatePrivadoMestre: privado });
+        },
+        (err) => {
+          if (geracao !== this.conexaoGeracao) return;
+          console.warn('Erro no listener de combate privado:', err);
+        }
+      );
+
+      if (geracao !== this.conexaoGeracao) {
+        try {
+          unsubCombatePrivado();
+        } catch {
+          // Ignora
+        }
+        return;
+      }
+      this.unsubCombatePrivado = unsubCombatePrivado;
+    }
+  }
+
+  public async salvarCombateSessao(estado: EstadoCombateSessao): Promise<void> {
+    const mesa = this.estado.mesaAtiva;
+    if (!mesa || this.estado.papelNaMesa !== 'mestre') {
+      return;
+    }
+    this.emitirEstado({ combateAoVivo: estado });
+    if (!this.service.salvarEstadoCombateSessao) {
+      return;
+    }
+    this.registrarAtividade();
+    await this.service.salvarEstadoCombateSessao(mesa.id, estado);
+  }
+
+  public async salvarCombatePrivadoSessao(privado: EstadoCombatePrivadoMestre): Promise<void> {
+    const mesa = this.estado.mesaAtiva;
+    if (!mesa || this.estado.papelNaMesa !== 'mestre') {
+      return;
+    }
+    this.emitirEstado({ combatePrivadoMestre: privado });
+    if (!this.service.salvarEstadoCombatePrivado) {
+      return;
+    }
+    this.registrarAtividade();
+    await this.service.salvarEstadoCombatePrivado(mesa.id, privado);
   }
 
   /**

@@ -132,6 +132,20 @@ service cloud.firestore {
         // Exclusão permitida apenas ao Mestre (para limpar histórico)
         allow delete: if isSessionMaster(sessionId);
       }
+
+      // Subcoleção pública de combate da sessão: sessions/{sessionId}/combat/atual
+      match /combat/{docId} {
+        allow read: if isSessionMemberOrMaster(sessionId);
+        allow create, update: if isSessionMaster(sessionId) &&
+          docId == 'atual' &&
+          isValidSessionCombatState();
+        allow delete: if isSessionMaster(sessionId);
+      }
+
+      // Subcoleção privada de combate (NPCs/inimigos ocultos): sessions/{sessionId}/combat_private/npcs
+      match /combat_private/{docId} {
+        allow read, write: if isSessionMaster(sessionId);
+      }
     }
 
     // ========================================================
@@ -436,6 +450,24 @@ service cloud.firestore {
         data.falhaCritica is bool &&
         data.secreta is bool &&
         data.criadoEm is number
+      );
+    }
+
+    // Validação estrutural do estado público de combate em sessions/{sessionId}/combat/atual
+    function isValidSessionCombatState() {
+      let data = request.resource.data;
+      return (
+        data.keys().size() <= 10 &&
+        data.ativo is bool &&
+        data.rodadaAtual is number &&
+        data.rodadaAtual >= 1 &&
+        data.turnoIndex is number &&
+        data.turnoIndex >= 0 &&
+        (data.combatenteAtivoId == null || data.combatenteAtivoId is string) &&
+        data.ordemCombatentes is list &&
+        data.ordemCombatentes.size() <= 100 &&
+        data.iniciadoEm is number &&
+        data.atualizadoEm is number
       );
     }
   }

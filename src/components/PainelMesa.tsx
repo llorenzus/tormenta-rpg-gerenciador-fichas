@@ -29,6 +29,13 @@ import { copiarOuCompartilharCodigoMesa } from '../utils/copiarCodigoMesa';
 import { ModalCondicoes } from './ModalCondicoes';
 import { ModalDetalheCondicao } from './ModalDetalheCondicao';
 import { ModalVisibilidadeFicha } from './ModalVisibilidadeFicha';
+import { AbaBatalhaMesa } from './AbaBatalhaMesa';
+import {
+  ESTADO_COMBATE_INICIAL,
+  ESTADO_COMBATE_PRIVADO_INICIAL,
+  EstadoCombatePrivadoMestre,
+  EstadoCombateSessao,
+} from '../models/combate';
 import {
   MAX_DADOS_POR_ROLAGEM,
   ResultadoRolagem,
@@ -40,7 +47,7 @@ import {
   PreferenciaAnimacaoDados,
 } from '../utils/animacaoDadosUtils';
 
-export type AbaPainelMesa = 'rolar' | 'log' | 'grupo';
+export type AbaPainelMesa = 'rolar' | 'log' | 'grupo' | 'batalha';
 
 export const DADOS_BANDEJA = [4, 6, 8, 10, 12, 20, 100] as const;
 
@@ -78,6 +85,11 @@ export interface PainelMesaProps {
   onTrocarFichaNaSessao?: (novaFicha: FichaPersonagem) => Promise<void> | void;
   rolagensNaoLidas?: number;
   onVisualizarLog?: () => void;
+  combateAoVivo?: EstadoCombateSessao;
+  combatePrivadoMestre?: EstadoCombatePrivadoMestre;
+  onSalvarCombate?: (estado: EstadoCombateSessao) => Promise<void> | void;
+  onSalvarCombatePrivado?: (privado: EstadoCombatePrivadoMestre) => Promise<void> | void;
+  onAjustarPvJogador?: (uid: string, delta: number) => Promise<void> | void;
 }
 
 function formatarHoraCurta(timestamp: number): string {
@@ -133,6 +145,11 @@ export const PainelMesa: React.FC<PainelMesaProps> = ({
   onTrocarFichaNaSessao,
   rolagensNaoLidas = 0,
   onVisualizarLog,
+  combateAoVivo = ESTADO_COMBATE_INICIAL,
+  combatePrivadoMestre = ESTADO_COMBATE_PRIVADO_INICIAL,
+  onSalvarCombate,
+  onSalvarCombatePrivado,
+  onAjustarPvJogador,
 }) => {
   const { colors: COLORS } = useTheme();
   const styles = useThemedStyles(criarStyles);
@@ -536,6 +553,16 @@ export const PainelMesa: React.FC<PainelMesaProps> = ({
         >
           <Text style={[styles.miniTabText, abaAtiva === 'grupo' && styles.miniTabTextActive]}>
             👥 Grupo ({membrosAoVivo.length})
+          </Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          style={[styles.miniTabBtn, abaAtiva === 'batalha' && styles.miniTabBtnActive]}
+          onPress={() => handleTrocarAba('batalha')}
+          activeOpacity={0.8}
+        >
+          <Text style={[styles.miniTabText, abaAtiva === 'batalha' && styles.miniTabTextActive]}>
+            {combateAoVivo.ativo ? `⚔️ R${combateAoVivo.rodadaAtual}` : '⚔️ Batalha'}
           </Text>
         </TouchableOpacity>
       </View>
@@ -1224,6 +1251,26 @@ export const PainelMesa: React.FC<PainelMesaProps> = ({
           )}
         </ScrollView>
       )}
+
+      <View style={[styles.tabBodyScroll, abaAtiva !== 'batalha' && { display: 'none' }]}>
+        <AbaBatalhaMesa
+          papelNaMesa={papelNaMesa}
+          usuarioUid={usuarioAtual?.uid}
+          usuarioNome={usuarioAtual?.displayName || usuarioAtual?.email || undefined}
+          membrosAoVivo={membrosAoVivo}
+          rolagensAoVivo={rolagensAoVivo}
+          fichaAtual={fichaAtual}
+          combateAoVivo={combateAoVivo}
+          combatePrivadoMestre={combatePrivadoMestre}
+          somAtivo={somAtivo}
+          onAlterarSomAtivo={onAlterarSomAtivo}
+          onSalvarCombate={onSalvarCombate}
+          onSalvarCombatePrivado={onSalvarCombatePrivado}
+          onAjustarPvJogador={onAjustarPvJogador}
+          onEnviarRolagem={onEnviarRolagem}
+          onRegistrarAtividade={onRegistrarAtividade}
+        />
+      </View>
 
       {onAlterarVisibilidadeFicha && (
         <ModalVisibilidadeFicha

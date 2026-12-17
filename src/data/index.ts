@@ -5,5 +5,6 @@ export * from './classes';
 export * from './equipamentos';
 export * from './regras';
 export * from './manobras';
+export * from './bestiario';
 export * from './consultaUtils';
 
